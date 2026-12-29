@@ -21,7 +21,7 @@ musical behaviour was reproduced.
 | C5 | Programmability from outside | **none** — patterns live in battery RAM reachable only by a bench fixture (see C8) | the whole pattern set is **readable and writable over SysEx**; all 64 patterns dump | code / code+measured 15 Dec 2026 |
 | C6 | Step encoding | two parallel nibble **planes** per step (a pitch value + a per-step flag nibble); value **15 = rest** | 16 pitches, accents and slides **per note**, plus a new-note mask and a rest mask **per step**; over MIDI, accent = velocity above a threshold and slide = overlapping notes | code / code+measured 15 Dec 2026 |
 | C7 | Firmware updates | **mask ROM — not updatable** | flash, updated by a SysEx file; `03 30` reboots to the loader; the flash is **read-protected** | code |
-| C8 | Hidden / factory access | a **write-only key-gated loader** at reset fills pattern RAM from the sync input under an external strobe, then goes on to normal operation | a rich undocumented SysEx surface: a **pitch-CV calibration mode**, an operation-mode query, test-mode LED patterns, a DIN loop-back test, and `58` which **overwrites all 64 patterns with random ones** | code |
+| C8 | Hidden / factory access | a **write-only line-gated loader** at reset fills pattern RAM from the sync input under an external strobe, then goes on to normal operation | a rich undocumented SysEx surface: a **pitch-CV calibration mode**, an operation-mode query, test-mode LED patterns, a DIN loop-back test, and `58` which **overwrites all 64 patterns with random ones** | code |
 
 ## What the clone kept
 

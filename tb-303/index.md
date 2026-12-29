@@ -40,7 +40,7 @@ the driver are **reported (MAME)**; most are also **documented** in the Service 
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | **none: the TB-303 has no MIDI.** Its CV/GATE interface and its transport (Run/Stop, Tap, clock) on the rear SYNC jack are restated instead | [midi-documented.md](https://wiki.jamtronix.com/tb-303/midi-documented/index.md) |
-| S2 | Undocumented MIDI | no MIDI surface. Undocumented, from the firmware: a **key-gated service loader** at reset, the **LED map**, the **pattern and track memory map**, the **pitch-CV + GATE output**, the **tempo/step clock on a STATUS line**, and an unreached ROM tail | [midi-undocumented.md](https://wiki.jamtronix.com/tb-303/midi-undocumented/index.md) |
+| S2 | Undocumented MIDI | no MIDI surface. Undocumented, from the firmware: a **line-gated service loader** at reset, the **LED map**, the **pattern and track memory map**, the **pitch-CV + GATE output**, the **tempo/step clock on a STATUS line**, and an unreached ROM tail | [midi-undocumented.md](https://wiki.jamtronix.com/tb-303/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | complete (from the Service Notes and MAME's driver, confirmed in code where noted): the CPU, the three uPD444C SRAMs and the 4556, the nine ports, the interrupt, the internal RAM | [hardware.md](https://wiki.jamtronix.com/tb-303/hardware/index.md) |
 | S4 | Boot and firmware update | complete: the reset sequence, the service-loader entry, no user power-on keys, no update path (mask ROM) | [boot-and-firmware.md](https://wiki.jamtronix.com/tb-303/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | **the battery-RAM pattern/track store in full**: the address, the step and its flags, the rest and length markers, the track bars, the last-bar and repeat marks, the pitch work area | [file-formats.md](https://wiki.jamtronix.com/tb-303/file-formats/index.md) |
@@ -53,7 +53,7 @@ the driver are **reported (MAME)**; most are also **documented** in the Service 
    carries the transport/clock (Run/Stop, Tempo Clock, Tap); all nine CPU ports are accounted for by the key/LED
    matrix, the external RAM, the pitch-CV latch and the gate. Modern "303 over MIDI" exists only in clones and
    CPU-replacement boards, not the original. (documented; code; reported (MAME))
-2. **A hidden key-gated service loader at reset.** With SYNC pin 2 (port B bit 0) high at power-on, the CPU enters a
+2. **A hidden line-gated service loader at reset.** With SYNC pin 2 (port B bit 0) high at power-on, the CPU enters a
    **write-only** loader (`$0AE`) that fills all pattern and track memory from the STATUS lines, one nibble per strobe, and
    after 4096 strobes goes on to normal operation. It needs a fixture: the unit ties that pin to ground and no panel key can
    raise it. The [TR-808](https://wiki.jamtronix.com/tr-808/index.md) and TR-606 have the same kind of loader. It **overwrites the stored patterns**. (code;
@@ -77,7 +77,7 @@ the driver are **reported (MAME)**; most are also **documented** in the Service 
 
 | ID | Goal | TB-303 |
 |---|---|---|
-| G1 | Factory / test / service modes | **present, not user-reachable**: the key-gated service loader (a fixture on SYNC pin 2 at power-on, write-only, ends by itself after 4096 strobes, overwrites the patterns). **Absent** as a panel or power-on self-test; the unreached tail is inferred to be NEC's chip test (code; inferred) |
+| G1 | Factory / test / service modes | **present, not user-reachable**: the line-gated service loader (a fixture on SYNC pin 2 at power-on, write-only, ends by itself after 4096 strobes, overwrites the patterns). **Absent** as a panel or power-on self-test; the unreached tail is inferred to be NEC's chip test (code; inferred) |
 | G2 | Remote panel: read the screen | **absent**: no MIDI or serial, no screen, and nothing sends LED or memory state out (code) |
 | G3 | Remote panel: inject a key | **absent** as such: the only externally drivable inputs are the SYNC-jack STATUS lines (Run/Stop, Tap and the clock) and, at reset, the write-only loader (code; documented) |
 | G4 | Anything else undocumented | **yes**: the whole pattern and track memory map, the CPU lines for accent and slide, and the clock on a STATUS line (code; documented) |

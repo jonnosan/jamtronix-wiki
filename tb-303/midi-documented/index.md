@@ -1,6 +1,6 @@
 # Roland TB-303: documented MIDI implementation
 
-**None: the TB-303 has no MIDI.** It predates MIDI (1982); the stock unit has no MIDI circuit and its program has
+**None: the TB-303 has no MIDI.** It predates MIDI (1981); the stock unit has no MIDI circuit and its program has
 no serial routine. This file restates instead what the 303 does expose to the outside world — its **CV/GATE**
 note output and the transport state its sequencer reads on the rear **SYNC jack** — and where the firmware adds to
 the documented picture. "emulated (MAME 0.289)" is explained in the [README](https://wiki.jamtronix.com/tb-303/index.md).

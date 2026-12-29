@@ -6,9 +6,9 @@
 | I2 | Model(s) covered | the **REV2496 V-Verb Pro** (2003), a 1U two-engine reverb and effects unit. Behringer's own development name, on its schematics and on the I/O board, is "Ultraverb Pro" [documented; reported] |
 | I3 | Firmware studied | the **1.2** update (a SysEx file) and the 512 KB flash image of a 1.2 unit: the container, then the boot loader, the controller's application and the DSP program disassembled (the effects' insides not yet analysed) [code]. Addresses in this folder are flash offsets unless said to be controller or DSP addresses |
 | I4 | Units examined | none. Everything here comes from Behringer's documents and schematics, owners' reports, and the two files above |
-| I5 | Findings as of | 27 Dec 2026 |
+| I5 | Findings as of | 30 Dec 2026 |
 | I6 | Study level | firmware read |
-| I7 | Released | 2003 (reported) |
+| I7 | Released | 2003 (documented: the user manual, version 1.0, November 2003, [D1](https://wiki.jamtronix.com/rev2496/sources/index.md#D1)) |
 | I8 | Latest official firmware | 1.2 (reported) |
 | I9 | Program storage | A socketed 512 KB flash, SST 39SF040, DIP-32 (documented); [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md#H3) (documented; reported); the boot loader decrypts the application into SDRAM and runs it there ([boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md#boot-sequence)) [code] |
 | I10 | Update path | A SysEx update file over MIDI, into an update mode with SETUP held at power-on (reported); Behringer sent the 1.2 file to owners who asked ([boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md#F2)) (reported) |
@@ -25,13 +25,13 @@
 | S3 | Hardware and memory map | the chips, from Behringer's schematics and an owner's photos: ADSP-21161N SHARC, Triscend A7S (ARM7) controller, socketed 512 KB flash, CS4272 codec. Block diagrams, and the controller's and DSP's address maps from the 1.2 firmware | [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md) |
 | S4 | Boot and firmware update | the update format decoded (it is the DEQ2496 V1's, with its own key); what it writes and what it never touches; the two known power-on keys | [boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | where presets, combinations and buffers live in flash; the preset records not decoded | [file-formats.md](https://wiki.jamtronix.com/rev2496/file-formats/index.md) |
-| S6 | Menu map | pages and moves from the manual; **a script can press every key, turn every encoder and read the screen back**, by Behringer's document (untried) | [menu-map.md](https://wiki.jamtronix.com/rev2496/menu-map/index.md) |
+| S6 | Menu map | pages and moves from the manual; **a script can press every key, turn every encoder and read the screen back**, by Behringer's document (untried; on 1.2 an owner found only COMPARE and BYPASS answer, [D1](https://wiki.jamtronix.com/rev2496/midi-documented/index.md#D1)) | [menu-map.md](https://wiki.jamtronix.com/rev2496/menu-map/index.md) |
 
 ## Main findings
 
 1. **The front panel can be worked entirely over MIDI**: NRPNs 220–245 on the combination channel press each key and
    encoder and turn the five encoders, and SysEx command `76` returns the screen as a bitmap [documented]. Not tried on a
-   unit.
+   unit; an owner reports that on 1.2 only the COMPARE and BYPASS NRPNs answered ([D1](https://wiki.jamtronix.com/rev2496/midi-documented/index.md#D1), reported).
 2. **The firmware update is the DEQ2496 V1's format with the key `TZ'03REV2496`**: model byte `16`, 7/8 coding, the
    XOR key, a block number and checksum per 256 bytes, a 16-bit LFSR per 4 KB, and under all that the application still
    XOR'd with two keys from the boot loader (56 and 60 bytes). The checksum is the DEQ2496 V1's. Decoded, the 1.2
@@ -45,7 +45,7 @@
    (`vverb/`) runs the 1.2 flash image on an ARM7 and a SHARC model, driven by program changes and NRPNs [reported].
 6. **Two power-on keys are documented or reported**: STORE restores the factory presets, SETUP waits for an update [documented; reported].
 7. **The effects run in the DSP at 88.2 or 96 kHz**: at 44.1 and 48 kHz it upsamples 2x on the way in and downsamples
-   on the way out [code; inferred (always)]. The 14 algorithms are 7 DSP routines [code].
+   on the way out [documented (the user manual: the processor runs internally at 88.2/96 kHz); code; inferred (always)]. The 14 algorithms are 7 DSP routines [code].
 
 ## Sources
 

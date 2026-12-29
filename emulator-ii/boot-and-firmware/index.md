@@ -102,6 +102,22 @@ monitor can be reached on a running unit is unconfirmed (code; reachability infe
 | U5 | E-mu's procedure for 3.1: boot the new disk, Special 14 (Copy Software) clears memory and writes the OS to each sound disk, to avoid an overlay load error from older disks; hard-disk units use Special 17 | documented ([E-mu's OS 3.1 upgrade notes](https://web.archive.org/web/20030823192037/http://www.emulatorarchive.com:80/assets/PDF/EIIOS31.pdf)) |
 | U6 | hardware changes that went with software: an E-mu change order lets a new MIDI software update run (resistor changes and pin 15 of the 2651 USART bent out of its socket), from board serial 26; others in the manual improve SMPTE input, reset after power failures, display reset timing and the RS-232 lines (1985) | documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual), engineering change orders) |
 
+## Ghidra quick start
+
+For your own session on your own copy of E-mu's IP341 debug ROM ([R5](https://wiki.jamtronix.com/emulator-ii/sources/index.md#firmware-builds-read)); we publish
+no image. The labels file is [ghidra-labels-diag.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-ii/ghidra-labels-diag.csv), naming the debug monitor's anchors
+from [E-mu's debug ROM](#e-mus-debug-rom), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py)
+([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). It covers the debug ROM only.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the IP341 debug ROM: 8,192 bytes, SHA-256 `6632df9a4be2a0cc84a804eede03d3a2c158357dedee67eb3eef6cf2c97f2d1e` ([R5](https://wiki.jamtronix.com/emulator-ii/sources/index.md#firmware-builds-read)); MAME's SHA-1 for it checks a copy | code |
+| J2 | Language | `z80:LE:16:default`, Ghidra's own, raw binary, base 0 | code |
+| J3 | Memory blocks | ROM `0x0000`–`0x1FFF`; the main board's RAM above it; the terminal UART on I/O ports `0x00`, `0x01` (receive, status) and `0x04` (transmit) | code |
+| J4 | Entry points | reset `0x0000`: the chip takes the main boot ROM's socket, so with it fitted the monitor is the whole firmware | code |
+| J5 | Where to start | the command loop `0x0309` and its table, walked down from `0x037A`; the handlers X1–X11 above, from Set `0x0B55` to Exercise `0x104F`; the register dump `0x0A8D` | code |
+| J6 | Traps | nothing in the stock boot ROMs enters this monitor: it is reached only by swapping the chip. The stock main boot and scanner ROMs carry a floppy loader, error texts and (in the scanner) a dormant monitor, and no labels file is given for them; [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp) models the stock board. The Test and Exercise commands overwrite memory and disk | code |
+
 ## Open questions
 
 | ID | Question |

@@ -124,7 +124,7 @@ The patcher of [tr8-re](https://github.com/yo1frenchtoast/tr8-re) modifies Rolan
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | H1 | Main processor | Roland **ESC2** custom chip, an ARMv7-M / Cortex-M3 class core; the main application runs from SDRAM at `0x60000000` | reported; code (run address) |
-| H2 | Second processor | a second **ESC2** running the audio DSP (its firmware module carries `BSSESC2` strings) | reported; code (module name) |
+| H2 | Second processor | a second **ESC2** running the audio DSP and the USB and MIDI I/O (its firmware module carries `BSSESC2` strings; [W2](#W2)) | reported; code (module name) |
 | H3 | SDRAM | `IS42S16160D` (32 MB), the main application's working memory | reported |
 | H4 | Program flash | `MX25L3206E` SPI NOR, 4 MB — holds the four firmware modules and the user kits/patterns | reported |
 | H5 | Sound engine | Roland ACB (Analog Circuit Behavior) modelling of the 808/909 (and 606/707/727 with the 7X7 expansion), run on the second ESC2 | reported |

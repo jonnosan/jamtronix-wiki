@@ -1,6 +1,6 @@
 # Yamaha QY70: hardware
 
-No schematic was held. The CPU and memory map are read from the Ver 1.10 main-CPU ROM; the chip list and the
+No full schematic was held, only the service manual's drawing of the main ROM socket ([X2](https://wiki.jamtronix.com/qy70/boot-and-firmware/index.md#X2)). The CPU and memory map are read from the Ver 1.10 main-CPU ROM; the chip list and the
 bus/port roles are corroborated by a [reported service-manual parts list](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/) and by [MAME's port map](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp) (both built from
 the service manual). Chip markings and board positions were read from photos of one opened unit [measured 24 Dec 2026]; nothing on
 it was traced or probed.

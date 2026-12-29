@@ -51,8 +51,6 @@ refers to it (F12) [code]: the gap is real, not a lost file. What a factory-prog
 
 ## Boot sequence
 
-| ID | At power-on | What happens | Tag |
-|---|---|---|---|
 At reset (`0x43C0`) the program scans the keys, turns the ones held into a code and the code into a start mode
 (`0x419E`, mode kept at `0x200994`) [code]. The loader in block 0 handles the Flash Update modes itself; for every
 other mode it jumps through the pointer at `0x40CE` to the application at `0x010000`, which acts on the mode

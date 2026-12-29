@@ -14,7 +14,7 @@
 | ID | Step | Tag |
 |---|---|---|
 | S1 | At power-on the unit starts in Program mode on the last program used | documented |
-| S2 | Start-up (`0x0EC0`) sets the stack, clears RAM, initialises the ports, timers and UART, then at `0x0F7C` tests **AUDITION** (CPU port 2): if it is held, it takes a special branch (`0x0F85`) that writes the version-tracking bytes (below). The manual describes holding **AUDITION at power-on** as showing the OS version on the display | code (20 Dec 2026); documented |
+| S2 | Start-up (`0x0EC0`) sets the stack, clears RAM, initialises the ports, timers and UART, then at `0x0F7C` tests **AUDITION** (CPU port 2): if it is held, it takes a special branch (`0x0F85`) that writes the version-tracking bytes (below). The manual describes holding **AUDITION at power-on** as showing the OS version on the display. On one 1.3 unit, one try, no version was shown: it started on the last program [measured 20 Dec 2026]. | code (20 Dec 2026); documented; measured 20 Dec 2026 |
 | S3 | The DSP loads its program from the sample ROM by itself ([sound-chip.md](https://wiki.jamtronix.com/drum-station/sound-chip/index.md)) | inferred (emulated, 25 Dec 2026) |
 | S4 | No other power-on key test is in the reset path; AUDITION is the only key wired to a CPU port pin, so no other boot combo is possible before the UI starts. A **service / test mode was looked for and not found**: the SysEx handler accepts only the two dump shapes, the key decoder dispatches one key at a time (no multi-key combo), and the main loop is a **round-robin task scheduler** whose index is only ever cleared at boot and stepped forward — never loaded with a chosen value — so no key can divert it to a hidden task | code (20 Dec 2026) |
 

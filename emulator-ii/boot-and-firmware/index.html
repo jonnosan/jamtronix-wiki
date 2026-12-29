@@ -29,11 +29,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Emulator II: Boot and firmware", "url": "https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "E-mu Systems Emulator II: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Emulator II: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/"><meta property="og:description" content="E-mu Systems Emulator II: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/emulator-ii.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Emulator II: Boot and firmware", "url": "https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "E-mu Systems Emulator II: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Emulator II: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/"><meta property="og:description" content="E-mu Systems Emulator II: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/emulator-ii.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#diagnostic-disks">Diagnostic disks</a></li><li><a href="#e-mus-debug-rom">E-mu's debug ROM</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Emulator II pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emulator-ii/">Emulator II</a> › Boot and firmware · last changed 28 Dec 2026 (ac73ab4) · <a id="report" data-title="Emulator II Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-ii/boot-and-firmware.md">GitHub</a> · <a href="/emulator-ii/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emulator II: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/ (last changed 28 Dec 2026, ac73ab4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emulator-ii/" >Overview</a><a href="/emulator-ii/midi-documented/" >Documented MIDI</a><a href="/emulator-ii/midi-undocumented/" >Undocumented MIDI</a><a href="/emulator-ii/hardware/" >Hardware</a><a href="/emulator-ii/boot-and-firmware/" class="on">Boot and firmware</a><a href="/emulator-ii/file-formats/" >File formats</a><a href="/emulator-ii/menu-map/" >Menu map</a><a href="/emulator-ii/sources/" >Sources</a><a href="/emulator-ii/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="emulator-ii-boot-and-firmware">Emulator II: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#diagnostic-disks">Diagnostic disks</a></li><li><a href="#e-mus-debug-rom">E-mu's debug ROM</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Emulator II pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emulator-ii/">Emulator II</a> › Boot and firmware · last changed 30 Dec 2026 (aacfef4) · <a id="report" data-title="Emulator II Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-ii/boot-and-firmware.md">GitHub</a> · <a href="/emulator-ii/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emulator II: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/ (last changed 30 Dec 2026, aacfef4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emulator-ii/" >Overview</a><a href="/emulator-ii/midi-documented/" >Documented MIDI</a><a href="/emulator-ii/midi-undocumented/" >Undocumented MIDI</a><a href="/emulator-ii/hardware/" >Hardware</a><a href="/emulator-ii/boot-and-firmware/" class="on">Boot and firmware</a><a href="/emulator-ii/file-formats/" >File formats</a><a href="/emulator-ii/menu-map/" >Menu map</a><a href="/emulator-ii/sources/" >Sources</a><a href="/emulator-ii/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="emulator-ii-boot-and-firmware">Emulator II: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>Two kinds: ROMs on the board that start the machine and run the panel, and the operating system on disk.</p>
 <div class="tw"><table>
@@ -368,6 +368,59 @@ monitor can be reached on a running unit is unconfirmed (<span class="t t-code">
 </tr>
 </tbody>
 </table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copy of E-mu's IP341 debug ROM (<a href="/emulator-ii/sources/#firmware-builds-read">R5</a>); we publish
+no image. The labels file is <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-ii/ghidra-labels-diag.csv">ghidra-labels-diag.csv</a>, naming the debug monitor's anchors
+from <a href="#e-mus-debug-rom">E-mu's debug ROM</a>, loaded by <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a>
+(<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>). It covers the debug ROM only.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>the IP341 debug ROM: 8,192 bytes, SHA-256 <code>6632df9a4be2a0cc84a804eede03d3a2c158357dedee67eb3eef6cf2c97f2d1e</code> (<a href="/emulator-ii/sources/#firmware-builds-read">R5</a>); MAME's SHA-1 for it checks a copy</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>z80:LE:16:default</code>, Ghidra's own, raw binary, base 0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>ROM <code>0x0000</code>–<code>0x1FFF</code>; the main board's RAM above it; the terminal UART on I/O ports <code>0x00</code>, <code>0x01</code> (receive, status) and <code>0x04</code> (transmit)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>reset <code>0x0000</code>: the chip takes the main boot ROM's socket, so with it fitted the monitor is the whole firmware</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the command loop <code>0x0309</code> and its table, walked down from <code>0x037A</code>; the handlers X1–X11 above, from Set <code>0x0B55</code> to Exercise <code>0x104F</code>; the register dump <code>0x0A8D</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>nothing in the stock boot ROMs enters this monitor: it is reached only by swapping the chip. The stock main boot and scanner ROMs carry a floppy loader, error texts and (in the scanner) a dormant monitor, and no labels file is given for them; <a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp">MAME's driver</a> models the stock board. The Test and Exercise commands overwrite memory and disk</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -386,8 +439,8 @@ monitor can be reached on a running unit is unconfirmed (<span class="t t-code">
 <td>Which boot ROM a given OS or option (hard disk, CD-ROM) needs</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">Emulator II pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/emulator-ii/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/emulator-ii/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/emulator-ii/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/emulator-ii/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/emulator-ii/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/emulator-ii/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/emulator-ii/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/emulator-ii/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 80b8c18 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">Emulator II pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/emulator-ii/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/emulator-ii/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/emulator-ii/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/emulator-ii/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/emulator-ii/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/emulator-ii/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/emulator-ii/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/emulator-ii/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from aacfef4 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

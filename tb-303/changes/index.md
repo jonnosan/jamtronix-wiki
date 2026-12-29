@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/tb-303/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/tb-303/midi-undocumented/index.md) | Loader named line-gated; one release year |
 | C11 | 30 Dec 2026 | [sources.md](https://wiki.jamtronix.com/tb-303/sources/index.md) | SHA-256 of the program image |
 | C10 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/tb-303/sources/index.md) | More related projects credited |
 | C9 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/tb-303/sources/index.md) | More earlier projects credited |

@@ -107,7 +107,7 @@ place (reported). None changes the stock program itself.
 | H5 | Scan / tempo tick | an **external interrupt** drives the whole panel scan, sync read and trigger service; the service notes give its period as **1.8 ms** (MAME's `irq_clock` is 1,800 µs). The TEMPO CLOCK is **~8 ms at maximum tempo** | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)) |
 | H6 | Pattern / song memory | 2 × NEC **µPD444C** 1K × 4 static CMOS SRAM = **2,048 nibbles**, battery-backed; a flashing RUN LED warns of a low memory battery | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)); documented |
 | H7 | Sound engine | all analogue: 7 voices — **BD, SD, Low Tom, High Tom, Cymbal, Open HH, Closed HH** — plus a shared **Accent**; up to 8 simultaneous triggers (7 + accent). No PCM | documented |
-| H8 | Capacity | **32 patterns** (two groups of 16) and **8 tracks** of 64 bars; a track can run on into the following tracks' memory, up to 256 bars. Held in the battery-backed RAM. No built-in backup or restore | documented |
+| H8 | Capacity | **32 patterns** (two groups of 16) and **8 tracks**, each of 64 bars, and a track can run on into the following tracks' memory, up to 256 bars; track 8 alone holds 256 ([T13](https://wiki.jamtronix.com/tr-606/menu-map/index.md#T13)). Held in the battery-backed RAM. No built-in backup or restore | documented |
 | H9 | I/O | DIN SYNC in/out (a rear master/slave switch), two trigger outputs (HT and LT; +14 V in the specifications, +15 V in the text) and a pedal start. **No MIDI, no CV/gate, no cassette interface** | documented; code (no such routine) |
 
 ## Chips

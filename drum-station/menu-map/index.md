@@ -44,7 +44,7 @@ stateDiagram-v2
 |---|---|---|---|---|---|
 | S1 | `program` | the program number, PROGRAM LED; EDIT flashes once a knob has moved | (home) | the program (digits or −/+); sounds by knob; with WRITE on Enable, a number then WRITE stores to 25–39 | documented |
 | S2 | `program-compare` | EDIT flashing faster | WRITE=ENABLE, COMPARE | nothing: the stored program plays for comparison | documented |
-| S3 | `version` | the OS version | power-on: AUDITION | nothing | documented |
+| S3 | `version` | the OS version | power-on: AUDITION | nothing | documented; on one 1.3 unit, one try, not shown [measured 20 Dec 2026] |
 | S4 | `midi-rx` | the channel, MIDI RX CH LED | MODE | receive channel 01–16 | documented |
 | S5 | `midi-tx` | the channel, MIDI TX CH LED | MODE x2 | transmit channel 01–16 | documented |
 | S6 | `utility.drum-select` | the drum's code (`bd`, `Sd`, `t1`…) with a kit LED | MODE x3, 1 | the drum the other utility pages edit; starts on the drum last touched | documented |

@@ -1,6 +1,6 @@
 # Arturia MiniBrute 2S: hardware
 
-No schematic or service manual was used; everything here is read from the firmware image.
+No schematic or service manual was used: the I/O table is from the user manual, the chips and memory map are read from the firmware image.
 
 ## I/O
 

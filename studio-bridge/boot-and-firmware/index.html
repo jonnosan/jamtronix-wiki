@@ -33,7 +33,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#memory-map-from-the-ldr-block-targets">Memory map (from the LDR block targets)</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#power-on-key-combinations">Power-on key combinations</a></li><ul><li><a href="#the-factory-test-mode-k1">The factory test mode (K1)</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Studio Bridge pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/tascam/">TASCAM</a> › <a href="/studio-bridge/">Studio Bridge</a> › Boot and firmware · last changed 30 Dec 2026 (80b8c18) · <a id="report" data-title="Studio Bridge Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/boot-and-firmware.md">GitHub</a> · <a href="/studio-bridge/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="TASCAM Studio Bridge: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/studio-bridge/boot-and-firmware/ (last changed 30 Dec 2026, 80b8c18). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/studio-bridge/" >Overview</a><a href="/studio-bridge/midi-documented/" >Documented MIDI</a><a href="/studio-bridge/midi-undocumented/" >Undocumented MIDI</a><a href="/studio-bridge/hardware/" >Hardware</a><a href="/studio-bridge/boot-and-firmware/" class="on">Boot and firmware</a><a href="/studio-bridge/file-formats/" >File formats</a><a href="/studio-bridge/menu-map/" >Menu map</a><a href="/studio-bridge/sources/" >Sources</a><a href="/studio-bridge/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="studio-bridge-boot-and-firmware">Studio Bridge: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#memory-map-from-the-ldr-block-targets">Memory map (from the LDR block targets)</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#power-on-key-combinations">Power-on key combinations</a></li><ul><li><a href="#the-factory-test-mode-k1">The factory test mode (K1)</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Studio Bridge pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/tascam/">TASCAM</a> › <a href="/studio-bridge/">Studio Bridge</a> › Boot and firmware · last changed 30 Dec 2026 (aacfef4) · <a id="report" data-title="Studio Bridge Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/boot-and-firmware.md">GitHub</a> · <a href="/studio-bridge/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="TASCAM Studio Bridge: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/studio-bridge/boot-and-firmware/ (last changed 30 Dec 2026, aacfef4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/studio-bridge/" >Overview</a><a href="/studio-bridge/midi-documented/" >Documented MIDI</a><a href="/studio-bridge/midi-undocumented/" >Undocumented MIDI</a><a href="/studio-bridge/hardware/" >Hardware</a><a href="/studio-bridge/boot-and-firmware/" class="on">Boot and firmware</a><a href="/studio-bridge/file-formats/" >File formats</a><a href="/studio-bridge/menu-map/" >Menu map</a><a href="/studio-bridge/sources/" >Sources</a><a href="/studio-bridge/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="studio-bridge-boot-and-firmware">Studio Bridge: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -298,6 +298,58 @@ viewing the menus is harmless, running those two is not.</p>
 </tr>
 </tbody>
 </table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copy of V1.01 (<a href="/studio-bridge/sources/">R2</a>); we publish no image and not the substitution table
+(F4). The labels file is <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/ghidra-labels.csv">ghidra-labels.csv</a>, a first-pass file naming the anchors below, loaded by
+<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a> (<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td><code>StudioBrg_0018.101</code> from TASCAM's V1.01 zip: 2,525,216 bytes, SHA-256 <code>ee320b2bcd888625fbdf69f0443860a409569048476b4cc968a8577e40e25b18</code> (<a href="/studio-bridge/sources/">R2</a>). Undo the byte substitution (F4), drop the 0x20-byte header (F3), then split the LDR stream into its blocks (F5)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td>Blackfin, from the <a href="https://github.com/aleph-void/AV-Ghidra-SLEIGH-AnalogDevices-Blackfin/blob/ghidra-rare/GHIDRA-RARE.md">Ghidra-Rare module</a> (a community module; Ghidra has no Blackfin of its own)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>one block per LDR target, at the addresses its header gives (<a href="#memory-map-from-the-ldr-block-targets">memory map</a>): the application in SDRAM <code>0x00001000</code>–<code>0x001D88BC</code>, L1 code <code>0xFFA00000</code>, L1 data <code>0xFF800000</code> (and <code>0xFF900000</code>), L2 data near <code>0xC808xxxx</code>, the DDR tag <code>0x07FFFFF0</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>the boot loader that unpacks the stream is not in the file; the L1 boot routine is <code>0xFFA00A2C</code>, and the application runs in SDRAM from <code>0x1000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the power-on combo matcher <code>0x0009784C</code> with its key lists <code>0x001B0AA8</code> and the scanner ids <code>0x001B0434</code> (<a href="#power-on-key-combinations">K1</a>); the factory test task <code>0x00094C7C</code> and its 12-item menu table <code>0x001AF1E0</code>; the transport state machine <code>0x0003FFD0</code>; the set-serial screen <code>0x0005B3AC</code> and the parameter block near <code>0xC809FE90</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>labels are at run addresses after decoding, not file offsets; the raw file shows no strings until the substitution is undone. Command <code>3A</code> writes the parameter block to flash, and <code>29</code> reboots the unit: read them, never send them (<a href="/studio-bridge/midi-undocumented/#C6">C6, C9</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -317,7 +369,7 @@ viewing the menus is harmless, running those two is not.</p>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">Studio Bridge pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/studio-bridge/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/studio-bridge/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/studio-bridge/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/studio-bridge/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/studio-bridge/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/studio-bridge/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/studio-bridge/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/studio-bridge/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 80b8c18 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from aacfef4 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

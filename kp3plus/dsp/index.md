@@ -53,7 +53,7 @@ Code is `0x200` words, data and work RAM `0x100` each. Types `0x40` and up are d
 **A slot runs any code written into it.** With SysEx `0x59` ([midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md#messages), U1) writing the words, on a
 unit running 1.04: a 7-word pass-through in slot 1 gave the input at its output and ignored the pad, and a 17-word hard
 clipper with its limit taken from pad X gave the calculated level and third harmonic within 0.1 dB at three pad positions. A
-program change puts the stock effect back. [measured 26 Dec 2026]
+program change puts the stock effect back. [measured 26 Dec 2026] A 135-word beat repeat put in the looper's place under program 104 (Slice Loop) recorded continuously and, with the pad down, repeated the last half beat at the period the code sets [measured 26 Dec 2026, left channel].
 
 [kpand0ra](https://kpand0ra.jamtronix.com) builds on this: it loads whole effects into slot 1, and has a kit for writing them ([boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#an-unofficial-firmware-kpand0ra)).
 

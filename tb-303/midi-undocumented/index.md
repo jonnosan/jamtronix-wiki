@@ -13,7 +13,7 @@ MAME 0.289 (see the [README](https://wiki.jamtronix.com/tb-303/index.md)).
 - **No MIDI, no SysEx, no remote panel.** The only externally drivable inputs are the STATUS
   lines (Run/Stop, Tap and the tempo/step clock, carried on the rear SYNC jack) and, at reset only, port B bit 0.
   (code; documented)
-- **A hidden key-gated service loader**: with port B bit 0 (SYNC pin 2) high at power-on, the CPU fills all pattern and track
+- **A hidden line-gated service loader**: with port B bit 0 (SYNC pin 2) high at power-on, the CPU fills all pattern and track
   memory from the STATUS lines, one nibble per strobe, write-only. After 4096 strobes it ends by itself and the unit starts
   normally. It needs a fixture; no panel key can raise that line. The [TR-808](https://wiki.jamtronix.com/tr-808/index.md) and TR-606 programs have the same
   kind of loader. (code; documented (the line))
@@ -41,7 +41,7 @@ MAME 0.289 (see the [README](https://wiki.jamtronix.com/tb-303/index.md)).
 No MIDI messages: the TB-303 has no MIDI. The undocumented "messages" are the firmware's behaviour behind the
 panel and on the external lines.
 
-### The key-gated service loader (reset + port B bit 0)
+### The line-gated service loader (reset + port B bit 0)
 
 | ID | Item | Detail | Tag |
 |---|---|---|---|

@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | KAOSS PAD KP3+ |
 | I3 | Firmware studied | System Updater **1.04** (8 July 2016, the last release) — the `KORG SYSTEM FILE` VSB image read in full. Addresses are for build 1.04 |
 | I4 | Units examined | the documented dumps were captured and validated on a unit (15 December 2026); of the undocumented service messages only `0x59` was sent, and the update protocol used (26 and 27 December 2026) |
-| I5 | Findings as of | 28 December 2026 |
+| I5 | Findings as of | 30 December 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2013 (reported: [engadget.com](https://www.engadget.com/2013-03-26-korg-kaoss.html)) |
 | I8 | Latest official firmware | System Updater 1.04 (8 July 2016) (documented: [Korg](https://www.korg.com/us/support/download/product/0/124/)) |
@@ -23,7 +23,7 @@
 | S1 | Documented MIDI | complete: the dump/request/status set and the CC/note control map; the firmware's own validation table confirms the documented receive set is the whole of it | [midi-documented.md](https://wiki.jamtronix.com/kp3plus/midi-documented/index.md) |
 | S2 | Undocumented MIDI | a channel-independent `F0 42 21 … 7F` service protocol — a DSP load/reset channel and a two-stage effect-parameter editor — write-only over MIDI; and the reports the factory test program sends; code-read, `0x59` also tried on a unit | [midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md) |
 | S7 | Inside the DSP | the kernel, five effect slots, 41 effect types, the pad mapping and the delay memory; slots and memory partly checked on a unit | [dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md) |
-| S3 | Hardware and memory map | H8S/2215 control CPU + a TMS320VC5501 DSP, from the code (no schematic) | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md) |
+| S3 | Hardware and memory map | H8S/2215 control CPU + a TMS320VC5501 DSP: the parts reported from the KP3's service-manual parts list, the code consistent with them (no schematic) | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md) |
 | S4 | Boot and firmware update | the `KORG SYSTEM FILE` VSB container, a plain public updater, the DSP program streamed from the H8S flash at boot, 17 power-on button combinations; our unofficial firmware, kpand0ra | [boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | the `.p3a` all-data file, the SysEx dump-payload maps and what the unit needs of a card | [file-formats.md](https://wiki.jamtronix.com/kp3plus/file-formats/index.md) |
 | S6 | Menu map | complete: every menu, page and power-on combination in the code, with the factory test program; little watched on a unit | [menu-map.md](https://wiki.jamtronix.com/kp3plus/menu-map/index.md) |

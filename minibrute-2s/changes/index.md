@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/minibrute-2s/hardware/index.md) | Where the I/O facts come from |
 | C8 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/minibrute-2s/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/minibrute-2s/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C7 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/minibrute-2s/sources/index.md) | More related projects credited |
 | C6 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/minibrute-2s/index.md) | Firmware-starter rows I9 to I13 |

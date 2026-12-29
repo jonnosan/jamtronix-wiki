@@ -10,7 +10,7 @@ there is **no encryption and no signature** [code].
 |---|---|---|---|
 | F1 | `0x8000` | updater | code |
 | F2 | `0x30000` | main application (runs at `0x60000000`) | code |
-| F3 | `0x280000` | second-processor firmware (audio DSP; `BSSESC2`) | code |
+| F3 | `0x280000` | second-processor firmware (audio DSP, USB and MIDI I/O; `BSSESC2`) | code |
 | F4 | trailer (last 16 bytes) | `{0x30, 0x3DF, 0x1000, 0x400000}` = first block, last block, block size, image size | code |
 
 Each module has a 0x40-byte header (name, load address, compressed size, a **32-bit byte-sum** of the compressed

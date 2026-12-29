@@ -22,7 +22,7 @@ knob turns. It is not a Novation release, and it is a patch for your own chip's 
 |---|---|---|---|
 | C1 | Monitor | 595 bytes at the end of the program ROM, in space freed by shortening the demo song to about 34 bars | code |
 | C2 | SysEx | a header of `02 7D` where a program dump has `02 01`; the stock dumps still work | code; measured 25 Dec 2026 (the monitor) |
-| C3 | Version | AUDITION at power-on shows 14; ping answers version 14, patch level 2 | code; measured 25 Dec 2026 (ping) |
+| C3 | Version | AUDITION at power-on would show 14 (not seen on a unit); ping answers version 14, patch level 2 | code (the display); measured 25 Dec 2026 (the ping) |
 | C4 | Notes, controllers, bend, knobs | each is also written to a word of DSP data memory (below), for a loaded sound chip program | code; measured 25 Dec 2026 |
 | C5 | Stock sounds | the same in the emulator, starting 1 to 4 samples later | inferred (emulated, 25 Dec 2026) |
 | C6 | Starting versions | 1.2 is first given 1.3's six changed bytes, so both give the same image | code |

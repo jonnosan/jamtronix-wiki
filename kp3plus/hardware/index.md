@@ -114,7 +114,7 @@ whose program the H8S loads over the host port (see [boot-and-firmware.md](https
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| C1 | `HD64F2215` (H8S/2215) | control CPU; this firmware is its on-chip flash | `0x000000`+ | code |
+| C1 | `HD64F2215` (H8S/2215) | control CPU; this firmware is its on-chip flash | `0x000000`+ | reported (part); code (behaviour) |
 | C2 | TMS320VC5501 | audio DSP | host port at external `0x200000` | reported / inferred |
 
 ## Memory map

@@ -1,6 +1,6 @@
 # Roland TB-303: menu map
 
-The original TB-303 (1982) has no screen and no menus. The **MODE knob** picks PATTERN or TRACK, PLAY or WRITE;
+The original TB-303 (1981) has no screen and no menus. The **MODE knob** picks PATTERN or TRACK, PLAY or WRITE;
 RUN/STOP runs or stops it. PATTERN WRITE has two entry modes of its own, **PITCH MODE** and **TIME MODE**, and the
 normal state between them, NORMAL MODE. MODE is read all the time, also while running, so a turn in mid-play can put
 you where the same button means something else. The traps: CLEAR while running rests out the playing pattern

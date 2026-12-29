@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C24 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md), [dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md) | CPU tag; beat repeat tried on a unit |
 | C23 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C22 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/kp3plus/sources/index.md), [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md#H8) | Other projects credited; facts they report added |
 | C21 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/kp3plus/index.md) | Firmware-starter rows I9 to I13 |

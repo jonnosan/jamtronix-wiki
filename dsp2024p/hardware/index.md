@@ -8,12 +8,12 @@ roles come from how the firmware drives them and from the photos. The DSP2024P s
 
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
-| IO1 | Audio inputs | in | not stated | analogue audio; mono/stereo and balanced/unbalanced not stated | |
-| IO2 | Audio outputs | out | not stated | analogue audio; mono/stereo and balanced/unbalanced not stated | |
+| IO1 | Audio inputs | in | balanced 1/4" jacks and XLR | stereo, balanced or unbalanced; a −10 dBV / +4 dBu button for each channel | reported ([Sound On Sound](https://www.soundonsound.com/reviews/behringer-virtualizer-pro)) |
+| IO2 | Audio outputs | out | balanced 1/4" jacks and XLR | stereo, balanced or unbalanced; a −10 dBV / +4 dBu button for each channel | reported ([Sound On Sound](https://www.soundonsound.com/reviews/behringer-virtualizer-pro)) |
 | IO3 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO4 | MIDI OUT | out | 5-pin DIN | MIDI | |
 | IO5 | MIDI THRU | thru | 5-pin DIN | MIDI | |
-| IO6 | Power | in | not stated | power | |
+| IO6 | Power | in | not stated | mains, to a built-in supply | reported ([Sound On Sound](https://www.soundonsound.com/reviews/behringer-virtualizer-pro)) |
 
 Any other sockets: not stated in the documents used here.
 

@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | the TR-8 (not the later TR-8S): modelled TR-808/909 drum voices (plus 606/707/727 with the 7X7-TR8 expansion), a 16-step sequencer, two assignable outs, USB audio and MIDI |
 | I3 | Firmware studied | **system program v1.61** (`TR8_UPD.BIN`, application built 26 Sep 2018). The update file is a raw 4 MiB flash image carrying four modules; the main application runs at `0x60000000`, and addresses in this folder are for that build |
 | I4 | Units examined | **one**, for a few facts: which kit a Program Change selects (12 Dec 2026), and over 5-pin DIN on 17 Dec 2026 the Identity Reply (as the image has it), the `00 20 7F` handler (no result) and the model-`3C` read (no reply). Everything else is an off-line read of the v1.61 image and of maker documents. Findings tagged *reported* were established on real units by the prior-art projects below (chiefly [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re)) |
-| I5 | Findings as of | 22 Dec 2026 |
+| I5 | Findings as of | 30 Dec 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2014 (documented: [Roland](https://www.roland.com/us/company/press_releases/2014/1781/)) |
 | I8 | Latest official firmware | 1.61 (January 2019) (documented: [Roland](https://www.roland.com/us/support/by_product/tr-8/updates_drivers/9d8e26ad-8810-479e-84d7-13d3f1362497/)) |
@@ -53,7 +53,7 @@ tagged *reported* and linked.
 5. **A factory test mode**, not described by Roland: hold steps [14] + [16] at power-on. Nine pages; **the ninth is a factory
    reset that doesn't ask**. See [menu-map.md](https://wiki.jamtronix.com/tr-8/menu-map/index.md) [code].
 6. **Two Roland ESC2 processors**: a main application (ARMv7-M / Cortex-M3 class) and a second processor (the audio
-   DSP, module strings `BSSESC2`), with SDRAM and a 4 MB SPI flash [reported: [2015 teardown](https://synth-diy.org/pipermail/synth-diy/2015-June/149151.html)].
+   DSP and the USB and MIDI I/O, module strings `BSSESC2`) [reported: [tr8-re](https://github.com/yo1frenchtoast/tr8-re); code (module names)], with SDRAM and a 4 MB SPI flash [reported: [2015 teardown](https://synth-diy.org/pipermail/synth-diy/2015-June/149151.html)].
 7. **A second, readable SysEx channel on the second processor**: Roland model `3C` RQ1/DT1, which reads and writes the
    audio DSP's program and coefficient memory [code]. On a unit it did not answer over 5-pin DIN, at 16 addresses across
    every range it accepts; USB was not tried [measured 17 Dec 2026].

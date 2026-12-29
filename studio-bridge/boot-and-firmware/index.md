@@ -84,6 +84,21 @@ viewing the menus is harmless, running those two is not.
 | U3 | What the app refuses | the running application logs-and-ignores most of the control channel; the update path is a distinct set of commands | code |
 | U4 | Recovery | no recovery path beyond the two update routes was found in the code | code (none found) |
 
+## Ghidra quick start
+
+For your own session on your own copy of V1.01 ([R2](https://wiki.jamtronix.com/studio-bridge/sources/index.md)); we publish no image and not the substitution table
+(F4). The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/ghidra-labels.csv), a first-pass file naming the anchors below, loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | `StudioBrg_0018.101` from TASCAM's V1.01 zip: 2,525,216 bytes, SHA-256 `ee320b2bcd888625fbdf69f0443860a409569048476b4cc968a8577e40e25b18` ([R2](https://wiki.jamtronix.com/studio-bridge/sources/index.md)). Undo the byte substitution (F4), drop the 0x20-byte header (F3), then split the LDR stream into its blocks (F5) | code |
+| J2 | Language | Blackfin, from the [Ghidra-Rare module](https://github.com/aleph-void/AV-Ghidra-SLEIGH-AnalogDevices-Blackfin/blob/ghidra-rare/GHIDRA-RARE.md) (a community module; Ghidra has no Blackfin of its own) | code |
+| J3 | Memory blocks | one block per LDR target, at the addresses its header gives ([memory map](#memory-map-from-the-ldr-block-targets)): the application in SDRAM `0x00001000`–`0x001D88BC`, L1 code `0xFFA00000`, L1 data `0xFF800000` (and `0xFF900000`), L2 data near `0xC808xxxx`, the DDR tag `0x07FFFFF0` | code |
+| J4 | Entry points | the boot loader that unpacks the stream is not in the file; the L1 boot routine is `0xFFA00A2C`, and the application runs in SDRAM from `0x1000` | code |
+| J5 | Where to start | the power-on combo matcher `0x0009784C` with its key lists `0x001B0AA8` and the scanner ids `0x001B0434` ([K1](#power-on-key-combinations)); the factory test task `0x00094C7C` and its 12-item menu table `0x001AF1E0`; the transport state machine `0x0003FFD0`; the set-serial screen `0x0005B3AC` and the parameter block near `0xC809FE90` | code |
+| J6 | Traps | labels are at run addresses after decoding, not file offsets; the raw file shows no strings until the substitution is undone. Command `3A` writes the parameter block to flash, and `29` reboots the unit: read them, never send them ([C6, C9](https://wiki.jamtronix.com/studio-bridge/midi-undocumented/index.md#C6)) | code |
+
 ## Open questions
 
 | ID | Question |

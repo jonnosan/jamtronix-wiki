@@ -15,16 +15,16 @@ DSP2024P's own manual was not in hand. Nothing here was tried on a unit.
 | I2 | Model(s) covered | the DSP2024P Virtualizer Pro, a 1U dual-engine multi-effects processor (reverb, delay, modulation, pitch, dynamics, filters, lo-fi, combinations) (reported) |
 | I3 | Firmware studied | the program EPROM **version 1.01** (128 KB, two 8051 banks), read off line. Addresses in this folder are for that build (code) |
 | I4 | Units examined | none: nothing was sent to a unit |
-| I5 | Findings as of | 28 December 2026 |
+| I5 | Findings as of | 30 December 2026 |
 | I6 | Study level | firmware read |
 | I7 | Released | 2002 (inferred from the December 2002 review; reported: [Sound On Sound reviewed the Virtualizer Pro in December 2002](https://www.soundonsound.com/reviews/behringer-virtualizer-pro); that this is the DSP2024P is inferred from the review's four-character display and two independent channels) |
 | I8 | Latest official firmware | none issued (inferred) |
 | I9 | Program storage | A socketed 128 KB EPROM (HT27C010) with data lines D3 and D4 crossed (code, reported: the part); two 64 KB 8051 banks, code in bank 0 and data in bank 1 ([hardware.md](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#H3), [the data-line scramble](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#the-data-line-scramble)); presets and settings in a 1 KB I²C EEPROM ([H6](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#H6)) |
 | I10 | Update path | None: no flash, no loader and no update file (code, inferred); Behringer issued no firmware for it, and the SysEx carries presets and settings only ([boot-and-firmware.md](https://wiki.jamtronix.com/dsp2024p/boot-and-firmware/index.md#U2)) |
 | I11 | Tools to start with | An 8051 disassembler, after swapping D3 and D4 back, one 64 KB bank at a time (code); no emulator known; the 28 TMS57002 programs in bank 1 are listed in [hardware.md](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#dsp-programs) (code) |
-| I12 | Hazards | PRESET + STORE at power-on rewrites all 100 user presets and the settings at once (code, inferred: the key names); a whole-unit SysEx dump with dump receive on overwrites them too ([menu-map.md](https://wiki.jamtronix.com/dsp2024p/menu-map/index.md#TC1), documented); a failed DSP memory test stops the unit at `ERR9` ([boot-and-firmware.md](https://wiki.jamtronix.com/dsp2024p/boot-and-firmware/index.md#boot-sequence), code) |
+| I12 | Hazards | PRESET + STORE at power-on rewrites all 100 user presets and the settings at once (code, inferred: the key names); a whole-unit SysEx dump with dump receive on overwrites them too ([menu-map.md](https://wiki.jamtronix.com/dsp2024p/menu-map/index.md#TC1), documented), and is written without a checksum check, then the unit restarts (code); a failed DSP memory test stops the unit at `ERR9` ([boot-and-firmware.md](https://wiki.jamtronix.com/dsp2024p/boot-and-firmware/index.md#boot-sequence), code) |
 | I13 | How a custom build gets in | A replacement EPROM, re-scrambled (D3 and D4 swapped) before burning (code, inferred); no checksum gates the image; a larger EPROM can carry the stock and a modified image on a switch, so it can be undone ([boot-and-firmware.md](https://wiki.jamtronix.com/dsp2024p/boot-and-firmware/index.md#U3)) |
-| I14 | Presets | 100 factory + 100 user, ~71 algorithms (the same count as the FX2000) (reported) |
+| I14 | Presets | 100 factory + 100 user, 71 algorithms (code: the labels in the image; reported: the same count as the FX2000) |
 | I15 | Processor | an 8051-family MCU (8032-class) + a TI TMS57002 audio DSP (code: the MCU; reported: the DSP, from the dump's photo) |
 
 ## Status
@@ -54,8 +54,10 @@ DSP2024P's own manual was not in hand. Nothing here was tried on a unit.
    socketed EPROM — `code`.
 6. **71 effects, two of whose DSP programs are reworked from the DSP1000P's**, on a bottom layer of 8051 code taken over
    from it: [the comparison with the DSP1000P](https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/index.md) — `code`.
-7. **The DSP2024P stands in for the FX2000, which could not be obtained.** No FX2000 image is published anywhere,
-   and the FX2000 is not MIDI-loadable; the two are siblings but not proven identical — `inferred`.
+7. **The FX2000 is the successor, not a copy.** An opened FX2000 has an STM32F10x controller and a DSP56300-family
+   DSP ([its page](https://wiki.jamtronix.com/fx2000/index.md)), a different design from this 8051 and TMS57002 unit; only the FX2000's manual is borrowed
+   here, for the documented MIDI and panel navigation — `measured` (the FX2000's chips); `inferred` (what the manual
+   says carries over).
 
 ## Files
 
