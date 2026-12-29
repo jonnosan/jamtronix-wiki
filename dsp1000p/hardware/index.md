@@ -80,7 +80,7 @@ flowchart LR
 
 **[Firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md)** loads the stock DSP programs unchanged, so both diagrams above still hold. It adds control: tempo sync, freeze, tap tempo.
 
-**[virtualizer-303](https://github.com/jonnosan/virtualizer-303) 3.03** replaces everything: the DSP becomes a sound source. The physical diagram stays the same. This is its full bass voice; other programs put a shorter one beside a drum kit.
+**[VP303 3.03](https://wiki.jamtronix.com/dsp1000p/vp303-3.03/index.md)** ([virtualizer-303](https://github.com/jonnosan/virtualizer-303)) replaces everything: the DSP becomes a sound source. The physical diagram stays the same. This is its full bass voice; other programs put a shorter one beside a drum kit.
 
 ```mermaid
 flowchart LR

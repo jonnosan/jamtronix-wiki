@@ -4,10 +4,11 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C19 | 29 Dec 2026 | [os-3.0.05.md](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md) | Rewritten for OS 3.0.05; renamed from os-3.0.03.md |
 | C18 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a-station/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C17 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/a-station/sources/index.md) | Other projects credited |
 | C16 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/a-station/index.md) | Firmware-starter rows I9 to I13 |
-| C15 | 27 Dec 2026 | [os-3.0.03.md](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md#3004-and-3005-dsp-programs-of-your-own) | OS 3.0.04, 3.0.05: DSP programs; tests through the page |
+| C15 | 27 Dec 2026 | [os-3.0.05.md](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md#dsp-programs-of-your-own) | OS 3.0.04, 3.0.05: DSP programs; tests through the page |
 | C14 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) | DSP part, sample rate, reset measured; modified-firmware diagram |
 | C13 | 27 Dec 2026 | [README.md](https://wiki.jamtronix.com/a-station/index.md), [sources.md](https://wiki.jamtronix.com/a-station/sources/index.md) | OS 3.0.05 on the unit; the astatdsp page |
 | C12 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) | DSP program and host link, sample rate, reset, RAM |
@@ -16,7 +17,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 | C9 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md#block-diagrams) | Added block diagrams |
 | C8 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md#io) | DC power input polarity |
 | C7 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md#io) | Added a table of physical connections |
-| C6 | 25 Dec 2026 | [os-3.0.03.md](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md) | New page: OS 3.0.03, SysEx monitor, remote panel, demo player |
+| C6 | 25 Dec 2026 | [os-3.0.05.md](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md) | New page: OS 3.0.03, SysEx monitor, remote panel, demo player |
 | C5 | 25 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) | Whole-flash map; display and keys |
 | C4 | 25 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/a-station/file-formats/index.md) | Demo song format; byte 43 in the factory banks |
 | C3 | 25 Dec 2026 | [README.md](https://wiki.jamtronix.com/a-station/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md) | Factory-OS send marked done |

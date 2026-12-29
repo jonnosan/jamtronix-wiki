@@ -58,7 +58,7 @@ written as 36 whole 256-byte pages (the rest of the last page zero, then the fac
 | DS11 | Timing: a 1 kHz timer interrupt (0x9AA). Measured by reading the player's clock: 724.5 ticks/s for a 114 bpm song (113.2 bpm), so the timer runs at about 993 Hz | 0x9AA | code; measured 24 Dec 2026 |
 
 **Replacing it** needs no OS update: the song is data in flash, and the OS's own page writer (0xFDC) can write it.
-A stock OS offers no MIDI route to that writer; [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md)'s monitor does. Rebuilt from its own
+A stock OS offers no MIDI route to that writer; [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md)'s monitor does. Rebuilt from its own
 `.mid` by these rules, the factory song comes out byte-identical to the flash, padding included. Write page 0 last
 (after an empty song in it first), so a stop half-way leaves an empty demo or the whole new one, and keep other MIDI
 off the unit's input while it writes (each page goes in with interrupts off, longer than one MIDI byte). A song should

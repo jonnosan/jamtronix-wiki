@@ -127,7 +127,7 @@ flowchart LR
 | F9 | SysEx after `F0 00 20 29` | `01`, then the dump type ([list](https://wiki.jamtronix.com/bass-station/midi-undocumented/index.md#sysex)) | `02 01` | `01 40` | `00 33` | code |
 | F10 | CC 105, 106, 107 | filter frequency, resonance, depth | bass drum controls; the manual says the numbers match the Bass Station's | filter frequency, resonance, depth | different: 105 is the modulation envelope's release, 106 the filter slope | documented |
 | F11 | User sounds | 60 | 15 | 200 | 64 | documented; code |
-| F12 | Modified firmware | none known | [1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md): new DSP programs over MIDI | [3.0.05](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md#3004-and-3005-dsp-programs-of-your-own): SysEx monitor + DSP programs | none known; the update's checksum is not solved | code; measured (both of ours) |
+| F12 | Modified firmware | none known | [1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4p2/index.md): new DSP programs over MIDI | [3.0.05](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md#dsp-programs-of-your-own): SysEx monitor + DSP programs | none known; the update's checksum is not solved | code; measured (both of ours) |
 
 ### What that means for running one's firmware on another
 

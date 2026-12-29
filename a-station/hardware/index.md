@@ -73,7 +73,7 @@ The effects' order is not drawn: it was not traced. The input can also skip the 
 
 ### Logical: modified firmware
 
-[OS 3.0.03 to 3.0.05](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md), unofficial builds of 2.1.02 (3.0.05 is published as a browser patcher). They leave the sound path above as it is and add these data paths (solid arrows carry data).
+[OS 3.0.03 to 3.0.05](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md), unofficial builds of 2.1.02 (3.0.05 is published as a browser patcher). They leave the sound path above as it is and add these data paths (solid arrows carry data).
 
 ```mermaid
 flowchart LR
@@ -161,7 +161,7 @@ The addresses the code uses once booted. Which chip-select drives which device i
 | M14 | 0xFFFFD3 | port: front-panel keys at power-on (bit 3 MODE SELECT, bit 4 DEMO) | code; inferred (which keys) |
 | M15 | flash size | **256 KB**: 0x240000, 0x280000 and 0x300000 read the same as 0x200000 (the chip's address lines wrap) | measured 24 Dec 2026 |
 | M16 | 0x20A800– | after the factory OS (1.0.06, 0xA800 bytes): `19 66 9c c3` (not that image's word sum, `19654f2f`), 0xFC zero bytes, then to 0x20FFFF a pattern falling by 7 a byte (a factory fill) | measured 24 Dec 2026; inferred (fill) |
-| M17 | RAM use | the highest RAM address the running OS (2.1.02) is coded to use is **0xB3EE**; on a unit every non-zero byte from 0xA800 to 0xEFFF sat below 0xB3EA, and nothing clears RAM above it | code; measured 24 Dec 2026 (with [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md)'s peek) |
+| M17 | RAM use | the highest RAM address the running OS (2.1.02) is coded to use is **0xB3EE**; on a unit every non-zero byte from 0xA800 to 0xEFFF sat below 0xB3EA, and nothing clears RAM above it | code; measured 24 Dec 2026 (with [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md)'s peek) |
 
 ### Panel scan and A/D
 

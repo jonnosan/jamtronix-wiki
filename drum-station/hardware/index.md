@@ -90,7 +90,7 @@ flowchart LR
 
 ### Logical: inside the DSP, our programs for firmware 1.4
 
-Loaded over MIDI in place of the stock program ([firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md)), one at a time. The physical diagram stays the same.
+Loaded over MIDI in place of the stock program ([firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4p2/index.md)), one at a time. The physical diagram stays the same.
 
 **606 drum kit**: no samples, triggered by the stock CPU program.
 
@@ -150,7 +150,7 @@ flowchart LR
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | Main CPU | Panasonic MN1880 family. The chip on our 1.3 unit has a custom marking, **"NOVATION BASS STATION"** and "JAPAN", with no Panasonic part number; code we assembled for the MN1880 runs on it ([firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md)). [MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp) models an MN1880023 at 8 MHz (clock unconfirmed) | measured 20 Dec 2026 (marking) and 25 Dec 2026 (our code runs); reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) (exact part, clock) |
+| P1 | Main CPU | Panasonic MN1880 family. The chip on our 1.3 unit has a custom marking, **"NOVATION BASS STATION"** and "JAPAN", with no Panasonic part number; code we assembled for the MN1880 runs on it ([firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4p2/index.md)). [MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp) models an MN1880023 at 8 MHz (clock unconfirmed) | measured 20 Dec 2026 (marking) and 25 Dec 2026 (our code runs); reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) (exact part, clock) |
 | P2 | DSP | Analog Devices ADSP-2181, marked `ADSP-2181 KS-133`, date code 9639. The measured 44.1 kHz sample rate points to a 33.3 MHz clock ([sound-chip.md](https://wiki.jamtronix.com/drum-station/sound-chip/index.md), P1). Programs we wrote for the ADSP-2181 run on it | measured 20 Dec 2026 (marking) and 25 Dec 2026 (our programs run); inferred (clock) |
 | P3 | Program memory | 32 KB ROM at CPU program addresses `0x0000`–`0x7FFF` | measured 20 Dec 2026 (chip read); code |
 | P4 | Sample memory | 512 KB ROM, read by the DSP over its byte-memory DMA | measured 20 Dec 2026 (chip read); code (the DMA) |
@@ -190,7 +190,7 @@ The CPU's data space, as MAME's driver maps it (found by the driver's authors; n
 | A10 | `0x008F` | the lamps, lit when the bit is 0: bit 0 909, 7 808, 1 Write, 6 to 2 PROGRAM, RX, TX, UTILITY, SAVE | code |
 | A11 | `0x006F` | the drum selected for editing, which is the one AUDITION plays: 0-10 909, 11-21 808. A knob turned on the panel changes it; a controller received over MIDI does not | code; measured 26 Dec 2026 (four drums) |
 | A12 | `0x009C`, `0x00FD`, `0x008C` | the Select switches, decoded. `0x009C`: bits 0-1 tom (1 low, 2 mid, 3 high), bits 2-3 rim / clap / cowbell (1, 2, 3), bits 4-7 congas low, mid, high (1 to 3), maracas (4), claves (5). `0x00FD`: bit 4 hi-hat open, bit 2 ride. `0x008C` bit 6: the WRITE switch | code; measured 26 Dec 2026 (the page that reads them followed the switches) |
-| A13 | `0x0100`–`0x018B` | the edit buffer: the 140 bytes of the program being played. Each drum's level is one byte: bits 0-6 the level (0 silent, 127 full), used at the next hit; bit 7 set: velocity moves the level, clear: every hit equally loud. The places are in [file-formats.md](https://wiki.jamtronix.com/drum-station/file-formats/index.md#the-edit-buffer). Level has no CC; [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md) can write it here | code (emulator); measured 26 Dec 2026 (all 27, by sound) |
+| A13 | `0x0100`–`0x018B` | the edit buffer: the 140 bytes of the program being played. Each drum's level is one byte: bits 0-6 the level (0 silent, 127 full), used at the next hit; bit 7 set: velocity moves the level, clear: every hit equally loud. The places are in [file-formats.md](https://wiki.jamtronix.com/drum-station/file-formats/index.md#the-edit-buffer). Level has no CC; [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4p2/index.md) can write it here | code (emulator); measured 26 Dec 2026 (all 27, by sound) |
 | A14 | `0x037F` | the last byte of the CPU's RAM here: `0x0350`–`0x037F` holds what is written, `0x0380` and `0x03C0` do not | measured 26 Dec 2026 |
 
 CPU ports: keys on port 9 (four rows: digits 0–9, the −/COMPARE/SAVE TYPE and +/WRITE/SAVE buttons, MODE, and the

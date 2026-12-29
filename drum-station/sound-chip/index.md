@@ -2,7 +2,7 @@
 
 How the CPU drives the DSP, and what a program of your own needs to know to run on it. Read from the DSP program, and
 from running both ROMs in [drumstation-emulator](https://github.com/amorgan101010/drumstation-emulator) by Aileen Morgan. A row tagged *inferred (emulated)* was seen only there; *measured* rows
-were seen on one 1.3 unit running our [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md).
+were seen on one 1.3 unit running our [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4p2/index.md).
 
 ## Start-up
 

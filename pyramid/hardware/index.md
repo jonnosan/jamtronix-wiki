@@ -74,7 +74,7 @@ flowchart LR
 
 ### Logical: modified firmware
 
-[PyraOS 4.03-M3](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m3/index.md) is our patch: it adds a SysEx monitor and two copies of traffic, and leaves the sequencer as it is.
+[PyraOS 4.03-M3](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m6/index.md) is our patch: it adds a SysEx monitor and two copies of traffic, and leaves the sequencer as it is.
 
 ```mermaid
 flowchart LR

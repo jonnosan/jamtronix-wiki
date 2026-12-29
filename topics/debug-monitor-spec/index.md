@@ -39,9 +39,9 @@ What the ten monitors here were then used for, without another flash:
 |---|---|---|---|
 | W1 | [SR-18 V2.07](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md) | a layer's MIDI channel set, the application flash rewritten over MIDI from normal running, the sound ROM rewritten sector by sector, a song played with nobody at the unit | measured 18–20 Dec 2026 |
 | W2 | [E6400 EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) | the whole boot ROM read, routines uploaded into reserved RAM and hooked into MIDI clock and Song Position | measured 17 Dec 2026 |
-| W3 | [A-Station OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md) | the 256 KB flash read, the demo song replaced, a sound-DSP program of our own loaded | measured 24–26 Dec 2026 |
-| W4 | [Drum Station 1.4p2](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md) | the program ROM read back, the panel worked from a computer, three sound-chip programs of our own loaded | measured 25 Dec 2026 |
-| W5 | [Pyramid 4.03-M3](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m3/index.md) | every panel control's code captured, a project loaded and played from a computer | measured 24 Dec 2026, on 4.03-M2 (the same code) |
+| W3 | [A-Station OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md) | the 256 KB flash read, the demo song replaced, a sound-DSP program of our own loaded | measured 24–26 Dec 2026 |
+| W4 | [Drum Station 1.4p2](https://wiki.jamtronix.com/drum-station/firmware-1.4p2/index.md) | the program ROM read back, the panel worked from a computer, three sound-chip programs of our own loaded | measured 25 Dec 2026 |
+| W5 | [Pyramid 4.03-M3](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m6/index.md) | every panel control's code captured, a project loaded and played from a computer | measured 24 Dec 2026, on 4.03-M2 (the same code) |
 
 ## Framing
 
@@ -52,7 +52,7 @@ What the ten monitors here were then used for, without another flash:
 | F1 | **Firmware of your own**, or a device with no SysEx of its maker's to extend | `7D` (the ID set aside for non-commercial use), then a **2-byte tag** of your own ([the tag registry](#the-tag-registry)) | several such devices can share a cable without answering each other's messages |
 | F2 | **A patch to a maker's OS** | the maker's own ID and model bytes, then one command or sub-command byte that the stock parser drops | a stock unit stays silent, so a host can tell the two apart by whether it answers |
 | F3 | The byte chosen in F2 | at least **2 bits away from every stock command** byte | one damaged bit then can't turn a monitor message into a stock one. On the KP3+, `0x60` would have been 1 bit from `0x70`, which restarts the effects DSP, so `0x4C` was chosen [code] |
-| F4 | A device or channel byte in the maker's header | accept `7F` and the unit's own value; reply with the unit's own | as the [E6400](https://wiki.jamtronix.com/e6400/eos-4.63/index.md#the-monitor) and [A-Station](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md#messages) do; the [DSP1000P](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md#the-sysex-monitor-protocol-f1-f3) takes any device byte, as stock does |
+| F4 | A device or channel byte in the maker's header | accept `7F` and the unit's own value; reply with the unit's own | as the [E6400](https://wiki.jamtronix.com/e6400/eos-4.63/index.md#the-monitor) and [A-Station](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md#messages) do; the [DSP1000P](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md#the-sysex-monitor-protocol-f1-f3) takes any device byte, as stock does |
 
 ## Encoding
 
@@ -160,7 +160,7 @@ Firmware of our own uses `7D` and a tag (F1). The tags in use:
 | G1 | `F0 7D 4A` | the [828mk3](https://wiki.jamtronix.com/motu-828mk3/index.md) monitor | one byte, `J`, then a sequence byte | code |
 | G2 | `F0 7D 41 56` | [AVE-100 MIDI++](https://github.com/jonnosan/ave100-midiplusplus) | `AV` | code |
 | G3 | `F0 7D 4B 42` | [disk0rd](https://github.com/jonnosan/jtx-disk0rd/tree/main/firmware) for the KordBot | `KB` | code |
-| G4 | `F0 7D` | the [Pyramid](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m3/index.md#the-sysex-protocol)'s 4.03-M3 to M6 | none: the op follows `7D` (`10`, `21`, `41`, `50`–`55`) | code |
+| G4 | `F0 7D` | the [Pyramid](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m6/index.md#the-sysex-protocol)'s 4.03-M3 to M6 | none: the op follows `7D` (`10`, `21`, `41`, `50`–`55`) | code |
 
 **The Pyramid's frames can look like another build's.** Its SD-write tee sends `F0 7D 41 …`, the AVE-100's first
 three bytes. The fourth byte tells them apart (a nibble, at most `0x0F`, against `0x56`), so a host on a shared cable
@@ -173,14 +173,14 @@ must check the whole tag [inferred]. A new tag is two letters not in this table,
 |---|---|---|---|---|---|
 | D1 | SR18 | Alesis SR-18, V2.07 | ADSP-BF531 | [sr18/firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md#the-sysex-monitor-protocol) | measured 18–25 Dec 2026 |
 | D2 | E64 | E-mu E6400, EOS 4.63 | 68020 | [e6400/eos-4.63.md](https://wiki.jamtronix.com/e6400/eos-4.63/index.md#the-monitor) | measured 17 Dec 2026 |
-| D3 | AST | Novation A-Station, OS 3.0.03 to 3.0.05 | H8/3003 | [a-station/os-3.0.03.md](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md#messages) | measured 24–27 Dec 2026 |
+| D3 | AST | Novation A-Station, OS 3.0.03 to 3.0.05 | H8/3003 | [a-station/os-3.0.05.md](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md#messages) | measured 24–27 Dec 2026 |
 | D4 | 828 | MOTU 828mk3, monitor v000E | AT91SAM7S256 | described here at command level; the [828mk3](https://wiki.jamtronix.com/motu-828mk3/index.md) pages cover the stock unit | measured 28 Dec 2026 |
 | D5 | KP3 | Korg KP3+, kpand0ra 1.04-M4 | H8S/2215 | [jonnosan/kpand0ra, firmware](https://github.com/jonnosan/kpand0ra/tree/main/firmware#what-it-answers); [kp3plus](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#an-unofficial-firmware-kpand0ra) | measured 26–27 Dec 2026 |
 | D6 | AVE | AVE-100, MIDI++ build 5 | i.MX RT1052 | [jonnosan/ave100-midiplusplus](https://github.com/jonnosan/ave100-midiplusplus#readme); [ave-100](https://wiki.jamtronix.com/ave-100/hardware/index.md#panel-state-in-ram) | measured 24–25 Dec 2026 |
-| D7 | DSP | Behringer DSP1000P, firmware 2.0; Virtualizer 303 3.03 on the same board | 8032 class | [dsp1000p/firmware-2.0.md](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md#the-sysex-monitor-protocol-f1-f3); [jonnosan/virtualizer-303, manual](https://github.com/jonnosan/virtualizer-303/blob/main/MANUAL.md#sysex-monitor) | measured 19 Dec 2026 (2.0) |
-| D8 | PYR | Squarp Pyramid, PyraOS 4.03-M3; M4 to M6 keep its messages | STM32F4 | [pyramid/pyraos-4.03-m3.md](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m3/index.md#the-sysex-protocol); M4 to M6 at command level here | measured 24–26 Dec 2026 |
+| D7 | DSP | Behringer DSP1000P, firmware 2.0; Virtualizer 303 3.03 on the same board | 8032 class | [dsp1000p/firmware-2.0.md](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md#the-sysex-monitor-protocol-f1-f3); [dsp1000p/vp303-3.03.md](https://wiki.jamtronix.com/dsp1000p/vp303-3.03/index.md#the-sysex-monitor); [jonnosan/virtualizer-303, manual](https://github.com/jonnosan/virtualizer-303/blob/main/MANUAL.md#sysex-monitor) | measured 19 Dec 2026 (2.0) |
+| D8 | PYR | Squarp Pyramid, PyraOS 4.03-M3; M4 to M6 keep its messages | STM32F4 | [pyramid/pyraos-4.03-m6.md](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m6/index.md#the-sysex-protocol); M4 to M6 at command level here | measured 24–26 Dec 2026 |
 | D9 | KB | ISLA KordBot, disk0rd v1.0 | STM32F405 | [jonnosan/jtx-disk0rd, mon.c](https://github.com/jonnosan/jtx-disk0rd/blob/main/firmware/mon.c); [kordbot](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U6) | measured 25 Dec 2026 |
-| D10 | DS | Novation Drum Station, 1.4p2 | MN1880 | [drum-station/firmware-1.4.md](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md#messages) | measured 25–26 Dec 2026 |
+| D10 | DS | Novation Drum Station, 1.4p2 | MN1880 | [drum-station/firmware-1.4p2.md](https://wiki.jamtronix.com/drum-station/firmware-1.4p2/index.md#messages) | measured 25–26 Dec 2026 |
 
 How to read the cells: a hex value is the build's command byte; "peek", "poke" or "call" with an address means there
 is no op for it and a host does it through the core ops; "stock" means the maker's firmware does it; "–" means it is

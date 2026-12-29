@@ -5,7 +5,7 @@
 | I1 | Maker | Novation (2001) |
 | I2 | Model(s) covered | the A-Station rack synth. The firmware also accepts a second product ID, very probably the K-Station's (the keyboard version), so some of this may apply there [code; inferred] |
 | I3 | Firmware studied | **OS 2.1.02** (2005, the last), decoded from Novation's own update file. All firmware addresses are for that build. The factory OS 1.0.06, sent by the unit itself, was compared where it matters |
-| I4 | Units examined | one A-Station, updated from OS 1.0.06 to 2.1.02 on 5 Dec 2026, running our [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md) from 24 Dec 2026 and OS 3.0.05 since 26 Dec 2026. Its whole flash has been read; the factory-OS send, the demo song and the panel were tried on it. Findings tagged *code* only are untried |
+| I4 | Units examined | one A-Station, updated from OS 1.0.06 to 2.1.02 on 5 Dec 2026, running our [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md) from 24 Dec 2026 and OS 3.0.05 since 26 Dec 2026. Its whole flash has been read; the factory-OS send, the demo song and the panel were tried on it. Findings tagged *code* only are untried |
 | I5 | Findings as of | 27 Dec 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2001 (reported) |
@@ -14,7 +14,7 @@
 | I10 | Update path | A SysEx update file over MIDI, into a loader started by keys held at power-on (documented); the loader is in the factory OS image ([boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md#U10)) [code]; 98 messages 250 ms apart worked ([U5](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md#U5)) [measured 5 Dec 2026] |
 | I11 | Tools to start with | Ghidra with the H8/300H module of [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) [code]; in advanced mode; the update file's packing and sums are decoded ([boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md#the-update-file)) [code]; the unit sends its factory OS out of MIDI OUT ([U9](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md#U9)) [measured 24 Dec 2026] |
 | I12 | Hazards | Received dumps overwrite memory without asking, with memory protect off; [menu-map.md](https://wiki.jamtronix.com/a-station/menu-map/index.md#H13) (documented; code); nothing in the OS can overwrite the factory OS ([F7](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md#F7)) [code]; an image of more than 143 blocks puts its sum on the globals page and the boot after next falls back to the factory OS ([hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md#M5)) [code] |
-| I13 | How a custom build gets in | An OS update file through the stock loader [measured 24 Dec 2026]; as [OS 3.0.05](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md#installing) does; undone by sending Novation's 2.1.02 file the same way, or by the factory-OS restore ([K2](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md#K2)) [code] |
+| I13 | How a custom build gets in | An OS update file through the stock loader [measured 24 Dec 2026]; as [OS 3.0.05](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md#installing) does; undone by sending Novation's 2.1.02 file the same way, or by the factory-OS restore ([K2](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md#K2)) [code] |
 
 ## Status
 
@@ -25,7 +25,7 @@
 | S3 | Hardware and memory map | CPU confirmed from the code (H8/300H); chips reported from [polynominal.com's photos](https://www.polynominal.com/novation-a-station/index.html); image layout, the running memory map (flash, RAM, banks), the MIDI input and output paths and the sound DSP's program and host link mapped | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) |
 | S4 | Boot and firmware update | the boot, the power-on keys, the loader (inside the OS image) and the update file, with its checksums, read from the code | [boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | the flash banks, programs and globals, **the demo song** (a Standard MIDI File, with the player's rules) and what the 2.1.02 update does to the factory banks | [file-formats.md](https://wiki.jamtronix.com/a-station/file-formats/index.md) |
-| S7 | Patched firmware | **OS 3.0.03 to 3.0.05** (ours): a SysEx monitor (peek, poke, call, play/stop, keys, panel, knob) and demo-player features; from 3.0.04 DSP programs of your own; on one unit and tested. A browser patcher and its source for 3.0.05 | [os-3.0.03.md](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md) |
+| S7 | Patched firmware | **OS 3.0.03 to 3.0.05** (ours): a SysEx monitor (peek, poke, call, play/stop, keys, panel, knob) and demo-player features; from 3.0.04 DSP programs of your own; on one unit and tested. A browser patcher and its source for 3.0.05 | [os-3.0.05.md](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md) |
 | S6 | Menu map | complete: all 99 menu pages, the modes and the power-on functions, from the code and the manual; no remote navigation | [menu-map.md](https://wiki.jamtronix.com/a-station/menu-map/index.md) |
 
 ## Main findings

@@ -37,7 +37,7 @@ R4 is byte-identical to R2 below. For reference, the dump that
 | T3 | a recursive-descent disassembler built on T2's decoder | following the program from its vectors through calls and branches (reading the big-endian program space), so data between routines does not derail the listing |
 | T4 | a GQ-4X EPROM programmer | reading the two EPROMs (read only) |
 | T5 | [drumstation-emulator](https://github.com/amorgan101010/drumstation-emulator) (Aileen Morgan) | running both ROMs, to follow the CPU's writes to the DSP |
-| T6 | [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md)'s SysEx monitor | reading the program and the display on the unit, and loading the DSP |
+| T6 | [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4p2/index.md)'s SysEx monitor | reading the program and the display on the unit, and loading the DSP |
 
 ## Prior art
 

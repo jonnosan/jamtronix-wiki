@@ -1,0 +1,653 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer DSP1000P (Virtualizer Pro): DSP1000P VP303 3.03: a bass synth and drum machine firmware with a SysEx monitor · jamtronix wiki</title><meta name="description" content="Behringer DSP1000P (Virtualizer Pro): a page of its own">
+<link rel="canonical" href="https://wiki.jamtronix.com/dsp1000p/vp303-3.03/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer DSP1000P (Virtualizer Pro): DSP1000P VP303 3.03: a bass synth and drum machine firmware with a SysEx monitor", "url": "https://wiki.jamtronix.com/dsp1000p/vp303-3.03/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-29", "description": "Behringer DSP1000P (Virtualizer Pro): a page of its own"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Behringer DSP1000P (Virtualizer Pro): DSP1000P VP303 3.03: a bass synth and drum machine firmware with a SysEx monitor"><meta property="og:url" content="https://wiki.jamtronix.com/dsp1000p/vp303-3.03/"><meta property="og:description" content="Behringer DSP1000P (Virtualizer Pro): a page of its own"><meta property="og:image" content="https://wiki.jamtronix.com/og/dsp1000p.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#versions">Versions</a></li><li><a href="#what-it-is">What it is</a></li><li><a href="#checking-which-version-is-running">Checking which version is running</a></li><li><a href="#installing">Installing</a></li><li><a href="#the-sysex-monitor">The SysEx monitor</a></li><ul><li><a href="#a-remote-panel-through-the-monitor">A remote panel through the monitor</a></li><li><a href="#loading-a-dsp-program">Loading a DSP program</a></li></ul><li><a href="#known-limits">Known limits</a></li><li><a href="#on-the-unit-2128-dec-2026">On the unit (21–28 Dec 2026)</a></li><li><a href="#how-it-is-built">How it is built</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">DSP1000P (Virtualizer Pro) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/dsp1000p/">DSP1000P (Virtualizer Pro)</a> › DSP1000P VP303 3.03: a bass synth and drum machine firmware with a SysEx monitor · last changed 29 Dec 2026 (2f30282) · <a id="report" data-title="DSP1000P (Virtualizer Pro) DSP1000P VP303 3.03: a bass synth and drum machine firmware with a SysEx monitor" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp1000p/vp303-3.03.md">GitHub</a> · <a href="/dsp1000p/vp303-3.03/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Behringer DSP1000P (Virtualizer Pro): DSP1000P VP303 3.03: a bass synth and drum machine firmware with a SysEx monitor. jamtronix wiki, https://wiki.jamtronix.com/dsp1000p/vp303-3.03/ (last changed 29 Dec 2026, 2f30282). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dsp1000p/" >Overview</a><a href="/dsp1000p/midi-documented/" >Documented MIDI</a><a href="/dsp1000p/midi-undocumented/" >Undocumented MIDI</a><a href="/dsp1000p/hardware/" >Hardware</a><a href="/dsp1000p/boot-and-firmware/" >Boot and firmware</a><a href="/dsp1000p/file-formats/" >File formats</a><a href="/dsp1000p/menu-map/" >Menu map</a><a href="/dsp1000p/sources/" >Sources</a><a href="/dsp1000p/firmware-2.0/" >DSP1000P firmware 2.0</a><a href="/dsp1000p/vp303-3.03/" class="on">DSP1000P VP303 3.03</a><a href="/dsp1000p/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="dsp1000p-vp303-303-a-bass-synth-and-drum-machine-firmware-with-a-sysex-monitor">DSP1000P VP303 3.03: a bass synth and drum machine firmware with a SysEx monitor</h1>
+<p><strong>VP303 3.03</strong> (<a href="https://github.com/jonnosan/virtualizer-303">virtualizer-303</a>) is a newly written replacement firmware
+for the Behringer Virtualizer Pro DSP1000P: both its 8051 host program and its TMS57002 DSP programs are ours. It turns
+the effects unit into a TB-303 style bass synth with 606 and 808 style drum kits, a step sequencer that follows MIDI
+clock, the live input through the 303's filter, drive and delay, 8 stored setups, a DSP program of your own stored in the
+unit, and a SysEx monitor with a remote panel; the stock effects and presets are not in it. It is not a Behringer
+release. It goes on a new EPROM chip in the socket, the original chip is the way back, and the images (with no Behringer
+code) are in release <a href="https://github.com/jonnosan/virtualizer-303/releases/tag/v3.03">v3.03</a>; the web editor at
+<a href="https://vp303.jamtronix.com">vp303.jamtronix.com</a> plays and edits it, with a demo unit. Tried on one unit, 21–28 Dec 2026.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Link</th>
+<th>What is there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td><a href="https://vp303.jamtronix.com">vp303.jamtronix.com</a></td>
+<td>the web editor: every control, setups as files, the panel mirrored, a MIDI log, the install steps, DSP programs of your own, a demo unit that runs the released image</td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td><a href="https://github.com/jonnosan/virtualizer-303">jonnosan/virtualizer-303</a></td>
+<td>the source and build, the <a href="https://github.com/jonnosan/virtualizer-303/blob/main/MANUAL.md">manual</a>, the <a href="https://github.com/jonnosan/virtualizer-303/blob/main/INSTALL.md">install guide</a>, the images and their checksums</td>
+</tr>
+</tbody>
+</table></div>
+<p>A different firmware for the same unit, our <a href="/dsp1000p/firmware-2.0/">firmware 2.0</a>, keeps the stock effects and adds MIDI-clock
+sync, freeze, tap tempo and a SysEx monitor; it is its own page.</p>
+<blockquote>
+<p><strong>Back up the presets first.</strong> VP303 keeps its setups and a program of your own in the same 1 KB EEPROM as the stock
+presets: one saved setup spoils up to 24 of the 100 presets, and a full set of eight spoils them all
+[<span class="t t-documented">documented</span>]. Fitting the chip means opening a mains-powered unit.</p>
+</blockquote>
+<h2 id="versions">Versions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Version</th>
+<th>Date</th>
+<th>What it is</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>3.03, build 5</td>
+<td>23 Dec 2026</td>
+<td>VP303, written from scratch: the bass synth, kits and sequencer, program 5, the SysEx monitor and DSP loading</td>
+<td><a href="https://github.com/jonnosan/virtualizer-303/releases/tag/v3.03">v3.03</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Its builds 0 to 5 went on the unit from 21 to 23 Dec 2026; the ping answers the build number
+(5) [<span class="t t-measured">measured</span> 23 Dec 2026].</p>
+<h2 id="what-it-is">What it is</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Program Change (from 0)</th>
+<th>OUT L</th>
+<th>OUT R</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P0" href="#P0">P0</a></td>
+<td>0</td>
+<td>full 303 voice with drive and delay</td>
+<td>second oscillator</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>1</td>
+<td>303 voice, saw</td>
+<td>606 kit (or 808, page <code>bo</code>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>2</td>
+<td>808 kit, left</td>
+<td>808 kit, right</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>3</td>
+<td>303 voice, square</td>
+<td>606 kit (or 808)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>4</td>
+<td>big 606 kit with clap and drive, left</td>
+<td>the same, right</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>5</td>
+<td>a DSP program of your own, stored in the EEPROM</td>
+<td></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>6</td>
+<td>808 kit</td>
+<td>606 kit, played and sequenced by itself</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>7, 8</td>
+<td>303 voice, saw or square</td>
+<td>808 kit</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>9</td>
+<td>the live input through the 303's filter, drive and delay</td>
+<td></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>10</td>
+<td>the live input in place of the 303's oscillators, gated by the notes or the sequencer: −102 dB between notes</td>
+<td></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 303 voice has saw or square, a resonant low-pass filter with its envelope, accent that builds up over repeated
+accented notes, slide by overlapping notes, and drive; the sequencer has 8 bass and 8 drum patterns (8 is empty) and 127
+random ones of each, and follows MIDI clock or runs by itself; two LFOs, free or synced, have 14 targets; the panel has
+28 pages of settings. MIDI OUT carries only the monitor's answers. The manual has every page, CC and the MIDI
+implementation chart [<span class="t t-documented">documented</span>].</p>
+<p>Every voice of programs 0–4 and 6, both outputs, was played over MIDI, recorded and compared with a simulation of the
+DSP: average levels within 1 dB, the clap's noise within 2 dB [<span class="t t-measured">measured</span> 23 Dec 2026].</p>
+<h2 id="checking-which-version-is-running">Checking which version is running</h2>
+<p>At power-on the display shows <code>3.</code> and <code>03</code> for about 0.8 s each, then <code>--</code> [<span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 21 Dec 2026]. Over
+MIDI, ping <code>F0 00 20 32 7F 07 48 00 F7</code> answers <code>F0 00 20 32 ch 07 08 40 03 03 05 0F F7</code>: version 3.03, build 5, feature
+bits <code>0F</code> (below); <code>ch</code> is the 303's MIDI channel − 1, or <code>0F</code> when that channel is 0 (off). It answers whatever the
+channel settings are [<span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026]. The stock program ignores command <code>48</code>.</p>
+<h2 id="installing">Installing</h2>
+<p>The <a href="https://github.com/jonnosan/virtualizer-303/blob/main/INSTALL.md">install guide</a> and the editor's Firmware tab give
+the steps [<span class="t t-documented">documented</span>]:</p>
+<ol>
+<li>With the stock chip in, back up the EEPROM: send <code>F0 00 20 32 7F 07 4F F7</code> and keep the 1,184-byte reply
+   (<a href="/dsp1000p/midi-undocumented/">Undocumented MIDI</a>). The stock unit answers no SysEx with its MIDI channel set to <code>-</code>.</li>
+<li>Take the stock chip out (the socketed 28-pin EPROM with the DSP1000P revision label), read it twice as a 27C256 and
+   keep the read and the chip. Never erase or program it.</li>
+<li>Burn an image as it is: it already has data lines D3 and D4 exchanged for this board (<a href="/dsp1000p/hardware/">Hardware</a>).</li>
+<li>Fit it the same way round as the original, close the unit, power on: <code>3.</code>, <code>03</code>, <code>--</code>.</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Image</th>
+<th>For</th>
+<th>Size</th>
+<th>Sum of bytes</th>
+<th>SHA-256</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td><code>dsp1000p-303-3.03-27c512.bin</code></td>
+<td>27C512, W27C512 (the 32 KB image twice)</td>
+<td>65,536 bytes</td>
+<td><code>0063C14E</code></td>
+<td><code>4dc6475bd4301b8ebdfdb27ad8c332fbb49814d043bb2f5cdba94b07a9a4bc21</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026 (a W27C512)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td><code>dsp1000p-303-3.03-27c256.bin</code></td>
+<td>27C256</td>
+<td>32,768 bytes</td>
+<td><code>0031E0A7</code></td>
+<td><code>b84f9379b4d34b33d237cb58746c8da765cb58a9d602f1023fe000437c18e1a6</code></td>
+<td><span class="t t-documented">documented</span>; not tried on a unit</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The first start</strong> looks for its signature <code>33 CC</code> at EEPROM 0x3FA–0x3FB. Without it the settings are another
+firmware's, and it sets them once: the 303's channel kept if 1 to 16, else 1; the drum channel kept if 1 to 16, else 10;
+program and control changes received; the start-up switch off. The presets are not touched until a setup is saved
+[<span class="t t-documented">documented</span>; <span class="t t-code">code</span>].</p>
+<p><strong>Going back</strong>: fit the original chip. Presets spoiled by saved setups stay wrong until the backup is sent back or a
+factory reset is done [<span class="t t-documented">documented</span>].</p>
+<h2 id="the-sysex-monitor">The SysEx monitor</h2>
+<pre><code>request  F0 00 20 32 dd 07 48 op args... F7      (dd: 7F, any of 20-3F or 60-7F, or the 303's channel - 1 in the low nibble)
+reply    F0 00 20 32 ch 07 08 op|40 ...  F7      (op 7F = refused, then the refused op)
+</code></pre>
+<p>At most 17 bytes between F0 and F7; send one request at a time and wait for its answer [<span class="t t-documented">documented</span>].</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Op</th>
+<th>Request</th>
+<th>Reply</th>
+<th>Does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M0" href="#M0">M0</a></td>
+<td><code>00</code> ping</td>
+<td></td>
+<td><code>40 03 03 05 0F</code></td>
+<td>version 3.03, build 5, feature bits</td>
+<td><span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>01</code> peek</td>
+<td><code>sp a0 a1 a2 n</code></td>
+<td><code>41 sp a0 a1 a2 n</code> + 2n nibbles, high first</td>
+<td>reads n bytes, up to 64</td>
+<td><span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>02</code> poke</td>
+<td><code>sp a0 a1 a2 hi d0..d3</code></td>
+<td><code>42 sp a0 a1 a2 sum</code></td>
+<td>writes 1–4 bytes; <code>hi</code> bit i = bit 7 of d_i; <code>sum</code> = the bytes read back, low 7 bits</td>
+<td><span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>03</code> call</td>
+<td><code>a0 a1 a2 hi A B</code></td>
+<td><code>43 hi A B</code></td>
+<td>calls 8051 code with A and B, returns them (<code>hi</code> bit 0 = A.7, bit 1 = B.7)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>05</code> program load</td>
+<td><code>a0 a1 a2 nlo nhi</code></td>
+<td><code>45 a0 a1 a2</code></td>
+<td>loads nlo + 128 × nhi DSP words from the EEPROM</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>06</code> note</td>
+<td><code>k n g</code></td>
+<td><code>46 k n g</code></td>
+<td>note n's pitch to coefficient k (only <code>10</code>, the 303 voice's), gate g to k + 1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>08</code> sound reload</td>
+<td></td>
+<td><code>48</code></td>
+<td>the running program again with the whole power-on default sound</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>09</code>, <code>0A</code>, <code>0B</code></td>
+<td>load begin, 129 frames of two words, load end</td>
+<td><code>49</code>, <code>4A i</code>, <code>4B</code></td>
+<td>a DSP program straight from SysEx, not stored (below)</td>
+<td><span class="t t-measured">measured</span> 28 Dec 2026 (through the editor)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Addresses are <code>a0</code> + 128 × <code>a1</code> + 16384 × <code>a2</code> [<span class="t t-documented">documented</span>].</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Space <code>sp</code></th>
+<th>Range</th>
+<th>Notes</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A0" href="#A0">A0</a></td>
+<td>0 IRAM</td>
+<td><code>00</code>–<code>FF</code></td>
+<td>the 8051's internal RAM</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>1 code</td>
+<td><code>0000</code>–<code>7FFF</code></td>
+<td>the program as the CPU sees it (D3/D4 straight); read only</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>2 EEPROM</td>
+<td><code>000</code>–<code>3FF</code></td>
+<td>the setups, program 5 and the settings (below); <strong>a poke writes it directly</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 28 Dec 2026 (channels set and read back)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>3 DSP</td>
+<td>coefficients</td>
+<td>byte address = 4 × word + byte, high byte first; a poke must write one whole word</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature bit (ping's last byte)</th>
+<th>Means</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B0" href="#B0">B0</a></td>
+<td>1</td>
+<td>program 5 and the SysEx upload exist, and only coefficients such a program reads are written</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>2</td>
+<td>the big 606 kit has a clap (note 39)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>4</td>
+<td>the kit of programs 1 and 3 can be chosen (page <code>bo</code>, CC 119)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>8</td>
+<td>program 6, Program Changes 7 to 10, and the settings signature</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>EEPROM</th>
+<th>Holds</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td><code>0x000</code>–<code>0x17F</code></td>
+<td>the eight setups, 48 bytes each; setup 0 is the power-on sound</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td><code>0x180</code>–<code>0x3E7</code></td>
+<td>a program of your own (program 5)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td><code>0x3E8</code></td>
+<td>the 303's channel, 0 = off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td><code>0x3EA</code>, <code>0x3EB</code></td>
+<td>bit 0: receive program changes; receive control changes</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td><code>0x3F8</code></td>
+<td>a start-up switch: <code>0xA3</code> loads a DSP program from EEPROM address 0, <code>0x00</code> loads no sound program</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E6" href="#E6">E6</a></td>
+<td><code>0x3F9</code></td>
+<td>the drum channel, 1–16 (anything else means 10)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E7" href="#E7">E7</a></td>
+<td><code>0x3FA</code>, <code>0x3FB</code></td>
+<td><code>33 CC</code>: the settings are this firmware's</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a-remote-panel-through-the-monitor">A remote panel through the monitor</h3>
+<p>VP303 keeps what the panel shows in IRAM and takes key presses and wheel steps from IRAM, so the monitor is enough for
+a remote panel; the editor's mirrored panel works this way [<span class="t t-code">code</span>; <span class="t t-measured">measured</span> 28 Dec 2026 (keys, wheel, display through the
+editor)]:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To</th>
+<th>Do</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>read the display</td>
+<td>peek IRAM <code>44</code>–<code>4B</code>: <code>44</code> the half digit, <code>45</code> <code>46</code> the two digits, <code>47</code>–<code>49</code> the key LEDs, <code>4A</code> <code>4B</code> the level ladders (a 0 bit lights)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>press a key</td>
+<td>poke the key's code into IRAM <code>22</code> (a new press, taken once); the codes are the stock board's (<a href="/dsp1000p/hardware/#keys">Hardware</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 28 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>turn the wheel</td>
+<td>poke a signed step count into IRAM <code>54</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 28 Dec 2026</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="loading-a-dsp-program">Loading a DSP program</h3>
+<p>Ops <code>09</code>, <code>0A</code>, <code>0B</code> put a TMS57002 program into the DSP without the EEPROM: <code>09</code>, then 129 frames <code>0A i hi d0..d5</code>
+(two 24-bit words each: ST0, ST1, then 256 instructions, zero-filled), then <code>0B</code>, about 1.3 s waiting for each answer.
+A lost or repeated frame is refused (<code>7F 0A</code>) and changes nothing; if the frames stop, the unit's own program comes back
+2 s after the last good one. Afterwards notes, CCs, the LFOs and the sequencer write the coefficients they write in
+program 0, as far as the new program reads them. A program change brings the normal programs back
+[<span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 28 Dec 2026 (a bass program loaded, played and recorded, and the way back)]. <strong>Program 5</strong> is such a program stored in
+EEPROM <code>0x180</code>–<code>0x3E7</code> and chosen like the others [<span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026].</p>
+<p>A coefficient that the running program never reads keeps a host write pending, and the next write lands with its data;
+reading the slot back clears it. VP303 writes only coefficients a program reads, and its poke reads each one back at
+once [<span class="t t-measured">measured</span> 22 Dec 2026; <span class="t t-documented">documented</span>]. More about the DSP: <a href="/dsp1000p/hardware/">Hardware</a>.</p>
+<h2 id="known-limits">Known limits</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Limit</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>A program change takes about 20 ms (to program 5 up to 0.19 s); more than 63 MIDI bytes in that time are lost</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>After lost bytes the unit ignores everything up to the next status byte</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>Saving a setup takes about 0.3 s, loading 30–50 ms; storing program 5 makes a running sequencer's timing uneven until it is done</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>Drum controls and pans are not stored; velocity does not change the kits' loudness; no pitch bend, no polyphony, no pattern editor</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>Below 60 BPM the sequencer follows the clock, but the tied delay and the internal tempo don't take its tempo</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="on-the-unit-2128-dec-2026">On the unit (21–28 Dec 2026)</h2>
+<p>One DSP1000P with a W27C512 in the program socket.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>Result</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Boots, ping</td>
+<td><code>3.</code> <code>03</code> <code>--</code>; ping <code>40 03 03 05 0F</code></td>
+<td><span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Voices</td>
+<td>programs 0–4 and 6, both kits of programs 1 and 3, the clap, the pans, both outputs, within 1 dB of the simulator</td>
+<td><span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Program 5</td>
+<td>stored, chosen, played, removed: one synth program with three sets of values, levels within 1 dB</td>
+<td><span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Programs 9 and 10</td>
+<td>the live input as an effect, and gated: −102 dB between notes, −41 / −34 / −28 dB at velocity 40 / 90 / 127</td>
+<td><span class="t t-measured">measured</span> 23 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Panel hardware</td>
+<td>every key, both wheel directions, every key light and both ladders</td>
+<td><span class="t t-measured">measured</span> 22 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Delay memory</td>
+<td>echoes at 0.25 to 5.0 s within the recording's jitter</td>
+<td><span class="t t-measured">measured</span> 21 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Through the editor</td>
+<td>connecting, channels set and read back, keys and wheel from the page, programs 0–4 and 6–10, 21 sound controls read back, the eleven drums recorded, start and stop, every LFO control, a setup saved and erased, all setups to files, a DSP program uploaded and played</td>
+<td><span class="t t-measured">measured</span> 28 Dec 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not tried on a unit: the 27C256 image, setup 0 after a power cycle (emulator only), a DSP program started at power-on,
+reading or restoring a stock unit's presets from the editor [<span class="t t-documented">documented</span>]. The project's
+<a href="https://github.com/jonnosan/virtualizer-303#status">status table</a> and the editor's
+<a href="https://github.com/jonnosan/virtualizer-303/blob/main/web/README.md#what-has-been-tried-on-a-real-unit">table</a> say
+what was tried, part by part [<span class="t t-documented">documented</span>].</p>
+<h2 id="how-it-is-built">How it is built</h2>
+<p><code>python build.py</code> with Python 3 and SDCC's <code>sdas8051</code> and <code>sdld</code> builds both images and fails unless they are byte for
+byte the released ones; 1,088 tests run the image on an 8051 board emulator and the DSP programs on a TMS57002 simulator
+[<span class="t t-documented">documented</span>]. What the hardware fixes is the same as in the stock program (port addresses, the DSP's command bytes and
+their order, key codes, the baud rate), and every DSP program starts with the stock setup words ST0, ST1 and ends with
+the same five instructions; no long stretch of the two images is in common [<span class="t t-documented">documented</span>]. The TMS57002 instruction
+semantics come from <a href="https://www.mamedev.org/">MAME</a>'s TMS57002 core [<span class="t t-documented">documented</span>].</p>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The 27C256 image on a unit</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Setup 0 coming back after a power cycle, on a unit</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">DSP1000P (Virtualizer Pro) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dsp1000p/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dsp1000p/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dsp1000p/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/dsp1000p/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dsp1000p/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dsp1000p/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dsp1000p/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dsp1000p/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dsp1000p/firmware-2.0/">DSP1000P firmware 2.0: tempo sync, freeze, tap tempo and a SysEx monitor</a></td><td>a page of its own</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><b>DSP1000P VP303 3.03: a bass synth and drum machine firmware with a SysEx monitor</b></td><td>a page of its own</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P11" href="#page-P11">P11</a></td><td><a href="/dsp1000p/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 2f30282 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

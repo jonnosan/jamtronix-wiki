@@ -111,7 +111,7 @@ stateDiagram-v2
 
 No. MIDI selects programs and sets sound parameters, but no message is documented that changes mode, opens a page or
 reads the display, and nothing about the panel state is sent back. Pressing MODE until the PROGRAM LED lights always
-returns to `program`, but only by hand. With our unofficial [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md) every key can be pressed and
+returns to `program`, but only by hand. With our unofficial [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4p2/index.md) every key can be pressed and
 the display and lamps read over SysEx (O1 and O6 there).
 
 ## Open questions

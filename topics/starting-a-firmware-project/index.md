@@ -106,7 +106,7 @@ refusals, safety rules) and compares the ten monitors made for the devices here.
 |---|---|---|
 | M1 | [E6400, EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md#the-monitor) | a monitor on a maker's command byte, with a poke floor that keeps the flash out of reach, hooks you point at uploaded routines, and 32 KB of RAM reserved for them |
 | M2 | [SR-18, V2.07](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md#the-sysex-monitor-protocol) | four ops in 512 bytes, then everything else through them: a remote panel, and the application flash rewritten over MIDI |
-| M3 | [A-Station, OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md#messages) | refusal codes, panel ops (keys, display, knobs) and, in later builds, ops that load a DSP program |
+| M3 | [A-Station, OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md#messages) | refusal codes, panel ops (keys, display, knobs) and, in later builds, ops that load a DSP program |
 
 ## Get a build back in
 
@@ -130,7 +130,7 @@ updating](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#U3), so a 
 | ID | Hazard | What to do |
 |---|---|---|
 | H1 | **Messages that erase, write or reboot** | read the [messages not to send](https://wiki.jamtronix.com/tables/dont-send/) for the device before sending it anything from a script. A message that isn't listed is not thereby safe |
-| H2 | **Memory writes with no gate** | some firmware lets SysEx write memory and run code there, stock or patched; the monitors of the [A-Station's unofficial OS](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md#O2) and [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) do so on purpose, writing and running RAM, while their poke refuses the flash. Use them on a unit whose user data you have backed up |
+| H2 | **Memory writes with no gate** | some firmware lets SysEx write memory and run code there, stock or patched; the monitors of the [A-Station's unofficial OS](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md#O2) and [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) do so on purpose, writing and running RAM, while their poke refuses the flash. Use them on a unit whose user data you have backed up |
 | H3 | **An update that stops half-way** | a flash update that loses power or hits a bad disk sector can leave no working OS. The [E6400](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#U10) was left so by a floppy with bad sectors, and updating again from a good disk restored it: its boot block is never rewritten |
 | H4 | **Power-on keys and pins** | some units start a loader when a key is held or a pin is driven at power-on, and some loaders overwrite memory. A TR-606 or TB-303 switched on with pin 2 of its DIN SYNC socket held high starts a loader that writes its pattern memory, by the [TR-606's code and schematic](https://wiki.jamtronix.com/tr-606/boot-and-firmware/index.md) |
 | H5 | **The only copy** | before writing anything, keep a copy of what will be overwritten: the original EPROMs, a dump of the flash, a backup of the user data |

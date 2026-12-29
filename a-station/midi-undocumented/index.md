@@ -62,7 +62,7 @@ bytes 126, 124 and 71 do in the sound engine is not traced: the engine gets prog
 | S2 | Channel | `7F` or the Rx channel | code |
 | S3 | Types | `00`–`03` (sound, program, pair, global; 128 or 256 bytes) and `40`–`43` (their requests). `41`/`42` need bank 1–4 and program < 100; `42` an even program | code |
 | S4 | OS update types | `7D`/`7E`/`7F` are not handled by the running OS's parser: the same image's boot code takes them, at power-on with MODE SELECT held ([boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md), K1) | code |
-| S5 | One stored program | request `41` honours the **bank byte it carries**, not the selected bank: `F0 00 20 29 01 40 7F 41 01 11 02 bb pp F7` returns type `01` with that bank and program | measured 26 Dec 2026 (on [our patched OS](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md), whose dump code is 2.1.02's) |
+| S5 | One stored program | request `41` honours the **bank byte it carries**, not the selected bank: `F0 00 20 29 01 40 7F 41 01 11 02 bb pp F7` returns type `01` with that bank and program | measured 26 Dec 2026 (on [our patched OS](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md), whose dump code is 2.1.02's) |
 
 ### Sending the factory OS (X6)
 
