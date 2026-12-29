@@ -106,7 +106,7 @@ None known.
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | SAB 80C535-N / SAF 80C515-L24N | CPU: panel, MIDI, presets, flash, DSP boot | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)) |
-| H2 | DSP56303 / DSP56311 / DSP56362 | sound; host port (HI08 or HDI08) to the 8051 | 8051 data `0400`–`0407` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)) |
+| H2 | DSP56303 / DSP56311 / DSP56362 | sound; host port (HI08 or HDI08) to the 8051 | 8051 data `0400`–`0407` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)); code (the Virus C's DSP program uses the DSP side of the host port, [D3](#D3)) |
 | H3 | AM29F040-120PC | 512 KB flash: 8051 code, DSP code, presets | 8051 program `0000`–`7FFF` fixed, `8000`–`FFFF` banked | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)); whether socketed not stated |
 | H4 | SRAM, 128 KB, battery | 8051 working memory and user presets | 8051 data `8000`–`FFFF`, banked | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)) |
 | H5 | SRAM, three chips | DSP external memory | DSP `20000`–`3FFFF` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)) |
@@ -124,6 +124,20 @@ From [MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.
 | A4 | 8051 data `8000`–`FFFF` | banked battery RAM | reported |
 | A5 | DSP P, X, Y `20000`–`3FFFF` | one shared external SRAM | reported |
 | A6 | DSP internal | P `000000`–`001FFF`, X and Y `000000`–`003FFF`; the C enlarges internal P RAM | reported ([The Usual Suspects](https://theusualsuspects.io/technical/osirus-c), [MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)) |
+
+## The DSP program (Virus C 6.6)
+
+Read from the DSP56362 program in the Virus C flash ([R1](https://wiki.jamtronix.com/virus/sources/index.md#R1)), rebuilt from its boot stream and disassembled
+as DSP56300 code: about 10,200 instructions in 318 routines. Addresses are DSP word addresses.
+
+| ID | Part | Where and how | Tag |
+|---|---|---|---|
+| D1 | Start | the boot stream's jump lands at P:`0DA6`, which sets the clock (PLL), bus control, operating mode and address-attribute registers, then jumps to the engine at P:`2C1A9`; that sets the interrupt mask and circular buffers, locks its busiest code into the instruction cache, and starts the audio port | code |
+| D2 | Engine | the synthesis code sits at P:`28000`–`2C000` | code |
+| D3 | Host port (HDI08), the DSP side of the link to the 8051 | set up at P:`280E3` (HPCR X:`FFFFC4`, HCR X:`FFFFC2`); words from the 8051 read at HORX X:`FFFFC6`, words to it written at HOTX X:`FFFFC7` | code |
+| D4 | Audio port (ESAI) to the converters | set up at P:`2C1C0`, registers X:`FFFFB4`–`FFFFBF` | code |
+
+What each routine does in the sound was not read.
 
 ## Sources
 
