@@ -1,0 +1,51 @@
+address,name,kind,note
+0x00000000,vector_table,table,"64 four-byte vectors; reset vector gives 0x43C0"
+0x000043C0,reset_entry,function,reset: on-chip setup and SRAM clear then the power-on key check
+0x0000419E,boot_key_mode,function,keys held at power-on (0x200996) to a start mode (0x200994)
+0x000040CE,ptr_app_entry,data,pointer to the application entry at 0x010000
+0x00010000,app_entry,function,application start (through the pointer at 0x40CE)
+0x0001000A,isr_default_stub,function,stub shared by the unused vectors
+0x00007BDA,save_regs,function,register-save helper called at the start of most functions
+0x00001ECC,lcd_get_rect,function,copies a rectangle of the screen copy in SRAM into a bit buffer
+0x0000277E,key_scan,function,reads the key matrix ports 0xFFFFD6 and 0xFFFFD7
+0x00002B6E,flash_update,function,"update and verify: copies the flash driver to RAM, runs it"
+0x00004486,flash_driver_image,data,"6,096 bytes of flash driver, copied to 0x20E700"
+0x000044AC,flash_probe,function,reads the flash chip's autoselect ID
+0x00004840,flash_erase,function,sector erase with status polling
+0x00004E6E,byte_sum_zero,function,sums the bytes of a range; true when the total is zero
+0x00025022,program_dump,function,power-on PROGRAM Dump: sends the program over MIDI
+0x00025688,app_start_mode,function,"acts on the start mode: test menu, Hard Check, reset, dump"
+0x00025FB4,rq1_reply,function,answers an RQ1 with DT1 from the documented map
+0x000261AC,screen_dump_reply,function,"RQ1 7F 00 00: sends the 136 x 32 screen, 640 bytes"
+0x00026C72,dt1_write,function,routes a DT1 by its first address byte to the documented areas
+0x00026E98,sysex_check,function,"tests length, completeness and the Roland checksum"
+0x00026F0C,sysex_dispatch,function,BULK LOAD gate then RQ1 / DT1 / screen reply
+0x0002700A,sysex_rx,function,"SysEx receive state machine: F0 41 dev 00 23 cmd addr data sum F7"
+0x0002D742,hard_check,function,VF-1 Hard Check menu; some items erase and rewrite flash
+0x0002E9C8,mask_f0000,data,"an and.l #0xF0000 mask, the only operand in the block 15 range"
+0x0002F53A,test_menu,function,TEST MODE menu
+0x0008A5BC,version_text,data,VF-1 Ver 1.13 string
+0x0008C1B0,test_menu_items,table,pointers to the ten TEST MODE item names
+0x0008C314,switch_names,table,switch test's key names; gives the power-on key bits
+0x00100000,flash_program_window,io,"the flash again; erase and program go here, block n at +n x 64 KiB"
+0x00100002,flash_id,io,autoselect device ID read
+0x00200000,sram,ram,"external SRAM, probably 128 KB"
+0x00200032,lcd_shadow,ram,the screen's copy in SRAM read by lcd_get_rect
+0x00200994,boot_mode,ram,start mode chosen by the power-on keys
+0x00200996,boot_keys,ram,key code held at power-on (one bit a key)
+0x00200E78,dsp_bank0_image,ram,DSP program bank 0 image copied to the ESP by DMA
+0x00201A78,dsp_bank1_image,ram,DSP program bank 1 image copied to the ESP by DMA
+0x00202C7C,bulk_load_ready,ram,set only while MIDI BULK LOAD is open; gates SysEx
+0x002044E8,sysex_rx_buf,ram,SysEx data and checksum (at most 255 bytes)
+0x00204846,sysex_rx_state,ram,SysEx receive state
+0x0020E700,flash_driver_ram,ram,flash driver while an update runs
+0x0020F80A,flash_driver_entry,ram,entry of the flash driver in RAM
+0x00400000,esp_program,io,ESP DSP program banks (two of 0xC00 bytes)
+0x00402000,esp_regs,io,ESP DSP registers
+0x00FEE012,onchip_fee012,io,first on-chip register written at reset
+0x00FFF720,onchip_ram,ram,on-chip RAM (cleared at reset up to 0xFFFC00)
+0x00FFFC00,stack_top,ram,initial stack pointer
+0x00FFFC08,midi_dev_id,ram,the unit's device ID compared by the SysEx parser
+0x00FFFFB0,sci0,io,serial channel 0 registers
+0x00FFFFD6,key_port_a,io,key matrix port
+0x00FFFFD7,key_port_b,io,key matrix port

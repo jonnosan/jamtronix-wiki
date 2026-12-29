@@ -4,7 +4,7 @@
 
 | ID | Title | Version, date | Where from | Used for |
 |---|---|---|---|---|
-| D1 | QY70 List Book | 1997 (MIDI charts dated 24 Apr 1997) | Yamaha's manual library | the XG (`4C`) and native sequencer (`5F`) SysEx, the 147-byte SEQ blocks, the identity reply, the two MIDI implementation charts |
+| D1 | QY70 List Book | 1997 (MIDI charts dated 24 Apr 1997) | Yamaha's manual library | the XG (`4C`) and native sequencer (`5F`) SysEx, the `5F` address table, the 147-byte SEQ blocks, the checksum rule, the identity reply, the two MIDI implementation charts |
 | D2 | QY70 Owner's Manual | 1997 | Yamaha's manual library | ports, TO HOST / HOST SELECT, utility and error messages, specifications |
 | D3 | QY Data Filer owner's manual | 1997 | Yamaha's manual library | the Windows/Mac librarian: bulk save and send over TO HOST or MIDI, SMF conversion |
 | D4 | Yamaha XG Format Specifications | ver. 1.26, 1996 | Yamaha (the version current when the QY70 shipped) | the XG parameter model on model ID `4C` |
@@ -24,7 +24,7 @@ not read. No firmware image, dump or extracted sample is included in this reposi
 
 | ID | Tool | Used for |
 |---|---|---|
-| T1 | Ghidra, H8/300H processor module | disassembling and decompiling the Ver 1.10 main-CPU ROM (H8/3002) |
+| T1 | Ghidra with the [Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) H8 module (`h8_300h:BE:32:advanced`) | disassembling and decompiling the Ver 1.10 main-CPU ROM (H8/3002); the [quick start](https://wiki.jamtronix.com/qy70/boot-and-firmware/index.md#ghidra-quick-start) and [labels](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qy70/ghidra-labels.csv) |
 | T2 | [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp) 0.289 | running the ROM and logging which ROM addresses it reads as data and what it sends to the sub CPU, with the missing ready signal and the key presses supplied by a script |
 
 ## Prior art

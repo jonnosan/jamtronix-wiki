@@ -17,7 +17,11 @@ songs, patterns and settings live in battery-backed SRAM. The firmware (mask ROM
 
 | ID | Item | What is known | Tag |
 |---|---|---|---|
-| C1 | a **song / pattern / phrase** | dumped over SysEx as the native sequencer's 147-byte blocks (model `5F`); see [midi-documented.md](https://wiki.jamtronix.com/qy70/midi-documented/index.md). The in-SRAM byte layout has not been decoded from this image | documented; code |
+| C1 | a **song / pattern / phrase** | dumped over SysEx as the native sequencer's 147-byte blocks (model `5F`), each one 128-byte block of user memory after 7-bit packing; see [midi-documented.md](https://wiki.jamtronix.com/qy70/midi-documented/index.md) and [the bulk protocol](https://wiki.jamtronix.com/qy70/midi-undocumented/index.md#native-sequencer-bulk-protocol). The in-SRAM byte layout of a song's notes has not been decoded from this image | documented; code; inferred (the packing) |
+| C3 | user-memory blocks | M1 is handed out as 1024 blocks of 128 bytes, allocated in rotation, so a song's data need not be contiguous | code |
+| C4 | song directory | 20 songs, a 42-byte record each, from `0x6038f2`; the dumps read song records from `0x60391a`, whose relation to that base is not yet checked. A song's data is reached through pointers and is variable in size (`0x05cf62` walks it) | code |
+| C5 | pattern directory | 64 user patterns, a 2-byte entry each, from `0x603c3a` | code |
+| C6 | setup block | 32 bytes in the List Book, 37 in the `5F` frame (the same 32 after packing, inferred); stored in the work RAM | documented; code |
 | C2 | the **"QY7X" magic** | the four bytes at 0x604404 that mark the battery SRAM as holding valid user memory; their absence triggers the boot re-initialisation of M1 | code |
 
 There is no filesystem: user memory is a fixed region of SRAM, read and written in place and transferred over

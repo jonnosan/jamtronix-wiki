@@ -117,8 +117,8 @@ program code.
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | C1 | ESP (Roland effects DSP); part number not known | all sound processing | `0x400000`–`0x402FFF` | code (its test is named "ESP Check"); inferred (that it is this chip) |
-| C2 | Hitachi/Renesas H8/300H-family CPU, H8/306x-style peripherals; part number not known | control, MIDI, loads the DSP | — | code |
-| C3 | 8 Mbit 16-bit flash: Fujitsu MBM29F800BA or a Sharp equivalent (ID `B0`/`0050`) | program and DSP data | `0x000000`–`0x0FFFFF` | code (the IDs accepted) |
+| C2 | Hitachi/Renesas H8/300H-family CPU in advanced (24-bit) mode, without on-chip ROM, H8/306x-style peripherals; part number not known. The reachable code uses no H8S-only instruction | control, MIDI, loads the DSP | — | code; inferred (no on-chip ROM, from the reset vector into external flash) |
+| C3 | 8 Mbit 16-bit flash: Fujitsu MBM29F800BA or a Sharp equivalent (ID `B0`/`0050`); a bottom boot-sector part (16, 8, 8 and 32 KB sectors, then 64 KB ones), erased and programmed in place by the update (see [boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md#the-update-loader)) | program and DSP data | `0x000000`–`0x0FFFFF`, and again at `0x100000`–`0x1FFFFF` | code (the IDs accepted, the sector layout) |
 | C4 | SRAM, probably 128 KB | working memory and patches | `0x200000` up | code; inferred (size, battery backing) |
 | C5 | serial EEPROM, 64 × 16 bit (93C46 type) | small non-volatile settings | port pins | code; inferred (type) |
 | C6 | DRAM, size not known | delay memory | on the DSP | inferred (from the self-test) |
@@ -133,8 +133,8 @@ CPU addresses, from the 1.13 program code. SysEx addresses are a separate space:
 | M1 | `0x000000`–`0x00FFFF` | vectors, loader and flash routine (the update's last file) | code |
 | M2 | `0x010000`–`0x0EFFFF` | application and data (update files 1–14) | code |
 | M3 | `0x0F0000`–`0x0FFFFF` | not sent by the update | code |
-| M4 | `0x100000` | the flash again, used for erase and program | code; inferred (mirror) |
-| M5 | `0x200000` up | SRAM | code |
+| M4 | `0x100000`–`0x1FFFFF` | the flash again: the flash driver, run from SRAM, erases and programs block n at `0x100000` + n × 64 KiB, and reads the chip's ID at `0x100002`; the Hard Check sums `0x100000`–`0x1EFFFF` | code; inferred (one chip seen at two ranges) |
+| M5 | `0x200000` up | SRAM: work memory, a copy of the screen (read by the screen reply, [midi-undocumented.md](https://wiki.jamtronix.com/vf-1/midi-undocumented/index.md#U6)), the two DSP program images, and the flash driver while an update runs (`0x20E700`) | code |
 | M6 | `0x400000`–`0x401FFF` | DSP program banks | code |
 | M7 | `0x402000` up | DSP registers | code |
 | M8 | `0xFEE000` up, `0xFFF720`–`0xFFFFFF` | on-chip registers and RAM | code |

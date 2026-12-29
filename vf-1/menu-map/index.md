@@ -2,7 +2,8 @@
 
 Every page group of the front panel, for system versions 1.10 to 1.13 (1.00 lacks the 101st patches and Speaker
 Modeling, and 1.12 adds NRM(TAP) to the Assign pages). The rows come from the owner's manual and Roland's update
-readmes; **nothing was watched on a unit, and the rows do not draw on the firmware.** The map is complete at the level of pages: the
+readmes; **nothing was watched on a unit, and the rows do not draw on the firmware**, except where a row says code
+(the take-care rows on the update and the power-on keys, and Remote navigation). The map is complete at the level of pages: the
 patch-edit row is mapped by kind of page (each Assign, category, name, algorithm display, effect pages, master),
 because the manual shows the split of every effect's parameters across screens only by example.
 
@@ -238,22 +239,26 @@ fields and on to the next page; EXIT returns to the icon row, UTILITY to Play mo
 | H2 | M48 | ALL: every setting and user patch back to the factory; UTILITY: the settings only; PATCH: the user banks. There is a question first (`reset.confirm`), and no undo | documented |
 | H3 | `midi.bulk-load` | anything that arrives with the unit's device ID is taken: the edit buffer is replaced at once, and user patches and the PC MAP once a write request (PWR) follows; a dump usually carries one. Nothing asks | documented; inferred (a dump carries the PWR) |
 | H4 | `receiving` | as H3; the panel is ignored until the data stops | documented |
-| H5 | `flash.*` | the update rewrites the system. Switched off midway or fed a bad file, the unit may not start again, and owners report that it can then need a new main board ([owners' group thread 1148](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1148/)). Roland Germany's readme says the update initialises the unit | documented; reported |
+| H5 | `flash.*` | the update rewrites the system. Each block is erased and reprogrammed in place, with no second copy, so switched off midway or fed a bad file the unit may not start again; a failure in the last file (16) can take the loader with it, and owners report that it can then need a new main board ([owners' group thread 1148](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1148/); [the loader](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md#the-update-loader)). Roland Germany's readme says the update initialises the unit | documented; reported; code |
 | H6 | M8, M9 | a new patch drops unstored edits without a question; a program change or a footswitch does the same | documented |
 | H7 | M50 | replaces the stored PC MAP | documented |
+| H8 | `off` | keys held at power-on start modes not in the manual: PARAMETER ◄ + ► is a factory reset with no question, and EXIT + UTILITY opens a factory menu with items that erase flash ([K9, K11](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md#boot-sequence)) | code |
 
 ## Remote navigation
 
-**Not by the documents.** No message is documented that presses a button or reads the display [documented (absence)]. What MIDI can do without a hand on the panel:
+**No remote panel: the display can be read, but no button can be pressed.** No message is documented that presses a
+button or reads the display [documented (absence)]. In the 1.13 program an `RQ1` to `7F 00 00` returns the screen as
+a bitmap, on any page, and no message reaches the keys [code; untested]
+([midi-undocumented.md](https://wiki.jamtronix.com/vf-1/midi-undocumented/index.md#U6)). What MIDI can do without a hand on the panel:
 
 | ID | What | Message | Tag |
 |---|---|---|---|
-| N1 | Press a button | none documented | documented (absence) |
-| N2 | Read the display or the page | none documented | documented (absence) |
+| N1 | Press a button | none documented, and none in the program: no message reaches the key ports or the key state | documented (absence); code |
+| N2 | Read the display or the page | none documented; the program answers `RQ1` to `7F 00 00` with the whole screen, 136 × 32 pixels, on any page. Reading it tells a script where it is | documented (absence); code; untested |
 | N3 | Load a patch | a program change, through the PC MAP or after a bank select; only in Play mode | documented |
 | N4 | Switch the tuner or the effects, or move a parameter | a CC, only through an Assign of the current patch set up for it | documented |
 | N5 | Set any parameter | a DT1 to the UTILITY area or the edit buffer, on any page; the edit buffer needs an SCR after a bulk write | documented |
-| N6 | Is it on the BULK LOAD page? | send an RQ1 (for example 4 nibbles of `08 00 00`): an answer means yes, since requests are answered only there | documented; inferred (as a test) |
+| N6 | Is it on the BULK LOAD page? | send an RQ1 (for example 4 nibbles of `08 00 00`): an answer means yes, since requests other than the screen read are answered only there | documented; code (the gate); inferred (as a test) |
 
 Lost, a hand gets back: EXIT once or twice, or UTILITY from a utility page, returns to Play mode, the only state in
 which patch changes work [documented].
@@ -270,3 +275,4 @@ which patch changes work [documented].
 | Q6 | Is Assign 1 at the left end of the row, as assumed here? |
 | Q7 | Does the tuner switched by a footswitch or a CC show the same page as the one from UTILITY? |
 | Q8 | Where does EXIT on `reset.confirm` return to? |
+| Q9 | The power-on modes of the code (TEST MODE, Hard Check and the rest) are not mapped here as states; their menus are in [boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md#boot-sequence) only as far as the code shows them. |

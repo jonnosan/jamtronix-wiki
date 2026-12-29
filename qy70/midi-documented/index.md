@@ -51,7 +51,7 @@ other XG instruments of the period.
 
 | ID | Message | Function | Source | Tag |
 |---|---|---|---|---|
-| Q1 | `F0 43 <device> 5F <addr…> <data…> F7` | the QY70's own **song / pattern / phrase** data: parameter change and bulk dump in **147-byte SEQ blocks**, the format the QY Data Filer backs up and restores. Third byte: `0n` bulk dump, `1n` parameter change, `2n` dump request, `3n` parameter request | D1, D3 | documented |
+| Q1 | `F0 43 <device> 5F <addr…> <data…> F7` | the QY70's own **song / pattern / phrase** data: parameter change and bulk dump in **147-byte SEQ blocks**, the format the QY Data Filer backs up and restores. Third byte: `00` bulk dump, `10` parameter change, `20` dump request, `30` parameter request | D1, D3 | documented |
 
 The List Book gives the `5F` address table and the SEQ block layout; this is the format a librarian uses to save
 and reload a unit's user memory.
@@ -63,6 +63,23 @@ The parameter changes on `5F` (three address bytes, one data byte `dd`, no check
 | Q2 | `F0 43 10 5F 00 00 00 dd F7` | bulk mode on / off (also requestable) | documented |
 | Q3 | `F0 43 10 5F 08 00 00 dd F7` | clear song (received only) | documented |
 | Q4 | `F0 43 10 5F 08 01 00 dd F7` | clear pattern (received only) | documented |
+
+The `5F` addresses (high, mid, low), restated from the List Book's sequencer address table:
+
+| ID | Address | What | Size | Received / sent / requestable | Tag |
+|---|---|---|---|---|---|
+| A1 | `00 00 00` | bulk mode on / off | 1 | all three | documented |
+| A2 | `01 ss 00` | song `ss` (`00`–`13` = songs 1 to 20); `01 7F 00` = all songs, by request only | 147 a block | all three | documented |
+| A3 | `02 pp 00` | user pattern `pp` (`00`–`3F` = 1 to 64); `02 7F 00` = all, by request only | 147 a block | all three | documented |
+| A4 | `03 00 00` | setup parameters | 32 | all three | documented |
+| A5 | `04 00 00` | all data | 147 a block | requestable only | documented |
+| A6 | `05 00 00`; `05 01 00`, `05 01 01` | song information; pattern information for 1–32, 33–64 | 320; 512 each | sent and requestable, not received | documented |
+| A7 | `08 00 00`, `08 01 00` | clear song, clear pattern | 1 | received only | documented |
+
+Song and pattern data travel in blocks of a fixed 147 bytes, the original 8-bit data converted to 7-bit MIDI bytes;
+a long song or pattern is split across several blocks. Every bulk frame ends with a checksum chosen so that the byte
+count, address, data and checksum add up to a number whose low 7 bits are zero [documented]. What the code does with
+each form is in [midi-undocumented.md](https://wiki.jamtronix.com/qy70/midi-undocumented/index.md#the-native-sequencer-command-set-model-5f).
 
 ### Universal messages
 
@@ -80,3 +97,6 @@ Nothing has been measured on a unit. From the Ver 1.10 code and from [ryanmgilmo
 | W1 | XG requests | The unit is reported not to answer XG requests. The code answers them only when `XG PARM OUT` is on, and a factory reset turns it off | reported ([ryanmgilmore/schwung-qy70-editor](https://github.com/ryanmgilmore/schwung-qy70-editor)); code |
 | W2 | Extra SysEx | Besides the documented messages the dispatch has two undocumented ones, the **test-mode entry** and the gated **screen dump**, and one undocumented sequencer command that clears all user memory: see [midi-undocumented.md](https://wiki.jamtronix.com/qy70/midi-undocumented/index.md) | code |
 | W3 | TO HOST rate | The serial rate on the computer link is set from the HOST SELECT switch position; the code selects one of two baud-rate divisors accordingly | code |
+| W4 | `5F` sizes | The frame counts in the code match the table: `01 13` (147) for song and pattern blocks, `02 40` (320) and `04 00` (512) for the information. The setup block is the exception: 37 bytes in the frame against 32 in the table, which is 32 bytes after 7-bit packing | code; inferred (the packing) |
+| W5 | `5F` device number | Only the command bytes the List Book prints, `00`, `10`, `20` and `30`, are acted on; the dispatcher compares the whole byte | code |
+| W6 | Bulk mode | Every `5F` form except bulk mode on/off and its request is ignored until bulk mode is on, and bulk mode is accepted only on the stopped play, voice and effect pages | code |

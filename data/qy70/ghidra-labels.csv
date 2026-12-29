@@ -1,0 +1,101 @@
+address,name,kind,note
+0x0013ce,midi_out_port_table,table,"port formatting routines, indexed by 0x605b7b"
+0x03ccbc,sysex_rx_handler,function,"SysEx receive: Yamaha ID 43 at byte 1, then the model byte"
+0x03ce1c,sysex_model_dispatch,function,SysEx model test; 0x5F goes to sysex_5f_dispatch
+0x03ce52,sysex_test_entry_match,function,"matches F0 43 10 18 5A 00/01 F7 (test entry, screen dump)"
+0x03cede,sysex_section_control,function,F0 43 7E 00 ss 7F F7: section select codes 0A-10 to the UI queue
+0x03cf54,sysex_identity_request,function,Universal Identity Request; sends the identity reply
+0x0423f0,sub_cpu_block_send,function,block sender to the sub-CPU port 0x400000
+0x043cf6,sysex_sub_cpu_filter,function,"which incoming SysEx goes on to the sub CPU (4C, GM on, master)"
+0x048a3a,xg_dump_request,function,XG dump request (model 4C); only with XG PARM OUT on
+0x048b3e,xg_param_request,function,XG parameter request; only with XG PARM OUT on
+0x04fd3c,song_clear,function,erase song n (<0x14) or all (0x7F)
+0x04fdba,pattern_clear,function,erase pattern n (<0x40) or all (0x7F)
+0x05b8bc,testmode_boot_check,function,power-on key check (reads 0x480000); SONG+PATTERN+FWD -> test mode
+0x05be34,seq_clear_all_b,function,N7 clear-all stage (patterns)
+0x05bedc,seq_clear_all_a,function,N7 clear-all stage (songs)
+0x05c042,seq_clear_all_c,function,N7 clear-all stage (settings)
+0x05cdee,sysex_tx_opcode_flush,function,queue an internal TX code (2A/2C/2D) for the MIDI port and flush
+0x05ce04,sysex_tx_opcode_noflush,function,queue a TX opcode without flush
+0x05ce14,sysex_5f_dispatch,function,"native sequencer (5F) dispatcher; class byte [2], then [4] or [6]; gate 0x600ee4"
+0x05cf06,sysex_5f_dump_song,function,N8: send a song bulk dump
+0x05cf62,sysex_tx_song_block,function,walk+emit one song's sub-regions (variable size; see pack7)
+0x05d0e0,sysex_tx_pack7,function,7-bit pack of an 8-bit body region for SysEx
+0x05d260,sysex_tx_region_packed,function,emit a packed data region with running checksum
+0x05d294,sysex_tx_emit_checksum_eox,function,emit checksum=(-sum)&0x7F then 0xF7 (two's-complement 7-bit)
+0x05d3ba,sysex_5f_recv_song,function,"N1: receive a song block; song in [7] (7E current, 7F all)"
+0x05d4d0,sysex_recv_validate_state,function,refuse a block when busy or memory full; queues a reply code
+0x05d510,sysex_send_ack_nak,function,"queue the per-block reply: 17 taken, 18 refused, 0C mem full, 2F end"
+0x05d556,sysex_recv_commit_song,function,commit received song block to song memory
+0x05d58e,sysex_recv_store_song_block,function,store and checksum a song or pattern block (RX sum 0x605bb8)
+0x05dba4,sysex_5f_recv_pattern,function,N2: receive a pattern block
+0x05ddac,sysex_5f_recv_system,function,N3: receive the setup block (37 bytes in the frame)
+0x05ddbc,sysex_5f_ready_handshake,function,N4 (taken in any state): bulk mode on if the page allows; off resets
+0x05ddfe,sysex_5f_session_reset,function,bulk mode off: clear the flag; block counters 0x600ee5..8 = FF
+0x05de5e,sysex_mode_allows_bulk,function,true if the page at 0x606e9c allows bulk mode and the unit is idle
+0x05debe,sysex_5f_clear,function,"N5/N6/N7: [5]=0 clear song, 1 clear pattern, 2 clear all (undocumented)"
+0x05df3c,sysex_5f_req_song_dump,function,N8: song request; invalid number -> error code
+0x05df64,sysex_5f_req_pattern_dump,function,N9: pattern request
+0x05df7a,thunk_sysex_5f_req_system_dump,function,one-instruction thunk to sysex_5f_dump_system (N10)
+0x05df7e,thunk_sysex_5f_req_all_dump,function,one-instruction thunk to sysex_5f_dump_all (N11)
+0x05df80,sysex_5f_dump_all,function,"N11: send all songs, all patterns, then the setup block"
+0x05dfae,sysex_5f_req_info_dump,function,"N12: information request; [5]=0 song info, else pattern info"
+0x05dfde,sysex_tx_song_info,function,send the song information (count 02 40 = 320)
+0x05e0ac,sysex_tx_song_info_record,function,emit one song-directory record
+0x05e24c,sysex_tx_pattern_info,function,"send pattern information, 32 records (count 04 00 = 512)"
+0x05e328,sysex_tx_pattern_info_record,function,send one pattern-information record
+0x05e47c,sysex_5f_status_query,function,N13 (taken in any state): bulk-mode request
+0x05e484,sysex_tx_ready_status,function,build and send F0 43 10 5F 00 00 00 <flag> F7
+0x05e510,sysex_tx_clear_ack,function,send F0 43 10 5F 08 <op> 00 00 F7 after a clear
+0x05e59c,sysex_5f_dump_pattern,function,N9: send a pattern bulk dump
+0x05e5fc,sysex_tx_pattern_block,function,emit one pattern's data
+0x05e810,song_exists,function,index<0x14 (20 songs); dir base 0x6038f2
+0x05e86c,pattern_exists,function,index<0x40 (64 patterns); dir base 0x603c3a
+0x05e8be,pattern_load_workbuf,function,load pattern into the work buffer
+0x05e92c,pattern_store_workbuf,function,store work buffer back to pattern memory
+0x05e9d4,sysex_5f_dump_system,function,N10: send the setup block
+0x05e9f4,sysex_tx_system_body,function,emit the system block body
+0x05ea0c,sysex_tx_system_header,function,emit the system block header
+0x05eaf4,sysex_tx_system_params,function,emit the system parameter bytes
+0x05ec2c,sysex_recv_system_body,function,receive and checksum the setup block body
+0x076476,screen_dump_send,function,screen dump reply; needs the flag at 0x605b7f
+0x0d3132,jobs_table,table,job table: which jobs ask Can't Undo Ok? (test at 0x07b0e4)
+0x0d358c,test_menu_strings,table,test-mode menu strings (14 items)
+0x0d36cb,test_midi_table,table,"test mode MIDI screen: A0 30 00 Factory Set, A0 31 00 exit"
+0x200000,ext_sram,ram,128 KB external SRAM (HM628128): songs/patterns/phrases (CPU area 1)
+0x400000,sub_cpu_port,io,sub-CPU command/data path (SBSY polled via port B 0xFFFFD6); to SWP00
+0x440000,lcd_t6963c,io,T6963C LCD controller: data/command; status at 0x440001
+0x480000,key_matrix_latch,io,front-panel key-matrix row latch (columns on port A)
+0x600000,ext_sram2,ram,32 KB SRAM (M5M5256): work + saved settings
+0x600ee0,wipe_mark,ram,test 13 sets the wipe mark (NO does not clear it)
+0x600ee1,test_entry_flag,ram,set to 1 by SysEx F0 43 10 18 5A 00 F7
+0x600ee4,seq_sysex_ready_flag,ram,bulk-mode flag; gates every 5F form but N4 and N13
+0x600ee5,rx_song_block_num,ram,last song block number received (FF idle)
+0x600ee6,rx_counter_2,ram,"block counter, reset with the others"
+0x600ee7,rx_counter_3,ram,"block counter, reset with the others"
+0x600ee8,rx_pattern_block_num,ram,last pattern block number received (FF idle)
+0x600f25,xg_parm_out,ram,XG requests answered only with XG PARM OUT on (off after reset)
+0x601104,pattern_chain_workbuf,ram,pattern work buffer
+0x601326,pattern_chain_shadow,ram,pattern work buffer copy
+0x60172e,pattern_work_ptr,ram,pattern work pointer
+0x601ff6,seq_mem_used,ram,sequencer memory in use; >= 0x677 -> reply code 0C (memory full)
+0x6038f2,song_dir_table,table,"song directory, 20 entries; 42-byte records"
+0x60391a,song_dir_records,table,song-record data region read by the dumps; offset vs 0x6038f2 unverified
+0x603c3a,pattern_dir_table,table,pattern directory (index<0x40); 2-byte entries
+0x60415d,system_setup_byte2,ram,setup byte (from the setup block)
+0x60415e,system_setup_byte0,ram,setup byte (from the setup block)
+0x60415f,system_setup_byte1,ram,setup byte (from the setup block)
+0x60416e,current_pattern_num,ram,currently selected pattern
+0x604171,current_song_num,ram,currently selected song (<=0x13)
+0x604404,ram_magic,data,"init magic 0x51593758 ""QY7X"" (valid = user memory survived)"
+0x605276,sysex_rx_buffer,ram,"SysEx parse buffer: [1]=43, [2]=command byte, [3]=model"
+0x605b7b,midi_out_fmt_index,ram,MIDI-out port/format index into the table at 0x13ce
+0x605b7f,screen_dump_enable,ram,set at power-on by OCT DOWN+OCT UP+leftmost E
+0x605bb4,sysex_tx_busy_flag,ram,set while a dump is transmitting
+0x605bb6,sysex_tx_checksum,ram,TX running checksum accumulator
+0x605bb8,sysex_rx_checksum,ram,RX running checksum accumulator
+0x605bba,sysex_tx_req_song_num,ram,song number being dumped
+0x605bbb,sysex_tx_req_pattern_num,ram,pattern number being dumped
+0x60639d,sysex_bulk_off_flag,ram,set on bulk-mode off
+0x606849,sysex_io_opcode,ram,"internal TX/RX code (17 ack, 18 refuse, 2A-2D framing); not MIDI bytes"
+0x606e9c,panel_screen_mode,ram,current panel page id; decides whether bulk mode is accepted

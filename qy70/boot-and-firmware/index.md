@@ -78,6 +78,22 @@ far enough to see the test screen, and run no write or Factory-Set item.
 | X4 | Byte order | even addresses are on D8 to D15. Programmer software often wants each byte pair swapped: reading the original chip and comparing shows which way round | code; inferred |
 | X5 | Electrically erased part | the MX29F1615 (42-pin DIP flash) is described as a pin-compatible 27C160 replacement | reported ([SukkoPera/OpenKickstartSwitcher](https://github.com/SukkoPera/OpenKickstartSwitcher)) |
 
+
+## Ghidra quick start
+
+For your own session on your own copy of the Ver 1.10 main ROM ([B1](https://wiki.jamtronix.com/qy70/sources/index.md#firmware-builds-read)). The labels
+file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qy70/ghidra-labels.csv) (the SysEx dispatch, the whole `5F` command set and its RAM, the boot
+checks and the memory map), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 2,097,152-byte main-CPU mask-ROM image, Ver 1.10 ([B1](https://wiki.jamtronix.com/qy70/sources/index.md#firmware-builds-read), SHA-256 there); plain code and data, no wrapper or packing, loaded as it is. The bytes run in CPU order (even address first); a dump read off the chip with each byte pair swapped has to be swapped back, which the version text `Ver 1.10` shows at a glance ([X4](#X4)) | code; inferred (the swap) |
+| J2 | Language | `h8_300h:BE:32:advanced` with compiler spec `default`, from the [Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) H8 module (Ghidra has no H8 of its own); raw binary loader, base 0. The H8/3002 runs in advanced mode, 24-bit addresses | code |
+| J3 | Memory blocks | ROM `0x000000`–`0x1FFFFF`, the image; RAM `0x200000`–`0x21FFFF` (user memory) and `0x600000`–`0x607FFF` (battery-backed work RAM); I/O: the sub-CPU port `0x400000`, the LCD controller `0x440000`–`0x440001`, the key latch `0x480000`; on-chip RAM and registers `0xFFF000`–`0xFFFFFF` ([memory map](https://wiki.jamtronix.com/qy70/hardware/index.md#memory-map)) | code; reported (the I/O roles, [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp)) |
+| J4 | Entry points | the vector table at `0x000000`, 32-bit entries up to `0x000100`, reset first; the program starts at `0x000100`. The HI8-3H kernel starts the tasks, so follow the reset path into the kernel set-up | code |
+| J5 | Where to start | the SysEx receive handler `FUN_03ccbc` and its model test at `0x03ce1c`; the `5F` dispatcher `FUN_05ce14`, which reads the parse buffer at `0x605276`; the bulk-mode gate `0x600ee4` and its setter `FUN_05ddbc`; the checksum emitter `FUN_05d294`; the test-mode entry at `0x03ce52`; the power-on key check `0x05b8bc` ([N1 to N13](https://wiki.jamtronix.com/qy70/midi-undocumented/index.md#N1), [B3](#B3)) | code |
+| J6 | Traps | the setup and all-data requests go through one-instruction thunks (`0x05df7a`, `0x05df7e`), so follow the jump; the dispatcher reads a different byte for bulk dumps (message byte 6) than for the rest (byte 4); the codes queued at `0x606849` (`17`, `18`, `2A`–`2D`) are internal tokens, not MIDI bytes, framed by the routine behind the table at `0x13ce`; the 147-byte block size is never a constant, only the count bytes `01 13`; above about `0x0D6000` the image is voice-name tables and sequencer data, so don't let a linear sweep disassemble it | code |
+
 ## Open questions
 
 | ID | Question |

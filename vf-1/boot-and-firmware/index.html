@@ -29,14 +29,15 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "BOSS (Roland) VF-1: Boot and firmware", "url": "https://wiki.jamtronix.com/vf-1/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-27", "description": "BOSS (Roland) VF-1: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="BOSS (Roland) VF-1: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/vf-1/boot-and-firmware/"><meta property="og:description" content="BOSS (Roland) VF-1: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/vf-1.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "BOSS (Roland) VF-1: Boot and firmware", "url": "https://wiki.jamtronix.com/vf-1/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-29", "description": "BOSS (Roland) VF-1: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="BOSS (Roland) VF-1: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/vf-1/boot-and-firmware/"><meta property="og:description" content="BOSS (Roland) VF-1: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/vf-1.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#versions">Versions</a></li><li><a href="#the-update-files-113">The update files (1.13)</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#procedure">Procedure</a></li><li><a href="#failures-and-recovery">Failures and recovery</a></li></ul><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">VF-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/boss-roland/">BOSS (Roland)</a> › <a href="/vf-1/">VF-1</a> › Boot and firmware · last changed 27 Dec 2026 (5055095) · <a id="report" data-title="VF-1 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/vf-1/boot-and-firmware.md">GitHub</a> · <a href="/vf-1/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="BOSS (Roland) VF-1: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/vf-1/boot-and-firmware/ (last changed 27 Dec 2026, 5055095). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/vf-1/" >Overview</a><a href="/vf-1/midi-documented/" >Documented MIDI</a><a href="/vf-1/midi-undocumented/" >Undocumented MIDI</a><a href="/vf-1/hardware/" >Hardware</a><a href="/vf-1/boot-and-firmware/" class="on">Boot and firmware</a><a href="/vf-1/file-formats/" >File formats</a><a href="/vf-1/menu-map/" >Menu map</a><a href="/vf-1/sources/" >Sources</a><a href="/vf-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="boss-vf-1-boot-and-firmware">BOSS VF-1: boot and firmware</h1>
-<p>This page covers the versions, the two documented power-on key combinations, the update procedure as Roland describe
-it, the update files' format and flash layout as we read them from the 1.13 files, and what owners report about failed
-updates.</p>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#versions">Versions</a></li><li><a href="#the-update-files-113">The update files (1.13)</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#procedure">Procedure</a></li><li><a href="#the-update-loader">The update loader</a></li><li><a href="#failures-and-recovery">Failures and recovery</a></li></ul><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">VF-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/boss-roland/">BOSS (Roland)</a> › <a href="/vf-1/">VF-1</a> › Boot and firmware · last changed 29 Dec 2026 (a3a3ed2) · <a id="report" data-title="VF-1 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/vf-1/boot-and-firmware.md">GitHub</a> · <a href="/vf-1/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="BOSS (Roland) VF-1: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/vf-1/boot-and-firmware/ (last changed 29 Dec 2026, a3a3ed2). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/vf-1/" >Overview</a><a href="/vf-1/midi-documented/" >Documented MIDI</a><a href="/vf-1/midi-undocumented/" >Undocumented MIDI</a><a href="/vf-1/hardware/" >Hardware</a><a href="/vf-1/boot-and-firmware/" class="on">Boot and firmware</a><a href="/vf-1/file-formats/" >File formats</a><a href="/vf-1/menu-map/" >Menu map</a><a href="/vf-1/sources/" >Sources</a><a href="/vf-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="boss-vf-1-boot-and-firmware">BOSS VF-1: boot and firmware</h1>
+<p>This page covers the versions, the power-on key combinations (the two Roland document and the others the program
+code has), the update procedure as Roland describe it, the update files' format and flash layout, the update loader as
+we read it from the 1.13 program, what owners report about failed updates, and a Ghidra quick start. Nothing here has
+been tried on a unit.</p>
 <h2 id="firmware-images">Firmware images</h2>
 <h3 id="versions">Versions</h3>
 <p>No release notes were ever published; Roland's readmes describe only the procedure [reported
@@ -160,8 +161,14 @@ of the makers' download pages was found.</p>
 <tr>
 <td><a class="rid" id="F11" href="#F11">F11</a></td>
 <td>Timing</td>
-<td>a message every 22 ticks (about 115 ms); a message takes about 86 ms at MIDI speed, so about 29 ms of silence follows each. The last message comes at about 59 s; the file then ends about 20 s later. That pause probably lets the unit write its flash</td>
+<td>a message every 22 ticks (about 115 ms); a message takes about 86 ms at MIDI speed, so about 29 ms of silence follows each. The last message comes at about 59 s; the file then ends about 20 s later. That pause lets the unit erase and program the block (L3, L4)</td>
 <td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the purpose)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F12" href="#F12">F12</a></td>
+<td>Block 15</td>
+<td>nothing in the 1.13 program points, jumps or reads into block 15: the only operand in that range is a bit mask (an <code>and.l</code> at <code>0x02E9C8</code>). The program does not use the block</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -169,9 +176,57 @@ of the makers' download pages was found.</p>
 counts <strong>15</strong> files while naming the range 01 to 16, owners found the same gap in the 1.12 set and updated
 successfully (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/77/">owners' group thread 77</a>), and the piece
 number of file 16 is <code>0</code> [<span class="t t-documented">documented</span>; <span class="t t-reported">reported</span>; <span class="t t-code">code</span>]. Roland Germany's own readme counts 16 files
-[<span class="t t-documented">documented</span>]. So flash block 15 (<code>0x0F0000</code>–<code>0x0FFFFF</code>) is never sent by an update [<span class="t t-code">code</span>]; what it holds is not
-known.</p>
+[<span class="t t-documented">documented</span>]. So flash block 15 (<code>0x0F0000</code>–<code>0x0FFFFF</code>) is never sent by an update, and the 1.13 program never
+refers to it (F12) [<span class="t t-code">code</span>]: the gap is real, not a lost file. What a factory-programmed chip holds there is not known.</p>
 <h2 id="boot-sequence">Boot sequence</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>At power-on</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At reset (<code>0x43C0</code>) the program scans the keys, turns the ones held into a code and the code into a start mode</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>(<code>0x419E</code>, mode kept at <code>0x200994</code>) [<span class="t t-code">code</span>]. The loader in block 0 handles the Flash Update modes itself; for every</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>other mode it jumps through the pointer at <code>0x40CE</code> to the application at <code>0x010000</code>, which acts on the mode</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>(<code>0x025688</code>) [<span class="t t-code">code</span>]. The code is one bit a key: EFFECTS/ENTER <code>01</code>, EXIT <code>02</code>, WRITE <code>04</code>, UTILITY <code>08</code>, CATEGORY</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>10</code>, PARAMETER ◄ <code>20</code>, PARAMETER ► <code>40</code> [<span class="t t-code">code</span>: the key names from the switch test's table at <code>0x8C314</code>; they give</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>K2 and K3 their <span class="t t-documented">documented</span> keys]. A combination counts only if exactly those keys are held [<span class="t t-code">code</span>].</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -190,33 +245,82 @@ known.</p>
 </tr>
 <tr>
 <td><a class="rid" id="K2" href="#K2">K2</a></td>
-<td><strong>WRITE + PARAMETER ◄</strong></td>
-<td><code>Flash Update</code>: the unit waits for update files on MIDI IN</td>
-<td><span class="t t-documented">documented</span> (both readmes)</td>
+<td><strong>WRITE + PARAMETER ◄</strong> (<span class="t t-code">code</span> <code>24</code>)</td>
+<td><code>Flash Update</code>: the unit waits for update files on MIDI IN (the loader: L1–L8)</td>
+<td><span class="t t-documented">documented</span> (both readmes); <span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="K3" href="#K3">K3</a></td>
-<td><strong>EFFECTS/ENTER</strong> (push the knob)</td>
-<td>the version, <code>VF-1 Ver x.xx</code>, for about five seconds; then normal start</td>
-<td><span class="t t-documented">documented</span> (both readmes); <span class="t t-inferred">inferred</span> (then normal start)</td>
+<td><strong>EFFECTS/ENTER</strong> (push the knob; code <code>01</code>)</td>
+<td>the version, <code>VF-1 Ver x.xx</code>, for about five seconds (1.13 also shows <code>BUILD#0030</code>); then normal start</td>
+<td><span class="t t-documented">documented</span> (both readmes); <span class="t t-code">code</span> (the build string, then normal start)</td>
 </tr>
 <tr>
 <td><a class="rid" id="K4" href="#K4">K4</a></td>
 <td>CATEGORY</td>
-<td>recalled by an owner as a cure for a blank screen; unconfirmed, and it didn't help the one who asked</td>
-<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1007/">owners' group thread 1007</a>)</td>
+<td>recalled by an owner as a cure for a blank screen; unconfirmed, and it didn't help the one who asked. CATEGORY alone (<code>10</code>) is not one of the codes the program acts on, so the unit starts as K1</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1007/">owners' group thread 1007</a>); <span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="K5" href="#K5">K5</a></td>
 <td>unnamed combinations</td>
-<td>Roland support gave one owner button combinations by telephone; they are not recorded</td>
-<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/126/">owners' group thread 126</a>)</td>
+<td>Roland support gave one owner button combinations by telephone; they are not recorded. K6–K13 are the ones the program has</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/126/">owners' group thread 126</a>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td><strong>EXIT + PARAMETER ►</strong> (<code>42</code>)</td>
+<td><code>Flash Verify</code>: the update routine run with its verify flag, presumably comparing the files sent as for K2 with the flash</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (compare only)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>EFFECTS/ENTER added to K2, K6 or K8 (<code>25</code>, <code>43</code>, <code>19</code>)</td>
+<td>the same function marked <code>(FAST)</code> on screen (<code>Flash Update(FAST)</code>, <code>Flash Verify(FAST)</code>, <code>PROGRAM Dump(FAST)...</code>): a faster MIDI rate, probably 625 kbit/s, for a factory sender</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the rate)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td><strong>UTILITY + CATEGORY</strong> (<code>18</code>)</td>
+<td><code>PROGRAM Dump...</code>: the unit sends its own program over MIDI, piece by piece (<code>send next [ /15]</code>)</td>
+<td><span class="t t-code">code</span>; untested</td>
+</tr>
+<tr>
+<td><a class="rid" id="K9" href="#K9">K9</a></td>
+<td><strong>PARAMETER ◄ + PARAMETER ►</strong> (<code>60</code>)</td>
+<td>a factory reset, run at once: <strong>no question was seen</strong> in this path. <strong>Destructive</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K10" href="#K10">K10</a></td>
+<td><strong>CATEGORY + PARAMETER ►</strong> (<code>50</code>)</td>
+<td><code>TEST MODE</code>: the factory test menu, ten items (<code>AUTO</code>, <code>MEMORY</code>, <code>ESP</code>, <code>LCD</code>, <code>SW</code>, <code>ENCODER</code>, <code>EXPEDAL</code>, <code>MIDI</code>, <code>THRU</code>, <code>AUDIO</code> Check), from the table at <code>0x08C1B0</code>; a second form shows <code>** TEST MODE2 **</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K11" href="#K11">K11</a></td>
+<td><strong>EXIT + UTILITY</strong> (<code>0a</code>)</td>
+<td><code>VF-1 Hard Check</code>: a menu whose items run on further key presses: a flash check, items that <strong>erase and rewrite flash blocks</strong> and then compare their sum over <code>0x100000</code>–<code>0x1EFFFF</code>, EEPROM read and write, a program dump. <strong>Destructive</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K12" href="#K12">K12</a></td>
+<td>UTILITY + PARAMETER ► (<code>48</code>)</td>
+<td>the main program stops in an endless loop; perhaps a burn-in or a factory hold</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the purpose)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K13" href="#K13">K13</a></td>
+<td>WRITE + CATEGORY + PARAMETER ► (<code>54</code>); EFFECTS/ENTER + CATEGORY (<code>11</code>)</td>
+<td>decoded to start modes of their own; what they do was not traced</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
-<p>Neither K2 nor K3 is in the owner's manual; both are in Roland's update readmes. No test or diagnostic mode is
-described in any document or post found [<span class="t t-documented">documented</span> (absence)]. The documented factory reset is a menu function
-(UTILITY, FACT RESET) [<span class="t t-documented">documented</span>].</p>
+<p>Neither K2 nor K3 is in the owner's manual; both are in Roland's update readmes. K4 to K13 are in no document or post
+found [<span class="t t-documented">documented</span> (absence)]. None of them can be started by a MIDI message: the mode comes only from the keys
+[<span class="t t-code">code</span>]. The documented factory reset is a menu function (UTILITY, FACT RESET), with a question first [<span class="t t-documented">documented</span>];
+K9 has none [<span class="t t-code">code</span>].</p>
 <h2 id="firmware-update">Firmware update</h2>
 <h3 id="procedure">Procedure</h3>
 <div class="tw"><table>
@@ -272,7 +376,77 @@ described in any document or post found [<span class="t t-documented">documented
 </table></div>
 <p>An owner updating to 1.12 saw <code>checksum: 8042</code> after the fourteenth file, with no error, and the unit worked
 [reported (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1159/">owners' group thread 1159</a>)]. That fits the
-longer numbers of P5 and a check value per piece (F10) [<span class="t t-inferred">inferred</span>].</p>
+longer numbers of P5 and the check value per piece (F10, L5) [<span class="t t-inferred">inferred</span>].</p>
+<h3 id="the-update-loader">The update loader</h3>
+<p>Read from the 1.13 program [<span class="t t-code">code</span>]. CPU addresses; the flash routines are in block 0, which file 16 carries.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>What the code does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>Entry</td>
+<td>reset (<code>0x43C0</code>) reads the keys (<code>0x419E</code>); for K2 (and its FAST form) it stays in block 0 and runs the update routine instead of starting the application</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>Flash driver to RAM</td>
+<td>the update routine (<code>0x2B6E</code>) copies 6,096 bytes of flash driver from <code>0x4486</code> into SRAM at <code>0x20E700</code> and runs it there (entry <code>0x20F80A</code>), since the flash can't supply code while it is being erased</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the reason)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>Staging</td>
+<td>the 512 data messages of a file fill a 64 KiB buffer; the last message's piece number (F9) picks the block. Erase and program go through the flash's second address range: block n at <code>0x100000</code> + n × 64 KiB, which runs at n × 64 KiB</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td>Erase in place</td>
+<td>the block is erased (sector-erase command with status polling, <code>0x4840</code>) and then programmed with the new 64 KiB. There is one copy of the program and no spare bank: until the block is programmed again it is empty</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td>Sum check</td>
+<td>the bytes of the piece and its check value (F10) must add up to zero; the check routine (<code>0x4E6E</code>) sums a range of bytes and reports whether the total is zero</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L6" href="#L6">L6</a></td>
+<td>Flash chip</td>
+<td>the driver reads the chip's ID first (<code>0x44AC</code>, the read at <code>0x100002</code>) and handles a boot-sector part: sectors of 16, 8, 8 and 32 KB at the bottom, then 64 KB ones, so block 0 is four sectors</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L7" href="#L7">L7</a></td>
+<td>Errors</td>
+<td>the screen messages are <code>Flash Erase Err!</code>, <code>Flash Write Err!</code>, <code>Flash Chksum Err</code>, <code>Run short of data!</code> (a file cut short), <code>Verify Error !</code>, <code>Keep Power ON!</code>, and <code>ver. up from start.</code>: start again from file 1</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L8" href="#L8">L8</a></td>
+<td>After the last file</td>
+<td><code>Now, initializing!</code> and <code>wait a moment,please</code>; markers named <code>VF-1USER-AREA-DATA</code> and <code>VF-1USER-AREA-NEW</code> sit around this initialisation of the user area</td>
+<td><span class="t t-code">code</span>; whether user patches survive not settled (Q5)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What an abort leaves.</strong> A failed or interrupted file leaves its block erased or half programmed, and there is no
+second copy to start from [<span class="t t-code">code</span>], so the unit won't start normally [<span class="t t-inferred">inferred</span>]. Whether <code>Flash Update</code> can still be
+started depends on block 0, which holds the reset code, the key check and the loader [<span class="t t-code">code</span>]. The files go 01 to 14
+and file 16, block 0, comes last [<span class="t t-documented">documented</span>], so a failure in files 01 to 14 leaves the loader whole and the update
+can be sent again, as owners did (R1, R6) [<span class="t t-inferred">inferred</span>]. A failure during file 16 can leave no loader at all; then
+<code>Flash Update</code> no longer starts, and only reprogramming the flash chip, or a new board as Roland's service said,
+brings the unit back (R2) [<span class="t t-inferred">inferred</span>]. The sum check (L5) runs on a piece already received, so it catches a bad file
+but does not protect the block it is written to [<span class="t t-inferred">inferred</span>].</p>
 <h3 id="failures-and-recovery">Failures and recovery</h3>
 <p>All reported by owners.</p>
 <div class="tw"><table>
@@ -323,9 +497,61 @@ longer numbers of P5 and a check value per piece (F10) [<span class="t t-inferre
 </tr>
 </tbody>
 </table></div>
-<p>So <code>Flash Update</code> survives some failed updates (R1, R6) but not all (R2). The loader is in flash block 0, which file
-16 carries [<span class="t t-code">code</span>], so an update can damage it [<span class="t t-inferred">inferred</span>]. The reported fixes all slow the sender down or keep the files'
-timing (F11) [<span class="t t-inferred">inferred</span>].</p>
+<p>So <code>Flash Update</code> survives some failed updates (R1, R6) but not all (R2), as the loader's layout explains
+(<a href="#the-update-loader">what an abort leaves</a>) [<span class="t t-inferred">inferred</span>]. The reported fixes all slow the sender down or keep the
+files' timing (F11), which leaves time for each block's erase and program (L4) [<span class="t t-inferred">inferred</span>].</p>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copy of the 1.13 update files (<a href="/vf-1/sources/#firmware-builds-read">B1–B15</a>); we
+publish no image. The labels file is <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/vf-1/ghidra-labels.csv">ghidra-labels.csv</a>, a first-pass file naming the anchors
+below, loaded by <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a> (<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>decode each update file's 512 data messages (F5: two nibbles to a byte, high first) into its 64 KiB piece, and join the pieces by piece number (F9): file 16 first (piece 0), then files 01 to 14, then 64 KiB of <code>FF</code> for block 15, which no file carries. 1,048,576 bytes, SHA-256 <code>f5f70d7d0634c4d47dc761f36f46e9e3364b0f82ca1e805c26f01d52d4287d7b</code> (<a href="/vf-1/sources/#firmware-builds-read">B16</a>). Check each piece against F10 first</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>h8_300h:BE:32:advanced</code> (H8/300H, advanced mode), raw binary loader, base 0. Ghidra has no H8 of its own: use the <a href="https://github.com/aleph-void/AV-Ghidra-SLEIGH-Hitachi-H8/blob/ghidra-rare/GHIDRA-RARE.md">Ghidra-Rare module</a> (H8/300, H8/300H, H8S; a community module). <code>h8s:BE:32:advanced</code> gives the same analysis, and the reachable code uses no H8S-only instruction</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>flash <code>0x000000</code>–<code>0x0FFFFF</code>, the image; the same flash again at <code>0x100000</code>–<code>0x1FFFFF</code>, used only to erase and program (a byte-mapped block, or leave it out); SRAM from <code>0x200000</code> (about 128 KB; add a block at <code>0x20E700</code> holding the 6,096 bytes from <code>0x4486</code> to read the flash driver at its run address); the ESP DSP at <code>0x400000</code>–<code>0x402FFF</code>; on-chip registers from <code>0xFEE000</code> and on-chip RAM and I/O at <code>0xFFF720</code>–<code>0xFFFFFF</code> (<a href="/vf-1/hardware/#memory-map">Hardware</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>the reset vector at <code>0x000000</code> gives <code>0x43C0</code>; the stack is set to <code>0xFFFC00</code>. The vector table has 64 four-byte entries; most point to short stubs that call the real handler, and the unused ones share the stub at <code>0x1000A</code>. The application starts at <code>0x010000</code>, through the pointer at <code>0x40CE</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the SysEx parser <code>0x2700A</code> (state <code>0x204846</code>, buffer <code>0x2044E8</code>, device ID compared with <code>0xFFFC08</code>), its check <code>0x26E98</code> and dispatch <code>0x26F0C</code> behind the BULK LOAD flag <code>0x202C7C</code>, the DT1 writer <code>0x26C72</code>, the RQ1 reply <code>0x25FB4</code> and the screen reply <code>0x261AC</code>; the key scan <code>0x277E</code> (ports <code>0xFFFFD6</code>, <code>0xFFFFD7</code>); the start modes <code>0x419E</code> and <code>0x25688</code>; the updater <code>0x2B6E</code>; the test menu <code>0x2F53A</code> with its table <code>0x8C1B0</code>; the version text at <code>0x8A5BC</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>nearly every function opens with a call to a register-save helper at <code>0x7BDA</code> and leaves through a matching restore, so the decompiler shows the arguments oddly and the helper looks busy; it is not an interrupt handler. The flash driver runs from RAM (J3). Block 15 is filler, not code. A call such as <code>(0xa0000, …)</code> to the text routines is a packed screen position, not an address</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -337,27 +563,27 @@ timing (F11) [<span class="t t-inferred">inferred</span>].</p>
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>What does the loader do with a piece out of order?</td>
+<td>What does the loader do with a piece out of order? The last message of each file picks the block (L3), so the order may not matter to the flash writes, but <code>ver. up from start.</code> suggests it expects file 1 first [<span class="t t-inferred">inferred</span>].</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>What is in flash block 15, which no update sends?</td>
+<td>What does a factory-programmed flash hold in block 15? The 1.13 program never refers to it (F12).</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
-<td>Does the loader check the value of F10 for each piece, and is that the <code>checksum</code> number on screen?</td>
+<td>Is the <code>checksum</code> number on screen (P5) the F10 value of the piece, or a total kept across the files?</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
-<td>Is there a test or diagnostic mode behind other power-on keys (K4, K5)?</td>
+<td>What do the start modes of K13 do, and which items of the Hard Check menu (K11) erase, on which keys?</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
-<td>User patches are probably in the battery-backed SRAM [<span class="t t-inferred">inferred</span>]; does an update clear them (P1)?</td>
+<td>User patches are probably in the battery-backed SRAM [<span class="t t-inferred">inferred</span>]; does an update clear them (P1, L8)?</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">VF-1 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/vf-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/vf-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/vf-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/vf-1/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/vf-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/vf-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/vf-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/vf-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 87a58b2 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">VF-1 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/vf-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/vf-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/vf-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/vf-1/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/vf-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/vf-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/vf-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/vf-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 81e1b0e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

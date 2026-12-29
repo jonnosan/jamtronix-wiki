@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/vf-1/midi-undocumented/index.md) | Deeper read: SysEx surface, loader, test modes, Ghidra kit |
 | C12 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/vf-1/index.md) | Firmware-starter rows I9 to I13 |
 | C11 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/vf-1/hardware/index.md#block-diagrams) | Diagrams redrawn from the program code |
 | C10 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/vf-1/hardware/index.md#chips) | Chips, flash size and CPU memory map added |

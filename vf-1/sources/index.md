@@ -39,6 +39,7 @@ here so you can check a copy you obtain yourself. They were decoded and disassem
 | B13 | 1.13, `vf1-13.mid` | 138,828 bytes | `1b846bf0a33766285733ea03c9b46141e22f03374b341fa177e0ce0c0d19633b` | as above |
 | B14 | 1.13, `vf1-14.mid` | 138,828 bytes | `6c8b3944dee23bdca1ab28494a649f56b8d2e6eb8a5017353cb4418b33b783c9` | as above |
 | B15 | 1.13, `vf1-16.mid` | 138,828 bytes | `4ffaf81fe02c48a41a3aeed9b1684de72f8a5b5d597dfbfb6a653a2c6f9241f1` | as above |
+| B16 | 1.13 flash image, assembled from B1–B15 (not published) | 1,048,576 bytes | `f5f70d7d0634c4d47dc761f36f46e9e3364b0f82ca1e805c26f01d52d4287d7b` | made here: the pieces joined by piece number, block 15 filled with `FF` ([J1](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md#J1)) |
 
 ## Tools
 
@@ -46,7 +47,7 @@ here so you can check a copy you obtain yourself. They were decoded and disassem
 |---|---|---|
 | T1 | a small Standard MIDI File and SysEx reader (Python, standard library) | splitting the update files into messages, checking every checksum, decoding the nibbles and recomputing the check values; parsing a shared patch file |
 | T2 | `pdftotext` and tesseract OCR | text of the MIDI Implementation and of the scanned owner's manual (checked against the page images where it mattered) |
-| T3 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2 with the H8 module from [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) | disassembling and decompiling the program |
+| T3 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2 with the H8 module from [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) (release 1.1.0, `ghidra_12.2_PUBLIC_20261105_H8.zip`, SHA-256 `b089ee86f468398d2b09fe8bb3df07ba04daecc8e310e00dbf7ef913d7e8f563`), languages `h8_300h:BE:32:advanced` and `h8s:BE:32:advanced` | disassembling and decompiling the program: the SysEx parser and dispatch, the update loader, the power-on modes |
 
 ## Prior art
 
