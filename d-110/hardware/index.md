@@ -133,6 +133,7 @@ flowchart LR
 | H11 | PCM54HP (IC116) | DAC | — | documented |
 | H12 | HD14051BP (IC113), HD14053BP (IC114) | analogue demultiplexers | — | documented |
 | H13 | TLP552 (IC119) | MIDI IN opto-isolator | — | documented |
+| H14 | LCD module, 16 × 2 characters | display; [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_d10.cpp) models its controller as an Oki MSM6222B (HD44780-compatible). The service manual's parts list doesn't name the module's controller | `0300` data, `0380` control | reported; the real part not confirmed |
 
 ## Memory map
 

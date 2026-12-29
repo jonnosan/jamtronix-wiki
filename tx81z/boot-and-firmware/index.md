@@ -47,7 +47,7 @@ entry with that number in that half's jump table, flips the bit back and returns
 | K1 | **both MASTER VOLUME keys** | shows the program version and date for a few seconds, then asks "Test Entry?"; DEC skips the test, INC starts it (K2) | no, unless INC is pressed | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)); code (1.6: the key check records this pair, and later in start-up a check in the low half on that record enters the self-test, [K4](#K4)) |
 | K2 | the test program (the service manual names a MASTER VOLUME key with CURSOR for test 1, and another pair for test 5; the scan is unclear) | "Test Entry?" then INC loads the factory voice data into RAM and sets MIDI to omni, channel 1; then output levels, a RAM check, cassette and MIDI loop checks (MIDI THRU sends `AA FF 00 55` repeatedly), LCD, LEDs and every switch in order | **yes: user memory is replaced by the factory data** | documented (the tests); reported (the reset: [mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)) |
 | K4 | how the code does it | at power-on a routine in the high half reads the held keys and records which pair (RAM `0xA6`: 1, 2 or 3) and shows the version, "V1.6  03-Feb-88"; later in start-up the low half tests that record, and on 3 (both MASTER VOLUME keys) sets a step counter (RAM `0xD8`) and enters the self-test, a sequence of stages stepped by that counter and the panel keys ("Check LED1-4", "Check Lvl" among them) | as K1 and K2 | code (1.6) |
-| K5 | **CURSOR with MASTER VOLUME up, or with MASTER VOLUME down** | the key check records 1 or 2 and shows a different version or greeting screen (one is a "good morning" greeting); the only test gate found in the code checks for 3. The service manual names a CURSOR pair for test 1 ([K2](#K2), [Q2](#Q2)) | not known | code (1.6); documented (the test-1 pair) |
+| K5 | **CURSOR with MASTER VOLUME up, or with MASTER VOLUME down** | the key check records 1 or 2, which only the version and greeting display reads: these pairs show a different version or greeting screen (one is a "good morning" greeting) and start normally. The only test gate in 1.6 checks for 3; the one other compare of that record, against 2 in the low half, is inside the wait loop of the cassette error message. The service manual names a CURSOR pair for test 1 ([K2](#K2)): in 1.6 no code enters a test from these pairs ([Q2](#Q2)) | no | code (1.6); documented (the test-1 pair) |
 | K3 | **STORE** | an editor for the greeting message: CURSOR moves, DEC and INC change the character, PLAY leaves | the old greeting | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)) |
 
 ## Firmware update
@@ -75,7 +75,7 @@ entry with that number in that half's jump table, flips the bit back and returns
 | ID | Question |
 |---|---|
 | Q1 | Whether a build can live in one half only, with the other half left as data |
-| Q2 | The exact key pairs that start the test program at test 1 and at test 5 |
+| Q2 | The service manual names a CURSOR pair for test 1 and another pair for test 5; in 1.6 only both MASTER VOLUME keys enter the test. Whether those pairs belong to another version, or name steps inside the one test, is open |
 | Q3 | Whether any version checks the ROM (a checksum) at start-up |
 | Q4 | Whether any pin of IC15 needs rewiring when a 27C512 EPROM replaces the OTP or mask ROM |
 | Q5 | Each stage of the self-test in the code, by step number, against the service manual's list of tests |

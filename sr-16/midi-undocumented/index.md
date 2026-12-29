@@ -2,19 +2,23 @@
 
 ## Summary
 
-None found. Alesis publishes no SysEx bytes for the SR-16; its dumps are documented only as things the panel sends.
-No firmware was read, and no one is reported to have decoded the SR-16's dump or found other messages.
+Nothing beyond the documented dumps was found in the 1.04 code. Alesis publishes no SysEx bytes for the SR-16; its
+dumps are documented only as things the panel sends. In 1.04, MIDI comes in and goes out through the serial
+interrupt at `0x0023`, a ring buffer the main loop parses; the receiver checks that a dump comes from an SR-16 and
+shows "NOT SR16" when it doesn't. The dump's byte layout was not decoded: Ghidra's 8051 output is garbled around the
+banked 16-bit pointer arithmetic the dump loops use. No message reads the screen or presses a key (code).
 
 ## Messages
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| X1 | `F0 00 00 0E` … | very probably the header of the SR-16's dumps: `00 00 0E` is Alesis's maker ID on the [HR-16](https://wiki.jamtronix.com/hr-16/midi-documented/index.md) and [MMT-8](https://gist.github.com/redconfetti/e10078eaf437b59d5c876bb1cd75deed); the model byte that follows is not known | inferred |
+| X1 | `F0 00 00 0E` … | very probably the header of the SR-16's dumps (not confirmed in the 1.04 code): `00 00 0E` is Alesis's maker ID on the [HR-16](https://wiki.jamtronix.com/hr-16/midi-documented/index.md) and [MMT-8](https://gist.github.com/redconfetti/e10078eaf437b59d5c876bb1cd75deed); the model byte that follows is not known | inferred |
 
 ## How it was found
 
 From the reference manual, the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp), which
-does not emulate MIDI, and the HR-16's service manual for comparison. No firmware was read.
+does not emulate MIDI, and the HR-16's service manual for comparison; then a reading of the 1.04 image in Ghidra,
+from the serial interrupt and the "NOT SR16" and "SEND OUT MIDI?" messages (`0x3796`, `0x35D4`).
 
 ## Open questions
 

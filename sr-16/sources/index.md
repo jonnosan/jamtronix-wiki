@@ -13,11 +13,15 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 1.04 | 65,536 bytes | `d6b5d42901b119d4b29e370825b0ee5ddb07555e3c156855387a3ab70e8337b0` | a dump shared by an owner; SHA-1 `0bbeb4bd…617e` and CRC32 `d049af6e` match [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp)'s `sr16` set |
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), 8051 language | the 1.04 read |
 
 ## Prior art
 
