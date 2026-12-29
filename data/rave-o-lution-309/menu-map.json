@@ -1,0 +1,728 @@
+{
+ "device": "rave-o-lution-309",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PLAY, STOP, RECORD",
+   "What it does": "run and stop the sequencer; RECORD opens the record choice; PLAY again in a song freezes the pattern",
+   "Remote": "none (MIDI start and stop when synced)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "EDIT",
+   "What it does": "opens the edit choice, four pages",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "WRITE (also labelled DUMP)",
+   "What it does": "opens the store, initialise and dump pages",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "EXIT",
+   "What it does": "leaves a menu",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "PAGE left, PAGE right",
+   "What it does": "step through the pages of a menu",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "F1, F2, F3",
+   "What it does": "choose the bracketed item above them",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "EDIT VALUE / TEMPO dial",
+   "What it does": "sets the value on the page; the tempo in play",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "SELECT, one per section",
+   "What it does": "chooses the section that edits and the keyboard act on",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "MUTE, one per section",
+   "What it does": "mutes the section",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "Pattern pads 1–12, SONG/PATTERN < >",
+   "What it does": "call patterns or loop tracks; enter notes in the step sequencer",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "SHIFT/TAP",
+   "What it does": "second functions; four taps set the tempo",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "Section knobs (34), Overblast, volume, LOOP-FADE",
+   "What it does": "sound in real time",
+   "Remote": "controllers on each section's channel, see [midi-documented.md](midi-documented.md#sound-parameter-controllers)",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "song number and name, run state, tempo, e.g. 1:Untitled, (STOP) Tempo:140; (P01) when a pattern plays",
+   "Path": "(home)",
+   "Set here": "tempo by the dial; patterns by the pads",
+   "Tag": "documented"
+  },
+  "init": {
+   "ID": "S2",
+   "State": "`init`",
+   "You see": "Initialize All? [ok] [cancel]",
+   "Path": "unknown",
+   "Set here": "nothing: F1 clears memory",
+   "Tag": "documented"
+  },
+  "edit.page1": {
+   "ID": "S3",
+   "State": "`edit.page1`",
+   "You see": "Select Edit, page 1: [Sound] [Mix]; for percussion [Snd] [Set] [Mix]",
+   "Path": "EDIT",
+   "Set here": "the choice",
+   "Tag": "documented"
+  },
+  "edit.page2": {
+   "ID": "S4",
+   "State": "`edit.page2`",
+   "You see": "Select Edit, page 2: [Pattern] [Song]",
+   "Path": "EDIT, PAGE right",
+   "Set here": "the choice",
+   "Tag": "documented"
+  },
+  "edit.page3": {
+   "ID": "S5",
+   "State": "`edit.page3`",
+   "You see": "Select Edit, page 3: [FX1] [FX2] [EQ]",
+   "Path": "EDIT, PAGE right x2",
+   "Set here": "the choice",
+   "Tag": "documented"
+  },
+  "edit.page4": {
+   "ID": "S6",
+   "State": "`edit.page4`",
+   "You see": "Select Edit, page 4: [Pads] [System]",
+   "Path": "EDIT, PAGE right x3",
+   "Set here": "the choice",
+   "Tag": "documented"
+  },
+  "sound": {
+   "ID": "S7",
+   "State": "`sound`",
+   "You see": "Edit Kick-Sound (or the selected section), pages 1–15: instrument or wave, level, VCF drive, cutoff, resonance, envelope and velocity modulation, accent, EG, LFO, glide, tune",
+   "Path": "EDIT, F1",
+   "Set here": "the selected section's sound",
+   "Tag": "documented"
+  },
+  "perc.set": {
+   "ID": "S8",
+   "State": "`perc.set`",
+   "You see": "Edit Set n, the twelve sounds of a percussion set",
+   "Path": "unknown",
+   "Set here": "sample, tune, sends, pan, level per pad sound",
+   "Tag": "documented"
+  },
+  "mix": {
+   "ID": "S9",
+   "State": "`mix`",
+   "You see": "Edit Mix T: Kick, pages 1–6: sound number, mix level, pan, FX1 send, FX2 send, track mode INT or EXT",
+   "Path": "EDIT, F3",
+   "Set here": "the section's mix",
+   "Tag": "documented"
+  },
+  "pattern": {
+   "ID": "S10",
+   "State": "`pattern`",
+   "You see": "Edit P01 T: Kick, pages 1–9: motif (ROM or user), groove, length and clear, drum grid or step record, metronome, record NEW or DUB, quantise, delete controllers and undo, memory free",
+   "Path": "EDIT, PAGE right, F1",
+   "Set here": "the pattern's motifs",
+   "Tag": "documented; the F key inferred"
+  },
+  "song": {
+   "ID": "S11",
+   "State": "`song`",
+   "You see": "Edit S1 Bar: 1, pages 1–5: pattern, transpose, bars, insert and delete step, copy",
+   "Path": "EDIT, PAGE right, F3",
+   "Set here": "the song's steps",
+   "Tag": "documented"
+  },
+  "fx.fx1": {
+   "ID": "S12",
+   "State": "`fx.fx1`",
+   "You see": "effect 1: rooms, halls, plate, delay, pan delay",
+   "Path": "EDIT, PAGE right x2, F1",
+   "Set here": "the effect",
+   "Tag": "documented; the F key inferred"
+  },
+  "fx.fx2": {
+   "ID": "S13",
+   "State": "`fx.fx2`",
+   "You see": "effect 2: choruses, flanger, delays",
+   "Path": "EDIT, PAGE right x2, F2",
+   "Set here": "the effect",
+   "Tag": "documented; the F key inferred"
+  },
+  "fx.eq": {
+   "ID": "S14",
+   "State": "`fx.eq`",
+   "You see": "two-band parametric EQ",
+   "Path": "EDIT, PAGE right x2, F3",
+   "Set here": "the EQ",
+   "Tag": "documented; the F key inferred"
+  },
+  "pads": {
+   "ID": "S15",
+   "State": "`pads`",
+   "You see": "Edit Pad assign pages: per pad a pattern, or a loop track (section, motif bank, motif, sound); pad velocity values on pages 41–44",
+   "Path": "EDIT, PAGE right x3, F1",
+   "Set here": "pad assignments",
+   "Tag": "documented"
+  },
+  "system.syschan": {
+   "ID": "S16",
+   "State": "`system.syschan`",
+   "You see": "Edit System/Midi 1: Sys.Chan",
+   "Path": "EDIT, PAGE right x3, F3",
+   "Set here": "System channel",
+   "Tag": "documented"
+  },
+  "system.local": {
+   "ID": "S17",
+   "State": "`system.local`",
+   "You see": "2: Local",
+   "Path": "EDIT, PAGE right x3, F3, PAGE right",
+   "Set here": "Local on or off",
+   "Tag": "documented"
+  },
+  "system.midisync": {
+   "ID": "S18",
+   "State": "`system.midisync`",
+   "You see": "3: MidiSync",
+   "Path": "EDIT, PAGE right x3, F3, PAGE right x2",
+   "Set here": "INT or EXT",
+   "Tag": "documented"
+  },
+  "system.rxprgchg": {
+   "ID": "S19",
+   "State": "`system.rxprgchg`",
+   "You see": "4: RxPrgChg",
+   "Path": "EDIT, PAGE right x3, F3, PAGE right x3",
+   "Set here": "on or off",
+   "Tag": "documented"
+  },
+  "system.rxparam": {
+   "ID": "S20",
+   "State": "`system.rxparam`",
+   "You see": "5: RxParam",
+   "Path": "EDIT, PAGE right x3, F3, PAGE right x4",
+   "Set here": "on or off",
+   "Tag": "documented"
+  },
+  "system.txprgchg": {
+   "ID": "S21",
+   "State": "`system.txprgchg`",
+   "You see": "6: TxPrgChg",
+   "Path": "EDIT, PAGE right x3, F3, PAGE right x5",
+   "Set here": "on or off",
+   "Tag": "documented"
+  },
+  "system.txparam": {
+   "ID": "S22",
+   "State": "`system.txparam`",
+   "You see": "7: TxParam",
+   "Path": "EDIT, PAGE right x3, F3, PAGE right x6",
+   "Set here": "on or off",
+   "Tag": "documented"
+  },
+  "system.txclock": {
+   "ID": "S23",
+   "State": "`system.txclock`",
+   "You see": "8: TxClock",
+   "Path": "EDIT, PAGE right x3, F3, PAGE right x7",
+   "Set here": "on or off",
+   "Tag": "documented"
+  },
+  "record": {
+   "ID": "S24",
+   "State": "`record`",
+   "You see": "Select Record...: [Master] [Patt.]",
+   "Path": "RECORD",
+   "Set here": "the choice",
+   "Tag": "documented"
+  },
+  "master": {
+   "ID": "S25",
+   "State": "`master`",
+   "You see": "master-track recording, NEW or overdub",
+   "Path": "RECORD, F1",
+   "Set here": "panel moves recorded over the song",
+   "Tag": "documented; the F key inferred"
+  },
+  "write.storesound": {
+   "ID": "S26",
+   "State": "`write.storesound`",
+   "You see": "WRITE page 1: Store Kick? (the selected section), then the destination and [ok] [cancel]",
+   "Path": "WRITE",
+   "Set here": "the sound slot",
+   "Tag": "documented"
+  },
+  "write.storepattern": {
+   "ID": "S27",
+   "State": "`write.storepattern`",
+   "You see": "WRITE page 2: Store Patt.?, then to Pattern P01 [ok] [cancel]",
+   "Path": "WRITE, PAGE right to page",
+   "Set here": "the pattern slot",
+   "Tag": "documented"
+  },
+  "write.storesong": {
+   "ID": "S28",
+   "State": "`write.storesong`",
+   "You see": "WRITE page 3: Store Song?, then a name and the slot",
+   "Path": "WRITE, PAGE right to page",
+   "Set here": "name, song slot",
+   "Tag": "documented"
+  },
+  "write.initpattern": {
+   "ID": "S29",
+   "State": "`write.initpattern`",
+   "You see": "WRITE page 5: Init Patt.?",
+   "Path": "WRITE, PAGE right to page",
+   "Set here": "nothing: F1 empties the pattern",
+   "Tag": "documented"
+  },
+  "write.sendtemp": {
+   "ID": "S30",
+   "State": "`write.sendtemp`",
+   "You see": "WRITE page 7: Send Temp?",
+   "Path": "WRITE, PAGE right to page",
+   "Set here": "nothing: F1 sends",
+   "Tag": "documented"
+  },
+  "write.sendsounds": {
+   "ID": "S31",
+   "State": "`write.sendsounds`",
+   "You see": "WRITE page 8: Send Sounds?",
+   "Path": "WRITE, PAGE right to page",
+   "Set here": "nothing: F1 sends",
+   "Tag": "documented"
+  },
+  "write.sendsongs": {
+   "ID": "S32",
+   "State": "`write.sendsongs`",
+   "You see": "WRITE page 9: Send Songs?",
+   "Path": "WRITE, PAGE right to page",
+   "Set here": "nothing: F1 sends",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: WRITE",
+   "to": "init",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "init"
+   ],
+   "do": "F1",
+   "to": "play",
+   "when": "clears all memory",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "init"
+   ],
+   "do": "F3",
+   "to": "play",
+   "when": "cancel; memory kept",
+   "remote": "none",
+   "tag": "documented; the F key inferred"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "play"
+   ],
+   "do": "EDIT",
+   "to": "edit.page1",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; the first page inferred"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "edit.*"
+   ],
+   "do": "PAGE right",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "edit.*"
+   ],
+   "do": "PAGE left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "edit.page1"
+   ],
+   "do": "F1",
+   "to": "sound",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "edit.page1"
+   ],
+   "do": "F2",
+   "to": "perc.set",
+   "when": "percussion selected",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "edit.page1"
+   ],
+   "do": "F3",
+   "to": "mix",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "edit.page2"
+   ],
+   "do": "F1",
+   "to": "pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "edit.page2"
+   ],
+   "do": "F3",
+   "to": "song",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "edit.page3"
+   ],
+   "do": "F1",
+   "to": "fx.fx1",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "edit.page3"
+   ],
+   "do": "F2",
+   "to": "fx.fx2",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "edit.page3"
+   ],
+   "do": "F3",
+   "to": "fx.eq",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "edit.page4"
+   ],
+   "do": "F1",
+   "to": "pads",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "edit.page4"
+   ],
+   "do": "F3",
+   "to": "system.syschan",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "system.*"
+   ],
+   "do": "PAGE right",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "system.*"
+   ],
+   "do": "PAGE left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "play"
+   ],
+   "do": "RECORD",
+   "to": "record",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "record"
+   ],
+   "do": "F1",
+   "to": "master",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "record"
+   ],
+   "do": "F3",
+   "to": "pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "play"
+   ],
+   "do": "WRITE",
+   "to": "write.storesound",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "write.*"
+   ],
+   "do": "PAGE right",
+   "to": "next",
+   "when": "the page after; pages 4 and 6 not mapped",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "write.*"
+   ],
+   "do": "PAGE left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "write.*"
+   ],
+   "do": "EXIT",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "write.sendtemp"
+   ],
+   "do": "F1",
+   "to": "same",
+   "when": "sends the temporary dump",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "write.sendsounds"
+   ],
+   "do": "F1",
+   "to": "same",
+   "when": "sends all sounds",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "write.sendsongs"
+   ],
+   "do": "F1",
+   "to": "same",
+   "when": "sends all songs",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "write.initpattern"
+   ],
+   "do": "F1",
+   "to": "same",
+   "when": "empties the current pattern",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "sound",
+    "mix",
+    "pattern",
+    "song",
+    "pads",
+    "system.*",
+    "fx.*",
+    "perc.set",
+    "master"
+   ],
+   "do": "EXIT",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M3",
+   "What happens": "all user memory back to the factory state",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M29",
+   "What happens": "the current pattern loses all its motifs",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "Sending a recorded sound or song dump back",
+   "What happens": "replaces the sound or song memory (inferred: a whole-memory dump)",
+   "Tag": "inferred"
+  },
+  {
+   "ID": "K4",
+   "Where": "`write.storesound`, `write.storepattern`, `write.storesong`",
+   "What happens": "the chosen slot is overwritten",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

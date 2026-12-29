@@ -1,0 +1,377 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quasimidi Rave-O-Lution 309: Boot and firmware · jamtronix wiki</title><meta name="description" content="Quasimidi Rave-O-Lution 309: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/rave-o-lution-309/boot-and-firmware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Quasimidi Rave-O-Lution 309: Boot and firmware", "url": "https://wiki.jamtronix.com/rave-o-lution-309/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-29", "description": "Quasimidi Rave-O-Lution 309: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Quasimidi Rave-O-Lution 309: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/rave-o-lution-309/boot-and-firmware/"><meta property="og:description" content="Quasimidi Rave-O-Lution 309: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/rave-o-lution-309.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#key-combinations-in-use">Key combinations in use</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Rave-O-Lution 309 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/quasimidi/">Quasimidi</a> › <a href="/rave-o-lution-309/">Rave-O-Lution 309</a> › Boot and firmware · last changed 29 Dec 2026 (a512160) · <a id="report" data-title="Rave-O-Lution 309 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rave-o-lution-309/boot-and-firmware.md">GitHub</a> · <a href="/rave-o-lution-309/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Quasimidi Rave-O-Lution 309: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/rave-o-lution-309/boot-and-firmware/ (last changed 29 Dec 2026, a512160). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/rave-o-lution-309/" >Overview</a><a href="/rave-o-lution-309/midi-documented/" >Documented MIDI</a><a href="/rave-o-lution-309/midi-undocumented/" >Undocumented MIDI</a><a href="/rave-o-lution-309/hardware/" >Hardware</a><a href="/rave-o-lution-309/boot-and-firmware/" class="on">Boot and firmware</a><a href="/rave-o-lution-309/file-formats/" >File formats</a><a href="/rave-o-lution-309/menu-map/" >Menu map</a><a href="/rave-o-lution-309/sources/" >Sources</a><a href="/rave-o-lution-309/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="quasimidi-rave-o-lution-309-boot-and-firmware">Quasimidi Rave-O-Lution 309: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Build</th>
+<th>What is known</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>First OS (1996)</td>
+<td>its version number was not found; no song position pointer, a track plays either the internal sound or MIDI OUT, and sounds, patterns and motifs cannot be named</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/reviews/quasimidi-rave-o-lution-309">Sound On Sound, May 1997</a>, <a href="https://www.soundonsound.com/node/4922609">December 1997</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>OS 2.0 (by December 1997)</td>
+<td>needed by all three expansions and shipped with each as a new chip; adds song position pointer when synced, internal and external track mode together, copying motifs (also between sections), and loop recording into patterns while editing</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/node/4922609">Sound On Sound</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>OS 2.0E</td>
+<td>the build in MAME's <code>qmrave</code> set: a 512 KB image, CRC32 <code>b0872f0b</code>, SHA-1 <code>db71b3654981ef82eeaa2c999453824ea7d2676e</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/skeleton/qmsirius.cpp">MAME</a>); <span class="t t-code">code</span> (read, <a href="/rave-o-lution-309/sources/#R1">R1</a>: it carries the version text 2.00e)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>OS 3.00a</td>
+<td>the newest version seen on a sold unit, with all three expansions; no release note found</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.matrixsynth.com/2025/06/quasimidi-raveolution309.html">MATRIXSYNTH, 2025 listing</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>What 2.0E and 3.00a change over 2.0 is not published. MAME also has the Quasimidi Sirius (2.03, 2.05a) on the same
+machine, and the Quasar and TechnoX on an 8052-class one (<a href="https://github.com/mamedev/mame/blob/master/src/mame/skeleton/qmquasar.cpp">qmquasar.cpp</a>), which may share code (<span class="t t-inferred">inferred</span>).</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>Switch on at the rear; the footswitch's polarity is sensed at this point</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>The display shows the song and tempo, e.g. song 1 Untitled, stopped, tempo 140; PLAY starts pattern P01</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>A reversed display plug stops the unit booting (its socket has one hole more than the plug has pins)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.matrixsynth.com/2012/06/quasimidi-rave-o-lution-resources-via.html">MATRIXSYNTH</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="power-on-keys">Power-on keys</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Keys</th>
+<th>What happens</th>
+<th>Erases</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>WRITE held while switching on</td>
+<td>asks Initialize All?; F1 [ok] clears memory and sets everything to the factory state, [cancel] leaves it. Quasimidi advises it only after a battery change, or when service asks</td>
+<td>yes: all user memory, back to the factory patterns and sounds</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://www.matrixsynth.com/2012/06/quasimidi-rave-o-lution-resources-via.html">MATRIXSYNTH</a>: the factory presets return)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>two keys held at power-on (the panel codes <code>9D</code> and <code>93</code>)</td>
+<td>QM309 Board-Test: display, RAM, ROM, expansion slot 1 and 2, and panel tests; another pair (<code>A3</code> and <code>A2</code>) shows the version; which panel keys the codes are is not known</td>
+<td>nothing known</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>No other power-on key, test mode or diagnostic was found in the documents or reported anywhere.</p>
+<h3 id="key-combinations-in-use">Key combinations in use</h3>
+<p>The manual lists these as its key tricks; none is a hidden mode.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Keys</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>Footswitch</td>
+<td>anywhere</td>
+<td>acts as SHIFT</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>SHIFT/TAP × 4</td>
+<td>anywhere</td>
+<td>sets the tempo from the taps</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td>SELECT held + a knob</td>
+<td>play</td>
+<td>the synth section's knobs act on the selected section</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td>LOOP-FADE</td>
+<td>recording</td>
+<td>metronome level</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G5" href="#G5">G5</a></td>
+<td>SHIFT + PAGE</td>
+<td>drum grid, step sequencer</td>
+<td>grid resolution</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G6" href="#G6">G6</a></td>
+<td>SHIFT + SONG/PATTERN</td>
+<td>step sequencer</td>
+<td>keyboard up or down an octave</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G7" href="#G7">G7</a></td>
+<td>SHIFT + SELECT</td>
+<td>pattern edit</td>
+<td>a random choice of motifs</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G8" href="#G8">G8</a></td>
+<td>SELECT + dial</td>
+<td>play</td>
+<td>fine choice of the sound number</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G9" href="#G9">G9</a></td>
+<td>SHIFT + VELOCITY</td>
+<td>drum grid</td>
+<td>choose one of the four velocity levels, then double-press a step</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G10" href="#G10">G10</a></td>
+<td>PLAY again while a song plays</td>
+<td>song play</td>
+<td>freezes the current pattern; again to go on</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G11" href="#G11">G11</a></td>
+<td>F1 or F2 held; double-pressed</td>
+<td>with the Synth expansion</td>
+<td>the expansion voices' panel controls; their full edit pages</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/node/4922609">Sound On Sound</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G12" href="#G12">G12</a></td>
+<td>F3 double-pressed; held</td>
+<td>with the Audio expansion</td>
+<td>edit the stereo input; its real-time controls</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/node/4922609">Sound On Sound</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="firmware-update">Firmware update</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>Take off the plate on the base, lift the old OS chip with the tool supplied, fit the new one; no update by MIDI or card is documented</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/node/4922609">Sound On Sound</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>Expansion boards go in the socket and slots beside the OS chip; fitting them yourself keeps the warranty. The Audio expansion is the hardest to fit</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/node/4922609">Sound On Sound</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>Back up by Send Sounds and Send Songs before a chip swap; whether a new OS keeps the battery RAM is not documented</td>
+<td><span class="t t-documented">documented</span> (the dumps); <span class="t t-inferred">inferred</span> (the need)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>Third-party modules void the warranty and may harm the unit, says Quasimidi</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td>Recovery: put the old chip back (<span class="t t-inferred">inferred</span>). A Quasimidi service site, quasimidi.eu, sold ROM upgrades and expansions in 2012 (<span class="t t-reported">reported</span>: <a href="https://www.matrixsynth.com/2012/06/quasimidi-rave-o-lution-resources-via.html">MATRIXSYNTH</a>); the domain is parked now</td>
+<td><span class="t t-inferred">inferred</span>; <span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copy of OS 2.0E (<a href="/rave-o-lution-309/sources/#R1">R1</a>). The labels file is <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rave-o-lution-309/ghidra-labels.csv">ghidra-labels.csv</a>,
+a first-pass file for bank 0 naming the anchors below, loaded by <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a> (<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>the 512 KB OS chip as read; hash in <a href="/rave-o-lution-309/sources/#R1">Sources</a>, the same bytes as MAME's <code>qmrave</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td>Ghidra's built-in <code>8051:BE:16:default</code>, raw binary loader</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>CODE <code>0x0000</code>–<code>0xFFFF</code>: one 64 KB bank of the image at a time; port 1 picks it (reset sets <code>0x1F</code>). Bank 0 (<code>0x00000</code>–<code>0x0FFFF</code>) holds the vectors, the start and the MIDI code; <code>0x40000</code> up holds samples. External data: the MIDI rings at <code>0x0400</code> (in), <code>0x0500</code>, <code>0x0600</code> (out)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the sample area)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>reset <code>0x0000</code> (<code>LJMP 0xE213</code>); the serial (MIDI) interrupt handler at <code>0x33E0</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the MIDI parser <code>0x2851</code> and the SysEx state machine's table at <code>0xD017</code>; the dump sender <code>0xD2F3</code>; the identity reply <code>0xCF51</code>; the board test <code>0xDB16</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>the 80C552's extra registers (ADC, ports 4 and 5, Timer 2) are not in the plain 8051 register map, so name them by hand</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The first OS's version number, and every version between 2.0 and 3.00a with what each changed</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The OS chip's type (package, size), and whether 3.00a needs a bigger chip than 2.0E</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Which panel keys the codes in <a href="#K2">K2</a> are</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Whether a new OS keeps or wipes the battery RAM, and whether K1 is needed after it</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>What banks 1 and 2 of the image hold in full</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">Rave-O-Lution 309 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/rave-o-lution-309/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/rave-o-lution-309/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/rave-o-lution-309/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/rave-o-lution-309/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/rave-o-lution-309/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/rave-o-lution-309/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/rave-o-lution-309/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/rave-o-lution-309/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from a512160 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>
