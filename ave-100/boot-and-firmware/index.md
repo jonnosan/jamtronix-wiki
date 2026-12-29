@@ -38,6 +38,22 @@
 | U10 | The stock protocol works from a web page (WebHID in Chrome on Windows): stock and patched images have been installed that way, at [ave100.jamtronix.com](https://ave100.jamtronix.com) | measured 24 Dec 2026 |
 | U11 | Audota's Mac updater can't find HID devices on macOS 26.7.3, so it should not find the unit there; its Windows updater installs stock V1.2.0 | measured 24 Dec 2026 |
 
+## Ghidra quick start
+
+For your own session on your own copy of V1.2.0 ([B3](https://wiki.jamtronix.com/ave-100/sources/index.md#firmware-builds-read)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ave-100/ghidra-labels.csv) (8 routines and memory regions), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Most code runs from ITCM, so its labels
+are ITCM addresses; create the J3 blocks first.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 466,432-byte application ([B3](https://wiki.jamtronix.com/ave-100/sources/index.md#firmware-builds-read)): `AVE_100.mr` V1.2.0 ([B2](https://wiki.jamtronix.com/ave-100/sources/index.md#firmware-builds-read)) from file offset 0x280, past the 0x80-byte container header and one 0x200-byte section header ([F2](#F2)). The boot loader is not in it | code |
+| J2 | Language | Ghidra's built-in `ARM:LE:32:Cortex` (Thumb-2; an i.MX RT1050-class Cortex-M7), raw binary loader, base `0x60010000` | code |
+| J3 | Memory blocks | the image at `0x60010000`. ITCM `0x400`, length `0x23A28`: a byte copy of the image from `0x60010670` (stored uncompressed). DTCM `0x20000000`: initialised data, `0x2800` bytes, LZ-compressed in the image at `0x60034800` (decompress it yourself, or leave the block uninitialised), then zeroed RAM to `0x20040000`. SDRAM `0x80000000`: float tables from `0x60035800` (`0x13C5C` bytes), then about 26 MB zeroed. Flash above the image (settings, pad calibration) as an uninitialised block from `0x60100000` ([hardware.md](https://wiki.jamtronix.com/ave-100/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | the Cortex-M vector table at `0x60010000`: reset `0x600104D1` (Thumb), NXP start-up code; the scatter-load table at `0x60010614` (rows: load address, run address, length, handler: copy `0x60010498`, LZ decompress `0x6001043C`, zero `0x600104B4`); then the RTOS tasks, the start task at `0x1BB90` | code |
+| J5 | Where to start | the start task `0x1BB90` and its start-up panel handler `0x1AAB0` (test mode, `0x1BD60`); the panel events `0x1E478`; the USB device callback `0x12528`; the SAI1 audio interrupt `0xE808` and the audio callback `0x153C8`; the pitch snapper `0x98B0` and its scale table `0x200021B0`; the flash routines `0x1A120` (read), `0x19E20` and `0x19D90` (erase), `0x1A1A0` (write) | code |
+| J6 | Traps | the code is linked to run in ITCM, not where it sits in flash: read in place at `0x60010670`, its absolute addresses point into ITCM; the flash routines take an offset into the flash (`0x111000`), not its mapped address (`0x60111000`); the DTCM data is compressed, so the USB descriptors and the scale table are unreadable until it is unpacked | code |
+
 ## Open questions
 
 | ID | Question |

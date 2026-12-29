@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C10 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/sr18/sources/index.md), [README.md](https://wiki.jamtronix.com/sr18/index.md#I11), [firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md#operating-a-unit-remotely) | Other projects credited; facts they report added; flash-writer sub-ops named |
 | C9 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/sr18/index.md) | Firmware-starter rows I9 to I13 |
 | C8 | 27 Dec 2026 | [firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md) | Writer address, PLAY and STOP codes, held keys, warnings |

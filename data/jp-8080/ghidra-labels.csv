@@ -1,0 +1,14 @@
+address,name,kind,note
+0x000000,vector_table,data,H8/300H advanced-mode vectors; reset -> 0x200; IRQs -> JMP trampolines at 0x4000
+0x000200,reset_entry,function,reset -> self-test/updater (0x00161C) -> main (0x004100)
+0x00161c,post_updater,function,power-on self-test and OS updater
+0x004100,main,function,main program entry
+0x004c12,midi_parser,function,"live/stream parser: Note On/Off, CC, PC, AT, PB, SysEx"
+0x005308,sysex_tx_builder,function,SysEx transmit assembly
+0x002c1a,sysex_hdr_jp8000,data,receive SysEx header F0 41 00 00 06 12 (JP-8000)
+0x200000,work_ram,ram,battery SRAM 0x200000-0x23FFFF (256 KB)
+0x20042e,midi_rx_ring,ram,2 KB MIDI receive ring (mask 0x7FF); head/tail 0x200C2E/0x200C30
+0x20581a,poweron_key_snapshot,ram,key matrix latched at power-on (16 bytes; gates the factory test)
+0x205840,sysex_tx_buffer,ram,SysEx transmit assembly buffer
+0x210000,os_load_staging,ram,SysEx OS-load staging; the device-ID byte 0x210085 lies inside it
+0xfffc00,onchip_regs,io,"H8 on-chip regs + RAM; key row 0xFFFFD3, column 0xFFFFD6; SCI = MIDI"

@@ -108,6 +108,22 @@ prints the clock and time constant, moves the vector base to 0xFFC000, and runs 
 | U11 | Size limit | the OS region ends where Resident Flash starts (0x140000); 4.62 is about 1.24 MB | code |
 | U12 | Smaller flash | a third-party 2 MB flash board (two 29F800BB, programmed off the unit with the image split in two) is made for Classic units whose flash is too small for EOS 4.x | reported ([nkrypth/emuclassic_2MB_eos_flashrom_clone](https://github.com/nkrypth/emuclassic_2MB_eos_flashrom_clone)) |
 
+## Ghidra quick start
+
+For your own session on your own copy of the EOS 4.62 Classic OS floppy ([R2](https://wiki.jamtronix.com/e6400/sources/index.md#firmware-builds-read)). The
+labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/e6400/ghidra-labels.csv) (20 routines, RAM and I/O addresses of the OS), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). The boot block v2.0a (the first 64 KB of
+the full flash dump, [R4](https://wiki.jamtronix.com/e6400/sources/index.md#firmware-builds-read)) is a separate program, loaded at 0, with no labels file.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | `eos462update.img` ([R2](https://wiki.jamtronix.com/e6400/sources/index.md#firmware-builds-read), 1,474,560 bytes, inside the R1 package): the raw floppy image is the OS image, uncompressed. From E-mu's DOS writer instead, skip its 5,668-byte stub. The OS is the first 0x130000 bytes: the header ([M1](#M1) to M4), then the 1 KB vector table and code from offset 0x400 | code |
+| J2 | Language | Ghidra's built-in `68000:BE:32:MC68020`, raw binary loader, big-endian | code |
+| J3 | Memory blocks | the image's first 0x130000 bytes at `0x10000` (file offset = address − 0x10000; flash, run in place); CPU RAM `0xF00000`–`0xFFFFFF` (the labels' RAM addresses are here); at reset 0x8000 bytes of initialised data are copied from flash `0x138000` (file offset `0x128000`) to RAM `0xF00400`, so give that range those bytes; uninitialised blocks for the I/O in the [memory map](https://wiki.jamtronix.com/e6400/hardware/index.md#memory-map), at least the latches `0x400000`–`0x40FFFF`, the G-chips `0x43F000`–`0x440FFF`, SCSI `0x480000`, the MIDI SCC `0x4C0000`, the K-chip `0x500000`, the floppy controller `0x560000`, the LCD `0x580000` and the MFP `0x5A0000` | code |
+| J4 | Entry points | the 68020 vector table at `0x10400` (256 longs; the boot block copies it to RAM `0xFFC000` and sets the vector base there); reset (the long at `0x10404`) `0x12E408`, which sets the cache, copies the initialised data and starts the OS at `0x104FDE`. MIDI comes in on the SCC through the MFP's GP7 interrupt | code |
+| J5 | Where to start | the main idle loop `0x1010A2` and its SysEx dispatch `0x10FF64`; the SysEx queue in RAM `0xF46206`; the E-mu SysEx dispatcher `0x111BAE` with its handlers registered at boot by command byte (the queued one from `0xAEC40`: `0xAEC6A` queues, `0xAEE88` runs); the stock `55` handler `0xED7E4` and the parameter edit `0xEDBF8`; SysEx over SCSI `0xB16B8`; the LCD drawing code `0x3736A`; sampling: `0x11F2EC`, `0x11F4B8`, the take loop `0x1202EA` | code |
+| J6 | Traps | the image is linked at `0x10000`, not 0: load it at file offset 0 → `0x10000`; the boot block (`0x0`–`0xFFFF`) is not in the OS image, but EOS never calls it; RAM statics start with flash copies (J3), so a RAM read before init shows the image's initial values only if that block is mapped; C++ virtual calls go through cfront-style tables (8-byte entries: a 16-bit `this` adjustment, then the function pointer), so many calls resolve only by hand ([what EOS is built with](#firmware-images)) | code |
+
 ## Open questions
 
 | ID | Question |

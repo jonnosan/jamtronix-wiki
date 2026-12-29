@@ -53,6 +53,22 @@ stay) and names each step on the display (code, 23 Dec 2026):
 | U2 | Changing it | a different firmware (a factory revision, or a custom build) means burning a new 27C512 and swapping the socketed chip — which is exactly what going from a QuadraVerb to a QuadraVerb Plus is | code; inferred |
 | U3 | Recovery | reverting is the same operation in reverse: swap the EPROM | inferred |
 
+## Ghidra quick start
+
+For your own session on your own copy of 2.03 ([B1](https://wiki.jamtronix.com/quadraverb/sources/index.md#B1)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/quadraverb/ghidra-labels.csv) (47 routines, tables, RAM and I/O addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Besides code addresses it names
+`EXTMEM::`, the 8051's external data space, where the effects chip, the LCD, the latches and the battery RAM sit.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 65,536-byte OS EPROM, 2.03 ([B1](https://wiki.jamtronix.com/quadraverb/sources/index.md#B1)). The archived dump has address lines A0–A7 reversed: put it in order first, taking byte `a` of the program from file offset `(a & FF00h) \| bit-reverse(a & FFh)` ([F2](#F2)). The ordered image's SHA-256 is the second one in [B1](https://wiki.jamtronix.com/quadraverb/sources/index.md#B1). No header or container | code |
+| J2 | Language | Ghidra's built-in `8051:BE:16:default`, raw binary loader, base 0 | code |
+| J3 | Memory blocks | CODE `0x0000`–`0xFFFF`, the ordered image. In the external data space, uninitialised blocks: the effects chip `0x0000`–`0x0180`, the LCD `0x0200`–`0x0201`, the output latches `0x0400`, `0x0600`, `0x0800`, the battery RAM `0x8000`–`0xFFFF` ([A9](https://wiki.jamtronix.com/quadraverb/hardware/index.md#A9)–[A18](https://wiki.jamtronix.com/quadraverb/hardware/index.md#A18)) | code |
+| J4 | Entry points | reset `0x0000` (`LJMP 0x00E0`), start-up at `0x00E0`; the serial interrupt `0x0023` (MIDI in and out); the main loop `0x0282` | code |
+| J5 | Where to start | the MIDI status dispatcher `0xB91E` and its jump table `0xB92A`, Note On `0xB9B8` and the resonator pitch `0xCEF7` with its table `0xD021`, SysEx `0xBC34`; the power-on button scan `0x03C9` and the three branches `0x01E0`, `0x0198`, `0xC0EF` ([K1](#K1)–[K3](#K3)); the page table `0x35E1` and page drawing `0x34F8` | code |
+| J6 | Traps | load the dump as it is and nothing decodes: put the address lines in order first (J1); the effects chip and the LCD are in the external data space (`MOVX`), at the same low addresses as code, so create them in that space, not over the code; the 90 factory programs fill `0xD2FE`–`0xFFFD` and data tables sit between code, so start from the vectors rather than a linear sweep | code |
+
 ## Open questions
 
 | ID | Question |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/ave-100/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ave-100/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C7 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/ave-100/sources/index.md) | More earlier projects credited |
 | C6 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/ave-100/index.md) | Firmware-starter rows I9 to I13 |
 | C5 | 27 Dec 2026 | All files | Added findings from a unit; custom firmware; update protocol fixed |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/tr-707/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-707/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C7 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/tr-707/sources/index.md) | More related projects credited |
 | C6 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/tr-707/sources/index.md), [README.md](https://wiki.jamtronix.com/tr-707/index.md) | More earlier work by others credited |
 | C5 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/tr-707/index.md) | Firmware-starter rows I9 to I13 |

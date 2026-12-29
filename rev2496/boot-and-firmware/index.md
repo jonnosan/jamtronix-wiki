@@ -40,6 +40,22 @@ The start screen shows the model and software version, then the unit loads the m
 | U4 | Recovery | since the boot loader survives, a failed update can be sent again from update mode | inferred (from U3); no failed-update reports found |
 | U5 | Custom firmware | feasible in principle: every layer and both keys are known and the checksums hold, so a changed application can be packed the same way | inferred |
 
+## Ghidra quick start
+
+For your own session on your own copy of the 1.2 flash image ([B2](https://wiki.jamtronix.com/rev2496/sources/index.md#B2)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rev2496/ghidra-labels.csv) (6 regions of the flash, at the address the controller sees it), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Only the boot loader is plain code in the
+flash; the application must be decrypted before it can be read, and has no labels file yet.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 524,288-byte 1.2 flash image ([B2](https://wiki.jamtronix.com/rev2496/sources/index.md#B2)), raw, no container: the boot loader is its first 8 KB, in clear. The application in it is XOR'd with two keys held in the boot loader ([F7](#F7)); with them removed it starts with a length word, a check word and an ARM vector table. The update `.syx` ([B1](https://wiki.jamtronix.com/rev2496/sources/index.md#B1)) holds the same application in three more layers ([F4](#F4)–[F6](#F6)) | code |
+| J2 | Language | Ghidra's built-in `ARM:LE:32:v4t` (the TA7S04's ARM7TDMI), compiler spec `default`, raw binary loader | code |
+| J3 | Memory blocks | the flash image at `0xD0000000` ([M8](https://wiki.jamtronix.com/rev2496/hardware/index.md#M8)); uninitialised blocks for the on-chip registers `0xD1010000` and SRAM `0xD1030000`, the configurable logic's registers `0x10001000` (panel, LCD, SPI, DSP link) and SDRAM `0xC0000000` ([M7](https://wiki.jamtronix.com/rev2496/hardware/index.md#M7)–[M10](https://wiki.jamtronix.com/rev2496/hardware/index.md#M10)). The decrypted application is a second program, loaded at `0xC0000000`, where it runs | code |
+| J4 | Entry points | the boot loader's reset at `0xD0000000`, a branch into its start-up at `0xD0000078`, which sets the stacks per mode; the boot loader then decrypts the application into SDRAM, checks it and restarts into it | code |
+| J5 | Where to start | the boot loader's texts ("REV2496 BOOTLOADER V1.1", "WAITING...", "FIRMWARE DATA NOT FOUND") lead to its update receiver and its decryption; the flash map in the labels file ([M1](https://wiki.jamtronix.com/rev2496/hardware/index.md#M1)–[M6](https://wiki.jamtronix.com/rev2496/hardware/index.md#M6)) | code |
+| J6 | Traps | everything above `0xD0002000` reads as noise until decrypted: only the first 8 KB disassembles; the 56-byte prefix of the combined keys is the DEQ2496 V1's text key but the rest differs, so a DEQ2496 key alone does not decrypt it ([F7](#F7)); the presets, combinations and buffers above the application are data, not code | code |
+
 ## Open questions
 
 - Other power-on keys (a factory test, as on the DEQ2496).

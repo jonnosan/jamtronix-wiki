@@ -101,6 +101,22 @@ Whether the XR board brings the 6850 out to a connector was not examined.
 | CF3 | modifying it is feasible | inferred |
 | CF4 | whether the program checks its own EPROMs (a checksum or signature) was not examined; diagnostics has a Program ROM test | code (the test's presence) |
 
+## Ghidra quick start
+
+For your own session on your own copies of the images ([B1, B2](https://wiki.jamtronix.com/proteus/sources/index.md#firmware-builds-read)). Each image is its
+own Ghidra program, with its labels file: [ghidra-labels-p1.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/proteus/ghidra-labels-p1.csv) (Proteus/1 2.05, 23 routines,
+tables, RAM and I/O addresses) and [ghidra-labels-xr.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/proteus/ghidra-labels-xr.csv) (Proteus/1 XR 2.00, 17, the serial
+monitor among them), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | Proteus/1 2.05 ([B1](https://wiki.jamtronix.com/proteus/sources/index.md#B1)) or Proteus/1 XR 2.00 ([B2](https://wiki.jamtronix.com/proteus/sources/index.md#B2)): two 27C512 EPROMs joined byte by byte, the even chip's byte first (the high byte of each word), into one 131,072-byte big-endian program; check the joined file against the SHA-256 in [sources.md](https://wiki.jamtronix.com/proteus/sources/index.md#firmware-builds-read). No container or compression | code |
+| J2 | Language | Ghidra's built-in `68000:BE:32:default`, compiler spec `default`, raw binary loader, base 0 | code |
+| J3 | Memory blocks | the image at `0x000000`. **2.05**: uninitialised I/O blocks for the LCD `0x600081`–`0x600083`, the MFP `0x600100`–`0x60012F`, the sound chip `0x800000`–`0x8003FF`; RAM as the code addresses it, `0xFFFFC000`–`0xFFFFFFFF` ([N1](https://wiki.jamtronix.com/proteus/hardware/index.md#N1)–[N5](https://wiki.jamtronix.com/proteus/hardware/index.md#N5)). **XR 2.00**: the latch `0x400001`, the LCD `0x700001`–`0x700003`, the sound chip `0x800000`–`0x8003FF`, the MFP `0x900001`–`0x90002F`, the LED latch `0xB00001`, the 6850 `0xD00001`–`0xD00003`, RAM `0xFF0000`–`0xFFFFFF` ([A1](https://wiki.jamtronix.com/proteus/hardware/index.md#A1)–[A10](https://wiki.jamtronix.com/proteus/hardware/index.md#A10)) | code; reported (the XR map, [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp)) |
+| J4 | Entry points | the 68000 vector table at `0x000000`: stack `0xFFFFFE` and reset `0x5092` on 2.05, `0x494A` on XR 2.00; the trace vector (`0x24`) goes to `0x8800`, a bare return, on 2.05 and to `0x81D6`, the serial monitor, on the XR; hardware faults go to `0x52C6` (2.05) and `0x4B44` (XR) | code |
+| J5 | Where to start | **2.05**: the SysEx command table `0x1E74` and its handlers (`0x1F14` preset change, `0x1F40` preset data, `0x22B0`/`0x2052` tuning, `0x213A` limits, `0x701C` and `0x7100` the name lists), the MIDI Tuning Standard dump `0x246E`, the 512-byte receive ring `0xFFFFF4EC`, the diagnostics `0x2A1A` reached from reset. **XR 2.00**: the monitor's dispatch `0x830A`, its letter table `0x82DA` and handler table `0x828A` ([D2](#D2)); the sample table `0x112EE` | code |
+| J6 | Traps | the code addresses RAM with sign-extended short addresses (`0xFFFFxxxx`) while the stack and the XR's probe use 24-bit ones (`0xFFxxxx`): on the 68000's 24-bit bus they are the same RAM, but Ghidra sees two places, so create the block where the code points; the two builds have different I/O maps, so keep each labels file to its own image; the MFP offsets 2.05 uses are not a stock 68901's register layout ([N3](https://wiki.jamtronix.com/proteus/hardware/index.md#N3)), so a stock MFP register map mislabels them; the instrument data of the sound set sits in the program ROM beside the code ([R5](https://wiki.jamtronix.com/proteus/file-formats/index.md#R5)) | code; inferred (the 24-bit alias) |
+
 ## Open questions
 
 | ID | Question |

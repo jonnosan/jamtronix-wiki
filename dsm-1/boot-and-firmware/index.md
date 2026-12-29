@@ -61,6 +61,23 @@ Which items write to wave memory or the disk was not determined. Wave memory is 
 | U4 | for the DSS-1, MAME documents a Korg / Sound Logic "Memory/SCSI Retrofit": a µPD70208 (V40) board with an NCR 53C80 SCSI controller and its own 64 KB ROM, the original 2764 replaced by RAM; whether it, or the upgrade credited to Tom Virostek, was offered for the DSM-1 is not known | reported ([MAME korgdss1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp), [polynominal.com](https://www.polynominal.com/Korg-DSM-1/index.html)) |
 | U3 | Korg announced a SCSI hard-disk upgrade that would not add memory | reported ([Music Technology, January 1988](https://www.muzines.co.uk/articles/this-years-model/2225)) |
 
+## Ghidra quick start
+
+For your own session on your own copies of Version 13 ([R1, R2](https://wiki.jamtronix.com/dsm-1/sources/index.md#firmware-builds-read)). There are two
+programs, one per EPROM, each with its labels file: [ghidra-labels-ic45.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsm-1/ghidra-labels-ic45.csv) (9 entries:
+the resident code, the SysEx checks and the overlay's parser) and [ghidra-labels-ic44.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsm-1/ghidra-labels-ic44.csv)
+(6 entries: the main program's entry), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py)
+([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Both also name the CPU's latches, work RAM and on-chip I/O; IC9 has no labels file.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Images | IC45 ([R1](https://wiki.jamtronix.com/dsm-1/sources/index.md#firmware-builds-read)) and IC44 ([R2](https://wiki.jamtronix.com/dsm-1/sources/index.md#firmware-builds-read)), 65,536 bytes each, raw EPROM reads, no container; IC9 ([R3](https://wiki.jamtronix.com/dsm-1/sources/index.md#firmware-builds-read)) holds display tables and serial and interrupt code at `0x4000`–`0x78FF` | code |
+| J2 | Language | Ghidra's built-in `z180:LE:16:default` (HD64180 / Z180), raw binary loader; the base `z80` language rejects the extended opcodes (`IN0`, `OUT0`, `MLT`, `TST`) | code |
+| J3 | Memory blocks | **IC45**: its low half, file `0x0000`–`0x7FFF`, at `0x0000` (with BBR = `0x00` the logical and file addresses agree); its upper half, the TEST overlay, as an overlay block named `TEST` at `0x8000` (file offsets: its run address was not traced). **IC44**: file `0x0000`–`0x7FFF` at `0x0000` (the upper half repeats it); under BBR = `0x10` its `0x1000`–`0x7FFF` is the logical bank window. **Both**: uninitialised blocks for the latches `0x8000`–`0x9FFF` and work RAM `0xA000`–`0xFFFF`, and in the `io` space `0x00`–`0x3F` for the on-chip registers ([CPU logical map](https://wiki.jamtronix.com/dsm-1/hardware/index.md#cpu-logical-map)) | code |
+| J4 | Entry points | IC45: reset `0x0000` (`DI; JP 0x1000`), the MMU set-up at `0x10F6`–`0x1105`, the RST far-call thunks in the resident area (RST 18, 20, 28, 30 set BBR `0x20`, `0x00`, `0x10`, `0x40`). IC44: entered by bank `0x10` at `0x1003`, a jump table; its main loop `0x142B` | code |
+| J5 | Where to start | IC45: the SysEx header checks `0x5E0A`, `0x5E27`, `0x6B29`; the transmit path `0x776B` and the reply at `0x12CC`; the parameter definitions `0x5EB4`; in the overlay, the channel-message parser `0xECC0`, the record table `0xED31`, the TEST banner `0xDBF3` and its handler table `0xDB28`. IC44: the mode table `0x3A3` (8 records of `0x4E` bytes) and `MIDI REMOTE EDIT` at `0x18A9` | code |
+| J6 | Traps | the program is banked: a far call goes through an RST thunk that sets BBR, so a call's target is in another image; CBAR is rewritten while running (IC45 `0x7D3D`, `0xFCD7`), so the window's size changes too; IC45's two halves differ while IC44's repeat, so load only one copy of IC44 | code |
+
 ## Open questions
 
 | ID | Question |

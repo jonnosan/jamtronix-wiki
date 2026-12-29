@@ -1,0 +1,16 @@
+address,name,kind,note
+0x8000,reset_entry,function,reset entry (OS 2.13; the EPROM seen at 0x8000-0xFFFF)
+0x8356,firq_acia,function,FIRQ: ACIA only; moves bytes between the UART and the rings
+0x8474,irq_handler,function,"IRQ via RAM pointer 0x3A29: VIA timer tick, voice DACs, panel scan, MIDI parse"
+0xc501,midi_parser,function,"MIDI parser, run from the IRQ (not the main loop)"
+0xbeba,patch_pack,function,"pack/unpack the 134-byte wire patch (also 0xFC0B, 0xFC61)"
+0x0000,pit_8254,io,four 8254 timers 0x0000-0x0C03 (mirrored per 1 KB)
+0x1000,cem_latches,io,"CEM3396 voice-parameter latches L1-L6, 0x1000-0x102F"
+0x1038,led_latches,io,"mode LEDs 0x1038, column LEDs 0x1039 (write-only)"
+0x1406,acia,io,"6850 ACIA: control/status 0x1406, data 0x1407"
+0x1800,via_6522,io,6522 VIA 0x1800-0x180F; bit 1 of 0x1801 = memory-protect switch
+0x1f00,key_matrix,io,"keyboard FIFOs 0x1F00/0x1F40, read as the key matrix (FF on the 6R)"
+0x2000,ram0,ram,"RAM0 0x2000-0x3FFF: stack, MIDI rings 0x35CE/0x37CE, master data 0x347F"
+0x4000,ram1_patch_a,ram,"RAM1: patches part A, 80 bytes each (read-only under memory protect)"
+0x6000,ram2_patch_b,ram,"RAM2: patches part B, 6 bytes each, and splits (read-only under protect)"
+0x3a29,irq_ram_vector,ram,RAM pointer the IRQ jumps through

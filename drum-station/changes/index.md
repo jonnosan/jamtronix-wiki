@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C18 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/drum-station/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drum-station/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C17 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/drum-station/sources/index.md) | Other projects credited |
 | C16 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/drum-station/index.md) | Firmware-starter rows I9 to I13 |
 | C15 | 27 Dec 2026 | [firmware-1.4.md](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md) | Key codes, restoring user memory, chip used |

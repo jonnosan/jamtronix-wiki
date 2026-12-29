@@ -129,6 +129,22 @@ EPROM, and Ver.2 EPROM copies are [reported](https://www.florian-anwander.de/yah
 would run as burned (code), and recovery is putting the old chip back (inferred). Whether IC13 is socketed on a
 given unit was not checked.
 
+## Ghidra quick start
+
+For your own session on your own copy of MAME's dump ([B1](https://wiki.jamtronix.com/tr-707/sources/index.md#firmware-builds-read)), the build every address
+in this folder refers to. The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-707/ghidra-labels.csv) (11 routines, RAM and I/O
+addresses), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Ver.0 and the
+TR-727 (B2, B3) load the same way, with their routines a few bytes away ([the three builds](#the-three-builds-read)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 16,384-byte IC13 OS ([B1](https://wiki.jamtronix.com/tr-707/sources/index.md#firmware-builds-read)); a flat image, no header, container or checksum: load it as it is | code |
+| J2 | Language | `HD6301:BE:16:default` from the [sigurasg/GhidraMC6800](https://github.com/sigurasg/GhidraMC6800) extension (Ghidra's own MC6800 folder has no 6301), raw binary loader; the HD6303X's on-chip registers at `$00-$1F` need setting up by hand | code |
+| J3 | Memory blocks | the image at `$C000`, where the code runs; the board mirrors it at `$8000-$BFFF`, which no instruction uses as an address: add that as a byte-mapped block onto `$C000` only if you want the one label there. Uninitialised: registers `$0000-$001F`, on-chip RAM `$0040-$00FF`, key matrix `$0800-$0FFF`, LCD `$1000-$1FFF`, battery RAM `$2000-$2FFF`, cartridge `$3000-$3FFF`, LED latch `$4000`, accent `$5000`, triggers `$6000-$6FFF`, voice select `$7000` ([the memory map](https://wiki.jamtronix.com/tr-707/hardware/index.md#M1)) | code |
+| J4 | Entry points | the 11 vectors at `$FFEA-$FFFF`; reset, and also CMI, TRAP, IRQ1, SWI and NMI, go to `$C000`; IRQ2, SCI, TOI, OCI and ICI each have a handler of their own, the ICI one the sequencer's step code ([W1](#W1)) | code |
+| J5 | Where to start | the reset path `$C000-$C114` and the main loop `$C11B`; the power-on keys `$C089-$C0F5` ([K1](#K1)–[K3](#K3)); the key and LED scan `$EBE6`; the tempo source `$CBBF`; the MIDI receive parser ([U1](https://wiki.jamtronix.com/tr-707/midi-undocumented/index.md#U1)) and its ring at `$2F60`; the memory check `$D910`; the test mode `$EE98-$F06A` | code |
+| J6 | Traps | several dispatches are `LDX #table … JMP 0,X`, jump tables Ghidra doesn't follow on its own: mark the table words at `$FF5E`, `$FEDA` and `$FE9D` as pointers and disassemble their targets, or the decompiler fails on the two functions that hold them; most trigger writes go through X, so they show no reference to `$6000`; the trigger data is in the address bits, not the byte written | code |
+
 ## Open questions
 
 | ID | Question |

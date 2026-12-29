@@ -96,6 +96,21 @@ replaces with a reversed-text joke and the technical documents give as `1358`. T
 | U5 | Board requirements before updating: on the EIV (AP413, AP437-01), PAL IP860a at U46 and IP749c at U47 and polyswitch fuses, and a 48 kHz digital rework on AP413; on the e64 (AP437-02, AP500-02) PALs chosen by CPU RAM speed (IP860a and IP749c for 20–55 ns parts, IP861a and IP805 for 70 ns) | documented (update checklist) |
 | U6 | EOS 3.2 and later: install with Flash Prep; 2 MB of OS flash needed | documented |
 
+## Ghidra quick start
+
+For your own session on your own copy of EOS 3.00b ([R1](https://wiki.jamtronix.com/emulator-iv/sources/index.md#R1)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iv/ghidra-labels.csv) (10 routines, tables and RAM addresses, as CPU addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 3.00b OS payload ([R1](https://wiki.jamtronix.com/emulator-iv/sources/index.md#R1), 979,968 bytes): the first (N + 2) × 512 bytes of the 1.44 MB update-floppy image ([R3](https://wiki.jamtronix.com/emulator-iv/sources/index.md#R3)), N = 1912 being the sector count in its header ([M1](#M1)–[M4](#M4)). Uncompressed: no unpacking beyond the cut | code |
+| J2 | Language | Ghidra's built-in `68000:BE:32:MC68020`, compiler spec `default`, raw binary loader | code |
+| J3 | Memory blocks | the payload at `0x10000` (CPU address = floppy offset + `0x10000`), so it ends at `0xFF400`; uninitialised blocks for the H-chip window `0x464000`, the SCSI data port `0x4A0000`, the K-chip `0x500000`, the expansion bus `0x540000`, the LCD controller `0x580000`, the MFP `0x5A0000`, the jack-detect latch `0x5E0000`, and RAM from the loader's buffer `0xE00000` up past the stack top `0xFFBFFE` ([A1](https://wiki.jamtronix.com/emulator-iv/hardware/index.md#A1)–[A11](https://wiki.jamtronix.com/emulator-iv/hardware/index.md#A11)); how far the RAM reaches is not read | code |
+| J4 | Entry points | the 68020 vector table at `0x10400`: stack top `0xFFBFFE`, reset `0x34FD0`. The reset code copies 0x6000 bytes from `0xF9400` to RAM `0xF00400`: copy them into the RAM block yourself (or map that range of the file there) to give the variables their start values | code |
+| J5 | Where to start | the top SysEx handler `0x3F810`; the remote-panel dispatcher `0x8F5D0` and panel handler `0x8F7EE`; the editor handler `0x90EA4` ([midi-undocumented.md](https://wiki.jamtronix.com/emulator-iv/midi-undocumented/index.md)); the hardware-detect messages lead to the start-up checks | code |
+| J6 | Traps | the boot block (`0x0`–`0xFFFF`) is not on the floppy, so calls into it go nowhere; the first 1 KB at `0x10000` is the floppy header, not code; the G-chip, floppy controller and EMU8000 are reached only through base pointers, so they have no literal addresses to find ([A8](https://wiki.jamtronix.com/emulator-iv/hardware/index.md#A8)); 4.62 has the same layout at other addresses, so its labels ([e6400](https://wiki.jamtronix.com/e6400/index.md)) do not apply here unchanged | code; inferred (A8) |
+
 ## Open questions
 
 | ID | Question |

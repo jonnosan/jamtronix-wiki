@@ -1,0 +1,24 @@
+address,name,kind,note
+0x000000,program_rom,data,program EPROMs 0x000000-0x01FFFF; vectors at the start
+0x005092,reset_entry,function,"reset PC; SSP 0xFFFFFE; runs in place, no boot stub"
+0x0052c6,fault_handler,function,hardware fault -> crash and reset
+0x008800,trace_vector_rte,function,trace exception (vector 0x24) target: a bare RTE
+0x002a1a,diagnostics_exec,function,diagnostics executive (MFP low nibble 0xC at reset)
+0x001e74,sysex_cmd_table,table,40-entry SysEx command jump table
+0x001f14,sysex_preset_change,function,"cmd 00 Preset Change (14-bit #; range 0x6A76, load 0x6B8A)"
+0x001f40,sysex_preset_data,function,"cmd 01 Preset Data bulk-load (128 words, finalise 0x6C8C)"
+0x002052,sysex_tuning_data,function,cmd 05 tuning data -> key-tuning table 0xFFFFE09A
+0x00213a,sysex_hwlimits_req,function,cmd 0C HW-limits request -> reply 0D
+0x0022b0,sysex_tuning_req,function,cmd 04 tuning-table request -> reply 05
+0x00246e,mts_bulk_tuning,function,universal MTS bulk tuning dump (7E dd 08 01) received
+0x00701c,sysex_preset_names,function,cmd 0E -> reply 0F: preset names (11 characters)
+0x007100,sysex_instrument_names,function,cmd 12 -> reply 13: instrument names (12 characters)
+0x600081,lcd_io,io,HD44780 LCD cmd 0x600081 / data 0x600083 (odd bytes)
+0x600100,mfp_control,io,MFP control 0x600100/0x600102; not a stock 68901 register map
+0x600107,midi_usart,io,MFP USART data = MIDI in and out (no 6850 on this board)
+0x600112,panel_jumper_sense,io,read at reset: panel/jumper sense + diagnostics-entry nibble
+0x800000,sound_asic,io,0x800000-0x8003FF custom sound chip (32 voices x 16 words)
+0xffffc000,nvram_magic,data,battery RAM cold-boot magic word 0x1234
+0xffffe00b,device_id,ram,SysEx device ID
+0xffffe09a,key_tuning_table,ram,key-tuning table (written by cmd 05 and the MTS dump)
+0xfffff4ec,midi_rx_ring,ram,512-byte MIDI receive ring buffer

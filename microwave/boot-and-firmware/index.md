@@ -70,6 +70,22 @@ The same dispatcher sends scan code 0x0C down another path. The Frontpanel Test 
 
 The read stopped at feasibility: whether the OS checks a whole-image checksum or signature beyond each packet's checksum, and how a new image would be built and packed, were not examined.
 
+## Ghidra quick start
+
+For your own session on your own copy of the Microwave II/XT/XTk OS 2.33 ([B2](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read)). The
+labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/microwave/ghidra-labels.csv) (20 routines, tables, RAM and I/O addresses of the 68331 code),
+loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). It is for the 68331's program
+only: the DSP56303 program has no loadable image yet ([Q4](#Q4)). The Microwave I's EPROMs were not read.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 128,600-byte OS overlay of 2.33 ([B2](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read)), decoded from Waldorf's update file ([B1](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read)): take group B's 643 data packets in order and unpack each one's 250 wire bytes five to four ([F1](#F1)–[F4](#F4)); check the SHA-256 against [sources.md](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read). Group A, the 1,000-byte RAM loader, is a program of its own and is not covered here | code |
+| J2 | Language | Ghidra's built-in `68000:BE:32:CPU32` (the 68331's CPU32 core), raw binary loader, base `0x100000` | code |
+| J3 | Memory blocks | the overlay at `0x100000` (to `0x11F658`). Add uninitialised blocks: RAM `0x000000`–`0x01FFFF`; the factory region `0x120000`–`0x13FFFF` (in the flash, not in the file); and the I/O at `0xFFFFC000`–`0xFFFFFFFF`, which holds the three DSP HDI08 ports (`0xFFFFC000`, `0xFFFFD000`, `0xFFFFE000`), the 68331 ports `0xFFFFF900`, SIM `0xFFFFFA00` and QSM `0xFFFFFC00` ([A1](https://wiki.jamtronix.com/microwave/hardware/index.md#A1)–[A8](https://wiki.jamtronix.com/microwave/hardware/index.md#A8)) | code |
+| J4 | Entry points | the OS entry `0x1001A8`, given by the `c0de` header near `0x100100` ([F5](#F5)); set it by hand. The exception vectors are built in RAM at boot, so there is no vector table at the image's start to follow | code |
+| J5 | Where to start | the SysEx dispatcher `0x1161A4` and its data-type jump table `0x116232`; the Frontpanel Test's SysEx entry `0x11706A` ([X2](https://wiki.jamtronix.com/microwave/midi-undocumented/index.md#X2)) and the test itself `0x104DC8`; the boot key dispatcher `0x105D5A` (scanned key code at RAM `0x7DA`) and the second diagnostic `0x11758C`; the System-Update handler `0x109B64`; the DSP program decoder `0x11EA80` | code |
+| J6 | Traps | the update file is not the image: decode it first (J1); the image starts with the `c0de` header, not vectors; the encoded DSP stream at `0x11C000`–`0x11E11E` is data, and decoded it is DSP coefficient data rather than 68331 code or DSP program code, so it disassembles to noise in either language; where each DSP segment lands is set by the 68331's host commands, not by the stream ([B4](#B4)), so a DSP program image needs that placement worked out first | code |
+
 ## Open questions
 
 | ID | Question |

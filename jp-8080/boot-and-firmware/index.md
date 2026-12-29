@@ -63,6 +63,22 @@ An `Introduce` screen of developer credits sits in the JP-8000 image at `0x75A93
 
 So a custom H8/300H build looks feasible in principle; the open points in CF5, and recovery from a failed update (U7), stand between it and a unit.
 
+## Ghidra quick start
+
+For your own session on your own copy of the JP-8000 1.05 image ([B1](https://wiki.jamtronix.com/jp-8080/sources/index.md#firmware-builds-read)). The labels
+file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/jp-8080/ghidra-labels.csv) (13 routines, tables, RAM and I/O addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). The JP-8080 1.04 image (B2) loads the
+same way, but its addresses differ and it has no labels file; its SysEx header is at `0x4E5DB`.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 524,288-byte JP-8000 1.05 EPROM image ([B1](https://wiki.jamtronix.com/jp-8080/sources/index.md#firmware-builds-read)); plain code and data, no wrapper, packing or encryption ([V1](#V1)), loaded as it is | code |
+| J2 | Language | `h8_300h:BE:32:advanced` with compiler spec `default`, from the [Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) H8 module (Ghidra has no H8 of its own); raw binary loader. The H8S language `h8s:BE:32:advanced`, a superset, also decompiles it cleanly | code |
+| J3 | Memory blocks | the image at `0x000000`–`0x07FFFF` (ROM); battery SRAM `0x200000`–`0x23FFFF`; the ESP host windows `0x400000`–`0x40FFFF`; the key scanner and LCD `0x600000`–`0x600005`; the H8's on-chip registers and RAM `0xFFFC00`–`0xFFFFFF` ([memory map](https://wiki.jamtronix.com/jp-8080/hardware/index.md#memory-map)) | code; reported (the I/O map) |
+| J4 | Entry points | the vector table at `0x0`–`0xFF` (32-bit entries, advanced mode): reset `0x200`; the interrupt vectors go through `JMP` trampolines at `0x4000`; from reset, the self-test and updater `0x161C`, then main `0x4100` ([B1](#B1), [B2](#B2)) | code |
+| J5 | Where to start | the MIDI parser `0x4C12` and its receive ring `0x20042E`; the SysEx header `0x2C1A` and the OS-update receiver `0x1346` ([U5](#U5)); the SysEx transmit builder `0x5308`; the factory test routines `0x36F6C` and `0x37EB2` behind the power-on key snapshot `0x20581A` ([K1, K2](#K1)) | code |
+| J6 | Traps | the interrupt vectors point at trampolines, not handlers: follow each `JMP` at `0x4000`; from about `0x50000` the image is string, menu and preset tables, and about three quarters of it is data ([V4](#V4)), so start from the entry points rather than a linear sweep; the JP-8080 image is a different build: none of these addresses carry over | code |
+
 ## Open questions
 
 | ID | Question |

@@ -107,6 +107,22 @@ main-loop arm. Tick counting (Y1) co-shipped as a general robustness change. It 
 proof; running v1.0 and v4.0 on an emulator with FA then F8 at +1 ms would confirm it. The Ver. 2 STOP/CONTINUE
 fix (E3) is Y4; with no Ver. 2 or Ver. 3 image, which change first shipped in which release cannot be told.
 
+## Ghidra quick start
+
+For your own session on your own copy of v4.0 ([B2](https://wiki.jamtronix.com/tr-909/sources/index.md#firmware-builds-read)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-909/ghidra-labels.csv) (6 entries: the ROM, the reset and interrupt entries, the serial handler and
+the battery RAM), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). It is for
+v4.0; v1.0 ([B1](https://wiki.jamtronix.com/tr-909/sources/index.md#firmware-builds-read)) loads the same way, with most routines a few bytes away.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 8,192-byte IC609 ROM, v4.0 ([B2](https://wiki.jamtronix.com/tr-909/sources/index.md#firmware-builds-read)); a flat image, loaded as it is, no container | code |
+| J2 | Language | `upd78:LE:16:default`, the UPD78XX module of [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) (v1.1.0), raw binary loader, base 0. The µPD7811 runs here as a ROM-less µPD7810 | code |
+| J3 | Memory blocks | ROM `0000`–`1FFF`, the image. Uninitialised: battery RAM `2000`–`3FFF` (Bank I, Bank II); I/O `4000`–`400A` (key read, accent DACs, trigger latches), volatile; the cartridge window `6000`–`7FFF`, volatile; on-chip RAM `FF00`–`FFFF` ([the memory map](https://wiki.jamtronix.com/tr-909/hardware/index.md#A1)) | code |
+| J4 | Entry points | reset at `0000` (`JMP 02CD`); interrupt vectors at `0004`, `0010`, `0018`, `0020` (A/D: counts down to the panel scan) and `0028` (serial, to `162F`). `0008`–`000F` is an eight-byte bit-mask table, not a vector, and the SOFTI vector `0060` is not used | code |
+| J5 | Where to start | the reset sequence `02CD` ([B1](#B1)–[B8](#B8)); the serial handler `162F`, with MIDI receive and the SysEx dispatch; the power-on keys `037F`–`038E`; the test-cartridge hook `034A`–`0369` ([K4](#K4)); the track checks `0395` and `102F`; the v1.0 → v4.0 changes ([Y1](#Y1)–[Y10](#Y10)) | code |
+| J6 | Traps | reset sets V = FF in both register banks, so set V = FF in the program context or every `V`-relative operand points nowhere (they are `FFxx`); the µPD7810 carries out only the first of a run of `MVI A` (see the bank note under [the reset sequence](#reset-sequence-v40-02cd-v1-02cb)); the panel scan ends in a `JB` state dispatch at `01B2` and the serial code uses `TABLE ; JB` switches: give Ghidra their targets by hand or `01B3`–`02CC` stays undiscovered; mark the special registers as global, or the decompiler drops port writes it thinks dead | code |
+
 ## Open questions
 
 | ID | Question | How to settle |

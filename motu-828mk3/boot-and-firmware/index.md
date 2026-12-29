@@ -88,6 +88,22 @@ Read from code; not tried on a unit.
 | L5 | Start-up order | clocks and pins; the kernel and five tasks; then the main task: display, a first PAGE read (held: the settings flash is not verified), the version for 2 s, a second PAGE read (held: settings are not restored), the FPGA load, the DSP load, and only then the USB task. A start that stops before that point has no USB | code |
 | L6 | No way back from the application | no branch below `0x4000`, no software reset, no flash-controller access, the watchdog off; none of the debug port's commands reaches the boot loader | code |
 
+## Ghidra quick start
+
+For your own session on your own copy of the FireWire v1.06 file ([B2](https://wiki.jamtronix.com/motu-828mk3/sources/index.md#firmware-builds-read)); the labels
+are for its ARM application. The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/motu-828mk3/ghidra-labels.csv) (7 addresses: the
+application's base and checksum word, its RAM layout and two task stacks, and two FPGA register groups in a space of
+their own, `FPGA::`), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | `828mk3.bin` v1.06, 693,612 bytes, SHA-256 in [sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md#firmware-builds-read). Past the 24-byte file header ([U3](#U3)) comes the first section's `0x1c`-byte record header, so the ARM application is file offset `0x34`, 245,760 bytes (`0x3C000`), loaded at `0x4000`. The other two sections (FPGA bitstream, DSP program) are not ARM code | code |
+| J2 | Language | Ghidra's built-in `ARM:LE:32:v4t` (the AT91SAM7S256's ARM7TDMI), compiler spec `default`, raw binary loader | code; reported (the chip, from the [teardown](https://khronscave.blogspot.com/2021/07/72-motu-828-mk3-teardown.html)) |
+| J3 | Memory blocks | flash: the application at `0x4000`–`0x3FFFF`; RAM `0x200000`–`0x20FFFF` (data, zeroed data, heap, stacks, [AP7](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#AP7)); the boot loader below `0x4000` is not in the file. The FPGA registers are not memory-mapped (they are reached over SPI, [FP1](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#FP1)): make an uninitialised overlay block named `FPGA`, `0x000`–`0x7FF`, so the two `FPGA::` labels have somewhere to go | code |
+| J4 | Entry points | the application's ARM exception vectors at `0x4000`; the boot loader keeps the reset vector and branches the other vectors to `0x4004`–`0x401C` ([K7](#K7)) | code |
+| J5 | Where to start | the HID debug-port command dispatcher `0x227D8` ([debug port](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md#debug-port-on-the-internal-usb-header-not-midi)); the mixer-parameter setter `0x14F44` ([AP5](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#AP5)); the FPGA loader `0x27EEC`, called with page `0x227` ([L1](#L1)); the DSP loader `0x2824C`, called with page `0x44D` ([L4](#L4)) | code |
+| J6 | Traps | the FPGA's registers and the display are on SPI chip selects, not in the address map, so there is no I/O address to look for: follow the SPI helpers; the zero fill `0x32FA4`–`0x3FFFB` and the checksum word are not code; these addresses are for the FireWire v1.06 build only; the Hybrid's v1.01 file ([B1](https://wiki.jamtronix.com/motu-828mk3/sources/index.md#firmware-builds-read)) is a different build | code |
+
 ## Open questions
 
 | ID | Question |

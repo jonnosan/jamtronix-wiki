@@ -63,6 +63,21 @@ No other key held at power-on is documented or reported.
 | U4 | [S900FX](https://s900fx.com) (Mike Feedback, free): a boot disk that turns the S900 into a 12-bit real-time processor, line in to mix out at the set rate and filter, with no time limit | reported ([S900FX](https://s900fx.com), [matrixsynth](https://www.matrixsynth.com/2026/09/akai-s900-and-s950-with-custom.html)) |
 | U5 | [MADLABZ OS 5.0](https://github.com/nkrypth/madlabz-os-s900-s950) (free): a replacement OS on a boot floppy (`.hfe` and `.img`). Adds timestretch, slicing, tempo-synced LFOs, FAT12 floppies with WAV import, 33 more CCs, MIDI learn and a larger directory (98 objects); removes the RS-232 port, the service monitor, compressed samples, velocity crossfade and ensembles | reported ([nkrypth/madlabz-os-s900-s950](https://github.com/nkrypth/madlabz-os-s900-s950)) |
 
+## Ghidra quick start
+
+For your own session on your own copy of ROM 1.2a ([R3](https://wiki.jamtronix.com/s900/sources/index.md#R3)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s900/ghidra-labels.csv) (15 routines, tables and RAM variables, as segment-0 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | ROM 1.2a: join the low chip ([R1](https://wiki.jamtronix.com/s900/sources/index.md#R1), even bytes) and the high chip ([R2](https://wiki.jamtronix.com/s900/sources/index.md#R2), odd bytes) byte by byte into the 32,768-byte image whose SHA-256 is [R3](https://wiki.jamtronix.com/s900/sources/index.md#R3). No container | code |
+| J2 | Language | Ghidra's built-in `x86:LE:16:Real Mode`, compiler spec `default`, raw binary loader; the CPU is a NEC V30, which runs 8086 code | code |
+| J3 | Memory blocks | the image at `0000:0000`, where the reset code copies it and the OS runs; an uninitialised RAM block from `0000:8000` to `0000:FFFF` for the variables above the copy. At reset the ROM is also seen at `F800:0000` (mirrored up to `FFFFF`, [A2](https://wiki.jamtronix.com/s900/hardware/index.md#A2)). The I/O ports (the 8255 at `0x60`–`0x66`, the 8251 at `0x58`/`0x5A`) are not memory: Ghidra's x86 has no I/O space, so they show only as `IN` and `OUT` operands | code; reported (the ROM mirror, [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp)) |
+| J4 | Entry points | reset at `FFFF:0000` lands on the ROM's last 16 bytes and goes to the serial loader at ROM `0x7F80` ([L1](#L1)–[L3](#L3)), which copies the image to `0000:0000` and jumps there; the interrupt table at `0x0000`: vectors 1, 3, 4, 5 to the monitor `0x0AED`, NMI (vector 2) to the MIDI receive `0x0E2D` ([D1](#D1)) | code |
+| J5 | Where to start | the ring consumer `0x1C2F` and the SysEx opcode table `0x1279`; the peek, poke and call handlers `0x27F4`, `0x26E8`, `0x26F8` ([U1](https://wiki.jamtronix.com/s900/midi-undocumented/index.md#U1)–[U3](https://wiki.jamtronix.com/s900/midi-undocumented/index.md#U3)); the sample-dump parser `0x2108` and its gate `0x12E6`; the debug monitor `0x0AED` | code |
+| J6 | Traps | Ghidra does not follow the far jump from the loader into the RAM copy, so auto-analysis stops early: start functions by hand from the J4 and J5 addresses; the image's first bytes are both the interrupt table and part of the program; some RAM variables sit inside the copied image and keep their ROM byte, so a "constant" there may be a variable | code |
+
 ## Open questions
 
 | ID | Question |

@@ -1,0 +1,26 @@
+address,name,kind,note
+0x002980,reset_poweron,function,reset PC; if button-matrix row 2 held -> diagnostics 0x5E70
+0x005e70,diagnostics_menu,function,power-on diagnostics menu
+0x00cda0,ram_test,function,NV-RAM test; after pass calls 0x32B6 then 0xD7EC
+0x00d5b0,initialize,function,Initialize: reset settings + copy factory bank
+0x0032b6,reset_settings,function,"reset master/Beats, program map, all 28 Songs to factory"
+0x00d7ec,copy_factory_bank,function,copy ROM factory user bank over all 256 user presets
+0x0079ee,sysex_handler,function,"accept product 0A/04, check dev ID, jump on cmd via 0x7A42"
+0x007a42,sysex_cmd_table,table,"SysEx command jump table, commands 00-33"
+0x007df0,sysex_checksum_nop,data,preset-data checksum byte read and ignored (nop)
+0x006b60,button_scan,function,detects MASTER+EDIT chord -> 0x6C7E sets panel mode 5 (Beats)
+0x006ab4,button_matrix_read,function,read button matrix columns
+0x002edc,lcd_update,function,send only the LCD characters that changed
+0x003012,lcd_routines,function,LCD command/data routines (0x3012/0x3022)
+0x006f28,midi_in_irq,function,"MIDI-in interrupt (vector 71); 512-byte in ring 0xFFEE40, write index 0xFFF240"
+0x00703c,midi_out_irq,function,MIDI-out interrupt (vector 70); 512-byte ring 0xFFF040
+0x002786,beats_player,function,Beats player: one tick per MIDI clock (F8)
+0x600081,lcd_io,io,"HD44780 LCD cmd/status 0x600081, data 0x600083"
+0x600116,midi_in,io,MIDI-in data (read in vec 71)
+0x600107,midi_out,io,MIDI-out data (written in vec 70)
+0x60010f,intr_ack,io,interrupt acknowledge; enables at 0x60010D (MFP-like)
+0x600102,button_row_sel,io,button-matrix row select (bits 0-1); columns read 0x600112
+0xfffff280,screen_buffer,ram,32-char LCD screen buffer (0xFFF280 on the bus); cursor position 0xFFF27E
+0xffffc840,master_settings,ram,"master settings, 0xFFC840 on the bus (channel, MIDI mode, overflow, controllers)"
+0x026aa0,factory_presets,data,688 ROM preset records; factory user bank at 0x34960
+0x03e100,beats_rom,data,100 ROM beats (linked list); 28 factory Songs at 0x506EE

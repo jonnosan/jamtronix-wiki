@@ -35,6 +35,22 @@ Mix-mode two-dash display. Normal running shows the current preset number [code]
 | U2 | Settings vs program | the 1 KB I²C EEPROM holds presets and settings and is written in normal use; the **program** EPROM is read-only to the CPU | code |
 | U3 | Custom firmware | by **replacing the EPROM**: no checksum gates the image, and a patched image need only be re-scrambled (D3/D4 exchanged) before burning; a 27C512 with the image in both 32 KB halves stands in for the 27C256. **Done**: [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md), built in the 1,957 unused bytes (F5) and in zero words at the ends of the DSP programs, burned and running on a unit. **Native downloaded code is not possible** without added hardware — the CPU fetches code only from the EPROM, the serial EEPROM is not in the code space, the 256-byte RAM is not executable and there is no external RAM; a download-and-run scheme would have to be a bytecode interpreter built into a replacement image | code; measured 19 Dec 2026 (2.0) |
 
+## Ghidra quick start
+
+For your own session on your own copy of REV 1.0a ([B2](https://wiki.jamtronix.com/dsp1000p/sources/index.md#firmware-builds-read)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp1000p/ghidra-labels.csv) (16 routines, tables and DSP programs, and the EEPROM), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). The EEPROM is not in the CPU's address
+space: its one label is written `EEPROM::` and needs a block of that name (J3), or is skipped.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 32,768-byte REV 1.0a program ([B2](https://wiki.jamtronix.com/dsp1000p/sources/index.md#firmware-builds-read)): the first 32 KB of a 27C512 read ([B1](https://wiki.jamtronix.com/dsp1000p/sources/index.md#firmware-builds-read)), with data bits 3 and 4 swapped back in every byte ([the scramble](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#the-data-line-scramble)); no header, checksum or compression | code |
+| J2 | Language | Ghidra's built-in `8051:BE:16:default`, raw binary loader (an 8032-class CPU) | code |
+| J3 | Memory blocks | CODE `0x0000`–`0x7FFF`, the image: 8051 code to `0x6376`, unused to `0x6B1B`, then the TMS57002 programs to `0x7FFF` (data to the 8051). EXTMEM: the DSP host port `0x00`/`0x10`/`0x20` and the display latch `0x30`/`0x31`; INTMEM `0x00`–`0xFF`, the only RAM. For the EEPROM label, an uninitialised overlay block named `EEPROM`, `0x000`–`0x3FF` ([memory map](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | the 8051 vectors: reset `0x0000` (stack at `0xD0`, timers, UART, the DSP, then the main loop); external 0 `0x0003`, the data wheel; Timer 0 `0x000B`, the ~1 ms display and key scan; the serial interrupt `0x0023`, MIDI, whose handler is `0x19CD` | code |
+| J5 | Where to start | the MIDI interrupt `0x19CD`; the DSP host-port routines `0x1E4D` (write a word), `0x1E5B` (a burst), `0x1E9F` (read); the effect change `0x0607` and its program loaders `0x1FF6` and `0x2189`; the EEPROM routines `0x2E01` and `0x2E27`; the boot delay-memory test `0x193A`; the display font `0x1CCD`; the DSP programs from `0x6B1C` ([DSP programs](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#dsp-programs)) | code |
+| J6 | Traps | straight off the chip the bytes are scrambled (D3 and D4 crossed): unscrambled, the reset code starts `MOV SP,#0xD0`; a 27C512 read gives the image twice; `0x6B1C` on is DSP microcode in three-byte words, not 8051 code, and the gap before it is zeros; every `MOVX` is I/O, never RAM (the firmware sets P2 = `0x80` to select it) | code |
+
 ## Open questions
 
 - Whether the DSP applies its overflow-mode switches within their own instruction word, as the programs' LFOs

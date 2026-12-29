@@ -1,0 +1,21 @@
+address,name,kind,note
+0x1001a8,os_entry,function,OS entry (from the c0de header); runs in place from flash
+0x109b64,flash_update,function,System-Update header handler (cmd 0x70); 5 wire bytes -> 4 image bytes
+0x11ea80,dsp_xor_decoder,function,"decode DSP program, XOR key F2 42 39; streams it to the HDI08 ports"
+0x1161a4,sysex_dispatch,function,needs F0 3E 0E <7F|devID> <cmd>; low nibble = data type
+0x116232,sysex_type_table,table,data-type jump table (types 0-8)
+0x11706a,sysex_test_enter,function,F0 3E 0E dev 18 04 -> Frontpanel Test (no checksum)
+0x104dc8,frontpanel_test,function,button/LED/keyboard/DSP-RAM/out/analog-in tests
+0x105d5a,key_dispatcher,function,"reads RAM 0x7DA; scan 0x14 test, 0x18 diag2, 0x0C another path"
+0x11758c,diagnostic2,function,second diagnostic (scan code 0x18)
+0x000000,ram,ram,0x000000-0x01FFFF 128K; vectors copied here at boot
+0x000700,display_buf,ram,display buffer
+0x0007da,key_scan_code,ram,scanned key code
+0x003dd6,device_id,ram,SysEx device ID
+0x003d90,mode_flag,ram,mode flag
+0x100000,flash_os_bank,data,0x100000-0x11FFFF OS bank; c0de header near 0x100100
+0x11c000,dsp_stream,data,0x11C000-0x11E11E embedded XOR-encoded DSP program stream
+0x120000,factory_region,data,0x120000-0x13FFFF waves/sounds; flash signature 0x120010; not in the file
+0xfffffc00,qsm_midi,io,68331 QSM / MIDI
+0xfffffa00,sim,io,68331 SIM
+0xffffe000,dsp1_hdi08,io,DSP56303 #1 (main) HDI08; expansion DSPs 0xFFFFD000/0xFFFFC000

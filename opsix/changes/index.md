@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/opsix/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C10 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/opsix/sources/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/opsix/midi-undocumented/index.md#network-services) | More related projects credited |
 | C9 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/opsix/index.md) | Firmware-starter rows I9 to I13 |
 | C8 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/opsix/midi-documented/index.md) | Added Windows behaviour and CC switch exceptions; manual date |

@@ -33,7 +33,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#proteus1-205">Proteus/1 2.05</a></li><li><a href="#proteus1-xr-200">Proteus/1 XR 2.00</a></li><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#a-serial-monitor-in-the-proteus1-xr-200">A serial monitor in the Proteus/1 XR 2.00</a></li><ul><li><a href="#monitor-commands">Monitor commands</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#custom-firmware-feasibility">Custom firmware: feasibility</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Proteus/1, /2, /3 and XR pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/proteus/">Proteus/1, /2, /3 and XR</a> › Boot and firmware · last changed 29 Dec 2026 (5849121) · <a id="report" data-title="Proteus/1, /2, /3 and XR Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/proteus/boot-and-firmware.md">GitHub</a> · <a href="/proteus/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Proteus/1, /2, /3 and XR: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/proteus/boot-and-firmware/ (last changed 29 Dec 2026, 5849121). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/proteus/" >Overview</a><a href="/proteus/midi-documented/" >Documented MIDI</a><a href="/proteus/midi-undocumented/" >Undocumented MIDI</a><a href="/proteus/hardware/" >Hardware</a><a href="/proteus/boot-and-firmware/" class="on">Boot and firmware</a><a href="/proteus/file-formats/" >File formats</a><a href="/proteus/menu-map/" >Menu map</a><a href="/proteus/sources/" >Sources</a><a href="/proteus/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="e-mu-proteus-boot-and-firmware">E-mu Proteus: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#proteus1-205">Proteus/1 2.05</a></li><li><a href="#proteus1-xr-200">Proteus/1 XR 2.00</a></li><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#a-serial-monitor-in-the-proteus1-xr-200">A serial monitor in the Proteus/1 XR 2.00</a></li><ul><li><a href="#monitor-commands">Monitor commands</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#custom-firmware-feasibility">Custom firmware: feasibility</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Proteus/1, /2, /3 and XR pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/proteus/">Proteus/1, /2, /3 and XR</a> › Boot and firmware · last changed 29 Dec 2026 (1a2b4c0) · <a id="report" data-title="Proteus/1, /2, /3 and XR Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/proteus/boot-and-firmware.md">GitHub</a> · <a href="/proteus/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Proteus/1, /2, /3 and XR: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/proteus/boot-and-firmware/ (last changed 29 Dec 2026, 1a2b4c0). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/proteus/" >Overview</a><a href="/proteus/midi-documented/" >Documented MIDI</a><a href="/proteus/midi-undocumented/" >Undocumented MIDI</a><a href="/proteus/hardware/" >Hardware</a><a href="/proteus/boot-and-firmware/" class="on">Boot and firmware</a><a href="/proteus/file-formats/" >File formats</a><a href="/proteus/menu-map/" >Menu map</a><a href="/proteus/sources/" >Sources</a><a href="/proteus/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="e-mu-proteus-boot-and-firmware">E-mu Proteus: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -371,6 +371,59 @@ port.</p>
 </tr>
 </tbody>
 </table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copies of the images (<a href="/proteus/sources/#firmware-builds-read">B1, B2</a>). Each image is its
+own Ghidra program, with its labels file: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/proteus/ghidra-labels-p1.csv">ghidra-labels-p1.csv</a> (Proteus/1 2.05, 23 routines,
+tables, RAM and I/O addresses) and <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/proteus/ghidra-labels-xr.csv">ghidra-labels-xr.csv</a> (Proteus/1 XR 2.00, 17, the serial
+monitor among them), loaded by <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a> (<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>Proteus/1 2.05 (<a href="/proteus/sources/#B1">B1</a>) or Proteus/1 XR 2.00 (<a href="/proteus/sources/#B2">B2</a>): two 27C512 EPROMs joined byte by byte, the even chip's byte first (the high byte of each word), into one 131,072-byte big-endian program; check the joined file against the SHA-256 in <a href="/proteus/sources/#firmware-builds-read">Sources</a>. No container or compression</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td>Ghidra's built-in <code>68000:BE:32:default</code>, compiler spec <code>default</code>, raw binary loader, base 0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>the image at <code>0x000000</code>. <strong>2.05</strong>: uninitialised I/O blocks for the LCD <code>0x600081</code>–<code>0x600083</code>, the MFP <code>0x600100</code>–<code>0x60012F</code>, the sound chip <code>0x800000</code>–<code>0x8003FF</code>; RAM as the code addresses it, <code>0xFFFFC000</code>–<code>0xFFFFFFFF</code> (<a href="/proteus/hardware/#N1">N1</a>–<a href="/proteus/hardware/#N5">N5</a>). <strong>XR 2.00</strong>: the latch <code>0x400001</code>, the LCD <code>0x700001</code>–<code>0x700003</code>, the sound chip <code>0x800000</code>–<code>0x8003FF</code>, the MFP <code>0x900001</code>–<code>0x90002F</code>, the LED latch <code>0xB00001</code>, the 6850 <code>0xD00001</code>–<code>0xD00003</code>, RAM <code>0xFF0000</code>–<code>0xFFFFFF</code> (<a href="/proteus/hardware/#A1">A1</a>–<a href="/proteus/hardware/#A10">A10</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (the XR map, <a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>the 68000 vector table at <code>0x000000</code>: stack <code>0xFFFFFE</code> and reset <code>0x5092</code> on 2.05, <code>0x494A</code> on XR 2.00; the trace vector (<code>0x24</code>) goes to <code>0x8800</code>, a bare return, on 2.05 and to <code>0x81D6</code>, the serial monitor, on the XR; hardware faults go to <code>0x52C6</code> (2.05) and <code>0x4B44</code> (XR)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td><strong>2.05</strong>: the SysEx command table <code>0x1E74</code> and its handlers (<code>0x1F14</code> preset change, <code>0x1F40</code> preset data, <code>0x22B0</code>/<code>0x2052</code> tuning, <code>0x213A</code> limits, <code>0x701C</code> and <code>0x7100</code> the name lists), the MIDI Tuning Standard dump <code>0x246E</code>, the 512-byte receive ring <code>0xFFFFF4EC</code>, the diagnostics <code>0x2A1A</code> reached from reset. <strong>XR 2.00</strong>: the monitor's dispatch <code>0x830A</code>, its letter table <code>0x82DA</code> and handler table <code>0x828A</code> (<a href="#D2">D2</a>); the sample table <code>0x112EE</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>the code addresses RAM with sign-extended short addresses (<code>0xFFFFxxxx</code>) while the stack and the XR's probe use 24-bit ones (<code>0xFFxxxx</code>): on the 68000's 24-bit bus they are the same RAM, but Ghidra sees two places, so create the block where the code points; the two builds have different I/O maps, so keep each labels file to its own image; the MFP offsets 2.05 uses are not a stock 68901's register layout (<a href="/proteus/hardware/#N3">N3</a>), so a stock MFP register map mislabels them; the instrument data of the sound set sits in the program ROM beside the code (<a href="/proteus/file-formats/#R5">R5</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the 24-bit alias)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -398,7 +451,7 @@ port.</p>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">Proteus/1, /2, /3 and XR pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/proteus/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/proteus/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/proteus/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/proteus/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/proteus/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/proteus/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/proteus/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/proteus/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 403174e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 1a2b4c0 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

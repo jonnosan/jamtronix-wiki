@@ -91,6 +91,21 @@ of Korg's file, never an image**: the page makes the firmware in the browser and
 
 Tried on one unit, from Windows and from a Mac.
 
+## Ghidra quick start
+
+For your own session on your own copy of System Updater 1.04 ([FW1](https://wiki.jamtronix.com/kp3plus/sources/index.md#firmware-builds-read)). The labels file
+is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/ghidra-labels.csv) (9 routines, tables and RAM addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the `.VSB` file from the maker's 1.04 updater (262,400 bytes): drop its 256-byte `KORG SYSTEM FILE` header ([B1](#B1), [B2](#B2)) to get the 262,144-byte payload, whose SHA-256 is FW1's; not encrypted or compressed ([B3](#B3)) | code |
+| J2 | Language | `h8s:BE:32:advanced` with compiler spec `default`, from the [Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) H8 module (Ghidra has no H8 of its own); raw binary loader | code |
+| J3 | Memory blocks | the payload at `0x000000`–`0x03FFFF` (on-chip flash); uninitialised blocks for the DSP host port `0x200000`–`0x20000F`, the panel matrix latches `0x400000` and `0x600000`, the USB controller from `0xC00000`, on-chip RAM `0xFFB000`–`0xFFEFC0` and the on-chip I/O registers up to `0xFFFFFF` ([memory map](https://wiki.jamtronix.com/kp3plus/hardware/index.md#memory-map)) | code; inferred (the panel and USB blocks) |
+| J4 | Entry points | the vector table at 0 (64 four-byte vectors); reset `0x210`; 37 of the vectors share the default handler `0x1A8`; the update loader `0x334` and the factory test `0xDA1A` are reached from the power-on button check ([P1](#P1), [P3](#P3)) | code |
+| J5 | Where to start | the SysEx receive state machine `0x400A` (state in RAM `0xFFDFEE`) and the handler it installs for the `0x21` header, `0x122D6` ([midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md)); the power-on button read `0xE40` and its pattern table `0x1E7A`; the DSP host-port load at boot ([dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md#programs-in-the-flash)); the `.p3a` chunk tags `0x2540D` and the pad's scrolled labels `0x25F9E` | code |
+| J6 | Traps | the on-chip RAM and I/O registers are reached with the `:16` and `:8` absolute modes, which sign-extend to `0xFFxxxx`: without blocks there, those references dangle; the DSP's programs sit in the flash as data, streamed out through the host port, so a linear sweep decodes them as H8 code; the `0x21` header's handler never checks the MIDI channel | code |
+
 ## Open questions
 
 - What the power-on combinations other than P1 and P4 look like on a unit.

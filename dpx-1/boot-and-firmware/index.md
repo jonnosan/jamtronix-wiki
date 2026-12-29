@@ -57,6 +57,21 @@ The addendum says 2.1 includes much of 1.3, 1.4 and 1.5, so a unit updated from 
 |---|---|---|---|
 | C1 | Feasibility | the program is plain 68000 code in socketed EPROMs with no check on it ([F5](#F5)), and Ghidra reads it cleanly; a new build would have to reproduce the start-up RAM table, the disk-transfer routines the program copies into RAM, the voice-engine timing and the format loaders. Possible to study, a large job to build; none is known | inferred |
 
+## Ghidra quick start
+
+For your own session on your own copy of 2.2 ([B1](https://wiki.jamtronix.com/dpx-1/sources/index.md#firmware-builds-read)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dpx-1/ghidra-labels.csv) (16 routines, tables, RAM and I/O addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | 2.2's two 27512 EPROMs ([B1](https://wiki.jamtronix.com/dpx-1/sources/index.md#firmware-builds-read)), interleaved byte by byte, H as the even bytes and L as the odd ([F1](#F1)): 131,072 bytes, SHA-256 in sources.md | code |
+| J2 | Language | Ghidra's built-in `68000:BE:32:default`, raw binary loader, base `0x400000` | code |
+| J3 | Memory blocks | the image at `0x400000`–`0x41FFFF`; uninitialised: work RAM `0x000000`–`0x03FFFF`, the drive and jumper port at `0x200000`, sample memory `0x800000`–`0x8FFFFF`, and the I/O the code uses at `0xFF8000`–`0xFFFFFF`; for the two labels at the schematic's addresses (`0xE01000`, `0xE01400`), a block at `0xE00000` too ([memory map](https://wiki.jamtronix.com/dpx-1/hardware/index.md#memory-map-as-the-22-code-uses-it)) | code |
+| J4 | Entry points | the first long is the stack (`0x1e8c`), the second the reset address `0x40054e`; the MIDI receive interrupt `0x40f996`; the rest of the vector table is built in RAM at 0 at boot, so other handlers are found from the reset code | code |
+| J5 | Where to start | the reset code `0x40054e` and its service-menu branch to `0x41419e` (test table `0x415246`); the MIDI receive interrupt `0x40f996`; the SysEx entry `0x40fc4c` and its six format detectors `0x4038fc`; the channel-mode table `0x40f958` and the system-message table `0x40f938`; the preset reader `0x40763c` | code |
+| J6 | Traps | the bytes from `0x08` to `0xBF` are a packed start-up RAM image, not vectors: don't let the loader make code of them ([F3](#F3)); the code writes some I/O in a `0xFFFF…` form as well as `0x00FF…` (the 68000 ignores the top byte), and those references fall outside a block at `0xFF8000`: read them as the same registers; no symbols or assertion texts, so the strings and the I/O references are the way in | code |
+
 ## Open questions
 
 | ID | Question |

@@ -67,6 +67,22 @@ tried on a unit.
 | U2 | Custom host firmware | would mean **burning a replacement EPROM** (U39) | inferred |
 | U3 | The one POST gate | a hand-built image must still make the ROM's 8-bit sum come out to 0; both images read here already sum to `0x00`, so a replacement would need a corrected final byte (trivial) | code |
 
+## Ghidra quick start
+
+For your own session on your own copy of the V1.10 host ROM ([B1](https://wiki.jamtronix.com/pcm80/sources/index.md#firmware-builds-read)). The labels file
+is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pcm80/ghidra-labels.csv) (12 routines, tables, a RAM word and the DSP kernel block; all 12 import
+once the J3 blocks exist), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Its
+addresses are 20-bit physical addresses; each note also gives the `segment:offset` form the code uses (J6).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 262,144-byte EPROM U39, V1.10 ([B1](https://wiki.jamtronix.com/pcm80/sources/index.md#firmware-builds-read)); a flat image, loaded as it is, no unpacking or container ([F1](#F1)) | code |
+| J2 | Language | Ghidra's built-in `x86:LE:16:Real Mode`, compiler spec `default`, raw binary loader; the NEC V40 runs 8086 code | code |
+| J3 | Memory blocks | ROM: the image at physical `0xC0000`–`0xFFFFF`. Uninitialised, from the host memory map ([A1–A8](https://wiki.jamtronix.com/pcm80/hardware/index.md#memory-map)): DRAM `0x00000`–`0x3FFFF` (it holds the key-scan word), the card window `0x80000`, the DSP host port `0x90000`–`0x90007`, the Z80 bus `0xA0000`–`0xA1FFF`, NVRAM `0xB0000`–`0xB7FFF` | code; documented: service manual (the map) |
+| J4 | Entry points | the reset vector at `0xFFFF0` (ROM offset `0x3FFF0`), a far jump to `C000:0000` = `0xC0000`, the start-up ([B1, B2](#B1)); the interrupts come from the V40's on-chip controller, MIDI on INTP1 ([interrupts](https://wiki.jamtronix.com/pcm80/hardware/index.md#interrupts-v40-on-chip)) | documented: service manual; code |
+| J5 | Where to start | the remote-panel SysEx receive `C000:CF1C`, the dispatch `C000:D3F9` and its 23-entry table `C000:D508`; the button command `C000:D4D3`, which sets bits in the key-scan word; the knob `C000:EC94`; the display read `C000:D6D1` and follow `C000:CBE7`; the text monitor `FE6F:062C`; the power-on keys `CF9F:030B` ([remote navigation](https://wiki.jamtronix.com/pcm80/menu-map/index.md#remote-navigation)) | code |
+| J6 | Traps | Ghidra guesses the code segments wrongly (it labels a `D000` segment that isn't there), which hides the jump tables: the real code segments are `C000`, `CF9F`, `D8A9`, `F172` and `FE6F`, taken from the far calls; physical address = segment × 16 + offset, and ROM offset = physical − `0xC0000`. Start from the MIDI interrupt and the far calls. The DSP56002 kernel and effect blocks and the Z80 microcode are data inside the image, not x86 ([sound-chip.md](https://wiki.jamtronix.com/pcm80/sound-chip/index.md)) | code |
+
 ## Open questions
 
 | ID | Question |

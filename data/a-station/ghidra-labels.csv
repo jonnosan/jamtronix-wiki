@@ -1,0 +1,15 @@
+address,name,kind,note
+0x000000,vector_table,data,"H8/300H vectors; reset -> 0x142, every other -> 0x140 (bare rte)"
+0x000142,reset_boot,function,"reset: clear on-chip RAM, stack top 0xFFFF10; boot code 0x142-0x3DE"
+0x000100,descriptor,data,"descriptor block: jmp 0x1AE, length, block count"
+0x000110,product_name,data,the image's name string
+0x000130,sysex_header_template,data,SysEx header template (replies carry product 40)
+0x00225e,midi_parser,function,table-driven parser; 6-byte entry per status at 0x9C9A
+0x009c9a,midi_status_table,table,"one 6-byte entry per status 8x-Ex (handler, data bytes, flags)"
+0x00293e,sysex_id_check,function,accepts product 40 or 41 (stored at 0xB0BD; same test at 0x28D4)
+0x00a4ae,cc_nrpn_map,data,176-byte CC/NRPN -> sound/global byte map
+0x006080,lfo_arith,function,LFO speed arithmetic (0x6080/0x6142; 12 steps/octave above 32)
+0x007952,dsp_program,data,DSP56362 program image 0x7952-0x9655
+0x00a280,program_bytes,ram,current program bytes 0-127
+0x00a800,ram_vars,ram,RAM variables from 0xA800 up
+0xfffd10,onchip_ram,ram,H8 on-chip RAM 0xFFFD10-0xFFFF0F (stack top 0xFFFF10)

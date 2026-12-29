@@ -1,0 +1,31 @@
+address,name,kind,note
+0x000038ac,main_startup,function,application start-up: power-on key checks
+0x00015e2a,first_page,function,first page after start-up; holds the rest of the power-on key checks
+0x000037e0,assert_halt,function,failed assert: scrolls file:line expression forever
+0x0001305e,key_held_test,function,is a key held (start-up checks and page handlers)
+0x000105f2,fs_wipe,function,SAVE/COPY+ERASE at power-on: wipes the serial-flash filesystem
+0x00004354,midi_rx_drain,function,main loop drains the MIDI receive ring one byte per pass
+0x0001569c,uart_tx,function,the one routine that queues UART (MIDI) output
+0xffa0b388,key_scan_isr,function,timer interrupt: scans the key matrix into 0x42EF34
+0xffa097be,property_dispatcher,function,SysEx property get/set dispatcher (L1); calls the handler word +0
+0x000164a4,setup_get_handler,function,Setup property +0x14 handler (get only)
+0x00016440,property_handler,function,a property handler in the second SDRAM code block
+0xffa09764,msgbus_broadcast,function,message bus broadcast
+0x0000d716,restore_start,function,04: starts the restore and zeroes its counters
+0x0000d850,restore_unpack,function,05: K1-decodes 70 bytes
+0x0000d59c,restore_check,function,05: sum of 70 = 0xFF; packet number = packets so far
+0x0000d7ca,restore_flash_write,function,05: writes packet n to flash block n (n x 64)
+0x0000d77c,restore_end,function,06: count must equal the packets received
+0x00001970,file_header_rw,function,file.c: block chain header reader/writer with its asserts
+0x0000175c,filenode_lookup,function,FileNode lookup (which subsystem opens which file type)
+0x00401008,midi_status_type_tables,table,MIDI parser: status -> message-type tables
+0x00401070,midi_parser_transitions,table,MIDI parser: 32-state x 16-type transition table
+0x0042540c,midi_parser_switch,table,33-entry switch on the parser state
+0x0042ee90,setup_struct,ram,the Setup struct (the saved setup's source)
+0x0042ef34,key_state,ram,key state (one byte per row) written by the scan interrupt
+0x0042f1c0,midi_rx_ring,ram,256-byte MIDI receive ring (UART interrupt)
+0xff804174,msgbus_slots,ram,"message bus: 20 handler slots (mask, handler, name)"
+0x20306000,led_latch,io,LEDs
+0x2030a000,key_row_select,io,key matrix row select
+0x2030c000,key_columns,io,key matrix column read
+0xffc00400,uart,io,Blackfin UART registers

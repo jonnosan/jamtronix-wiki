@@ -56,6 +56,23 @@ keyboard, aftertouch, audio. Pages for parts a model lacks are left out [code]. 
 | U3 | Recovery | **USB Boot Mode** (K1): the CM3's own USB boot, through Korg's USB Boot Utility; the unit appears as a USB storage device holding part of its eMMC | documented; code |
 | U4 | MCUs | reflashed by the synth program from the images in the OS (B3) | code |
 
+## Ghidra quick start
+
+For your own session on your own copy of OS 3.1.2 ([B1, B2](https://wiki.jamtronix.com/opsix/sources/index.md#firmware-builds-read)); the labels are for the
+synth program `Operator6`. The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/opsix/ghidra-labels.csv) (8 routines: the DX7 bank receiver
+and its check, the import dialog, and the hidden and test pages), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). The panel MCU images ([F4](#F4)) are
+separate programs with no labels file yet.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | `Operator6` from OS 3.1.2, 19,236,240 bytes ([B2](https://wiki.jamtronix.com/opsix/sources/index.md#firmware-builds-read)): unzip the update file, then unpack `rootfs.tgz`; the program is `Korg/Operator6/Operator6`, an AArch64 ELF (position-independent, stripped), loaded as it is. The panel MCU images ([B3–B5](https://wiki.jamtronix.com/opsix/sources/index.md#firmware-builds-read)) are in `usr/Korg/firmware/` of the same archive | code |
+| J2 | Language | `Operator6`: Ghidra's built-in `AARCH64:LE:64:v8A`, compiler spec `default`, ELF loader (chosen by the loader). The panel MCU images: `ARM:LE:32:Cortex`, raw binary loader | code |
+| J3 | Memory blocks | `Operator6`: the ELF loader makes the blocks; keep Ghidra's default image base `0x100000` for a position-independent program, which is what this folder's addresses assume. Each panel MCU image: flash at `0x08000000` ([A6](https://wiki.jamtronix.com/opsix/hardware/index.md#A6) for panel 0) | code |
+| J4 | Entry points | `Operator6`: the ELF entry, then `main` `0x004e8b40` ([A1](https://wiki.jamtronix.com/opsix/hardware/index.md#A1)). Panel MCU images: the Cortex-M vector table at `0x08000000` | code |
+| J5 | Where to start | `main` `0x004e8b40`; the page set-up by start-up mode `0x004f79e0` ([A5](https://wiki.jamtronix.com/opsix/hardware/index.md#A5)); the DX7 bank receiver `0x004f1300`; the two other SysEx handlers `0x00807f20` (main output) and `0x005ead90` (factory test page); the API server set-up `0x00758060`; the switch-to-button table `0x00e2a9d0` ([key combinations](#power-on-key-combinations)) | code |
+| J6 | Traps | the addresses are Ghidra's, with its image base `0x100000` added: an ELF tool shows each `0x100000` lower; the program is C++ with no symbols, so class names come from the RTTI type names next to the vtables; the start-up mode and the test pages' entry keys are decided in panel MCU 0, not in `Operator6` | code |
+
 ## Open questions
 
 | ID | Question |

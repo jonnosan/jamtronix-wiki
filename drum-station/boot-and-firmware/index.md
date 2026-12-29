@@ -41,6 +41,23 @@ The V2's polyphony fix is **X1 and X3** — the per-voice parameter and the voic
 version number (cosmetic). The sample ROM did not change, so the fix is entirely in these program bytes (code;
 inferred which byte does what).
 
+## Ghidra quick start
+
+For your own session on your own copy of the 1.3 program ROM ([R3](https://wiki.jamtronix.com/drum-station/sources/index.md#firmware-builds-read)). The labels file
+is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drum-station/ghidra-labels.csv) (15 routines, tables, RAM and I/O addresses), for
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Ghidra has no MN1880 language, so the
+file is for whatever disassembler you use; its program-space addresses are bare, and its data-space ones are written
+`DATA::`.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 32,768-byte 1.3 program ROM ([R3](https://wiki.jamtronix.com/drum-station/sources/index.md#firmware-builds-read)), a flat image of program space `0x0000`–`0x7FFF`, no container; MAME's v1.2 `u15` ([R1](https://wiki.jamtronix.com/drum-station/sources/index.md#firmware-builds-read)) differs in six bytes ([1.2 → 1.3](#difference-12--13-six-bytes-code)) and the addresses hold for both | code |
+| J2 | Language | none: neither Ghidra nor Ghidra-Rare has the Panasonic MN1880. Use [MAME's MN1880 disassembler](https://github.com/mamedev/mame/tree/master/src/devices/cpu/mn1880) (in `unidasm`) as an MN1880023 with the MMU off, fetching big-endian; it decodes linearly, so seed a recursive pass from the vectors and the table at `0x0493` | code |
+| J3 | Memory blocks | program space: the ROM, `0x0000`–`0x7FFF`, nothing else. Data space, separate: registers `0x00`–`0x5F`, RAM to `0x037F`, the DSP's IDMA latches `0x8000`/`0x8800`, the control latch `0x9000`, row select `0x9800`, LEDs `0xA000`, segments `0xA800`, the EEPROM `0xB000`–`0xB7FF`, `0xB800` ([memory map](https://wiki.jamtronix.com/drum-station/hardware/index.md#memory-map)) | code; reported (the I/O, as MAME maps it) |
+| J4 | Entry points | the vector table `0x0000`–`0x003F`, big-endian words, two CPU contexts: reset → `0x0EC0`; level *n* at `0x0004` + 2*n* (the second context at +`0x20`); MIDI receive is level 9, vector `0x0016` → `0x3252` | code |
+| J5 | Where to start | the start-up `0x0EC0` and its AUDITION test at `0x0F7C`; the scheduler `0x2F60` and its task table `0x0493`; the MIDI receive interrupt `0x3252`, the parser `0x3289` and its status dispatch `0x2FAA`; the send routine `0x584C` and the dumps `0x58B5`/`0x585C`; the display `0x0DB3`; the key scan `0x4F84`; the factory programs from `0x5A02` | code |
+| J6 | Traps | big-endian, branch operands included: read little-endian, the absolute targets land above the ROM; the task table is the only way to most of the UI code, so a sweep from the vectors alone finds little; the DSP's program is in the sample ROM, not here ([sound-chip.md](https://wiki.jamtronix.com/drum-station/sound-chip/index.md)) | code |
+
 ## Open questions
 
 | ID | Question |

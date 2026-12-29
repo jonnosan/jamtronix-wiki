@@ -78,6 +78,22 @@ ESI's module very probably descends from it and may hold similar trims and disk 
 | U1 | an OS update is a swap or reburn of the two socketed EPROMs: there is no in-system flash and no boot loader, so the pair is the whole program and putting the old pair back undoes a change | code (the per-chip dumps); inferred (socketed; undoing) |
 | U2 | upgrade kits and OS chips were sold, among them a PLCC-32 chip offering 3.02 for all three models | reported ([soundprogramming.net](https://soundprogramming.net/samplers/e-mu/e-mu-esi-32/)) |
 
+## Ghidra quick start
+
+For your own session on your own copy of OS 3.02 ([R4](https://wiki.jamtronix.com/esi/sources/index.md#firmware-builds-read)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/esi/ghidra-labels.csv) (7 routines, tables and RAM addresses of the diagnostics module and reset),
+loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). 1.04, 2.10 and 3.0 load the
+same way; their reset and MagicCode addresses are in [E1–E4](#E1), the rest of the labels are for 3.02 only.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 524,288-byte 3.02 image ([R4](https://wiki.jamtronix.com/esi/sources/index.md#firmware-builds-read)): interleave the two 262,144-byte chip dumps byte by byte, the MSB chip (IP1006) on the even bytes and the LSB chip (IP1005) on the odd ([F1](#F1)); the result must match R4's SHA-256. No container, no compression | code |
+| J2 | Language | Ghidra's built-in `68000:BE:32:default`, raw binary loader, big-endian | code |
+| J3 | Memory blocks | the image at `0x000000`–`0x07FFFF` (ROM); RAM up to `0xFFFFFF`, at least `0xF80000`–`0xFFFFFF`, which holds the labels' RAM addresses and the SysEx state (device id `0xF85264`, REMOTE LOAD `0xF85279`/`0xF8527C`) ([memory map](https://wiki.jamtronix.com/esi/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | the 68000 vector table at 0: initial stack `0x00FFFFFE`, reset PC `0x5207E` (3.02) ([F2](#F2)); there is no boot loader in front of the OS ([F3](#F3)) | code |
+| J5 | Where to start | the SysEx dispatch `0x671A0` and the E-mu command parser behind it ([M1–M6](https://wiki.jamtronix.com/esi/midi-undocumented/index.md#M1)); the MIDI dispatch table entry `0x34422` → REMOTE LOAD `0x2FE08`; the diagnostics module: its menu records `0x69900`, the handler `0x40B32`, the MagicCode check `0x40AC0` ([G1](#G1)); the dormant debug monitor, help text `0x64100`, REPL `0x65252`, arming routine `0x63566` ([monitor](https://wiki.jamtronix.com/esi/midi-undocumented/index.md#a-dormant-68000-debug-monitor)) | code |
+| J6 | Traps | interleave MSB first (the other order byte-swaps every word); the debug monitor's mailbox at `0x7F000` lies inside the EPROM window, so a disassembler shows it as code space; the monitor's arming routine has no references at all, so auto-analysis leaves the monitor unreached; addresses differ between versions (E1–E4) | code |
+
 ## Open questions
 
 | ID | Question |

@@ -72,6 +72,21 @@ Feasible, from the 2.13 read; no image was built.
 | CF4 | Room: the 32 KB is nearly full; the unpopulated ROM0 socket, banked in at 0x6000–0x7FFF in place of RAM2 ([A11](https://wiki.jamtronix.com/matrix-6r/hardware/index.md#A11)), is a place for more | code; reported (the socket) |
 | CF5 | Limits: the patch layout split across RAM1 and RAM2 ([L1](https://wiki.jamtronix.com/matrix-6r/file-formats/index.md#L1)) must be kept, and 6809 PC-relative branches have a limited range | code |
 
+## Ghidra quick start
+
+For your own session on your own copy of the 6R's OS 2.13 ([B1](https://wiki.jamtronix.com/matrix-6r/sources/index.md#firmware-builds-read)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/matrix-6r/ghidra-labels.csv) (15 routines, RAM areas and I/O addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 32,768-byte 27256 EPROM at U5, OS 2.13 ([B1](https://wiki.jamtronix.com/matrix-6r/sources/index.md#firmware-builds-read)); a flat 6809 program, no wrapper, packing or encryption ([V3](#V3)), loaded as it is | code |
+| J2 | Language | Ghidra's built-in `6809:BE:16:default`, raw binary loader, base `0x8000` | code |
+| J3 | Memory blocks | the image at `0x8000`–`0xFFFF` (file offset = address − `0x8000`); RAM0 `0x2000`–`0x3FFF`, RAM1 `0x4000`–`0x5FFF` and RAM2 `0x6000`–`0x7FFF` (the patches); uninitialised I/O blocks for the timers `0x0000`–`0x0FFF`, the voice latches `0x1000`–`0x102F`, the LED latches `0x1038`–`0x1039`, the ACIA `0x1406`–`0x1407`, the VIA `0x1800`–`0x180F`, the DAC `0x1C00`–`0x1DFF`, the keyboard FIFOs `0x1F00` and `0x1F40` and the panel switches `0x1F80`–`0x1F82` ([memory map](https://wiki.jamtronix.com/matrix-6r/hardware/index.md#memory-map)) | code; reported (the decode, [MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
+| J4 | Entry points | the 6809 vectors at the top of the image (`0xFFF0`–`0xFFFF`): RESET `0x8000`, FIRQ `0x8356` (the ACIA), IRQ `0x8474` (the VIA timer tick), which goes on through the RAM pointer at `0x3A29` ([interrupts](https://wiki.jamtronix.com/matrix-6r/hardware/index.md#interrupts)) | code |
+| J5 | Where to start | the MIDI parser `0xC501` with its channel-message table `0xC568`; the SysEx entry `0xC786` and its opcode jump table `0xC7AE` ([midi-undocumented.md](https://wiki.jamtronix.com/matrix-6r/midi-undocumented/index.md)); the patch pack and unpack routines `0xBEBA`, `0xFC0B`, `0xFC61` ([file-formats.md](https://wiki.jamtronix.com/matrix-6r/file-formats/index.md)); Tune Request's autotune `0xACD6`; the power-on key check `0x8173` ([K3](#K3)) | code |
+| J6 | Traps | the IRQ handler reaches the rest of its work through the RAM pointer `0x3A29`, so the call graph breaks there until you follow the pointer the initialisation stores; the SysEx opcode table's slot for 07 (the word at `0xC7BC`) overlaps code, so don't take every table word as a handler ([U4](https://wiki.jamtronix.com/matrix-6r/midi-undocumented/index.md#U4)); the 6R has no keyboard, so its key FIFOs read `FF` | code |
+
 ## Open questions
 
 | ID | Question |

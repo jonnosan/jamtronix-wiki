@@ -73,6 +73,22 @@ overwritten (F7 below), and B3 falls back to it by itself when an update fails i
 | U10 | Which code takes an update | the receiver and writer that run after K1 are the **factory image's** (1.0.06 here), not the updated OS's; the logic, the limit and where the sum goes are the same in both | code (both images) |
 | U11 | Recording an update in progress | after `nu` `OS`, the loader waits for DEMO before it listens: an update sent before that press is lost, and nothing is written | measured 24 Dec 2026 |
 
+## Ghidra quick start
+
+For your own session on your own copy of OS 2.1.02 ([R3](https://wiki.jamtronix.com/a-station/sources/index.md#R3), decoded from [R2](https://wiki.jamtronix.com/a-station/sources/index.md#R2)). The
+labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a-station/ghidra-labels.csv) (14 routines, tables and RAM addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Its addresses are the running OS's,
+with the image at 0.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | OS 2.1.02 decoded from the update file `astat2102.syx` ([R2](https://wiki.jamtronix.com/a-station/sources/index.md#R2)) into the 43,008-byte image ([R3](https://wiki.jamtronix.com/a-station/sources/index.md#R3), SHA-256 there): undo the 14-bit packing of each `7E` block and join the 96 blocks in order ([the update file](#the-update-file)); the result checks against the U3 total | code |
+| J2 | Language | `h8_300h:BE:32:advanced`, the H8 module of [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) (not built into Ghidra), raw binary loader, base 0; the H8/3003 in advanced mode, 32-bit stack pointer | code |
+| J3 | Memory blocks | the image at `0x0000`–`0xA7FF` (it runs from RAM, mapped to 0: B4–B5); RAM above it, `0xA800`–`0xEFFF` (the OS uses up to `0xB3EE`); the DSP host port `0x800000`–`0x80000F`; flash `0x200000`–`0x23FFFF` if you want the flash references to resolve (uninitialised: the OS images, banks and demo song are not in R3); on-chip RAM and I/O `0xFFFD10`–`0xFFFFFF` ([hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | reset → `0x142` (vector 0); the descriptor at `0x100` jumps to `0x1AE`, then initialisation `0x230` and the main loop `0x3332`. The interrupt code in use: SCI0 receive `0xE7E` and transmit `0xF6C`, and the clock generator `0x1CD6` on a 1 kHz timer; the image's own vector table sends every vector but reset to `0x140`, so mark these by hand | code |
+| J5 | Where to start | the MIDI parser `0x225E` and its status tables `0x9C9A` (8x–Ex) and `0x9CC4` (F0–FF); the product-ID check `0x293E`; the CC/NRPN map `0xA4AE`; the panel scan from the main loop (`0x33F8`); the DSP boot `0x1854` and the DSP's program `0x7952`; the OS receiver `0x12F8` and flash writer `0xFDC` | code |
+| J6 | Traps | much panel code is reached only through jump tables (from `0x9C00`): seed every call target and table pointer, or analysis misses about 5 KB of it; `0x786C`–`0x9655` is data (the key-matrix table and the DSP's program), not H8 code; the boot's word-array copies to RAM decompile badly: read `0x142`–`0x3DE` and `0xFDC`–`0x1600` as disassembly | code |
+
 ## Open questions
 
 | ID | Question |

@@ -1,0 +1,16 @@
+address,name,kind,note
+0x0000,interrupt_table,data,image start doubles as the interrupt vector table
+0x7f80,serial_loader,function,"reset: PPI port B != FF: 8251 RS-232 load to 0000:0000; else copy ROM, run"
+0x0aed,debug_monitor,function,"single-step, breakpoint, overflow, bound traps -> debug monitor"
+0x0f86,monitor_ram_test,function,the monitor's RAM test (AAAA then 5555)
+0x0e2d,midi_rx_handler,function,"NMI: MIDI and serial receive, stores bytes in the input ring"
+0x1c2f,sysex_ring_consumer,function,drains the input ring into the SysEx state machine
+0x1279,sysex_opcode_table,table,"opcode table, 14 entries: 00-0a, 0c, 0d, 0e"
+0x26e8,sysex_poke,function,op 0c: write a byte stream to a segment-0 address
+0x26f8,sysex_call,function,op 0d: jump to a segment-0 address
+0x27f4,sysex_peek,function,op 0e: read memory; reply op 0c
+0x2108,sds_parser,function,F0 7E sample-dump parser
+0x12e6,sds_enable_flag,ram,sample-dump reception gate (0xff at power-on; ops 05/06)
+0x7b8b,device_match,ram,SysEx device-match byte (0x80 = omni; never written)
+0x7b8d,transmit_port,ram,control by MIDI or RS-232: where replies go
+0x9194,keycode_var,ram,key-code variable (a poke here acts as a key press)

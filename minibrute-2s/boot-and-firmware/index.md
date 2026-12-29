@@ -51,6 +51,21 @@ the application; what the bootloader checks is not known, as it is not in the fi
 on the display, and `49 12 00 01` in the Identity Reply, for 1.0.18.73. There is no build date. The label table gains one entry, `Gold`.
 (code)
 
+## Ghidra quick start
+
+For your own session on your own copy of 1.0.18.73 ([FW1](https://wiki.jamtronix.com/minibrute-2s/sources/index.md#firmware-builds-read)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/minibrute-2s/ghidra-labels.csv) (10 routines, data and I/O addresses; all 10 import once the J3 blocks exist),
+loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Addresses are for 1.0.18.73.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | `minibrute2_Firmware_Update_1_0_18_73.led`, 287,184 bytes, SHA-256 in [sources.md](https://wiki.jamtronix.com/minibrute-2s/sources/index.md#firmware-builds-read). Decode the ASCII hex to bytes, then walk the 80 records ([above](#firmware-images)): put the 2,048 data bytes of each R1 record at `0x08000000` + its 24-bit address, and fill the rest of `0x08004000`–`0x0802BFFF` with `0xFF`. The result is 163,840 bytes starting at `0x08004000`; its checksum at `0x0802BFFE` should hold | code |
+| J2 | Language | Ghidra's built-in `ARM:LE:32:Cortex` (Thumb-2), compiler spec `default`, raw binary loader. The MCU is STM32F1-class ([I9](https://wiki.jamtronix.com/minibrute-2s/index.md#I9)) | code; inferred (the MCU family) |
+| J3 | Memory blocks | flash: the image at `0x08004000`; SRAM `0x20000000`–`0x2000BFFF` (stack top `0x2000C000`); one uninitialised page at `0x0803F800` (0x800 bytes) for the update marker; I/O blocks for the peripherals the labels name: SPI2 `0x40003800`, USB `0x40005C00`, USART1 `0x40013800`, FLASH `0x40022000` ([hardware.md](https://wiki.jamtronix.com/minibrute-2s/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | the vector table at `0x08004000`: initial SP `0x2000C000`, reset `0x0800DD2D`, the default handler `0x0800DD75`; `main()` `0x0800B84C` | code |
+| J5 | Where to start | the SysEx dispatch `0x08010498` with its write and read handlers `0x080102F4` / `0x08010200`; the receive state machine `0x08010DBC` (jump table `0x08010DD0`); the Identity Reply builder `0x080117B4`; the power-on key tests at `0x0800BDD6`; the LED driver `0x0800F914`; the key shift registers read at `0x0801BCCC`; the label table `0x080230A8` ([hardware.md](https://wiki.jamtronix.com/minibrute-2s/hardware/index.md#memory-map)) | code |
+| J6 | Traps | the decoded `.led` is not the flash: every 2 KB record carries its own header and trailer, so loading the decoded bytes, or stripping only a leading header, shifts and corrupts every address; unpack the records as J1 says. The 16 KB below `0x08004000` (likely the bootloader) is not in the file, so nothing there resolves. One image serves both models: the MiniBrute 2's paths (its reset `0x0802289C`) are live code, chosen by the PC15 strap. The decompiler loses track in the SysEx dispatch's jump tables; read those with a plain Thumb disassembly | code; inferred (the bootloader) |
+
 ## Open questions
 
 | ID | Question |

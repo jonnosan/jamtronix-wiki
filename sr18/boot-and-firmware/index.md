@@ -232,6 +232,22 @@ power-cycle normally afterwards, and the rebuilt sector reads back byte-identica
 be that unit's own bytes** for the sector (from a prior read-back of the same unit) — banks differ between units
 and firmware builds.
 
+## Ghidra quick start
+
+For your own session on your own copy of V1.02 ([R2](https://wiki.jamtronix.com/sr18/sources/index.md#R2), unpacked to [R3](https://wiki.jamtronix.com/sr18/sources/index.md#R3)). The labels
+file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/ghidra-labels.csv) (30 routines, tables, RAM and I/O addresses of the application, all
+runtime addresses), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). It is for
+the application only; the boot loader read off a unit is another program, with no labels file.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | unpack `ld32-app-1.02.syx` ([R2](https://wiki.jamtronix.com/sr18/sources/index.md#R2)): undo the bitstream packing of each message ([F4](#F4)), check each block's XOR and take its 192 bytes to its load address ([F5](#F5)); the result is the 327,632-byte image for `0x20000`–`0x6FFD0` ([F6](#F6)), SHA-256 in [R3](https://wiki.jamtronix.com/sr18/sources/index.md#R3). That image is a Blackfin boot stream of 260 blocks, each a 10-byte header (runtime address, byte count, flags) and its data ([F7](#F7)) | code |
+| J2 | Language | `Blackfin:LE:32:default`, compiler spec `default`, from the Blackfin module of [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) (not built in); raw binary loader | code |
+| J3 | Memory blocks | import the image at a spare base, then walk the block headers and map each block's data at its runtime address (byte-mapped, or copied), the zero-fill blocks as uninitialised: SDRAM code `0x00004`–`0x10001` and `0x10002`–`0x1E9B5`, SDRAM data and `.bss` `0x400000`–`0x42F893`, L1 data `0xFF804000`–`0xFF807FB3`, L1 instruction `0xFFA08000`–`0xFFA0BFB3` and `0xFFA10000`–`0xFFA13FB3` ([A0](https://wiki.jamtronix.com/sr18/hardware/index.md#A0)–[A6](https://wiki.jamtronix.com/sr18/hardware/index.md#A6)); then uninitialised blocks for the rest of SDRAM, the LEDs and key matrix `0x20306000`, `0x2030A000`, `0x2030C000` ([C4](https://wiki.jamtronix.com/sr18/hardware/index.md#C4)) and the Blackfin registers from `0xFFC00000` (the UART at `0xFFC00400`, [C1](https://wiki.jamtronix.com/sr18/hardware/index.md#C1)) | code |
+| J4 | Entry points | the boot stream has no vector table of its own: start from the application's main start-up `0x38AC` and the key-scan interrupt `0xFFA0B388`; the main loop drains the MIDI receive ring at `0x4354` | code |
+| J5 | Where to start | the MIDI parser's tables `0x401008` and `0x401070` and its state switch `0x42540C`, the receive ring `0x42F1C0` ([R2](https://wiki.jamtronix.com/sr18/hardware/index.md#R2)–[R5](https://wiki.jamtronix.com/sr18/hardware/index.md#R5)); the property dispatcher `0xFFA097BE`; the restore path `0xD716`, `0xD850`, `0xD59C`, `0xD7CA`, `0xD77C` ([P1](#P1)–[P3](#P3)); the file-block code `0x1970` and the FileNode lookup `0x175C`; the message bus `0xFF804174`. It is a debug build: the assert strings name each source file and function ([F8](#F8)) | code |
+| J6 | Traps | the image loaded as it is puts nothing at its runtime address: map every block first (J3); the two SDRAM code blocks sit at different offsets in the image (runtime + `0x14` and runtime + `0x1E`), so one delta for both mislabels half the code; the property structs are uniform, so a wrong delta over the L1 data still lands on a plausible struct; SDRAM repeats every 2 MB within each 4 MB bank, so `0x62EB30` is `0x42EB30`; some switch tables are not recovered by auto-analysis, and their cases need disassembling by hand; the boot loader uses the same L1 addresses, so keep its program separate | code; measured 21 Dec 2026 (the SDRAM mirror) |
+
 ## Open questions
 
 | ID | Question |

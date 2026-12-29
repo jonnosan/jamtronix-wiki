@@ -33,7 +33,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#update-file-format-microwave-ii">Update file format (Microwave II)</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#custom-firmware">Custom firmware</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Microwave (I and II) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/waldorf/">Waldorf</a> › <a href="/microwave/">Microwave (I and II)</a> › Boot and firmware · last changed 29 Dec 2026 (f03c35d) · <a id="report" data-title="Microwave (I and II) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/microwave/boot-and-firmware.md">GitHub</a> · <a href="/microwave/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Waldorf Microwave (I and II): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/microwave/boot-and-firmware/ (last changed 29 Dec 2026, f03c35d). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/microwave/" >Overview</a><a href="/microwave/midi-documented/" >Documented MIDI</a><a href="/microwave/midi-undocumented/" >Undocumented MIDI</a><a href="/microwave/hardware/" >Hardware</a><a href="/microwave/boot-and-firmware/" class="on">Boot and firmware</a><a href="/microwave/file-formats/" >File formats</a><a href="/microwave/menu-map/" >Menu map</a><a href="/microwave/sources/" >Sources</a><a href="/microwave/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="waldorf-microwave-boot-and-firmware">Waldorf Microwave: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#update-file-format-microwave-ii">Update file format (Microwave II)</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#custom-firmware">Custom firmware</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Microwave (I and II) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/waldorf/">Waldorf</a> › <a href="/microwave/">Microwave (I and II)</a> › Boot and firmware · last changed 29 Dec 2026 (1a2b4c0) · <a id="report" data-title="Microwave (I and II) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/microwave/boot-and-firmware.md">GitHub</a> · <a href="/microwave/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Waldorf Microwave (I and II): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/microwave/boot-and-firmware/ (last changed 29 Dec 2026, 1a2b4c0). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/microwave/" >Overview</a><a href="/microwave/midi-documented/" >Documented MIDI</a><a href="/microwave/midi-undocumented/" >Undocumented MIDI</a><a href="/microwave/hardware/" >Hardware</a><a href="/microwave/boot-and-firmware/" class="on">Boot and firmware</a><a href="/microwave/file-formats/" >File formats</a><a href="/microwave/menu-map/" >Menu map</a><a href="/microwave/sources/" >Sources</a><a href="/microwave/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="waldorf-microwave-boot-and-firmware">Waldorf Microwave: boot and firmware</h1>
 <p>Microwave II/XT/XTk rows tagged code are from a read of OS 2.33, decoded from Waldorf's update file; addresses are for that build. The Microwave I rows are from Waldorf's documents only.</p>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
@@ -296,6 +296,59 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tbody>
 </table></div>
 <p>The read stopped at feasibility: whether the OS checks a whole-image checksum or signature beyond each packet's checksum, and how a new image would be built and packed, were not examined.</p>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copy of the Microwave II/XT/XTk OS 2.33 (<a href="/microwave/sources/#firmware-builds-read">B2</a>). The
+labels file is <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/microwave/ghidra-labels.csv">ghidra-labels.csv</a> (20 routines, tables, RAM and I/O addresses of the 68331 code),
+loaded by <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a> (<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>). It is for the 68331's program
+only: the DSP56303 program has no loadable image yet (<a href="#Q4">Q4</a>). The Microwave I's EPROMs were not read.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>the 128,600-byte OS overlay of 2.33 (<a href="/microwave/sources/#firmware-builds-read">B2</a>), decoded from Waldorf's update file (<a href="/microwave/sources/#firmware-builds-read">B1</a>): take group B's 643 data packets in order and unpack each one's 250 wire bytes five to four (<a href="#F1">F1</a>–<a href="#F4">F4</a>); check the SHA-256 against <a href="/microwave/sources/#firmware-builds-read">Sources</a>. Group A, the 1,000-byte RAM loader, is a program of its own and is not covered here</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td>Ghidra's built-in <code>68000:BE:32:CPU32</code> (the 68331's CPU32 core), raw binary loader, base <code>0x100000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>the overlay at <code>0x100000</code> (to <code>0x11F658</code>). Add uninitialised blocks: RAM <code>0x000000</code>–<code>0x01FFFF</code>; the factory region <code>0x120000</code>–<code>0x13FFFF</code> (in the flash, not in the file); and the I/O at <code>0xFFFFC000</code>–<code>0xFFFFFFFF</code>, which holds the three DSP HDI08 ports (<code>0xFFFFC000</code>, <code>0xFFFFD000</code>, <code>0xFFFFE000</code>), the 68331 ports <code>0xFFFFF900</code>, SIM <code>0xFFFFFA00</code> and QSM <code>0xFFFFFC00</code> (<a href="/microwave/hardware/#A1">A1</a>–<a href="/microwave/hardware/#A8">A8</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>the OS entry <code>0x1001A8</code>, given by the <code>c0de</code> header near <code>0x100100</code> (<a href="#F5">F5</a>); set it by hand. The exception vectors are built in RAM at boot, so there is no vector table at the image's start to follow</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the SysEx dispatcher <code>0x1161A4</code> and its data-type jump table <code>0x116232</code>; the Frontpanel Test's SysEx entry <code>0x11706A</code> (<a href="/microwave/midi-undocumented/#X2">X2</a>) and the test itself <code>0x104DC8</code>; the boot key dispatcher <code>0x105D5A</code> (scanned key code at RAM <code>0x7DA</code>) and the second diagnostic <code>0x11758C</code>; the System-Update handler <code>0x109B64</code>; the DSP program decoder <code>0x11EA80</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>the update file is not the image: decode it first (J1); the image starts with the <code>c0de</code> header, not vectors; the encoded DSP stream at <code>0x11C000</code>–<code>0x11E11E</code> is data, and decoded it is DSP coefficient data rather than 68331 code or DSP program code, so it disassembles to noise in either language; where each DSP segment lands is set by the 68331's host commands, not by the stream (<a href="#B4">B4</a>), so a DSP program image needs that placement worked out first</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -327,7 +380,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">Microwave (I and II) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/microwave/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/microwave/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/microwave/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/microwave/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/microwave/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/microwave/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/microwave/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/microwave/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 403174e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 1a2b4c0 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -41,6 +41,22 @@ identified** and was not pursued. The bootloader itself was not dumped, so the l
 unknown. Building and flashing a modified image is therefore **not established** — it would need the bootloader's
 image and its verification logic.
 
+## Ghidra quick start
+
+For your own session on your own copy of v4.14.19, build 675 ([B3](https://wiki.jamtronix.com/bass-station-2/sources/index.md#firmware-builds-read)). The labels file
+is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bass-station-2/ghidra-labels.csv) (8 routines, RAM and flash areas), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). The bootloader is not in the file, so
+there is nothing to load below `0x08003000`.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the v4.14.19 (675) SysEx stream ([B3](https://wiki.jamtronix.com/bass-station-2/sources/index.md#firmware-builds-read)), decoded: unpack the 32 bytes of each `0x72`/`0x73` message from its MSB-first 7-bit bitstream ([F3](#F3), [F4](#F4)) and join them in order. The single `0x73` block, sent last, holds the first 32 bytes of the application (initial SP and reset vector) | code |
+| J2 | Language | Ghidra's built-in `ARM:LE:32:Cortex` (Thumb-2, an STM32F1-class Cortex-M), raw binary loader | code |
+| J3 | Memory blocks | the decoded data, last 32 bytes excepted, at `0x08003020`; those 32 bytes at `0x08003000`. The application ends at `0x08010A9F`. Add uninitialised blocks for SRAM `0x20000000`–`0x2000BFFF` and for the flash above the application, `0x0801A800`–`0x08024FFF` (calibration, patches, globals, sequences, tuning, greeting, overlays: [hardware.md](https://wiki.jamtronix.com/bass-station-2/hardware/index.md#A7)) | code |
+| J4 | Entry points | the live vector table at `0x08003000`: SP `0x2000C000`, reset `0x08003475`; a second vector table at `0x08003138` (reset `0x080034C1`); the version word at `0x08003130`, `"Main"` at `0x08003134` | code |
+| J5 | Where to start | the SysEx class dispatcher `0x080047EC` (class 74, the analogue calibration in RAM at `0x20001F6E`); class 75, the calibration write, `0x080068F0`; the globals message `04` at `0x08007BE0`; the power-on analogue calibration `0x0800BEB0` | code |
+| J6 | Traps | loaded at `0x08003000` or at the flash base, every code address is `0x3020` or `0x20` off: the file's first byte belongs at `0x08003020`, and its last 32 bytes are the start of the vector table; the version word, the `"Main"` name and the second vector table are at image offsets `0x110`–`0x118`, which is `0x08003130` on | code |
+
 ## Open questions
 
 | ID | Question |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/quadraverb/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/quadraverb/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C11 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md) | More related projects credited |
 | C10 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/quadraverb/index.md), [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md) | Release year and its sources |
 | C9 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md), [sound-chip.md](https://wiki.jamtronix.com/quadraverb/sound-chip/index.md) | More earlier projects credited |

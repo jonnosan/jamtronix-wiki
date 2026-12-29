@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/esi/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/esi/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C7 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/esi/sources/index.md) | More related projects credited |
 | C6 | 28 Dec 2026 | All files but [file-formats.md](https://wiki.jamtronix.com/esi/file-formats/index.md) | Firmware read: OTP EPROM pair, interleave, versions, one binary |
 | C5 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/esi/sources/index.md) | More earlier projects credited |

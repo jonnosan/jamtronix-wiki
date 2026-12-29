@@ -1,0 +1,17 @@
+address,name,kind,note
+0x0000,code_start,data,8051 program code 0x0000-0x6376
+0x19cd,midi_uart_irq,function,serial-port UART interrupt (MIDI RX)
+0x2e01,eeprom_read,function,"bit-banged I2C EEPROM read (1 KB, 100 presets + globals)"
+0x2e27,eeprom_write,function,bit-banged I2C EEPROM write
+0x1e9f,dsp_read_word,function,"read a 16-bit DSP word (write addr, poll status.0, read)"
+0x1e4d,dsp_write_word,function,"write a DSP word, 4 bytes MSB first (0x62D7 = one word at B)"
+0x1e5b,dsp_write_burst,function,inline burst of words through one address
+0x0607,effect_load,function,reload full coefficient image on effect change (-> 0x1FD0 -> 0x2864)
+0x193a,dsp_ram_test,function,"boot delay-RAM test: write test coefficients, read the result back"
+0x6d1c,dsp_boot_prog,data,boot diagnostic DSP program (delay-RAM test)
+0x6c1c,dsp_clear_prog,data,between-effects: mute + clear delay memory (~370 ms)
+0x6b1c,dsp_dump_prog,data,"dump receive: park 1 KB in coeff memory, serve host reads"
+0x7cfa,dsp_prog_reverb,data,D1 reverbs 1-9/12/13 (8051 loader 0x1FF6)
+0x79f4,dsp_prog_delay,data,D2 delay/echo/pitch/flange/chorus/tremolo (loader 0x2189)
+0x1ccd,sevenseg_font,data,firmware 7-segment font for DSP delay-RAM fault display
+EEPROM::0x000,eeprom,ram,1 KB I2C EEPROM 0x000-0x3FF (presets + MIDI/global settings)

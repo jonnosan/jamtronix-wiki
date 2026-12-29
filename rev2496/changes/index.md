@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rev2496/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C11 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/rev2496/index.md) | Firmware-starter rows I9 to I13 |
 | C10 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md#block-diagrams) | Diagrams redrawn from the firmware; DSP internals added |
 | C9 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md#memory-map) | Controller and DSP addresses; chip roles |

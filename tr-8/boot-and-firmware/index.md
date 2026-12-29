@@ -67,6 +67,25 @@ The v1.61 image contains a factory **test mode** that Roland does not describe;
   can be reflashed if a modified application fails to boot [code; reported]. The one unrecoverable case is a power
   cut during the flash write, which Roland warns against.
 
+## Ghidra quick start
+
+For your own session on your own copy of v1.61 ([B1](https://wiki.jamtronix.com/tr-8/sources/index.md#firmware-builds-read)). The two processors' modules
+are separate Ghidra programs, each with its labels file: [ghidra-labels-main.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/ghidra-labels-main.csv) (7 entries
+for the main application: the SysEx dispatcher, its checks and flags, the `70` write handler) and
+[ghidra-labels-second.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/ghidra-labels-second.csv) (1 entry for the second processor: the DSP task that owns the
+model-`3C` channel), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+[yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re) has a fuller map of the application and a Ghidra
+pipeline of its own.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | `TR8_UPD.BIN` v1.61, 4,194,320 bytes, hash in [sources.md](https://wiki.jamtronix.com/tr-8/sources/index.md#firmware-builds-read): a raw flash image with a 16-byte trailer ([F4](#F4)). Take the module at flash offset `0x30000` (main application) and the one at `0x280000` (second processor, `BSSESC2`): each has a 0x40-byte header giving its compressed size, byte-sum and decompressed size, then an Okumura LZSS payload (4096-byte ring, start position `0xFEE`). Check the byte-sum, then decompress; the main application comes out at 1,247,712 bytes and the second processor's at 1,074,732 | code |
+| J2 | Language | Ghidra's built-in `ARM:LE:32:Cortex` (Thumb-2; the ESC2 is a Cortex-M3 class core), raw binary loader, for both programs | code |
+| J3 | Memory blocks | each decompressed module at `0x60000000`, in its own program. For the main application add uninitialised blocks for the mailbox and on-chip fast-code region from `0x01000000` (the `70` write handler at `0x0100923A` is copied there from the image at start) and, for the one label there, the flash as mapped from `0x03000000` (4 MB). For the second processor, the DSP memory aperture at `0x40100000` ([M6](https://wiki.jamtronix.com/tr-8/hardware/index.md#M6)) | code; the flash mapping reported |
+| J4 | Entry points | the bootloader decompresses the application to `0x60000000` and jumps there ([the boot sequence](#boot-sequence)); start the second processor's module at its base too | reported; code |
+| J5 | Where to start | main application: the SysEx dispatcher `0x60007FE6`, which tries the `00 20 7F` handler `0x60007F62`, the identity handler and the Roland DT1/RQ1 handler, whose checksum check is `0x60007EB0` and parameter table `0x6007E02C`; the sync-active flag `0x6007E060`. Second processor: the DSP task's handler object `0x60103CCC`, which owns the model-`3C` read and write channel ([midi-undocumented.md](https://wiki.jamtronix.com/tr-8/midi-undocumented/index.md)) | code |
+| J6 | Traps | both modules run at the same address, `0x60000000`, each in its own processor's SDRAM: keep them in separate programs; calls into `0x01000000` (the shared mailbox and the fast code copied to on-chip RAM) have no bytes in either module unless you map their source; MIDI arrives on the second processor, which relays all but the model-`3C` SysEx to the main application; these are debug C++ builds, and the source-path strings name each module's parts | code |
+
 ## Open questions
 
 | ID | Question |

@@ -1,0 +1,48 @@
+address,name,kind,note
+0x0000,reset,function,reset vector: LJMP 0x00E0
+0x00e0,startup,function,"start-up: stack, timers, serial port, internal RAM, display, settings"
+0x0023,serial_irq,function,serial (MIDI) interrupt
+0x0186,poweron_key_check,function,calls the held-button scan at power-on
+0x03c9,poweron_key_scan,function,scan the buttons held at power-on
+0x01e0,reset_defaults,function,BYPASS+STORE: edit buffer and MIDI settings to defaults
+0x0198,overwrite_programs,function,BYPASS+PROGRAM: overwrites all 100 programs (no prompt)
+0x0213,plus_param_defaults,function,defaults for programs without the Plus parameters
+0xc0ef,diagnostics,function,BYPASS+CONFIG: RAM/EPROM/LED/MIDI/clip-LED self-test
+0xc34d,led_test_patterns,table,13 three-byte LED test patterns
+0x0282,main_loop,function,main loop
+0x0ff2,display_setup,function,display set-up
+0x7d37,settings_read,function,read the stored MIDI settings
+0x34f8,page_draw,function,page drawing
+0x35e1,page_table,table,page table by configuration
+0xa1e6,effect_load,function,load an effect from the edit buffer
+0xb91e,midi_status_dispatch,function,MIDI status dispatcher
+0xb92a,midi_status_table,table,status-byte jump table
+0xb942,midi_note_off,function,Note Off
+0xb9b8,midi_note_on,function,Note On: resonators and sampler
+0xba56,midi_cc,function,Control Change (MOD slots)
+0xba99,midi_program_change,function,Program Change
+0xbaec,midi_chan_pressure,function,channel pressure (MOD slots)
+0xbb1a,midi_pitch_bend,function,pitch bend (MOD slots)
+0xbbf3,midi_system_msgs,function,system messages
+0xbc34,sysex_cmds,function,SysEx commands 01-04 (only with SYSEX ENABLE ON)
+0xcef7,resonator_pitch,function,"resonator pitch: step = note + Tune - 0x3C, clamp 0-60"
+0xd021,resonator_pitch_table,table,61 entries x 2 bytes big-endian
+0xd2fe,factory_programs,table,90 factory programs 0xD2FE-0xFFFD
+0x70c5,recall_all,function,RECALL ALL writes programs 00-89
+0xfffe,rom_checksum,data,big-endian word = 0x01FE + sum(0x0000-0xFFFD)
+EXTMEM::0x0000,effects_program,io,effects chip program 0x0000-0x017F (96 instructions)
+EXTMEM::0x0180,effects_control,io,effects chip control register
+EXTMEM::0x0200,lcd_cmd,io,LCD command (data at 0x0201)
+EXTMEM::0x0201,lcd_data,io,LCD data
+EXTMEM::0x0400,led_latch_a,io,output latch (LEDs); also 0x0600 and 0x0800
+EXTMEM::0x0600,level_latch,io,output latch: direct level in the low 5 bits
+EXTMEM::0x0800,led_latch_c,io,output latch (LEDs)
+EXTMEM::0x8000,battery_ram,ram,32 KB battery-backed RAM 0x8000-0xFFFF
+EXTMEM::0x8100,midi_tx_buf,ram,MIDI transmit buffer
+EXTMEM::0x8300,edit_buffer,ram,edit buffer 0x8300-0x837F
+EXTMEM::0x8380,taps,ram,the eight taps 0x8380-0x83A7
+EXTMEM::0x83b2,current_program,ram,current program
+EXTMEM::0x83c6,marker_bytes,ram,two marker bytes checked at boot (D5 37)
+EXTMEM::0x8500,midi_settings,ram,MIDI settings and program table 0x8500-0x8589
+EXTMEM::0xa000,midi_rx_buf,ram,MIDI receive buffer 0xA000-0xAFFF
+EXTMEM::0xce00,programs,ram,the 100 programs 0xCE00-0xFFFF

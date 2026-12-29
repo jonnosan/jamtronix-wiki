@@ -72,6 +72,22 @@ in a Stop event [code].
 | U3 | Checksum | the low byte of the sum of every byte in the image (length from 0x144) must equal the byte at 0x140; it holds on V2.00. **Only the diagnostics check it** (Program ROM and Auto Test); the boot does not. So a modified image would boot as long as the hardware takes it, and needs only that byte adjusted for the diagnostics to pass | code |
 | U4 | Sample ROM | separate (the 8 MB card); unchanged between V1 and V2 | documented |
 
+## Ghidra quick start
+
+For your own session on your own copy of V2.00 ([R1–R3](https://wiki.jamtronix.com/orbit-9090/sources/index.md#firmware-builds-read)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/orbit-9090/ghidra-labels.csv) (25 routines, tables, RAM and I/O addresses; all 25 import once the J3 blocks
+exist), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Its two RAM labels are
+at the `0xFFFFxxxx` addresses the code uses (J6).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the two 262,144-byte EPROM dumps of V2.00 ([R1, R2](https://wiki.jamtronix.com/orbit-9090/sources/index.md#firmware-builds-read)), interleaved byte by byte, U23 ("MSB") as the even byte first: the 524,288-byte image R3, whose SHA-256 is in [sources.md](https://wiki.jamtronix.com/orbit-9090/sources/index.md#firmware-builds-read) ([F1](#F1)) | code |
+| J2 | Language | Ghidra's built-in `68000:BE:32:default`, raw binary loader, base 0 | code |
+| J3 | Memory blocks | ROM: the image at `0x000000`–`0x07FFFF`. Uninitialised: I/O `0x600000`, 0x1000 bytes ([A2–A10d](https://wiki.jamtronix.com/orbit-9090/hardware/index.md#memory-map)); the G-chip `0x800000` and the H-chip `0xA00000`, 0x10000 each; RAM `0xFFFF0000`–`0xFFFFFFFF` (J6) | code |
+| J4 | Entry points | the vector table at 0: initial stack `0xFFFFFE`, reset `0x2980`; interrupts 65 `0x2D0A` (slow tick), 66 `0x3688` (fast tick), 70 `0x703C` (MIDI out), 71 `0x6F28` (MIDI in) ([interrupts](https://wiki.jamtronix.com/orbit-9090/hardware/index.md#interrupts)) | code |
+| J5 | Where to start | the SysEx handler `0x79EE` and its command table `0x7A42`; the button scan `0x6B60` and matrix read `0x6AB4`; the LCD routines `0x3012` / `0x3022` and the changed-character update `0x2EDC`; the diagnostics menu `0x5E70`; the Beats player `0x2786`; the image layout in [F6](#F6) | code |
+| J6 | Traps | the code addresses RAM as `0xFFFFxxxx` (absolute long), which the 68000's 24-bit bus folds onto `0xFFxxxx`: the pages give the 24-bit form, so put the RAM block at `0xFFFF0000` for the references to land. Below `0x10800` most code is hand-written assembly whose MIDI parsing yields per byte (a subroutine saves its return address and resumes on the next byte), which the decompiler cannot follow: read the listing there. Some handlers are installed by address into RAM slots and never called directly (the panel-mode button handlers `0x6C14`–`0x6C76`), so auto-analysis misses them; disassemble them by hand. The parameter descriptors at `0x9528`–`0xA55F` hold runs of code pointers: a jump-table scan there makes false functions | code |
+
 ## Open questions
 
 | ID | Question |

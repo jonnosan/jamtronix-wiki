@@ -41,6 +41,22 @@ device descriptor (VID 0x1397, PID 0x1226). 1.2.6's file decodes the same way. T
 | U6 | Downgrades | owners report sending older `.syx` files with general SysEx tools, and recovering units left in the loader by sending 1.2.4 | reported |
 | U7 | Custom firmware | the format above is complete except the second header field; the loader can't be read to see what it checks. Not attempted | code; inferred |
 
+## Ghidra quick start
+
+For your own session on your own copy of 1.3.7 ([B1, B2](https://wiki.jamtronix.com/td-3/sources/index.md#firmware-builds-read)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/td-3/ghidra-labels.csv) (11 routines, RAM and I/O addresses of the application, and three EEPROM
+regions), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Its addresses are for
+1.3.7; 1.2.6 is a different build.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 45,764-byte application of 1.3.7 ([B2](https://wiki.jamtronix.com/td-3/sources/index.md#firmware-builds-read)), decoded from the maker's `.syx` ([B1](https://wiki.jamtronix.com/td-3/sources/index.md#firmware-builds-read)): take the `0B` blocks in order, and from each one's 512 payload bytes take bits 2–5 of every byte as a nibble, high nibble first, giving 256 image bytes; cut the result to the header's length ([U2](#U2), [U3](#U3)); check the SHA-256 | code |
+| J2 | Language | Ghidra's built-in `ARM:LE:32:Cortex` (the GD32F350's Cortex-M4), raw binary loader, little-endian | code |
+| J3 | Memory blocks | the image at `0x08002800`, to `0x0800DAC3`. Uninitialised: RAM `0x20000000`–`0x20001FFF`; the option bytes at `0x1FFFF800`; the peripherals the labels and [the memory map](https://wiki.jamtronix.com/td-3/hardware/index.md#memory-map) name, at least `0x40000000` (timer 1), `0x40012C00` (timer 0), `0x40013800` (USART0, DIN MIDI), `0x40022000` (flash controller) and `0x48000400` (GPIO B). The serial EEPROM is not memory-mapped (it is on I2C, bus address 0xA0): for its three labels, add an overlay block named `EEPROM` from `0x0000` to `0x31FF`, which only holds the names ([the EEPROM map](https://wiki.jamtronix.com/td-3/file-formats/index.md)) | code |
+| J4 | Entry points | the Cortex-M vector table at `0x08002800`: initial stack `0x20001A20`, reset `0x08002A91` (Thumb, so the code is at `0x08002A90`); the default handler, a branch to itself, at `0x08002AAA` | code |
+| J5 | Where to start | the flash-protection check `0x080077A0` ([B2](#B2)); the calibration message `0D` at `0x0800AB20` ([T15](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#T15)); the factory-jig calibration routine `0x08003144` ([T16](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#T16)); the reset function pointers in RAM at `0x20000008` and `0x2000001C` used by `03 30` ([U4](#U4)) | code |
+| J6 | Traps | the payload packing is one nibble per wire byte, not a seven-into-eight packing: every other decoding gives noise; the loader (`0x08000000`–`0x080027FF`) is in no update file and a unit's flash can't be read once it has booted ([B2](#B2)), so calls below `0x08002800` go nowhere; 1.3.7 reads a strap pin and picks one of two tables ([B3](#B3)), 1.2.6 doesn't | code |
+
 ## Open questions
 
 | ID | Question |

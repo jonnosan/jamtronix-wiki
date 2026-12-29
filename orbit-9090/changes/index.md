@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/orbit-9090/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/orbit-9090/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C6 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/orbit-9090/sources/index.md), [README.md](https://wiki.jamtronix.com/orbit-9090/index.md) | More related projects credited; MAME driver named |
 | C5 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/orbit-9090/index.md) | Firmware-starter rows I9 to I13 |
 | C4 | 27 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/orbit-9090/file-formats/index.md) | Preset and beat records; LFO order; registers |
