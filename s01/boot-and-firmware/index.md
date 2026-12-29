@@ -38,7 +38,7 @@ scan is not ruled out, as that scan was not traced in full (code).
 
 ## Ghidra quick start
 
-For your own session on your own copy of OS 1.0 ([R1](https://wiki.jamtronix.com/s01/sources/index.md#R1), [R2](https://wiki.jamtronix.com/s01/sources/index.md#R2)). The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s01/ghidra-labels.csv) (41 routines, tables and zero-page addresses of the program chip), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+For your own session on your own copy of OS 1.0 ([R1](https://wiki.jamtronix.com/s01/sources/index.md#R1), [R2](https://wiki.jamtronix.com/s01/sources/index.md#R2)). The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s01/ghidra-labels.csv) (47 routines, tables and zero-page addresses of the program chip), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
 
 | ID | Step | Detail | Tag |
 |---|---|---|---|
@@ -46,7 +46,7 @@ For your own session on your own copy of OS 1.0 ([R1](https://wiki.jamtronix.com
 | J2 | Language | `MELPS740:LE:16:default` from the [Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare/releases) M740 module (not built into Ghidra), raw binary loader | code |
 | J3 | Memory blocks | program ROM `0x8000`–`0xFFFF`; add a RAM and I/O block for the zero page, where the MIDI receive register (`0x0018`), voice state (`0x007A`) and I/O (`0x0A`, `0x0C`) live. Where the data chip appears to the CPU is not known yet | code |
 | J4 | Entry points | vectors at `0xFFD0`–`0xFFFF`, little-endian: reset → `0x8002`, NMI → `0xB30D` (a return stub, also the default for unused vectors), serial (MIDI) receive → `0xA748`, a voice and envelope timer → `0xB18A` | code |
-| J5 | Where to start | the MIDI receive interrupt `0xA748` with its 8-entry channel table `0xA786`; the SysEx handler `0xA8CA` (manufacturer byte at `0x0045`); the Akai (`47`) per-byte table `0xAAF8` and end-of-message table `0xABB0`; the universal (`7E`) sub-ID table `0xA9F1` (sample dump); the parameter-apply routine `0xA343` with its 24-entry selector table `0xB30E`; init `0x9ACC` | code |
+| J5 | Where to start | the MIDI receive interrupt `0xA748` with its 8-entry channel table `0xA786`; the SysEx handler `0xA8CA` (manufacturer byte at `0x0045`); the Akai (`47`) per-byte table `0xAAF8`, its parameter-setting handlers `0xAB14`–`0xAB8E`, and the end-of-message table `0xABB0`; the universal (`7E`) sub-ID table `0xA9F1` (sample dump); the parameter-apply routine `0xA343` with its 24-entry selector table `0xB30E`; init `0x9ACC` | code |
 | J6 | Traps | a stock 6502 module stalls at `0x8004`: the 740's extra instructions need the M740 module; there are no strings at all (the display is driven by code), so nothing names itself; the data chip is a separate bank | code |
 
 ## Open questions

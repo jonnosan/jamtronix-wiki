@@ -4,12 +4,22 @@ address,name,kind,note
 0x86be,str_selftest_banner,data,"""TEST PROGRAM V1.00 1988.06.08"" self-test banner"
 0x86df,selftest_entry,function,"self-test gate: key combo row0==0,row1==1,row2 in {8,4,2}"
 0x8726,selftest_dispatch,function,selects one of 3 service variants via mode flags $5F20/$5F21
+0x8994,selftest_menu_strings,table,service-menu entries '5> BANK SELECT'..'28> CLICK' to ~0x8EE6
+0x9013,str_insert_disk,data,"""Insert disk"" disk-op prompt"
 0x9513,main_loop,function,normal-boot main loop
-0x90dc,error_strings,table,error-string table 0x90DC-0x9874
+0x90dc,error_strings,table,"error table 0x90DC-0x9874: 'Clock too fast','Disk protected',..."
 0x80de,midi_send_byte,function,one-byte MIDI send (to the external 6850-type ACIA)
-0xfff0,vector_table,data,HC11 vectors 0xFFF0-0xFFFF; reset $FFFE -> 0x825E
-0x4fa0,midi_clock_tx,function,"master-clock TX builder (F8/FA/FB/FC); flat-image offset (paged ROM)"
-0x6233,sysex_tx_builder,function,"SysEx TX: builds F0 43 <dev|chan> 0A...; flat-image offset (paged ROM)"
-0x6960,midi_in_dispatch,function,"MIDI-in dispatcher (F0/F2/FF/running status); flat-image offset (paged ROM)"
-0x6c01,sysex_rx_idcheck,function,"SysEx RX Yamaha-ID check CMPA #$43; flat-image offset (paged ROM)"
-0x6e9b,sysex_rx_idcheck_2,function,"SysEx RX 2nd CMPA #$43 ID check; flat-image offset (paged ROM)"
+0xb3ed,lcd_write,function,LCD primitive: writes $0201 ctrl + $0204 data
+0xb3f6,lcd_write_2,function,LCD port writer (b3ed family)
+0xb3ff,lcd_write_3,function,LCD port writer (b3ed family)
+0xb408,lcd_write_4,function,LCD port writer (b3ed family)
+0xb5c4,bank_select_call,function,writes the 0x0700 latch (very probably the bank register); 11 callers
+0xb59e,bank_select_alt,function,writes the 0x0700 latch (very probably the bank register); 7 callers
+0xb5e7,bank_helper,function,bank-select helper beside 0xB5C4 (5 callers)
+0xfaef,isr_clock_monitor,function,clock-monitor-fail handler (vector $FFFC target)
+0xfff0,vector_table,data,"HC11 vectors: reset 825E, FFFC 0xFAEF, FFF6 0xD593 (RTI), FFF2 0xD893"
+0x4fa0,midi_clock_tx,function,"master-clock TX builder (F8/FA/FB/FC); file offset, paged"
+0x6233,sysex_tx_builder,function,"SysEx TX: builds F0 43 <dev|chan> 0A...; file offset, paged"
+0x6960,midi_in_dispatch,function,"MIDI-in dispatcher (451 bytes, F0/F2/FF); file offset, paged"
+0x6c01,sysex_rx_idcheck,function,"SysEx RX Yamaha-ID check CMPA #$43; file offset, paged"
+0x6e9b,sysex_rx_idcheck_2,function,"SysEx RX 2nd CMPA #$43 ID check; file offset, paged"

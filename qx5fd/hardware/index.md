@@ -122,7 +122,7 @@ runs at.
 |---|---|---|---|
 | A1 | `0x0000`–`0x0002` | the panel's key matrix, read only | code |
 | A2 | `0x0200`–`0x0206` | the LCD and panel gate array: control `0x0201`, LCD data `0x0204`, LCD command `0x0205` | code |
-| A3 | `0x0500`, `0x0700` | output latches; `0x0700`, written 29 times, very probably the bank register | code; inferred (the bank register) |
+| A3 | `0x0500`, `0x0700` | output latches; `0x0700`, written 29 times, very probably the bank register; the write routines `0xB5C4`, `0xB59E` and `0xB5E7` are among the most called in the fixed ROM | code; inferred (the bank register) |
 | A4 | about `0x2000`–`0x5FFF` | RAM: the MIDI state at `0x20xx`, the stack near `0x40DC`, the device number at `0x5FC3`, the sequence memory | code |
 | A5 | `0x8000`–`0xFFFF` | the fixed half of the ROM: reset, the vectors at `0xFFF0`–`0xFFFF`, the self-test (`0x86BE`), the main loop | code |
 | A6 | external | a 6850-type ACIA for MIDI | code |
