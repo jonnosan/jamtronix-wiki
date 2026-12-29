@@ -2,7 +2,8 @@
 
 ## Summary
 
-None found. No firmware was read and no one has published undocumented messages for the QX5FD. One lead: the
+None found. The program ROM was read: its receiver checks Yamaha's ID `43` and handles the documented dump; it has no
+message that reads the display or presses a key. No one else has published undocumented messages for the QX5FD. One lead: the
 manual counts SysEx with sub-status `1n` among the unit's own messages, but describes only `0n` (bulk) and `2n`
 (dump request).
 

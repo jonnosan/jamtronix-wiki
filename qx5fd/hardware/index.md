@@ -89,7 +89,7 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | CPU | not identified | — |
+| P1 | CPU | Motorola 68HC11 family | code (the instruction set fits the HC11 and not the 6301) |
 | P2 | Program memory | not identified | — |
 | P3 | Sequence memory | about 20,000 notes, or 15,000 with velocity; shown free in blocks of about 80 notes, 250 when empty | documented; the block size from the [QX5 owner's manual](https://www.polynominal.com/YAMAHA-Qx5/assets/files/yamaha-qx5-manual.pdf) |
 | P4 | Sound | none; click output only | documented |
@@ -104,19 +104,26 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | CPU | not identified | — | — |
-| H2 | Floppy disk controller | not identified | not known | — |
-| H3 | 3.5" floppy drive | not identified | — | — |
+| H1 | CPU | Motorola 68HC11 family | — | code |
+| H2 | Floppy disk controller | WD1772 | not known | reported ([HxC forum](https://hxc2001.com/floppy/forum/viewtopic.php?p=11748)) |
+| H3 | 3.5" floppy drive | Toshiba ND-352S-A, 2DD | — | reported ([HxC forum](https://hxc2001.com/floppy/forum/viewtopic.php?p=11748)) |
 
 A Gotek drive emulator running [FlashFloppy](https://github.com/keirf/flashfloppy/wiki/Host-Platforms#qx1-qx5fd) is reported to work in the drive's place, jumpered as a Shugart drive at S0 with HFE image files; [chriswareham.net](https://www.chriswareham.net/studio/floppy_emulators.html) lists a QX5FD on a FlashFloppy Gotek too (reported).
 
 ## Memory map
 
-Not known: no schematic, service manual or firmware read was available.
+From the code: the CPU's space as the program uses it. The program ROM's top half sits at `0x8000`–`0xFFFF`;
+the bottom half is paged in below that through a bank register, so a file offset under `0x8000` is not the address it
+runs at.
 
-| ID | Address range | Contents | Tag |
+| ID | Range | Contents | Tag |
 |---|---|---|---|
-| A1 | not known | | — |
+| A1 | `0x0000`–`0x0002` | the panel's key matrix, read only | code |
+| A2 | `0x0200`–`0x0206` | the LCD and panel gate array: control `0x0201`, LCD data `0x0204`, LCD command `0x0205` | code |
+| A3 | `0x0500`, `0x0700` | output latches; `0x0700`, written 29 times, very probably the bank register | code; inferred (the bank register) |
+| A4 | about `0x2000`–`0x5FFF` | RAM: the MIDI state at `0x20xx`, the stack near `0x40DC`, the device number at `0x5FC3`, the sequence memory | code |
+| A5 | `0x8000`–`0xFFFF` | the fixed half of the ROM: reset, the vectors at `0xFFF0`–`0xFFFF`, the self-test (`0x86BE`), the main loop | code |
+| A6 | external | a 6850-type ACIA for MIDI | code |
 
 ## Sources
 

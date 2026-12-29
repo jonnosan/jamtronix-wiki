@@ -14,7 +14,9 @@ the QX5FD scan was read through OCR and its page images.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | Program mask ROM XE724B0, firmware V1.00 (1988.06.08) | 65,536 bytes | `4fd133907fe236e586e579894623d077a17db8b388a52af0f5d221d81c5e2f73` | a public collection of EPROM images on the Internet Archive; the file matched the collection's own MD5 and SHA-1; no MAME set to compare with |
 
 ## Tools
 
