@@ -1,0 +1,27 @@
+address,name,kind,note
+0x0000,reset,function,8051 reset vector: LJMP 0x01A0
+0x01A0,main,function,main entry (reset target)
+0x0003,extint0_isr,function,external interrupt 0: LJMP 0x0234
+0x000B,timer0_isr,function,timer 0 interrupt: LJMP 0xCE28
+0x0013,extint1_isr,function,external interrupt 1: LJMP 0x0237
+0x001B,timer1_isr,function,timer 1 interrupt: LJMP 0x022B
+0x0023,serial_isr,function,8051 serial interrupt = MIDI RX; real body LJMP 0x7CA5
+0x002B,timer2_isr,function,timer 2 interrupt: LJMP 0xCE97
+0x7CA5,midi_rx_isr,function,MIDI RX: decodes realtime bytes then buffers the rest
+0x7F53,midi_rx_fifo_put,function,"stores RX byte to XDATA ring (ptr 0x33/0x34; wraps 0x5BC0 to 0x2000)"
+0x857A,sysex_param_dispatch,function,"SysEx handler (inferred): 0x20 maker gate, R3 subfunction, bound 0x7F"
+0xCC4A,midi_clock,function,MIDI Timing Clock handler (0xF8) - sync in
+0xCC53,midi_start,function,MIDI Start handler (0xFA)
+0xCC5C,midi_continue,function,MIDI Continue handler (0xFB)
+0xCC65,midi_stop,function,MIDI Stop handler (0xFC)
+0x0100,str_banner,data,"banner: SCHALTWERK VERSION 1.30, Assall, Doepfer, 26.07.99"
+0xD6F1,str_version_internal,data,"internal version string ""SCHALTWERK V1.22"""
+0xD704,str_test_mode,data,"test-mode banner ""SCHALTWERK-TEST"" (undocumented mode)"
+0xD715,str_build_date,data,"build-date string ""DOEPFER(c)260799"""
+0xDA58,str_init_track,data,"menu string ""Init Track:___"""
+0xDA69,str_init_pattern,data,"menu string ""Init Pattern"""
+0xDA7A,str_init_song,data,"menu string ""Init Song"""
+0xE50F,str_init_menu,data,"power-on INIT menu header ""INITMENUE! <OK>"""
+0xE51F,str_format_presetram,data,"menu string ""FORMAT PRESETRAM"""
+0xE530,str_format_total_ram,data,"menu string ""Format total Ram"""
+EXTMEM::0x2000,midi_rx_fifo,ram,external-RAM MIDI RX ring buffer base; wraps at 0x5BC0

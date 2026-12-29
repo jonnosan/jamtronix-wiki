@@ -53,6 +53,22 @@ No other power-on key is documented; the code's test mode ([B5](#B5)) is very pr
 | U5 | When the front panel gains labels for new functions, the update comes with stickers for the free places | documented |
 | U6 | Recovery: refit the old EPROM (inferred); for corrupt memory, START at power-on (K1) | inferred; documented |
 
+## Ghidra quick start
+
+For your own session on your own copy of V1.30 ([R2](https://wiki.jamtronix.com/schaltwerk/sources/index.md#firmware-builds-read)); we publish no image. The
+labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/schaltwerk/ghidra-labels.csv), a first-pass file naming the anchors below, loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). V1.10 is a separate build (Q4): these
+addresses are V1.30's only.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | `schalt.130` as Doepfer publishes it: 58,723 bytes, SHA-256 `5af559f102db856446c1871b6b352a8825b79d2eb9080efba9b4d586b2ea2868`; its banner at `0x0100` reads `SCHALTWERK VERSION 1.30` with the date 26.07.99 | code |
+| J2 | Language | Ghidra's built-in `8051:BE:16:default`, raw binary loader, base 0 | code |
+| J3 | Memory blocks | CODE `0x0000`–`0xE562`, the image; external data memory (`EXTMEM`) holds the MIDI receive ring at `0x2000`–`0x5BC0` and the parameters (near `0x0928`) | code |
+| J4 | Entry points | reset `0x0000` jumps to `main` at `0x01A0`; the interrupt vectors at `0x0003`–`0x002B` each jump on: serial (MIDI in) to `0x7CA5`, timer 0 `0xCE28`, timer 1 `0x022B`, timer 2 `0xCE97`, external 0 `0x0234`, external 1 `0x0237` | code |
+| J5 | Where to start | the MIDI receive interrupt `0x7CA5`, which handles real-time bytes itself (clock `0xCC4A`, start `0xCC53`, continue `0xCC5C`, stop `0xCC65`: the sync path V1.30 changed, W5) and queues the rest at `0x7F53`; the SysEx handler, very probably `0x857A`, which gates on the maker byte `20` ([N1](https://wiki.jamtronix.com/schaltwerk/midi-documented/index.md#N1)); the test-mode banner `SCHALTWERK-TEST` at `0xD704` ([B5](#B5)) and the INIT menu texts from `0xE50F` | code; inferred (the SysEx handler) |
+| J6 | Traps | texts are reached through pointer tables, not loaded by address, so search the table for a text's address, not the code; the test mode's entry and the exact dump and request commands are not traced yet; V1.30 also holds a `SCHALTWERK V1.22` string at `0xD6F1` beside its 1.30 banner | code |
+
 ## Open questions
 
 | ID | Question |
