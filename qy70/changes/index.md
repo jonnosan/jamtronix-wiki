@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 29 Dec 2026 | file-formats.md | Song directory: one table; +0x28 is the empty marker |
 | C8 | 29 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/qy70/midi-undocumented/index.md#the-native-sequencer-command-set-model-5f), [boot-and-firmware.md](https://wiki.jamtronix.com/qy70/boot-and-firmware/index.md#ghidra-quick-start) | Native sequencer SysEx (5F) mapped; Ghidra kit |
 | C7 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/qy70/sources/index.md) | More related projects credited |
 | C6 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/qy70/index.md) | Firmware-starter rows I9 to I13 |
