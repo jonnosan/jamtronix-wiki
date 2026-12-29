@@ -29,3 +29,4 @@ Text extraction and OCR of the scanned manuals; arithmetic on the published dump
 | A4 | [Eventide forum: H3000 system exclusive format](https://www.eventideaudio.com/forums/topic/h3000-system-exclusive-format/) | owners' analysis of program dumps and NRPN behaviour; used for the dump layout and MIDI limits |
 | A5 | [Eventide H3000 Factory](https://www.eventideaudio.com/plug-ins/h3000-factory/) | Eventide's own plug-in of the H3000's algorithms |
 | A6 | [altstrument](https://altstrument.org/) and the [awesome firmware list](https://github.com/Lapin/awesome-music-gear-firmware) | neither lists firmware or a page for the H3000 family, as of 28 Dec 2026 |
+| A7 | [Internet Archive: eventide-h3500-full-data](https://archive.org/details/eventide-h3500-full-data) | a third-party set of H3500 chip dumps: OS 2.17 (`OPSYS_2.17_ROM1.U53`, 64 KB), ROM 2 to 4, PEL PROMs and PALs; OS 2.17 also runs on H3000 units; not read here |

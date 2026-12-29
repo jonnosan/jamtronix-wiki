@@ -41,3 +41,4 @@ None.
 | A11 | [Lapin/awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | the firmware list: no Access heading, 28 Dec 2026 |
 | A12 | [reales/retromulator](https://github.com/reales/retromulator) | discoDSP's GPL v3 plug-in, built on [Gearmulator](https://github.com/dsp56300/gearmulator); its Virus A, B and C core is Gearmulator's, running the original firmware on the dsp56300 emulator |
 | A13 | [christofmuc/MidiKraft-access-virus](https://github.com/christofmuc/MidiKraft-access-virus) | the Virus B adaptation for KnobKraft Orm |
+| A14 | [MAME acvirus.cpp: the Virus A set](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp) | lists a dump of Virus A OS 2.8, `virus_a_28.bin`, 512 KB, with its CRC32 and SHA-1: the A's program is public, not read here |

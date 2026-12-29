@@ -49,3 +49,4 @@ Text extraction and OCR of the scanned documents; nothing else.
 | A22 | [polynominal.com: Roland JV-1080](https://www.polynominal.com/roland-jv1080/) | an owner's page: specifications, the reset and test entry |
 | A23 | [Wikipedia: Roland JV-1080](https://en.wikipedia.org/wiki/Roland_JV-1080) | history, expansion boards, the XP-50 and JV-2080 |
 | A24 | [gmcnaught/JV-880-MiSTer](https://github.com/gmcnaught/JV-880-MiSTer) | JV-880 FPGA core running the original firmware on an H8/532 with the PCM chip and LCD, lock-step checked against Nuked-SC55 (jv880-v1.0.0 and v1.0.1 romsets); HDL source is in gmcnaught/synthcores (cores/jv880) |
+| A25 | [Internet Archive: 88emu-roms](https://archive.org/details/88emu-roms) | a third-party set described as complete JV-1080 ROMs, internal ROM included; not read here |
