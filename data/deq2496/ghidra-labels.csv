@@ -1,0 +1,56 @@
+address,name,kind,note
+0xffa08000,start,function,entry point after the boot loader
+0xffa08160,audio_interrupt,function,SPORT0: four words a sample; feeds the output delay ring
+0x8834,main_loop,function,panel and MIDI events
+0x894c,load_dsp_a_call,data,the call that loads DSP A
+0x895a,load_dsp_b_call,data,the call that loads DSP B
+0x8fc6,lcd_invert,function,inverts a box on the LCD
+0xa07a,dsp_read,function,reads one DSP host register
+0xa0d6,dsp_write,function,writes one DSP host register
+0xa146,dsp_reset,function,resets both DSPs
+0xa180,dsp_load,function,loads a DSP program from a blob
+0xab56,midi_send_byte,function,waits for the UART; other tasks may run meanwhile
+0xac9c,sysex_reply_start,function,sends F0 00 20 32 <ch> 12 <command>
+0xad68,midi_receive_byte,function,receive state machine: SysEx header and channel filter
+0xb0cc,task_create,function,"slot or -1, entry, time-out, stack, size"
+0xb220,task_yield,function,lets other tasks run
+0xb3b6,task_start,function,lets a created task run
+0xb40a,task_sleep,function,sleep or wait
+0xb4a4,queue_post,function,"queue, data, length"
+0xb574,flash_erase_4k,function,no guard on the boot loader
+0xb65c,flash_program,function,"address, data, length; no guard either"
+0xb848,settings_load,function,newest stamped slot at power-on
+0xba1c,settings_save,function,journals the live settings to the next slot
+0xbc9a,logo_editor,function,PAGE held at power-on
+0xc966,audio_tests,function,WIDTH + FBD + DYN held at power-on
+0xcc28,factory_test,function,GEQ + PEQ + DEQ held at power-on
+0xd164,power_on_keys,function,acts on the exact set of keys held
+0x27e30,meter_page_draw,function,draws the METER page
+0x28adc,meter_update,function,"about 60 times a second: levels, limiter, CLIP"
+0x2d162,send_nrpn,function,one value as NRPN
+0x2d22e,send_value,function,"one value as SysEx 22, then NRPN"
+0x2d2f0,send_everything,function,SysEx 62
+0x2d41e,write_value,function,"module, offset, value: 22 and NRPN both end here"
+0x2d68a,nrpn_step,function,NRPN increment and decrement
+0x2d8de,cc_receive,function,CC and NRPN
+0x2da8c,edit_buffer_unpack,function,unpacks a received preset
+0x2e692,stream_meters,function,"senders of 26, 27 and 28"
+0x2e85a,stream_rta,function,sender of 29
+0x2e8f2,stream_rate,function,sender of 2A
+0x2e96e,sysex_34,function,flash write from the running application
+0x2eae6,logo_send,function,the boot logo as 34 messages
+0x2ebca,sysex_76,function,screen dump
+0x2ec56,sysex_dispatch,function,SysEx commands by number
+0x2f060,midi_dispatch,function,"CC, program change, SysEx"
+0x3b998,led_state,ram,"front LED lamps, one bit each"
+0x3bce4,tick_count,ram,time for the scheduler
+0x3bce8,task_slots,ram,"8 slots, 28 bytes each"
+0x41600,dsp_a_program,data,SHARC blob: 642 instructions
+0x439b4,dsp_b_program,data,"SHARC blob: 1,086 instructions"
+0x4c0000,delay_ring,ram,"32,768 stereo frames, two words a frame"
+0xff806030,delay_pair,ram,which output pair the ring keeps
+0xff806034,delay_write_offset,ram,write offset into the ring
+0xff806038,lcd_frame,ram,"6,400 bytes, 80 a row"
+0x20000000,flash,io,"SST39SF040, one byte to each 16-bit word"
+0x20100000,dsp_a_port,io,SHARC A host port
+0x20200000,dsp_b_port,io,SHARC B host port

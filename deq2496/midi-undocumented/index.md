@@ -32,6 +32,11 @@ meanings below were measured with test tones through a unit on 15 Dec 2026 unles
 | S4 | `29` RTA | module 9 | `40`, then **61 band values** and three bytes (the first is the RTA page's level bar). **The bands only update while the RTA page is shown**; otherwise they read 0. Band k is centred on **20 Hz × 2^(k/6)**; values are **2 units per dB** of the RTA's window (with MAX −20 dB and RANGE 30 dB: value = 2 × (level + 50), clamped 0–60). The RTA watches the input | about 8/s | code; measured 15 Dec 2026 |
 | S5 | `2A` sample rate | module 5 | `02`, then a 14-bit value: the **measured input sample rate ÷ 10** (read 9,472–9,727, i.e. about 96 kHz, on an internal 96 kHz clock) | about 5/s | code; measured 15 Dec 2026 |
 
+**Switch the streams off before asking the unit anything** [measured 28 Dec 2026]: a stream's bytes can fall into the
+middle of a reply, and spoil both. The compressor stream alone arrived whole 221 times in 30 s and screen dumps alone
+33 times in 40 s; both at once gave five broken or missing messages in 40 s. The byte sender (2.5 `0xAB56`) lets
+other tasks run while it waits for the UART (except during a screen dump's picture bytes), and nothing says whose turn it is [code].
+
 ### Other commands
 
 | ID | Message | Function | Tag |
@@ -63,7 +68,7 @@ firmware's unpacking code (2.5 `0x2DA8C`) [code].
 | E6 | 5 I/O | 309–330 | in offset order: index = 309 + offset |
 | E7 | 6 FBD | 331–341 | in offset order: index = 331 + offset |
 | E8 | 7 BYPASS | 342–358 | 342 selected module; then **(left, right) pairs** for GEQ, PEQ, DEQ, DYN, WIDTH, LIMIT (343–354). The bypass relay is not stored |
-| E9 | — | 376 | 2 when the buffer came from read-only preset 0, and a preset stored with 2 there came back locked: presumably the protection state [inferred] |
+| E9 | — | 376 | the preset's state: 0 empty, 1 stored, 2 locked. `20` refuses to write over a 2 only [code]; a preset stored with 2 there came back locked [measured 15 Dec 2026] |
 
 Values are stored in the units of the document's parameter table; DEQ band gain 30 is 0 dB and higher values cut,
 about 0.5 dB a step (42 cut a tone in band by 5.7 dB) [measured 15 Dec 2026] (for example DYN threshold 0–60 = 0 to −60 dB,

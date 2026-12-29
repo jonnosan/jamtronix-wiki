@@ -29,11 +29,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer DEQ2496 (Ultracurve Pro): Boot and firmware", "url": "https://wiki.jamtronix.com/deq2496/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Behringer DEQ2496 (Ultracurve Pro): flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Behringer DEQ2496 (Ultracurve Pro): Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/deq2496/boot-and-firmware/"><meta property="og:description" content="Behringer DEQ2496 (Ultracurve Pro): flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/deq2496.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer DEQ2496 (Ultracurve Pro): Boot and firmware", "url": "https://wiki.jamtronix.com/deq2496/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-29", "description": "Behringer DEQ2496 (Ultracurve Pro): flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Behringer DEQ2496 (Ultracurve Pro): Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/deq2496/boot-and-firmware/"><meta property="og:description" content="Behringer DEQ2496 (Ultracurve Pro): flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/deq2496.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">DEQ2496 (Ultracurve Pro) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/deq2496/">DEQ2496 (Ultracurve Pro)</a> › Boot and firmware · last changed 28 Dec 2026 (732cf31) · <a id="report" data-title="DEQ2496 (Ultracurve Pro) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/deq2496/boot-and-firmware.md">GitHub</a> · <a href="/deq2496/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Behringer DEQ2496 (Ultracurve Pro): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/deq2496/boot-and-firmware/ (last changed 28 Dec 2026, 732cf31). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/deq2496/" >Overview</a><a href="/deq2496/midi-documented/" >Documented MIDI</a><a href="/deq2496/midi-undocumented/" >Undocumented MIDI</a><a href="/deq2496/hardware/" >Hardware</a><a href="/deq2496/boot-and-firmware/" class="on">Boot and firmware</a><a href="/deq2496/file-formats/" >File formats</a><a href="/deq2496/menu-map/" >Menu map</a><a href="/deq2496/sources/" >Sources</a><a href="/deq2496/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="behringer-deq2496-boot-and-firmware">Behringer DEQ2496: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#the-boot-loader">The boot loader</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">DEQ2496 (Ultracurve Pro) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/deq2496/">DEQ2496 (Ultracurve Pro)</a> › Boot and firmware · last changed 29 Dec 2026 (8d28d9d) · <a id="report" data-title="DEQ2496 (Ultracurve Pro) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/deq2496/boot-and-firmware.md">GitHub</a> · <a href="/deq2496/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Behringer DEQ2496 (Ultracurve Pro): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/deq2496/boot-and-firmware/ (last changed 29 Dec 2026, 8d28d9d). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/deq2496/" >Overview</a><a href="/deq2496/midi-documented/" >Documented MIDI</a><a href="/deq2496/midi-undocumented/" >Undocumented MIDI</a><a href="/deq2496/hardware/" >Hardware</a><a href="/deq2496/boot-and-firmware/" class="on">Boot and firmware</a><a href="/deq2496/file-formats/" >File formats</a><a href="/deq2496/menu-map/" >Menu map</a><a href="/deq2496/sources/" >Sources</a><a href="/deq2496/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="behringer-deq2496-boot-and-firmware">Behringer DEQ2496: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -90,7 +90,13 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="F8" href="#F8">F8</a></td>
 <td>V2 application format</td>
-<td>a length word (<code>0x56124</code>), a checksum word, then a standard <strong>BF53x boot stream</strong>: 1,214 blocks of 10-byte headers (address, count, flags), ending in a FINAL block exactly at the stated length. Its load addresses are the runtime map (<a href="/deq2496/hardware/">Hardware</a>)</td>
+<td>a length word (<code>0x56124</code>), a checksum word (<a href="#F9">F9</a>), then a standard <strong>BF53x boot stream</strong>: 1,214 blocks of 10-byte headers (address, count, flags), ending in a FINAL block exactly at the stated length. Its load addresses are the runtime map (<a href="/deq2496/hardware/">Hardware</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F9" href="#F9">F9</a></td>
+<td>Application checksum</td>
+<td>taken after the text key of F6 is removed, over the 32-bit words that follow the 8-byte header, as many as the length word covers (rounded up): the sum, modulo 2^32, of each word XOR'd with a running value. That value starts as the letters <code>REGB</code> (a little-endian word, <code>0x42474552</code>) and is rotated right by one bit before each word. The stored word of both 2.5 and 1.4 agrees with it, and the boot loader refuses an application whose sum is wrong (<a href="#L3">L3</a>)</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
@@ -111,8 +117,8 @@ application reads the front panel once at start and acts on the <strong>exact</s
 <tr>
 <td><a class="rid" id="K1" href="#K1">K1</a></td>
 <td>UTILITY</td>
-<td>the boot loader's update mode (identifies as <code>DEQ2496V2 BOOTLOAD</code>)</td>
-<td><span class="t t-reported">reported</span></td>
+<td>the boot loader's update mode (identifies as <code>DEQ2496V2 BOOTLOADER V2.2</code>): the LCD shows that name, <code>WAITING FOR UPDATE...</code> and a map of the flash's 128 blocks. The boot loader looks at this one key only, whatever else is held</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 28 Dec 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="K2" href="#K2">K2</a></td>
@@ -162,6 +168,9 @@ stamped slot is read back (2.5 <code>0xB848</code>). So settings changed over MI
 gap</strong> (the signal falls by about 50 dB) while the relays change over to the hard bypass, which then passes the
 signal 0.2 dB louder than the processed path; switching on leaves a <strong>2.5 ms gap</strong> as processing takes over again.
 No click either way.</p>
+<p><strong>A power cut during that save</strong> can stop all later saving [<span class="t t-code">code</span>; never seen on a unit]: the slot then holds data
+but no <code>CC 54</code>, so every later save picks it again, can't write over it, and reports nothing. Erasing the settings
+(K2) puts it right.</p>
 <p>K4 and K5 drive test signals to every output: not something to run with the unit in a signal chain [<span class="t t-inferred">inferred</span>].</p>
 <h2 id="firmware-update">Firmware update</h2>
 <div class="tw"><table>
@@ -177,46 +186,179 @@ No click either way.</p>
 <tr>
 <td><a class="rid" id="U1" href="#U1">U1</a></td>
 <td>Path</td>
-<td>send the update file with RECEIVE SYSEX on, from the boot loader (hold UTILITY at power-on) or from the running application, which also accepts <code>34</code></td>
+<td>send the update file to the boot loader (hold UTILITY at power-on; it needs no setting), or to the running application with RECEIVE SYSEX on, which also accepts <code>34</code></td>
 <td><span class="t t-reported">reported</span>; <span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="U2" href="#U2">U2</a></td>
 <td>Per 4 KB</td>
-<td>the application gathers 16 blocks, erases and writes the 4 KB, shows "UPDATING BLOCK n" and answers <code>35</code> with the block number and a status (0 ok, 1 missing block, 2 erase failed, 3 write failed). <strong>Status 0 doesn't prove that the 4 KB was written</strong>: see U5</td>
-<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the status values)</td>
+<td>the application gathers 16 blocks, erases and writes the 4 KB, shows "UPDATING BLOCK n" and answers <code>35</code> with the block number and a status (0 ok, 1 missing block, 2 erase failed, 3 write failed). <strong>From the running application, status 0 doesn't prove that the 4 KB was written</strong>: see U5. The answer to a block really written came 191 to 199 ms after its last message</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the status values); <span class="t t-measured">measured</span> 28 Dec 2026 (the time)</td>
 </tr>
 <tr>
 <td><a class="rid" id="U3" href="#U3">U3</a></td>
 <td>Recovery</td>
-<td>Behringer's V2 update files hold no boot-loader block, so a failed update can be redone from the boot loader</td>
-<td><span class="t t-code">code</span> (what the 2.5 file holds); <span class="t t-reported">reported</span> (the recovery)</td>
+<td>Behringer's V2 update files hold no boot-loader block, so a failed update can be redone from the boot loader. Sending the 2.5 file to a unit held in update mode (K1) worked: every block confirmed, a normal start afterwards, settings and presets unchanged. With a half-written application the boot loader should go into update mode without any key (<a href="#L4">L4</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 28 Dec 2026 (the file sent again; not after a real failure)</td>
 </tr>
 <tr>
 <td><a class="rid" id="U4" href="#U4">U4</a></td>
 <td>Custom firmware</td>
-<td>feasible in principle: the format is fully known for V2, and owners already flash their own boot logos. Check every block number first: see U6</td>
-<td><span class="t t-inferred">inferred</span>; <span class="t t-reported">reported</span></td>
+<td>works: a changed application, packed as F5 to F9 say, was taken by the running 2.5 and started normally. Owners also flash their own boot logos. Check every block number first: see U6</td>
+<td><span class="t t-measured">measured</span> 28 Dec 2026; <span class="t t-reported">reported</span> (the logos)</td>
 </tr>
 <tr>
 <td><a class="rid" id="U5" href="#U5">U5</a></td>
 <td>A false OK</td>
-<td>if a message of a 4 KB block goes missing, the running application (2.5) doesn't write that block and the LCD shows "SYSEX SEQUENCE ERROR", <strong>yet the answer is still <code>35</code> with status 0</strong> (<code>0x2EA4A</code>–<code>0x2EA9E</code>). A sender that goes by the status alone can leave old and new code mixed in flash and report success. Watch the LCD, and send the file again <strong>before switching off</strong> if the error appeared</td>
+<td>if a message of a 4 KB block goes missing, the running application (2.5) doesn't write that block and the LCD shows "SYSEX SEQUENCE ERROR", <strong>yet the answer is still <code>35</code> with status 0</strong> (<code>0x2EA4A</code>–<code>0x2EA9E</code>). A sender that goes by the status alone can leave old and new code mixed in flash and report success. Watch the LCD, and send the file again <strong>before switching off</strong> if the error appeared. After a power cut in that state the boot loader's check (<a href="#L3">L3</a>) should refuse the mixture and go into update mode</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="U6" href="#U6">U6</a></td>
 <td><strong>The boot loader is not protected</strong></td>
-<td>the running application (2.5) accepts <code>34</code> for any 4 KB block of the 512 KB, <strong><code>0x00000</code>–<code>0x03FFF</code> included</strong>, and erases and writes it (<code>0x2E96E</code>, <code>0xB574</code>). A file with a block number of 0 to 3 would destroy the boot loader, and with it the UTILITY recovery; no update file holds a copy. Refuse those numbers in any tool that sends <code>34</code></td>
+<td>the running application (2.5) accepts <code>34</code> for any 4 KB block of the 512 KB, <strong><code>0x00000</code>–<code>0x03FFF</code> included</strong>, and erases and writes it (<code>0x2E96E</code>, <code>0xB574</code>). A file with a block number of 0 to 3 would destroy the boot loader, and with it the UTILITY recovery; no update file holds a copy. Refuse those numbers in any tool that sends <code>34</code>. <strong>The boot loader doesn't protect itself either</strong> (<a href="#L7">L7</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-boot-loader">The boot loader</h2>
+<p>V2.2, read from the flash of one V2 unit (16 KB, <a href="/deq2496/sources/#B5">B5</a>). Other units may hold another version. Everything
+here is from its code unless marked.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>Where it runs</td>
+<td>itself a BF53x boot stream at flash <code>0x00000</code> (13,834 bytes used). The processor's boot ROM loads it to SDRAM from <code>0x408000</code> and to instruction memory at <code>0xFFA0_8000</code>, so it can erase any flash block while it runs</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the boot ROM's part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>At power-on</td>
+<td>UTILITY held: update mode. Otherwise it checks the application and starts it</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 28 Dec 2026 (both ways)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>The check</td>
+<td>the length word must not be 0 and must end inside the 512 KB; then the checksum of F9 must match</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td><strong>No good application</strong></td>
+<td>the LCD says <code>FIRMWARE DATA NOT FOUND, PLEASE UPDATE!</code> and <strong>update mode starts by itself, with no key held</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td>Messages it takes</td>
+<td>two: <code>01</code> (identify) and <code>34</code>. Device byte <code>00</code> or <code>7F</code>, model <code>12</code> or <code>7F</code>. A <code>34</code> of any other length than the usual 304 bytes, or with a wrong checksum, is dropped without an answer. One for block number <code>FF00</code> is shown as text, and any other from <code>0800</code> up is dropped, both without an answer</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 28 Dec 2026 (<code>01</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L6" href="#L6">L6</a></td>
+<td><strong>Its answers are honest</strong></td>
+<td>the <code>35</code> sent on a block's last message (number ending in <code>F</code>) has status 1 if any of the others is missing (nothing is written), 2 if the erase failed, 3 if a byte doesn't read back; 0 only after the 4 KB has been written and compared. <strong>If that last message is itself lost, no answer comes</strong> and nothing is written; the running application is the same in this. The running application differs: U5</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L7" href="#L7">L7</a></td>
+<td><strong>It doesn't protect itself</strong></td>
+<td>it accepts blocks <code>0x00</code> to <code>0x7F</code>, the whole 512 KB, its own four included</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L8" href="#L8">L8</a></td>
+<td>The flash chip</td>
+<td>at every power-on, before anything else, it asks for the chip's ID and knows only SST's 39SF040 (<code>BF</code>, <code>B7</code>). For any other: <code>UNSUPPORTED FLASH MEMORY TYPE!</code>, <code>WRITE MAY NOT WORK!</code>, and any key goes on</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L9" href="#L9">L9</a></td>
+<td>The block map</td>
+<td>4 rows of 32 on the LCD, one mark for each 4 KB; a written block becomes a filled square</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 28 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="L10" href="#L10">L10</a></td>
+<td>Leaving</td>
+<td>only by switching off. It doesn't start the application after an update</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L11" href="#L11">L11</a></td>
+<td>The text key of F6</td>
+<td>not stored as text: it is the XOR of two 56-byte strings in the boot loader</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copy of the 2.5 update (<a href="/deq2496/sources/#B1">B1</a>). The labels are in
+<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/deq2496/ghidra-labels.csv">ghidra-labels.csv</a>, loaded by <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a> (<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What to do</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>undo the layers of F5 and F6 to get the decoded application (<a href="/deq2496/sources/#B2">B2</a>): two header words, then the boot stream (F8). Walk its 10-byte block headers (address, count, flags) and put each block's data at its address, zero-fill blocks as zeros</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td>the Blackfin module <a href="https://github.com/sualk/ghidra-blackfin">sualk/ghidra-blackfin</a> (not built in), little-endian, 32-bit; raw binary loader</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>SDRAM <code>0x0000</code>–<code>0x6BFFF</code> (loaded from <code>0x8000</code>), L1 instruction <code>0xFFA08000</code> (<code>0x212</code> bytes); then uninitialised: the rest of SDRAM, L1 data <code>0xFF800000</code>–<code>0xFF807FFF</code>, scratchpad <code>0xFFB00000</code>, the external banks from <code>0x20000000</code>, the registers from <code>0xFFC00000</code> (<a href="/deq2496/hardware/#M1">M1</a>–<a href="/deq2496/hardware/#M11">M11</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td><code>0xFFA08000</code> (the start) and <code>0xFFA08160</code> (the audio interrupt, reached only through its vector). Import the labels first, then seed at the <code>LINK</code> words (<code>00 E8</code>) from <code>0x8000</code> up that lie in no function yet: in some functions <code>LINK</code> is not the first instruction</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the SysEx dispatcher <code>0x2EC56</code>, the writer of one value <code>0x2D41E</code>, the main loop <code>0x8834</code>, the power-on keys <code>0xD164</code>, the scheduler <code>0xB0CC</code> to <code>0xB40A</code>, the DSP loader <code>0xA180</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>the two SHARC programs lie in the data as blobs (<a href="/deq2496/hardware/#P1">P1</a>, <a href="/deq2496/hardware/#P2">P2</a>) and are another instruction set; the flash is on a 16-bit bus, one byte to a word, so the CPU sees flash offset <code>n</code> at <code>0x20000000 + 2n</code>; the boot loader uses the same entry address, so give it a program of its own</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="open-questions">Open questions</h2>
 <ul>
-<li>The boot loader itself (not in any update file).</li>
-</ul><div data-pagefind-ignore><h2 id="pages">DEQ2496 (Ultracurve Pro) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/deq2496/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/deq2496/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/deq2496/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/deq2496/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/deq2496/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/deq2496/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/deq2496/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/deq2496/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from b8c68d7 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<li>Whether older V2 units hold another boot loader than V2.2.</li>
+<li>Update mode after a really failed update (L4 is from the code).</li>
+</ul><div data-pagefind-ignore><h2 id="pages">DEQ2496 (Ultracurve Pro) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/deq2496/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/deq2496/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/deq2496/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/deq2496/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/deq2496/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/deq2496/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/deq2496/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/deq2496/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 8d28d9d · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

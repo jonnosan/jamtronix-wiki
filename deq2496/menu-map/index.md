@@ -125,7 +125,7 @@ nothing on GEQ, PEQ, DEQ, DYN and FBD; in dual mono it picks the side shown [doc
 | S40 | `dialog.recall-module` | `RECALL MODULE DATA?`, or `RECALL LEFT MODULE AND COPY TO RIGHT CHANNEL?` from a dual-mono preset into stereo link | MEMORY, PAGE to page, B | nothing | code |
 | S41 | `compare` | the page it was pressed on, with the other settings in it; for a moment `COMPARE ON (MODULE)` or `(ALL)`. Every other key and wheel answers `COMPARE ACTIVE!` | COMPARE | nothing | documented; code |
 | S42 | `panel-locked` | the page it was locked on; `PANEL LOCKED!`, then `PANEL LOCK ACTIVE!` at every key and wheel | hold UTILITY | nothing | documented; code |
-| S43 | `firmware-update` | the boot loader's update screen; identifies itself over MIDI as `DEQ2496V2 BOOTLOAD` | power-on: UTILITY | waits for an update file | reported ([Malvineous](https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md)) |
+| S43 | `firmware-update` | `DEQ2496V2 BOOTLOADER V2.2`, `WAITING FOR UPDATE...` and a map of 128 blocks; identifies itself over MIDI by the same name | power-on: UTILITY | waits for an update file ([L1 to L11](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md#the-boot-loader)) | code; measured 28 Dec 2026 |
 | S44 | `logo-editor` | a picture with a blinking brush, no text | power-on: PAGE | UPPER, LARGE: brush width; LOWER: its height (LARGE changes both); the module keys move it; hold A to draw, B to erase, PAGE as well to fill or clear all; hold COMPARE: Behringer's logo ([K6](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md)) | code; measured 15 Dec 2026 (opened) |
 | S45 | `factory-test` | `ADJUST VR1`, then `CHECK THE LEDS`, `CHECK ALL BUTTONS/KNOBS`, the wheels and the self-tests | power-on: GEQ+PEQ+DEQ | nothing. B goes on from the first two and the last; the button test wants every key, the wheel test every wheel turned fully both ways ([K4](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md)) | code |
 | S46 | `audio-tests` | nine numbered tests; `PREV` on A, `NEXT` on B, `DONE` at the ninth | power-on: WIDTH+FBD+DYN | nothing ([K5](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md)) | code |
@@ -216,7 +216,7 @@ that menu is open, otherwise they choose the page it will open on [code].
 | M74 | `menu.*` | hold METER | `menu.util.general` | about 1 s; the cursor is on CONTRAST. Not from auto-EQ (H17) | none; or M40 | code |
 | M75 | `menu.*` | hold GEQ (or PEQ, DEQ, WIDTH, DYN) | same | bypasses that module or brings it back; the page stays | module 7, see [midi-documented.md](https://wiki.jamtronix.com/deq2496/midi-documented/index.md) | documented; code |
 | M76 | `menu.*` | hold BYPASS | same | relay bypass of both sides, on or off | module 7, see [midi-documented.md](https://wiki.jamtronix.com/deq2496/midi-documented/index.md) | documented; code |
-| M77 | `off` | power-on: UTILITY | `firmware-update` |  | none | reported ([Malvineous](https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md)) |
+| M77 | `off` | power-on: UTILITY | `firmware-update` |  | none | code; measured 28 Dec 2026 |
 | M78 | `off` | power-on: MEMORY | `menu.geq` | **erases the settings**, then starts | none | code; reported |
 | M79 | `off` | power-on: COMPARE+MEMORY | `clear-presets` |  | none | code |
 | M80 | `clear-presets` | A | `menu.*` | starts as usual; nothing erased | none | code |
