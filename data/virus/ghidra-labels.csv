@@ -1,7 +1,7 @@
 address,name,kind,note
 0x0000,reset_vector,data,8051 reset: LJMP 0x5C75
 0x0023,serial_rx_vector,data,serial/MIDI-RX interrupt vector: LJMP 0x7265
-0x002e,version_string,data,"ASCII build date ""368 14.12.2009"" and the build tag"
+0x002e,version_string,data,"ASCII build date ""368 14.12.2009""; full tag (C)ACCESS [..][vc_650g]"
 0x5c75,reset_init,function,"8051 reset entry: SP, SFR setup, XDATA clear, bank init"
 0x7265,serial_rx_irq,function,MIDI/serial RX ISR; bytes into XDATA ring at 0x3000+ (write idx 0x40)
 0x1e23,bank_set,function,flash bank setter: SFR 0xF8 high nibble = bank; RAM shadow 0x2A
@@ -16,3 +16,18 @@ address,name,kind,note
 0x7068,key_held_check,function,power-on service-mode: returns whether panel key <A> is held
 0x64ed,service_test_mode,function,test/service routine: KNOB-TEST/KEY-TEST/teste EditMode
 0x8000,bank_window,data,banked window 0x8000-0xFFFF shows flash[bank*0x8000]; fixed region 0x0-0x7FFF
+0x2712,sysex_parser,function,SysEx/MIDI consumer: parses XDATA ring ~0x3000; drives state var XDATA 0x55
+0x1e08,bigendian_dispatcher,function,call big-endian addr at table[idx*2] (used by status + state dispatch)
+0x2765,status_handler_table,table,"MIDI status handler table, indexed (status&0x70)>>4; entry 7 = 0x282f"
+0x282f,sysex_system_handler,function,0xFx/system handler: sets SysEx state var XDATA 0x55 = 0x0A
+0x288b,sysex_state_table,table,"SysEx byte-by-byte state machine table, indexed by XDATA state 0x55; …"
+0x2c23,sysex_cmd_chain,function,command-byte CJNE dispatch chain (0x10/0x11/0x12/0x30-0x37/0x70-0x72)
+0x3185,param_change_apply,function,PARAM_CHANGE (0x70/71/72) apply: <part><param><value>; part 0x00-0F/0x40/0x7F
+0x2d05,dump_single_sm,function,0x10 DUMP_SINGLE payload state machine (bank/prog + data)
+0x2f2f,dump_multi_sm,function,0x11 DUMP_MULTI payload state machine
+0x3044,cmd12_gated_write,function,0x12 undocumented write; rejected unless XDATA 0x2463 != 0
+0x5f72,service_key_dispatcher,function,"power-on key-held dispatcher (MOV A,#key; LCALL 0x7068; JNC); keys …"
+0x551c,key26_check,function,"MOV A,#0x26; LCALL 0x7068 in a separate fn; may NOT be a power-on mode (flagged)"
+0x6679,test_menu,function,service key 0x16 -> test menu (KNOB-TEST/KEY-TEST/teste)
+0x54ac,os_update_entry,function,service key 0x14 -> OS-UPDATE UI (0x54ba)
+0x2bbf,product7f_selector,function,product-pos 0x7F routes (state 0x12->0x13) into OS-update receiver 0x57ab

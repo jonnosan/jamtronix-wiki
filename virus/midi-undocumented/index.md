@@ -14,7 +14,9 @@ as Gearmulator describes ([X4](#X4)); its handler for the parameter SysEx sits i
 | X1 | `F0 00 20 33 01 dd tt mm ll <data> cs F7` | one OS update packet: `tt` names the image (below), `mm ll` count the packet within a sector, the data is the flash contents one nibble a byte, low nibble first, and `cs` is the sum of every byte from `tt` up to the checksum, AND `7F` | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/axel/virusLib/midiFileToRomData.cpp)) |
 | X2 | `tt` values | `50` Virus A; `53` Virus B OS; `54` Virus Rack and Classic (B); `55` Virus B demo; `57` Virus C; `58` Virus Rack XL (C); `59` Virus Classic demo | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/axel/virusLib/midiFileToRomData.cpp)) |
 | X3 | packet numbering | four data packets per `mm` step; a packet with `mm` = `7F` closes a sector and gives the next sector's number in `ll`; `ll` = `7F` or `7E` there ends the file | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/axel/virusLib/midiFileToRomData.cpp)) |
-| X4 | the receiver in the Virus C | after the header `F0 00 20 33 01`, it reads the packet's type byte, testing for `57` (Virus C, as in X2) and also `5F`, which X2 does not list; it checks each packet's checksum (low seven bits), tracks the sector and bank, and stops with WRONG BANK, CHECKSUM ERROR, BLOCK WAS MISSED, BLOCK INCOMPLETE or BANK WAS MISSED; at the end it refuses an update marked copy-protected, else asks for STORE | code |
+| X4 | the receiver in the Virus C | normal messages take product `01` then the device number; the OS update takes its own route: `F0 00 20 33 7F 01`, then a type byte of `57` (the value X2 gives for the Virus C) or `5F` (not in X2), which leads to the update receiver. It checks each packet's checksum (low seven bits), tracks the sector and bank, and stops with WRONG BANK, CHECKSUM ERROR, BLOCK WAS MISSED, BLOCK INCOMPLETE or BANK WAS MISSED; at the end it refuses an update marked copy-protected, else asks for STORE. How this route lines up with an update file's packets as X1 gives them was not checked against a file | code |
+| X5 | `F0 00 20 33 01 dd 12 …` | an undocumented write command, beside the documented single (`10`) and multi (`11`) dumps; the receiver refuses it unless a flag in its RAM (XDATA `0x2463`) is set, and nothing sets that flag from MIDI in the code read | code |
+| X6 | `6E`, `6F`, `73`, `09` | not taken by the classic models: the extra parameter pages, page D and the synth-state dump belong to the TI and to emulators; the classic takes pages A to C (`70`–`72`), the dumps `10`/`11` and the requests `30`–`37`, each request answered by a dump built in the main loop | code |
 
 ## How it was found
 
@@ -25,6 +27,6 @@ From the decoder in [Gearmulator](https://github.com/dsp56300/gearmulator/blob/m
 | ID | Question |
 |---|---|
 | Q1 | What the type byte `5F` is, how the copy-protection mark is set in an update, and, and which bytes make a B "S" image differ from a "T" one (the OS 4.5 addendum says the wrong one is refused) |
-| Q2 | Whether the 8051 OS has SysEx beyond Access's list: a memory read or write, or a panel or display message; the fixed bank has none, and the banked code holding the parameter SysEx is not read |
+| Q2 | What sets the flag that lets command `12` in ([X5](#X5)), and what `12` writes |
 | Q3 | Whether the Virus answers a Universal Identity Request |
 | Q4 | Which sectors an update writes, and whether a partial update (presets only, as the "second" files do) leaves the OS banks untouched |

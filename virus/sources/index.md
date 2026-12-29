@@ -17,7 +17,8 @@ Facts are paraphrased from these documents, not quoted.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | Virus C flash, Am29F040B, build `vc_650g` of 14 Dec 2009 | 524,288 bytes | `c2b75cd0cee8f42ebafc6f491227fb4d61edfa526760ac9f9a4f4d25dffcc199` | a public collection of EPROM and flash dumps on the Internet Archive |
+| R1 | Virus C flash, Am29F040B, OS 6.6, build `vc_650g` of 14 Dec 2009 | 524,288 bytes | `c2b75cd0cee8f42ebafc6f491227fb4d61edfa526760ac9f9a4f4d25dffcc199` | a public collection of EPROM and flash dumps on the Internet Archive |
+| R2 | Virus B flash, Am29F040B, OS 4.9 (build `VB_490T`, 23 Dec 2003), compared with R1 | 524,288 bytes | `7cced72a1465feca71163117934082386da5799eedd48150be2fa6e00962242f` | the same collection |
 
 ## Tools
 

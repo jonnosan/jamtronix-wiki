@@ -39,7 +39,7 @@ updates as MIDI files of SysEx. No image was read for this folder.
 | K1 | **STORE** held at power-on | SYSTEM UPDATE screen: receive an OS (Virus A procedure), or send this unit's OS to another with VALUE +, STORE, STORE, then VALUE + (C, B, Rack) | no; a received OS replaces the old one only when burnt | documented ([Virus A addendum](https://www.virus.info/download/185), [Virus C manual](https://www.virus.info/download/170)) |
 | K2 | **LFO 1 SHAPE** held at power-on | system reset, for a unit that behaves oddly | some globals (such as the global channel) reset; programs kept | documented ([Virus C manual](https://www.virus.info/download/170)) |
 
-| K3 | seven held keys tested at switch-on, two of them K1 and K2 | the others start factory tests: a knob test (turn each knob to both ends), a key test (press and release each key), and edit-mode and key-table tests; which panel key starts which is not known | not known | code |
+| K3 | fourteen held keys tested at switch-on, among them K1 and K2 | others start the OS-update screen and the factory tests: a knob test (turn each knob to both ends), a key test (press and release each key), and edit-mode and key-table tests; which panel key starts which is not known | not known | code |
 
 No test or service mode is documented; K3 is from the Virus C's code.
 
@@ -63,10 +63,10 @@ a first-pass file for the fixed bank (flash `0x0000`–`0x7FFF`), loaded by [imp
 |---|---|---|---|
 | J1 | Image | the 512 KB flash (Am29F040B) as read, a plain image; hash in [sources.md](https://wiki.jamtronix.com/virus/sources/index.md#R1) | code |
 | J2 | Language | Ghidra's built-in `8051:BE:16:default`, raw binary loader | code |
-| J3 | Memory blocks | CODE `0x0000`–`0x7FFF`: flash `0x0000`–`0x7FFF`, fixed. CODE `0x8000`–`0xFFFF`: one 32 KB bank, flash at bank × `0x8000` ([A2](https://wiki.jamtronix.com/virus/hardware/index.md#A2)); load each bank you need as its own program or overlay. The code selects banks 1, 2, 3, 7 and 9–12 | code |
+| J3 | Memory blocks | CODE `0x0000`–`0x7FFF`: flash `0x0000`–`0x7FFF`, fixed. CODE `0x8000`–`0xFFFF`: one 32 KB bank, flash at bank × `0x8000` ([A2](https://wiki.jamtronix.com/virus/hardware/index.md#A2)); load each bank you need as its own program or overlay. Bank 0 is the fixed code, 1 tables, 2 edit-mode code, 3–5 the DSP boot stream, 7 the DSP loader, 9–15 presets | code |
 | J4 | Entry points | reset `0x0000` (`LJMP 0x5C75`); the serial (MIDI) interrupt `0x0023` (`LJMP 0x7265`) | code |
-| J5 | Where to start | the bank setter `0x1E23` (port P5's top four bits) and its callers, such as `0x7145`, which calls into bank 2; the SysEx header check `0x59F4` and byte reader `0x5A57`; the update receiver `0x57AB` with its checksum test `0x5A40` and screen `0x54BA`; the held-key test `0x7068` | code |
-| J6 | Traps | the DSP banks (from bank 3, [F2](https://wiki.jamtronix.com/virus/index.md#F2)) hold DSP data: an 8051 disassembly of them looks like code but is not; the parameter SysEx's handler is in a code bank not yet read | code |
+| J5 | Where to start | the bank setter `0x1E23` (port P5's top four bits) and its callers, such as `0x7145`, which calls into bank 2; the MIDI parser `0x2712` with its status table `0x2765` and SysEx state table `0x288B`, the SysEx command chain `0x2C23`, the parameter-change handler `0x3185`; the SysEx header check `0x59F4` and byte reader `0x5A57`; the update receiver `0x57AB` with its checksum test `0x5A40` and screen `0x54BA`; the held-key test `0x7068` | code |
+| J6 | Traps | the DSP banks (from bank 3, [F2](https://wiki.jamtronix.com/virus/index.md#F2)) hold DSP data: an 8051 disassembly of them looks like code but is not; the parameter SysEx is handled in the fixed bank, not a banked one | code |
 
 ## Open questions
 
