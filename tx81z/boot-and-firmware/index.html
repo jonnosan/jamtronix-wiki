@@ -34,7 +34,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">TX81Z pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/tx81z/">TX81Z</a> › Boot and firmware · last changed 30 Dec 2026 (5ac1247) · <a id="report" data-title="TX81Z Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tx81z/boot-and-firmware.md">GitHub</a> · <a href="/tx81z/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha TX81Z: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/tx81z/boot-and-firmware/ (last changed 30 Dec 2026, 5ac1247). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tx81z/" >Overview</a><a href="/tx81z/midi-documented/" >Documented MIDI</a><a href="/tx81z/midi-undocumented/" >Undocumented MIDI</a><a href="/tx81z/hardware/" >Hardware</a><a href="/tx81z/boot-and-firmware/" class="on">Boot and firmware</a><a href="/tx81z/file-formats/" >File formats</a><a href="/tx81z/menu-map/" >Menu map</a><a href="/tx81z/sources/" >Sources</a><a href="/tx81z/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-tx81z-boot-and-firmware">Yamaha TX81Z: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">TX81Z pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/tx81z/">TX81Z</a> › Boot and firmware · last changed 30 Dec 2026 (aee24bd) · <a id="report" data-title="TX81Z Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tx81z/boot-and-firmware.md">GitHub</a> · <a href="/tx81z/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha TX81Z: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/tx81z/boot-and-firmware/ (last changed 30 Dec 2026, aee24bd). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tx81z/" >Overview</a><a href="/tx81z/midi-documented/" >Documented MIDI</a><a href="/tx81z/midi-undocumented/" >Undocumented MIDI</a><a href="/tx81z/hardware/" >Hardware</a><a href="/tx81z/boot-and-firmware/" class="on">Boot and firmware</a><a href="/tx81z/file-formats/" >File formats</a><a href="/tx81z/menu-map/" >Menu map</a><a href="/tx81z/sources/" >Sources</a><a href="/tx81z/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-tx81z-boot-and-firmware">Yamaha TX81Z: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>The whole program is one 64 KB ROM at IC15, which the CPU sees as two 32 KB banks at <code>0x8000</code>–<code>0xFFFF</code>, switched by
 port 6 bit 3 (<span class="t t-reported">reported</span>: <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>,
@@ -120,9 +120,14 @@ port 6 bit 3 (<span class="t t-reported">reported</span>: <a href="https://githu
 </table></div>
 <p>MAME lists all seven builds, 1.0 to 1.6, each 65,536 bytes (<span class="t t-reported">reported</span>:
 <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>). Yamaha never published an image.</p>
-<p>In the 1.6 image the first 32 KB of the file is the low half and the second the high half. The high half holds the
-program; the low half holds the preset voice and performance banks, the screen strings and the table of value-display
-routines (<span class="t t-code">code</span>). Both halves carry the same vectors (<span class="t t-code">code</span>).</p>
+<p>In the 1.6 image the first 32 KB of the file is the low half and the second the high half. Both hold code. The high
+half is mostly the engine: MIDI and SysEx, voices and performances, the panel. The low half is about half code (the
+self-test, note start and stop, the menu and parameter handlers, cassette, preset sending) and half data (the preset
+voice and performance banks, the screen strings and the table of value-display routines). Both halves carry the same
+vectors (<span class="t t-code">code</span>). Control crosses between them only through a trampoline at the same address in each half: the caller
+puts a call number in RAM <code>0x40</code> and calls it; it flips port 6 bit 3, so the other half is mapped in, calls the
+entry with that number in that half's jump table, flips the bit back and returns (<span class="t t-code">code</span>; the names <code>XROM_CALL</code> and
+<code>XROM_VEC</code> are <a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>'s, <span class="t t-reported">reported</span>).</p>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -135,8 +140,8 @@ routines (<span class="t t-code">code</span>). Both halves carry the same vector
 <tbody>
 <tr>
 <td><a class="rid" id="B1" href="#B1">B1</a></td>
-<td>the reset vector of both halves points to <code>0x8000</code>; at that address each half first sets port 6 bit 3, which brings in the high half (the program), so the half selected at reset doesn't matter. Active vectors: serial (MIDI) <code>0xFFF0</code> → <code>0x8023</code>, timer output compare <code>0xFFF4</code> → <code>0x800D</code>, IRQ1 (from the YM2414) <code>0xFFF8</code> → <code>0x802E</code>; every other vector → <code>0x8000</code></td>
-<td><span class="t t-code">code</span> (1.6); that bit 3 set selects the high half <span class="t t-inferred">inferred</span> (that half holds the <span class="t t-code">code</span>)</td>
+<td>the reset vector of both halves points to <code>0x8000</code>; at that address each half first sets port 6 bit 3, which brings in the high half, so the half selected at reset doesn't matter. Active vectors: serial (MIDI) <code>0xFFF0</code> → <code>0x8023</code>, timer output compare <code>0xFFF4</code> → <code>0x800D</code>, IRQ1 (from the YM2414) <code>0xFFF8</code> → <code>0x802E</code>; every other vector → <code>0x8000</code></td>
+<td><span class="t t-code">code</span> (1.6); that bit 3 set selects the high half <span class="t t-inferred">inferred</span> (the start-up <span class="t t-code">code</span> is there)</td>
 </tr>
 <tr>
 <td><a class="rid" id="B2" href="#B2">B2</a></td>
@@ -177,7 +182,7 @@ routines (<span class="t t-code">code</span>). Both halves carry the same vector
 <td><strong>both MASTER VOLUME keys</strong></td>
 <td>shows the program version and date for a few seconds, then asks "Test Entry?"; DEC skips the test, INC starts it (K2)</td>
 <td>no, unless INC is pressed</td>
-<td><span class="t t-reported">reported</span> (<a href="https://mgregory22.me/tx81z/programmer/tx81z_notes.html">mgregory22.me</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://mgregory22.me/tx81z/programmer/tx81z_notes.html">mgregory22.me</a>); <span class="t t-code">code</span> (1.6: the key check records this pair, and later in start-up a check in the low half on that record enters the self-test, <a href="#K4">K4</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="K2" href="#K2">K2</a></td>
@@ -185,6 +190,20 @@ routines (<span class="t t-code">code</span>). Both halves carry the same vector
 <td>"Test Entry?" then INC loads the factory voice data into RAM and sets MIDI to omni, channel 1; then output levels, a RAM check, cassette and MIDI loop checks (MIDI THRU sends <code>AA FF 00 55</code> repeatedly), LCD, LEDs and every switch in order</td>
 <td><strong>yes: user memory is replaced by the factory data</strong></td>
 <td><span class="t t-documented">documented</span> (the tests); <span class="t t-reported">reported</span> (the reset: <a href="https://mgregory22.me/tx81z/programmer/tx81z_notes.html">mgregory22.me</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>how the code does it</td>
+<td>at power-on a routine in the high half reads the held keys and records which pair (RAM <code>0xA6</code>: 1, 2 or 3) and shows the version, "V1.6  03-Feb-88"; later in start-up the low half tests that record, and on 3 (both MASTER VOLUME keys) sets a step counter (RAM <code>0xD8</code>) and enters the self-test, a sequence of stages stepped by that counter and the panel keys ("Check LED1-4", "Check Lvl" among them)</td>
+<td>as K1 and K2</td>
+<td><span class="t t-code">code</span> (1.6)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td><strong>CURSOR with MASTER VOLUME up, or with MASTER VOLUME down</strong></td>
+<td>the key check records 1 or 2 and shows a different version or greeting screen (one is a "good morning" greeting); the only test gate found in the code checks for 3. The service manual names a CURSOR pair for test 1 (<a href="#K2">K2</a>, <a href="#Q2">Q2</a>)</td>
+<td>not known</td>
+<td><span class="t t-code">code</span> (1.6); <span class="t t-documented">documented</span> (the test-1 pair)</td>
 </tr>
 <tr>
 <td><a class="rid" id="K3" href="#K3">K3</a></td>
@@ -241,7 +260,7 @@ routines (<span class="t t-code">code</span>). Both halves carry the same vector
 <tr>
 <td><a class="rid" id="J1" href="#J1">J1</a></td>
 <td>Image</td>
-<td>1.6, 65,536 bytes, SHA-256 <code>ecd71519bd6d41a3b57cfdbd466133b3d30fedb933ca1acca93a5bb2d38f38de</code> (SHA-1 <code>208a72c0dc615825c442240e520a6a3c5fe860ea</code>, as in <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>). Split it in two: the second 32 KB (the high half) is the program; the first is data</td>
+<td>1.6, 65,536 bytes, SHA-256 <code>ecd71519bd6d41a3b57cfdbd466133b3d30fedb933ca1acca93a5bb2d38f38de</code> (SHA-1 <code>208a72c0dc615825c442240e520a6a3c5fe860ea</code>, as in <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>). Split it in two: the second 32 KB is the high half, the first the low half; both hold code</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
@@ -253,7 +272,7 @@ routines (<span class="t t-code">code</span>). Both halves carry the same vector
 <tr>
 <td><a class="rid" id="J3" href="#J3">J3</a></td>
 <td>Memory blocks</td>
-<td>the high half at <code>0x8000</code>–<code>0xFFFF</code>; the low half as an overlay at <code>0x8000</code> for its tables and strings; CPU registers <code>0x0000</code>–<code>0x001F</code>, internal RAM <code>0x0040</code>–<code>0x00FF</code>, YM2414 <code>0x2000</code>, LCD <code>0x4000</code>/<code>0x4001</code>, battery RAM <code>0x6000</code>–<code>0x7FFF</code> (<a href="/tx81z/hardware/#memory-map">memory map</a>)</td>
+<td>the high half at <code>0x8000</code>–<code>0xFFFF</code>; the low half as a second program (or an overlay) at <code>0x8000</code>; CPU registers <code>0x0000</code>–<code>0x001F</code>, internal RAM <code>0x0040</code>–<code>0x00FF</code>, YM2414 <code>0x2000</code>, LCD <code>0x4000</code>/<code>0x4001</code>, battery RAM <code>0x6000</code>–<code>0x7FFF</code> (<a href="/tx81z/hardware/#memory-map">memory map</a>)</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
@@ -265,13 +284,13 @@ routines (<span class="t t-code">code</span>). Both halves carry the same vector
 <tr>
 <td><a class="rid" id="J5" href="#J5">J5</a></td>
 <td>Where to start</td>
-<td>the serial interrupt <code>0x8023</code>, the SysEx dispatcher <code>0xCB3F</code> and the message handlers it reaches at <code>0xD18B</code>; the running-status byte in RAM <code>0x00BD</code>. The labels file is <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tx81z/ghidra-labels.csv">ghidra-labels.csv</a> (high half). <a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a> names far more: its source reassembles to this image</td>
+<td>the serial interrupt <code>0x8023</code>, the SysEx dispatcher <code>0xCB3F</code> and the message handlers it reaches at <code>0xD18B</code>; the running-status byte in RAM <code>0x00BD</code>. The labels file is <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tx81z/ghidra-labels.csv">ghidra-labels.csv</a> (high half, RAM and I/O). For the low half, start from the cross-half trampoline and its jump table (<code>0x8264</code> in the high half; call number in RAM <code>0x40</code>). <a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a> names far more: its source reassembles to this image</td>
 <td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="J6" href="#J6">J6</a></td>
 <td>Traps</td>
-<td>both halves occupy the same addresses, so a pointer into the low half's strings looks like one into code; the display routine reads strings ended by a control byte that indexes a table of value-display routines in the low half, and bytes from <code>0x80</code> up stand for other strings</td>
+<td>the low half's code is reached only through the cross-half jump table, so analysis from the reset vector finds almost none of it: seed it from that table's entries; both halves occupy the same addresses, so a pointer into the low half's strings looks like one into code; the display routine reads strings ended by a control byte that indexes a table of value-display routines in the low half, and bytes from <code>0x80</code> up stand for other strings</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
@@ -303,11 +322,15 @@ routines (<span class="t t-code">code</span>). Both halves carry the same vector
 </tr>
 <tr>
 <td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
-<td>Where the code goes after "Test entry?" (the string is in the low half), and what each test does in the code</td>
+<td>Each stage of the self-test in the code, by step number, against the service manual's list of tests</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>The layout of each half's jump table for cross-half calls (in the high half near <code>0x8264</code>)</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">TX81Z pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tx81z/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tx81z/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tx81z/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tx81z/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tx81z/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tx81z/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tx81z/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tx81z/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from a1907d4 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">TX81Z pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tx81z/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tx81z/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tx81z/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tx81z/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tx81z/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tx81z/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tx81z/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tx81z/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from aee24bd · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

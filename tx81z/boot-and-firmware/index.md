@@ -21,15 +21,20 @@ port 6 bit 3 (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/m
 MAME lists all seven builds, 1.0 to 1.6, each 65,536 bytes (reported:
 [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp)). Yamaha never published an image.
 
-In the 1.6 image the first 32 KB of the file is the low half and the second the high half. The high half holds the
-program; the low half holds the preset voice and performance banks, the screen strings and the table of value-display
-routines (code). Both halves carry the same vectors (code).
+In the 1.6 image the first 32 KB of the file is the low half and the second the high half. Both hold code. The high
+half is mostly the engine: MIDI and SysEx, voices and performances, the panel. The low half is about half code (the
+self-test, note start and stop, the menu and parameter handlers, cassette, preset sending) and half data (the preset
+voice and performance banks, the screen strings and the table of value-display routines). Both halves carry the same
+vectors (code). Control crosses between them only through a trampoline at the same address in each half: the caller
+puts a call number in RAM `0x40` and calls it; it flips port 6 bit 3, so the other half is mapped in, calls the
+entry with that number in that half's jump table, flips the bit back and returns (code; the names `XROM_CALL` and
+`XROM_VEC` are [raybellis/TX81Z](https://github.com/raybellis/TX81Z)'s, reported).
 
 ## Boot sequence
 
 | ID | Step | Tag |
 |---|---|---|
-| B1 | the reset vector of both halves points to `0x8000`; at that address each half first sets port 6 bit 3, which brings in the high half (the program), so the half selected at reset doesn't matter. Active vectors: serial (MIDI) `0xFFF0` → `0x8023`, timer output compare `0xFFF4` → `0x800D`, IRQ1 (from the YM2414) `0xFFF8` → `0x802E`; every other vector → `0x8000` | code (1.6); that bit 3 set selects the high half inferred (that half holds the code) |
+| B1 | the reset vector of both halves points to `0x8000`; at that address each half first sets port 6 bit 3, which brings in the high half, so the half selected at reset doesn't matter. Active vectors: serial (MIDI) `0xFFF0` → `0x8023`, timer output compare `0xFFF4` → `0x800D`, IRQ1 (from the YM2414) `0xFFF8` → `0x802E`; every other vector → `0x8000` | code (1.6); that bit 3 set selects the high half inferred (the start-up code is there) |
 | B2 | a greeting message is shown; it lives in battery RAM and can be changed | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html), [OpenAM-TX81Z](https://github.com/alanmarcero/OpenAM-TX81Z/blob/main/docs/ARCHITECTURE.md)) |
 | B3 | memory protect is set on, and Combine on | documented |
 | B4 | the unit comes up in play mode | documented |
@@ -39,8 +44,10 @@ routines (code). Both halves carry the same vectors (code).
 
 | ID | Keys | What happens | Erases | Tag |
 |---|---|---|---|---|
-| K1 | **both MASTER VOLUME keys** | shows the program version and date for a few seconds, then asks "Test Entry?"; DEC skips the test, INC starts it (K2) | no, unless INC is pressed | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)) |
+| K1 | **both MASTER VOLUME keys** | shows the program version and date for a few seconds, then asks "Test Entry?"; DEC skips the test, INC starts it (K2) | no, unless INC is pressed | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)); code (1.6: the key check records this pair, and later in start-up a check in the low half on that record enters the self-test, [K4](#K4)) |
 | K2 | the test program (the service manual names a MASTER VOLUME key with CURSOR for test 1, and another pair for test 5; the scan is unclear) | "Test Entry?" then INC loads the factory voice data into RAM and sets MIDI to omni, channel 1; then output levels, a RAM check, cassette and MIDI loop checks (MIDI THRU sends `AA FF 00 55` repeatedly), LCD, LEDs and every switch in order | **yes: user memory is replaced by the factory data** | documented (the tests); reported (the reset: [mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)) |
+| K4 | how the code does it | at power-on a routine in the high half reads the held keys and records which pair (RAM `0xA6`: 1, 2 or 3) and shows the version, "V1.6  03-Feb-88"; later in start-up the low half tests that record, and on 3 (both MASTER VOLUME keys) sets a step counter (RAM `0xD8`) and enters the self-test, a sequence of stages stepped by that counter and the panel keys ("Check LED1-4", "Check Lvl" among them) | as K1 and K2 | code (1.6) |
+| K5 | **CURSOR with MASTER VOLUME up, or with MASTER VOLUME down** | the key check records 1 or 2 and shows a different version or greeting screen (one is a "good morning" greeting); the only test gate found in the code checks for 3. The service manual names a CURSOR pair for test 1 ([K2](#K2), [Q2](#Q2)) | not known | code (1.6); documented (the test-1 pair) |
 | K3 | **STORE** | an editor for the greeting message: CURSOR moves, DEC and INC change the character, PLAY leaves | the old greeting | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)) |
 
 ## Firmware update
@@ -56,12 +63,12 @@ routines (code). Both halves carry the same vectors (code).
 
 | ID | Row | What it says | Tag |
 |---|---|---|---|
-| J1 | Image | 1.6, 65,536 bytes, SHA-256 `ecd71519bd6d41a3b57cfdbd466133b3d30fedb933ca1acca93a5bb2d38f38de` (SHA-1 `208a72c0dc615825c442240e520a6a3c5fe860ea`, as in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp)). Split it in two: the second 32 KB (the high half) is the program; the first is data | code |
+| J1 | Image | 1.6, 65,536 bytes, SHA-256 `ecd71519bd6d41a3b57cfdbd466133b3d30fedb933ca1acca93a5bb2d38f38de` (SHA-1 `208a72c0dc615825c442240e520a6a3c5fe860ea`, as in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp)). Split it in two: the second 32 KB is the high half, the first the low half; both hold code | code |
 | J2 | Language | `HD6301:BE:16:default` from the community [HC11 module](https://github.com/aleph-void/AV-Ghidra-SLEIGH-Motorola-HC11/blob/ghidra-rare/GHIDRA-RARE.md) (it covers the HD6303X), raw binary loader | code |
-| J3 | Memory blocks | the high half at `0x8000`–`0xFFFF`; the low half as an overlay at `0x8000` for its tables and strings; CPU registers `0x0000`–`0x001F`, internal RAM `0x0040`–`0x00FF`, YM2414 `0x2000`, LCD `0x4000`/`0x4001`, battery RAM `0x6000`–`0x7FFF` ([memory map](https://wiki.jamtronix.com/tx81z/hardware/index.md#memory-map)) | code |
+| J3 | Memory blocks | the high half at `0x8000`–`0xFFFF`; the low half as a second program (or an overlay) at `0x8000`; CPU registers `0x0000`–`0x001F`, internal RAM `0x0040`–`0x00FF`, YM2414 `0x2000`, LCD `0x4000`/`0x4001`, battery RAM `0x6000`–`0x7FFF` ([memory map](https://wiki.jamtronix.com/tx81z/hardware/index.md#memory-map)) | code |
 | J4 | Entry points | reset `0x8000`; serial (MIDI) interrupt `0x8023`; timer output compare `0x800D`; IRQ1 from the YM2414 `0x802E` (vectors `0xFFEE`–`0xFFFF`, big-endian) | code |
-| J5 | Where to start | the serial interrupt `0x8023`, the SysEx dispatcher `0xCB3F` and the message handlers it reaches at `0xD18B`; the running-status byte in RAM `0x00BD`. The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tx81z/ghidra-labels.csv) (high half). [raybellis/TX81Z](https://github.com/raybellis/TX81Z) names far more: its source reassembles to this image | code; reported |
-| J6 | Traps | both halves occupy the same addresses, so a pointer into the low half's strings looks like one into code; the display routine reads strings ended by a control byte that indexes a table of value-display routines in the low half, and bytes from `0x80` up stand for other strings | code |
+| J5 | Where to start | the serial interrupt `0x8023`, the SysEx dispatcher `0xCB3F` and the message handlers it reaches at `0xD18B`; the running-status byte in RAM `0x00BD`. The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tx81z/ghidra-labels.csv) (high half, RAM and I/O). For the low half, start from the cross-half trampoline and its jump table (`0x8264` in the high half; call number in RAM `0x40`). [raybellis/TX81Z](https://github.com/raybellis/TX81Z) names far more: its source reassembles to this image | code; reported |
+| J6 | Traps | the low half's code is reached only through the cross-half jump table, so analysis from the reset vector finds almost none of it: seed it from that table's entries; both halves occupy the same addresses, so a pointer into the low half's strings looks like one into code; the display routine reads strings ended by a control byte that indexes a table of value-display routines in the low half, and bytes from `0x80` up stand for other strings | code |
 
 ## Open questions
 
@@ -71,4 +78,5 @@ routines (code). Both halves carry the same vectors (code).
 | Q2 | The exact key pairs that start the test program at test 1 and at test 5 |
 | Q3 | Whether any version checks the ROM (a checksum) at start-up |
 | Q4 | Whether any pin of IC15 needs rewiring when a 27C512 EPROM replaces the OTP or mask ROM |
-| Q5 | Where the code goes after "Test entry?" (the string is in the low half), and what each test does in the code |
+| Q5 | Each stage of the self-test in the code, by step number, against the service manual's list of tests |
+| Q6 | The layout of each half's jump table for cross-half calls (in the high half near `0x8264`) |

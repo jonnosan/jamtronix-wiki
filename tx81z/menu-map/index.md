@@ -95,7 +95,7 @@ The order of the MIDI pages is the manual's; that PARAMETER steps through them i
 | ID | State | You see | Path | Set here | Tag |
 |---|---|---|---|---|---|
 | S29 | `utility-perform` | the performance utility functions: Init Perfrm? (single, dual, split, mono 8, poly 4 settings), memory protect and others | PLAY/PERFORM, UTILITY | | documented; not mapped page by page |
-| S30 | `test.entry` | the version and date, then Test Entry ? | power-on: MASTER VOLUME ←+MASTER VOLUME → | INC runs the test program, DEC skips | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)) |
+| S30 | `test.entry` | the version and date, then Test Entry ? | power-on: MASTER VOLUME ←+MASTER VOLUME → | INC runs the test program, DEC skips | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)); code (the entry, 1.6) |
 | S31 | `test.run` | Check LVL, RAM, MIDI THRU, LCD, LED 1-4, then switch numbers | power-on: MASTER VOLUME ←+MASTER VOLUME →, INC | INC steps; each switch must be pressed in order | documented |
 | S32 | `greeting` | the greeting with a cursor | power-on: STORE | CURSOR, DEC, INC edit it | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)) |
 
@@ -104,7 +104,7 @@ The order of the MIDI pages is the manual's; that PARAMETER steps through them i
 | ID | From | Do | To | When | Remote | Tag |
 |---|---|---|---|---|---|---|
 | M1 | `off` | power | `play-single` | | none | documented; the landing state inferred |
-| M2 | `off` | power-on: MASTER VOLUME ←+MASTER VOLUME → | `test.entry` | | none | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)) |
+| M2 | `off` | power-on: MASTER VOLUME ←+MASTER VOLUME → | `test.entry` | | none | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)); code (1.6) |
 | M3 | `off` | power-on: STORE | `greeting` | | none | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)) |
 | M4 | `test.entry` | DEC | `play-single` | test skipped | none | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html)) |
 | M5 | `test.entry` | INC | `test.run` | factory data loaded over user memory | none | documented |
