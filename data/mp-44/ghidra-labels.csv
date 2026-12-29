@@ -1,0 +1,14 @@
+address,name,kind,note
+0x8000,jmp_dispatch_table,table,JMP-abs dispatch table (ROM entry vectors)
+0x80A3,reset,function,"6502 reset: LDX #FF/TXS/CLD, delay, JSR 8110, JMP E6B6"
+0x8110,reset_init,function,early init called from reset
+0xE6B6,main,function,main entry (reset jumps here)
+0xE903,midi_engine,function,"per-port MIDI state machine (route/filter/merge), X=port"
+0xEB0C,sysex_handler,function,buffers incoming SysEx as data (FF 01 marker)
+0xE9F3,midi_out_write,function,write a byte to the output FIFO at 0xBE00
+0x80EA,str_banner,data,"ASCII ""MIDI PLAYER MP-44 / VERSION 1.09"""
+0xBE00,io_midi_tx,io,per-port MIDI TX FIFO 0xBE00-0xBEC0; I/O decoded over the ROM window
+0xBA80,io_peripheral,io,16-register peripheral 0xBA80-0xBA8F (write targets; role not pinned)
+0xC004,io_panel_uart,io,"more I/O in the 0xBA00-0xC0FF window (0xBB00, 0xBC00, 0xC004, 0xC086)"
+0x19E9,ram_port_laststatus,ram,per-port last MIDI status byte (indexed by X)
+0x1A7E,ram_port_runstatus,ram,per-port running-status/flags (indexed by X)
