@@ -1,0 +1,24 @@
+address,name,kind,note
+P::0x000000,dsp_vectors,table,"vector table P:0x00-0xFF, 2 words each; P:0x1A/0x1C go to the HDI08 handler"
+P::0x000002,reset_jmp,function,reset vector: JMP 0x000D7F into the boot path
+P::0x000100,dsp_bootrom,data,boot program of 0x47 words placed at P:0x100 by the boot image
+P::0x000d0c,dsp_main,function,"start-up: peripherals, PLL, bus and AAR0/AAR1 set, then jump to the engine"
+P::0x00124b,resident_end,data,end of the internal P program (0x0-0x124B)
+P::0x051f8f,synth_engine_entry,function,synthesis engine entry in unified external SRAM
+P::0x055253,synth_engine_2,function,second engine entry in external SRAM
+P::0x0538d0,hdi08_handler,function,host-port (MCU to DSP) handler; reached from vectors P:0x1A/0x1C
+P::0x040000,ext_engine_code,data,"unified external SRAM 0x40000-0x6F8BC: engine code, tables"
+X::0xffffc0,hdi08,io,"HDI08 host-port registers 0xFFFFC0-0xFFFFC7: the MCU link"
+X::0xffffb0,esai,io,ESAI audio serial port 0xFFFFB0-0xFFFFBF
+X::0xffff8f,timers,io,on-chip timers 0xFFFF8F-0xFFFF91
+X::0xffffd8,dma_pll_bcr_aar,io,"DMA, interrupt priority, PLL, bus control, AAR0-3: 0xFFFFD8-0xFFFFFF"
+Y::0x000016,state_y16,data,engine state (also X:0x16); 58 words from the boot stream
+Y::0x000050,state_y50,data,engine state at 0x50 (X and Y)
+Y::0x000b0e,state_yb0e,data,engine state at 0xB0E (X and Y)
+Y::0x000c00,state_yc00,data,engine state at 0xC00 (X and Y)
+X::0x001e70,state_x1e70,data,engine state block (327 words)
+Y::0x040000,ext_tables_y,data,external Y tables (130 words from the boot stream)
+Y::0x040082,wavetables_12bit,data,wavetables loaded as 12-bit pairs (10654 words)
+X::0x0453e0,coeff_block_1,data,external X coefficient block (2179 words)
+X::0x04692d,coeff_block_2,data,external X coefficient block (10516 words)
+X::0x04f000,bulk_engine_data,data,"engine code and data, 133309 words: the boot stream's largest load"

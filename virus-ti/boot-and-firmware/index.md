@@ -51,6 +51,21 @@ None known: they would be handled by the control MCU, whose code is not in the p
 | CF2 | The whole unit | would need the control MCU's flash, which the update package lacks and [redconfetti/access-virus-ti-sysex](https://github.com/redconfetti/access-virus-ti-sysex) says can be obtained; a far larger job | reported ([redconfetti/access-virus-ti-sysex](https://github.com/redconfetti/access-virus-ti-sysex)); inferred |
 | CF3 | Practical route | custom behaviour on the host side, running the stock firmware as [Gearmulator](https://github.com/dsp56300/gearmulator)'s OsTIrus does, rather than reflashing the unit | inferred |
 
+## Ghidra quick start
+
+For your own session on your own copy of the OS 5.1.7.00 package ([B1](https://wiki.jamtronix.com/virus-ti/sources/index.md#firmware-builds-read)); we publish
+no image. The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/virus-ti/ghidra-labels.csv), a first-pass file for the TI and TI2 DSP program
+naming the anchors below, loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | unpack the package's `vti` firmware through the layers [T1](#T1)–[T4](#T4) to the 1 MiB boot image, then follow its host-port command stream: each P, X or Y run goes to its own address (Y runs given as 12-bit halves are joined). The package's hash is in [sources.md](https://wiki.jamtronix.com/virus-ti/sources/index.md#firmware-builds-read) | code |
+| J2 | Language | `DSP56300:LE:24:default` from the [Ghidra-Rare DSP56300 module](https://github.com/aleph-void/AV-Ghidra-SLEIGH-Motorola-DSP56300/blob/ghidra-rare/GHIDRA-RARE.md) (a community module); addresses in the labels file carry their space, `P::`, `X::` or `Y::` | code |
+| J3 | Memory blocks | P internal `0x0`–`0x124B` (vectors, start-up, fast handlers); unified external SRAM `0x40000`–`0x6F8BC`, the same memory seen as P, X and Y, so load the engine's runs at their addresses in each space ([A1, A2](https://wiki.jamtronix.com/virus-ti/hardware/index.md#A1)); the DSP's registers at X:`0xFFFF80` and up ([A4](https://wiki.jamtronix.com/virus-ti/hardware/index.md#A4)) | code |
+| J4 | Entry points | the boot stream's jump command starts the program at P:`0xD0C` ([B3](#B3)); the reset vector at P:`0x2` jumps to `0xD7F`. The start-up code at P:`0xD0C` sets up the peripherals, PLL, bus control and address attribute registers, then jumps to the engine at P:`0x51F8F` | code |
+| J5 | Where to start | the engine entries P:`0x51F8F` and P:`0x55253`; the host-port handler P:`0x538D0`, which the vectors at P:`0x1A`/`0x1C` call; the host port's registers at X:`0xFFFFC0`–`0xFFFFC7` and the ESAI audio port at X:`0xFFFFB0` | code |
+| J6 | Traps | the engine is only in external memory once the boot stream has run, so a load of the boot image alone shows almost nothing past P:`0x124B`; the biggest run is 133,309 words at X:`0x4F000`, engine code and data together; the Snow's DSP firmware is a separate image ([T5](#T5)) and these addresses are not checked against it | code |
+
 ## Open questions
 
 | ID | Question |
