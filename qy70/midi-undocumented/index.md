@@ -93,9 +93,10 @@ on hardware].
 | P3 | Checksum | two's complement, 7 bits: count, address, data and checksum add to a number whose low 7 bits are zero. Sending, the sum builds up at `0x605bb6` and `0x05d294` writes `(−sum) & 7F`, then `F7`. Receiving, the sum at `0x605bb8` starts from the two count and three address bytes, takes each data byte, and is compared with the last byte (`0x05ec2c`, `0x05d58e`); a mismatch drops the block | documented (the rule, in the List Book's XG section, and the checksum byte in every `5F` frame); code |
 | P4 | Bulk mode first | every form except N4 and N13 returns at once unless the flag at `0x600ee4` is set, so a host sends N4 (on), the data or requests, then N4 (off). A QY70's own dump sends bulk mode on first | code; documented (the Data Filer's "Now Bulk Mode" display) |
 | P5 | Blocks | the last song and pattern block numbers received are kept at `0x600ee5` and `0x600ee8` (`FF` when idle); a new object number clears that object before its data is stored, and `7F` closes the transfer | code |
-| P6 | The per-block reply | after each block the receiving side queues a reply through `0x05d510`: internal code `17` (block taken), `18` (refused: wrong state or format), `0C` (memory full) or `2F` (end of a region). A dump is framed by the internal codes `2C` (begin), `2D` (a block) and `2A` (end). These codes are written to `0x606849` and are **not** MIDI bytes: the port routine reached through the table at `0x13ce` (indexed by `0x605b7b`) turns them into what goes out | code |
-| P7 | Memory full | while the sequencer memory in use (`0x601ff6`) is `0x677` or more, a block is refused with code `0C` | code |
+| P6 | No reply on the wire | receiving a block sends nothing back. The codes written to `0x606849` are screen messages, shown by `0x06ef6a` through the table at `0xc6a62`: `17` Checksum Error, `18` MIDI Data Error, `0C` Memory Full, `2A` Completed !, `2C` Transmitting.., `2D` Receiving... On a bad block `0x05d510` shows the message, empties the receive buffers and stops the transfer; no MIDI goes out on that path (code; "nothing sent" is inferred from the absence of any serial write there) | code; inferred |
+| P7 | Memory full | while the sequencer memory in use (`0x601ff6`) is `0x677` or more, a block is refused and `Memory Full` is shown (code `0C`) | code |
 | P8 | Refused, silently | bulk mode on, sent while the unit is on any other page, playing or recording, gets no answer, and the data after it is dropped too ([menu map](https://wiki.jamtronix.com/qy70/menu-map/index.md#X4)) | code |
+| P9 | Output ports | the table at `0x13ce` (8 entries, chosen by `0x605b7b`) picks the routine that queues bytes to one of the CPU's two serial channels, MIDI OUT or TO HOST, a whole buffer or one byte; it passes the bytes through unchanged | code |
 
 ## How it was found
 
@@ -124,6 +125,6 @@ on hardware].
 | Q4 | The code answers XG requests only with `XG PARM OUT` on, which is off after a factory reset. Does that explain the quirk reported by [ryanmgilmore/schwung-qy70-editor](https://github.com/ryanmgilmore/schwung-qy70-editor), that `4C` requests are ignored? |
 | Q5 | Read the MAIN and SUB ROM versions off a real unit (the test mode shows them); is it the 1.10 studied here? |
 | Q6 | The sub-CPU ROM, which would map the tone-generator command path and the SWP00 driver, has not been read. What the main CPU sends it is in [hardware](https://wiki.jamtronix.com/qy70/hardware/index.md), K1 to K8 |
-| Q7 | Which bytes go out on the wire for the per-block reply codes `17`, `18`, `0C` and `2F` (P6)? Decoding the port routine's table at `0x13ce`, or capturing a QY70-to-QY70 or Data Filer transfer, would settle it |
+| Q7 | When the QY70 sends a dump, does it wait for anything between blocks? A capture of a QY70-to-QY70 or Data Filer transfer would show it |
 | Q8 | Is the setup block really packed 32-into-37 (N3, P2), and does a dump of it from a unit carry count `00 25`? |
 | Q9 | Does a unit accept `7E` ("current") as the song or pattern number in a bulk dump (N1, N2), and what does it send after a clear (the `08` reply)? |

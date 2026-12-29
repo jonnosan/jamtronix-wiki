@@ -1,5 +1,5 @@
 address,name,kind,note
-0x0013ce,midi_out_port_table,table,"port formatting routines, indexed by 0x605b7b"
+0x0013ce,midi_out_port_table,table,"output transport: 8 entries, two serial channels, by 0x605b7b"
 0x03ccbc,sysex_rx_handler,function,"SysEx receive: Yamaha ID 43 at byte 1, then the model byte"
 0x03ce1c,sysex_model_dispatch,function,SysEx model test; 0x5F goes to sysex_5f_dispatch
 0x03ce52,sysex_test_entry_match,function,"matches F0 43 10 18 5A 00/01 F7 (test entry, screen dump)"
@@ -25,7 +25,7 @@ address,name,kind,note
 0x05d294,sysex_tx_emit_checksum_eox,function,emit checksum=(-sum)&0x7F then 0xF7 (two's-complement 7-bit)
 0x05d3ba,sysex_5f_recv_song,function,"N1: receive a song block; song in [7] (7E current, 7F all)"
 0x05d4d0,sysex_recv_validate_state,function,refuse a block when busy or memory full; queues a reply code
-0x05d510,sysex_send_ack_nak,function,"queue the per-block reply: 17 taken, 18 refused, 0C mem full, 2F end"
+0x05d510,bulk_rx_fail,function,"bad block: show message, empty RX buffers, stop; sends no MIDI"
 0x05d556,sysex_recv_commit_song,function,commit received song block to song memory
 0x05d58e,sysex_recv_store_song_block,function,store and checksum a song or pattern block (RX sum 0x605bb8)
 0x05dba4,sysex_5f_recv_pattern,function,N2: receive a pattern block
@@ -89,7 +89,7 @@ address,name,kind,note
 0x604171,current_song_num,ram,currently selected song (<=0x13)
 0x604404,ram_magic,data,"init magic 0x51593758 ""QY7X"" (valid = user memory survived)"
 0x605276,sysex_rx_buffer,ram,"SysEx parse buffer: [1]=43, [2]=command byte, [3]=model"
-0x605b7b,midi_out_fmt_index,ram,MIDI-out port/format index into the table at 0x13ce
+0x605b7b,midi_out_port_index,ram,output port index into the table at 0x13ce
 0x605b7f,screen_dump_enable,ram,set at power-on by OCT DOWN+OCT UP+leftmost E
 0x605bb4,sysex_tx_busy_flag,ram,set while a dump is transmitting
 0x605bb6,sysex_tx_checksum,ram,TX running checksum accumulator
@@ -97,5 +97,5 @@ address,name,kind,note
 0x605bba,sysex_tx_req_song_num,ram,song number being dumped
 0x605bbb,sysex_tx_req_pattern_num,ram,pattern number being dumped
 0x60639d,sysex_bulk_off_flag,ram,set on bulk-mode off
-0x606849,sysex_io_opcode,ram,"internal TX/RX code (17 ack, 18 refuse, 2A-2D framing); not MIDI bytes"
+0x606849,status_msg_code,ram,"screen message code: 17 checksum, 18 data error, 0C full, 2A-2D"
 0x606e9c,panel_screen_mode,ram,current panel page id; decides whether bulk mode is accepted
