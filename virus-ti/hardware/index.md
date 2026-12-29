@@ -110,6 +110,8 @@ The DSP's map is for the TI and TI2 image of OS 5.1.7.00.
 | A4 | X I/O `0xFFFF80`–`FFFFFF` | the HDI08 host port at `FFFFC0`–`FFFFC7`, the ESAI audio port at `FFFFB0`–`FFFFBF`, DMA, PLL, bus control and address attribute registers at `FFFFD8`–`FFFFFF` | code |
 | A5 | control MCU's XDATA | DSP mailboxes at `0x0000` and `0x0100`, an inbound parameter ring at `0x0D00` | reported ([redconfetti/access-virus-ti-sysex](https://github.com/redconfetti/access-virus-ti-sysex)) |
 
+The classic Virus C's DSP program shares this start-up and host-port code; how the two engines differ is on the [classic Virus page](https://wiki.jamtronix.com/virus/hardware/index.md#D5) (code).
+
 ## Sources
 
 No schematic or service manual; the DSP's map from the update package's code; the MCU side from

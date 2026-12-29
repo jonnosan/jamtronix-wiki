@@ -136,6 +136,7 @@ as DSP56300 code: about 10,200 instructions in 318 routines. Addresses are DSP w
 | D2 | Engine | the synthesis code sits at P:`28000`–`2C000` | code |
 | D3 | Host port (HDI08), the DSP side of the link to the 8051 | set up at P:`280E3` (HPCR X:`FFFFC4`, HCR X:`FFFFC2`); words from the 8051 read at HORX X:`FFFFC6`, words to it written at HOTX X:`FFFFC7` | code |
 | D4 | Audio port (ESAI) to the converters | set up at P:`2C1C0`, registers X:`FFFFB4`–`FFFFBF` | code |
+| D5 | Against the TI's engine ([virus-ti](https://wiki.jamtronix.com/virus-ti/hardware/index.md#memory-map)) | one DSP lineage, rebuilt for the TI: the same start-up steps (the TI's clock set faster, PLL `B40082` against `B4006B`) and the same host-port setup and registers; but the classic runs its whole engine from internal program memory (318 routines, hot code locked in the cache), while the TI runs a small internal start (88 routines) and most of its engine (296 of 384 routines) from external SRAM at P:`40000`–`6F8BC`, about 17% more code | code |
 
 What each routine does in the sound was not read.
 
