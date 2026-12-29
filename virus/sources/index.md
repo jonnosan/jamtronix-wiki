@@ -15,7 +15,9 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | Virus C flash, Am29F040B, build `vc_650g` of 14 Dec 2009 | 524,288 bytes | `c2b75cd0cee8f42ebafc6f491227fb4d61edfa526760ac9f9a4f4d25dffcc199` | a public collection of EPROM and flash dumps on the Internet Archive |
 
 ## Tools
 

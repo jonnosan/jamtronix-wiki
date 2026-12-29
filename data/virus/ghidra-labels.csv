@@ -1,0 +1,18 @@
+address,name,kind,note
+0x0000,reset_vector,data,8051 reset: LJMP 0x5C75
+0x0023,serial_rx_vector,data,serial/MIDI-RX interrupt vector: LJMP 0x7265
+0x002e,version_string,data,"ASCII build date ""368 14.12.2009"" and the build tag"
+0x5c75,reset_init,function,"8051 reset entry: SP, SFR setup, XDATA clear, bank init"
+0x7265,serial_rx_irq,function,MIDI/serial RX ISR; bytes into XDATA ring at 0x3000+ (write idx 0x40)
+0x1e23,bank_set,function,flash bank setter: SFR 0xF8 high nibble = bank; RAM shadow 0x2A
+0x7145,bank2_trampoline,function,"save/set bank 2, call 0xB2E6, restore (bank-call pattern)"
+0x0148,xdata_helper,function,used by update/UI paths (pushed before string prints)
+0x04e8,str_print,function,debug/UI string print helper (DPTR = XDATA string)
+0x59f4,sysex_header_match,function,matches F0 00 20 33 01 (Access mfr 00 20 33 + product 01)
+0x5a57,sysex_read_byte,function,fetch next SysEx byte; abort flag bit 0xD5; EOX F7 at 0x5dfc
+0x57ab,sysex_os_update_rx,function,"OS-update receiver: per-bank block+checksum, copy-protect, STORE accept"
+0x5a40,block_checksum_verify,function,masks &0x7F and compares (update block checksum)
+0x54ba,os_update_ui,function,update on-screen UI/error display (OS UPDATE / Wrong bank! ...)
+0x7068,key_held_check,function,power-on service-mode: returns whether panel key <A> is held
+0x64ed,service_test_mode,function,test/service routine: KNOB-TEST/KEY-TEST/teste EditMode
+0x8000,bank_window,data,banked window 0x8000-0xFFFF shows flash[bank*0x8000]; fixed region 0x0-0x7FFF

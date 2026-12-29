@@ -93,7 +93,7 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | CPU | 8051-family: SAB 80C535-N at 12 MHz (A, B, Rack, Classic), SAF 80C515-L24N at 24 MHz (C, Rack XL) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)) |
+| P1 | CPU | 8051-family: SAB 80C535-N at 12 MHz (A, B, Rack, Classic), SAF 80C515-L24N at 24 MHz (C, Rack XL) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)); code (8051 code in the Virus C flash) |
 | P2 | DSP | Motorola DSP56303 at 66 MHz (A), DSP56311 (B, clock illegible in MAME's photo; 100 MHz by The Usual Suspects), Freescale DSP56362 at 120 MHz (C) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp), [The Usual Suspects](https://theusualsuspects.io/technical/osirus-c)) |
 | P3 | Program memory | 512 KB flash (AM29F040-120PC), banked into the 8051's upper 32 KB | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)) |
 | P4 | RAM | 128 KB battery-backed SRAM for the 8051; three SRAM chips giving the DSP 128 K words at `0x20000`, shared by P, X and Y | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)) |
@@ -119,7 +119,7 @@ From [MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.
 | ID | Space, range | Contents | Tag |
 |---|---|---|---|
 | A1 | 8051 program `0000`–`7FFF` | flash bank 0, always (except while the flash is being written) | reported |
-| A2 | 8051 program `8000`–`FFFF` | any 32 KB flash bank; the top four bits of port P5 pick it. A bank-switch routine takes A with offset = (A AND `F0`) shifted left 11 | reported |
+| A2 | 8051 program `8000`–`FFFF` | any 32 KB flash bank; the top four bits of port P5 pick it. A bank-switch routine takes A with offset = (A AND `F0`) shifted left 11 | reported; code (Virus C: the bank setter writes the high four bits of SFR `0xF8`, port P5) |
 | A3 | 8051 data `0000`–`7FFF` | RAM; the DSP host port at `0400`–`0407` | reported |
 | A4 | 8051 data `8000`–`FFFF` | banked battery RAM | reported |
 | A5 | DSP P, X, Y `20000`–`3FFFF` | one shared external SRAM | reported |
