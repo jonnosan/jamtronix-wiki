@@ -1,0 +1,274 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexicon 300 (M300): Boot and firmware · jamtronix wiki</title><meta name="description" content="Lexicon 300 (M300): flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/m300/boot-and-firmware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lexicon 300 (M300): Boot and firmware", "url": "https://wiki.jamtronix.com/m300/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Lexicon 300 (M300): flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Lexicon 300 (M300): Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/m300/boot-and-firmware/"><meta property="og:description" content="Lexicon 300 (M300): flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/m300.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#debug-monitor">Debug monitor</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Lexicon 300 (M300) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/lexicon/">Lexicon</a> › <a href="/m300/">Lexicon 300 (M300)</a> › Boot and firmware · last changed 30 Dec 2026 (bed83d6) · <a id="report" data-title="Lexicon 300 (M300) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/m300/boot-and-firmware.md">GitHub</a> · <a href="/m300/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Lexicon 300 (M300): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/m300/boot-and-firmware/ (last changed 30 Dec 2026, bed83d6). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/m300/" >Overview</a><a href="/m300/midi-documented/" >Documented MIDI</a><a href="/m300/midi-undocumented/" >Undocumented MIDI</a><a href="/m300/hardware/" >Hardware</a><a href="/m300/boot-and-firmware/" class="on">Boot and firmware</a><a href="/m300/file-formats/" >File formats</a><a href="/m300/menu-map/" >Menu map</a><a href="/m300/sources/" >Sources</a><a href="/m300/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="lexicon-300-m300-boot-and-firmware">Lexicon 300 (M300): boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<p>All in <code>Lexicon M300 Firmware [see note].zip</code> (237,880 bytes, SHA-1 <code>27a4eb731dff91aea1231de3b3a5e28e05ee902b</code>) in the
+Internet Archive's <a href="https://archive.org/details/vintage-synth-firmware-collection">vintage-synth-firmware-collection</a>,
+by its file listing (<span class="t t-reported">reported</span>). 3.00 was read; the others were identified from their strings and start bytes (<span class="t t-code">code</span>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Build</th>
+<th>Where it lives</th>
+<th>Image</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>main program 3.00</td>
+<td>ROMs U23 (low, <code>0x00000</code>) and U22 (high, <code>0x20000</code>), each a whole byte-wide bank, not the even and odd halves of a 16-bit program; U23 carries <code>Copyright 1990 Lexicon</code> and U22 <code>Model 300 V3.00</code></td>
+<td><code>M300_U22_300.bin</code>, <code>M300_U23_300.bin</code>, 131,072 bytes each (<a href="/m300/sources/#firmware-builds-read">B1</a>)</td>
+<td><span class="t t-reported">reported</span> (the files); <span class="t t-code">code</span> (the layout)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>main program 3.5L</td>
+<td>ROMs U22 and U23</td>
+<td><code>M300_U22_35L.bin</code>, <code>M300_U23_35L.bin</code>, 131,072 bytes each; by the note, for switching a unit already on 3.50 to LARC operation</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>front panel 1.00</td>
+<td>the front-panel controller, an 8051-family chip with an external ROM: the image starts with an 8051 long jump, then sets the 8051's timers</td>
+<td><code>M300FPC_100.bin</code>, 16,384 bytes</td>
+<td><span class="t t-reported">reported</span> (the file); <span class="t t-code">code</span> (the CPU)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>front panel 2.01</td>
+<td>as V3; carries a 1989 Lexicon copyright and "Front Panel Code Version 2.01"</td>
+<td><code>M300FPC_201.bin</code>, 16,384 bytes</td>
+<td><span class="t t-reported">reported</span> (the file); <span class="t t-code">code</span> (the strings)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>main program 3.50</td>
+<td>ROMs and a custom GAL</td>
+<td>not in the zip</td>
+<td><span class="t t-reported">reported</span> (that it exists)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The note says 3.5 added dual-machine operation with new audio configurations, a second LFO, a version of the 224XL
+Rich Plate, six split algorithms and fixes (<span class="t t-reported">reported</span>); the V3.0 manual already describes Dual Mono and Cascade setups,
+Rich Plate and six split algorithms (<span class="t t-documented">documented</span>), so the note's list may describe the step from 2.x (<span class="t t-inferred">inferred</span>).</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>at power-on the unit returns to its last state</td>
+<td><span class="t t-documented">documented</span> (300L manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>as shipped, it starts in analog input at 48 kHz with setup preset 101 Large Hall</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>in a brown-out it freezes, then resets as at power-on when the voltage returns</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>the reset vector at <code>0x00000</code> (U23) starts a stub at <code>0x00008</code> that masks interrupts and sets the stack to <code>0x8000</code>; the main entry is at <code>0x20008</code> in U22. The ROM seen at address 0 only at reset, then swapped for RAM, is the usual 68000 pattern and fits the GAL's job</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the swap)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="power-on-keys">Power-on keys</h3>
+<p>None documented in the owner's manuals read, and none found in the code this pass.</p>
+<h3 id="debug-monitor">Debug monitor</h3>
+<p>3.00 holds a serial <strong><code>DEBUG&gt;</code> monitor</strong>: a prompt, breakpoints set and cleared at an address, a download command, a
+reboot and a boot-at-address command, and messages for 68000 exceptions with 20-bit addresses (<span class="t t-code">code</span>). What starts it
+and which port it talks on are not known; the DE-9 COMM port, reserved on the 300 (<span class="t t-documented">documented</span>), is the likeliest
+(<span class="t t-inferred">inferred</span>). Purge and clear functions in the code (FACTORY purge, CLEAR SETUP, EFX and MIDI, loading the factory and
+demo registers) match the documented Purge Tools (<a href="/m300/menu-map/#TC1">TC1</a>).</p>
+<h2 id="firmware-update">Firmware update</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>Lexicon sold upgrade kits to 3.5; they ran out long ago</td>
+<td><span class="t t-reported">reported</span> (the collection's note)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>copying the ROMs is not enough for 3.5: a custom GAL logic chip is also needed</td>
+<td><span class="t t-reported">reported</span> (the collection's note)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>a custom build would go into the U22 and U23 sockets in place of Lexicon's ROMs, the GAL kept; the image has no MIDI loader and no checksum or signature on the ROMs, and the DSP programs it downloads (<a href="/m300/hardware/#K7">K7</a>) are part of it</td>
+<td><span class="t t-inferred">inferred</span>; <span class="t t-code">code</span> (no loader, no check)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>back up the registers first with Control mode's DUMP, All Registers</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copy of 3.00 (<a href="/m300/sources/#firmware-builds-read">B1</a>); we publish no image. The
+labels file is <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/m300/ghidra-labels.csv">ghidra-labels.csv</a>, a first-pass file naming the anchors below, loaded by
+<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a> (<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>join the two ROMs end to end, U23 first: <code>M300_U23_300.bin</code> then <code>M300_U22_300.bin</code>, 262,144 bytes. No interleave (<a href="#V1">V1</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>68000:BE:32:default</code>, raw binary loader, base 0. The CPU is a 68008 (8-bit bus, 1 MB address space); Ghidra's 68000 decodes it. About 1,330 functions come out of auto-analysis</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>the joined image at <code>0x00000</code>–<code>0x3FFFF</code> (U23 low, U22 high); add RAM for the low addresses the code uses after boot (MIDI receive state at <code>0x3138</code>–<code>0x3144</code>, the DSP command registers near <code>0x3D3A</code>, the stack below <code>0x8000</code>) and from <code>0x50000</code> (data tables)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the blocks)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>the reset vector at <code>0x00000</code>; the stub at <code>0x00008</code>; the main entry <code>0x20008</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the MIDI receiver <code>0x170BE</code>, its SysEx end at <code>0x1720A</code> and the manufacturer dispatch <code>0x1780C</code>; the DSP control routine <code>0x1E924</code> and the loader's names near <code>0x2D6C3</code>; the version text at <code>0x3F055</code>; the source file names (<code>paramtask.c</code>, <code>effect.c</code>, <code>panel_in_task.c</code>) and the <code>DEBUG&gt;</code> strings name the rest</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>low addresses are ROM at reset and RAM later, so the RAM addresses in J3 overlap the U23 bank in the listing; read a reference below <code>0x8000</code> as RAM unless it is in the reset path. A label <code>z80code</code> in the image is unexplained</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the overlap)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The 68008 part and the DSP parts, from the 300 or 300L service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>What the GAL decodes, and why 3.5 needs a new one</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Whether a power-on key opens diagnostics or shows the versions</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>What starts the <code>DEBUG&gt;</code> monitor and which port it uses</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>The DSP engines' program and coefficient format</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">Lexicon 300 (M300) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/m300/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/m300/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/m300/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/m300/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/m300/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/m300/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/m300/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/m300/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from bed83d6 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

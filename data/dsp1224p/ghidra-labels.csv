@@ -1,0 +1,14 @@
+address,name,kind,note
+0x170d,reset,function,"reset: stack, DSP command port 0x7F, 31250-baud MIDI"
+0x1697,ext0_isr,function,external interrupt 0
+0x1607,timer0_isr,function,Timer 0 interrupt
+0x175f,serial_isr,function,MIDI receive: channel filter and status-type table (mask IRAM 0x26)
+0x1501,sysex_dispatch,function,"SysEx dispatch: 0x40 identify, 0x44 meters, 0x45 state, 0x4F dump"
+0x13f8,cc_dispatch,function,"controller dispatch, CC 50-62 (table at 0x140E)"
+0x140e,cc_table,table,jump table for CC 50-62; the range check also lets 63 in
+0x18ca,sysex_tx,function,SysEx send: puts 00 20 32 after F0
+0x1ca6,dsp_host_load,function,"TMS57002 load routines: 0x66 program, 0x62 coefficients, 0x6F end"
+0x6589,dsp_programs,data,"seven TMS57002 programs, 258 words each, every 0x306 bytes"
+0x7c00,dsp_coeff_tables,data,TMS57002 coefficient and length tables to 0x7FFF
+EXTMEM::0x20,dsp_cmd,io,TMS57002 host port: command (reset writes 0x7F)
+EEPROM::0x000,eeprom,ram,1 KB I2C EEPROM 0x000-0x3FF: presets and globals

@@ -1,0 +1,17 @@
+address,name,kind,note
+0x1aff,reset,function,8051 reset: stack to 0xCC and P2 = 0x80 (I/O page)
+0x19f1,dsp_init,function,boot DSP set-up: test program then main program (called from 0x1B1C)
+0x19e9,ext_isr,function,"external 0, external 1 and Timer 1 vectors all jump here"
+0x1904,timer0_isr,function,Timer 0 interrupt
+0x1b5a,serial_isr,function,serial interrupt: MIDI receive
+0x1185,midi_dispatch,function,"MIDI dispatch: CC 10-19, program change 0-9, bulk dump"
+0x209d,dsp_prog_load,function,"streams the 258-word DSP program (cmd 0x66, via 0x20C6)"
+0x1a26,dsp_coeff_image,data,TMS57002 coefficient load image (cmd 0x62)
+0x4189,free_space,data,"14,666 bytes of zeros to 0x7AD2, free for new code"
+0x7b92,dsp_main_prog,data,"main TMS57002 program, 258 words: the 24-band filter cascade"
+0x7e98,dsp_boot_test,data,boot TMS57002 program: delay-memory test
+EXTMEM::0x00,dsp_status,io,TMS57002 host port: status
+EXTMEM::0x10,dsp_data,io,TMS57002 host port: data
+EXTMEM::0x20,dsp_cmd,io,TMS57002 host port: command
+EXTMEM::0x30,display0,io,front-panel display latch 0
+EXTMEM::0x31,display1,io,front-panel display latch 1

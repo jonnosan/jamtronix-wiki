@@ -24,7 +24,7 @@ section 2.5 (MIDI control), 5.4 (MIDI connections) and the appendix (controller 
 
 ### Controllers
 
-The same table as the DSP1124P's, number for number.
+The same table as the [DSP1124P](https://wiki.jamtronix.com/dsp1124p/midi-documented/index.md)'s, number for number.
 
 | ID | CC | Parameter | Values | Tag |
 |---|---|---|---|---|

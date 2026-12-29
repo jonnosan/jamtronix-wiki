@@ -1,0 +1,392 @@
+{
+ "device": "dsp1124p",
+ "home": [
+  "preset"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "FILTER SELECT",
+   "What it does": "the wheel picks filter 1–12",
+   "Remote": "CC 10",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "FILTER MODE",
+   "What it does": "the wheel picks OF, PA, AU or SI for the selected filter; held about a second, turns an automatic filter into a parametric one at the same frequency",
+   "Remote": "CC 11",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "FILTER MODE + GAIN",
+   "What it does": "the feedback sensitivity, −3 to −9 dB",
+   "Remote": "CC 17",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "ENGINE L, ENGINE R",
+   "What it does": "edit one channel; both together, couple, copying the side pressed first to the other",
+   "Remote": "CC 12",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "FREQUENCY, FINE, BANDWIDTH, GAIN",
+   "What it does": "the selected filter's values, in parametric mode only",
+   "Remote": "CC 13–16",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "IN/OUT",
+   "What it does": "short: bypass the parametric filters; held about 2 s: total bypass; steps forward through the MIDI menu",
+   "Remote": "CC 19",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "STORE",
+   "What it does": "starts a store, then stores; steps back through the MIDI menu; starts a dump",
+   "Remote": "CC 18; program change",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Jog wheel",
+   "What it does": "presets, values",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "POWER",
+   "What it does": "on and off",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "preset": {
+   "ID": "S1",
+   "State": "`preset`",
+   "You see": "the preset number 1–10, or `--` for the default (a dot while a new one loads)",
+   "Path": "(home)",
+   "Set here": "the preset (wheel)",
+   "Tag": "documented"
+  },
+  "param": {
+   "ID": "S2",
+   "State": "`param`",
+   "You see": "a value with its unit indicator, the filter LEDs",
+   "Path": "FILTER SELECT",
+   "Set here": "filter, mode, engine, frequency, fine, bandwidth, gain, by the key pressed",
+   "Tag": "documented"
+  },
+  "sensitivity": {
+   "ID": "S3",
+   "State": "`sensitivity`",
+   "You see": "−3 to −9",
+   "Path": "FILTER MODE+GAIN",
+   "Set here": "the feedback sensitivity",
+   "Tag": "documented"
+  },
+  "store": {
+   "ID": "S4",
+   "State": "`store`",
+   "You see": "the preset number flashing",
+   "Path": "STORE",
+   "Set here": "the destination preset (wheel)",
+   "Tag": "documented"
+  },
+  "midi.channel": {
+   "ID": "S5",
+   "State": "`midi.channel`",
+   "You see": "`c` and 1–16 or `-`",
+   "Path": "IN/OUT+STORE",
+   "Set here": "channel",
+   "Tag": "documented"
+  },
+  "midi.omni": {
+   "ID": "S6",
+   "State": "`midi.omni`",
+   "You see": "`O` and 0 or 1",
+   "Path": "IN/OUT+STORE, IN/OUT",
+   "Set here": "omni",
+   "Tag": "documented"
+  },
+  "midi.controller": {
+   "ID": "S7",
+   "State": "`midi.controller`",
+   "You see": "`C` and 0–4",
+   "Path": "IN/OUT+STORE, IN/OUT x2",
+   "Set here": "controller mode",
+   "Tag": "documented"
+  },
+  "midi.program": {
+   "ID": "S8",
+   "State": "`midi.program`",
+   "You see": "`P` and 0–3",
+   "Path": "IN/OUT+STORE, IN/OUT x3",
+   "Set here": "program-change mode",
+   "Tag": "documented"
+  },
+  "midi.store-enable": {
+   "ID": "S9",
+   "State": "`midi.store-enable`",
+   "You see": "`S` and 0 or 1",
+   "Path": "IN/OUT+STORE, IN/OUT x4",
+   "Set here": "whether CC 18 may store",
+   "Tag": "documented"
+  },
+  "midi.dump": {
+   "ID": "S10",
+   "State": "`midi.dump`",
+   "You see": "`d` and 0, 1 or 2",
+   "Path": "IN/OUT+STORE, IN/OUT x5",
+   "Set here": "off, receive, send",
+   "Tag": "documented"
+  },
+  "receive": {
+   "ID": "S11",
+   "State": "`receive`",
+   "You see": "waiting for a dump",
+   "Path": "IN/OUT+STORE, IN/OUT x5, STORE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sending": {
+   "ID": "S12",
+   "State": "`sending`",
+   "You see": "the dump going out",
+   "Path": "IN/OUT+STORE, IN/OUT x5, STORE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "reset": {
+   "ID": "S13",
+   "State": "`reset`",
+   "You see": "the preset numbers counting up",
+   "Path": "power-on: FILTER SELECT+STORE",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "preset",
+   "when": "the last preset",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: FILTER SELECT+STORE",
+   "to": "reset",
+   "when": "held about a second after switch-on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "reset"
+   ],
+   "do": "(all presets rewritten)",
+   "to": "preset",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "preset"
+   ],
+   "do": "FILTER SELECT",
+   "to": "param",
+   "when": "also FILTER MODE, ENGINE, FREQUENCY, FINE, BANDWIDTH, GAIN",
+   "remote": "the matching CC",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "preset"
+   ],
+   "do": "FILTER MODE+GAIN",
+   "to": "sensitivity",
+   "when": "",
+   "remote": "CC 17",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "preset"
+   ],
+   "do": "STORE",
+   "to": "store",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "param"
+   ],
+   "do": "STORE",
+   "to": "store",
+   "when": "the STORE LED flashes after an edit",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "store"
+   ],
+   "do": "STORE",
+   "to": "preset",
+   "when": "stores to the flashing number",
+   "remote": "CC 18",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "preset"
+   ],
+   "do": "IN/OUT+STORE",
+   "to": "midi.channel",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "midi.*"
+   ],
+   "do": "IN/OUT",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "midi.omni",
+    "midi.controller",
+    "midi.program",
+    "midi.store-enable",
+    "midi.dump"
+   ],
+   "do": "STORE",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "midi.dump"
+   ],
+   "do": "IN/OUT",
+   "to": "preset",
+   "when": "leaves the MIDI menu",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "midi.*"
+   ],
+   "do": "FILTER SELECT",
+   "to": "preset",
+   "when": "any other key leaves the menu",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "midi.dump"
+   ],
+   "do": "STORE",
+   "to": "receive",
+   "when": "the page shows 1",
+   "remote": "none",
+   "tag": "documented; inferred (that STORE starts it)"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "midi.dump"
+   ],
+   "do": "STORE",
+   "to": "sending",
+   "when": "the page shows 2",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "preset"
+   ],
+   "do": "IN/OUT",
+   "to": "same",
+   "when": "bypass; held 2 s total bypass",
+   "remote": "CC 19",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "TC1",
+   "Where": "`receive`",
+   "What happens": "a received dump replaces the memory; only one header byte is checked ([X1](midi-undocumented.md#X1))",
+   "Tag": "documented; code (the check)"
+  },
+  {
+   "ID": "TC2",
+   "Where": "`midi.store-enable`",
+   "What happens": "with 1 set, any CC 18 on the channel overwrites a preset",
+   "Tag": "documented"
+  },
+  {
+   "ID": "TC3",
+   "Where": "`reset`",
+   "What happens": "every preset returns to its factory setting",
+   "Tag": "documented"
+  },
+  {
+   "ID": "TC4",
+   "Where": "M8",
+   "What happens": "overwrites the chosen preset",
+   "Tag": "documented"
+  },
+  {
+   "ID": "TC5",
+   "Where": "M16",
+   "What happens": "total bypass also stops the automatic filters, so held feedback can return",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

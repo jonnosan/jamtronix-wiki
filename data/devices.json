@@ -16993,8 +16993,8 @@
   "capabilities": [
    "not-yet-studied"
   ],
-  "last_changed": "2026-12-29",
-  "commit": "b8c68d7",
+  "last_changed": "2026-12-30",
+  "commit": "bed83d6",
   "url": "https://wiki.jamtronix.com/dsp1100p/",
   "pages": [
    {
@@ -17145,5 +17145,443 @@
    }
   ],
   "source": "https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/avp-1"
+ },
+ {
+  "id": "D153",
+  "slug": "dsp1124p",
+  "name": "Feedback Destroyer Pro DSP1124P",
+  "maker": "Behringer",
+  "cpu": "an 8051-family MCU (8032 class) + a TI TMS57002 DSP (identified from the code): the DSP1000P's platform",
+  "firmware": "version 1.4, the public 32 KB image, read in full (data bits 3 and 4 swapped back)",
+  "documented": "the manual: CCs 10–19 for every filter parameter, program change to 10 presets, store enable (CC 18), bulk dump send and receive; checked against the code",
+  "undocumented": "none of the DSP1000P's SysEx set: Behringer's ID is nowhere in 1.4; the bulk dump checks one header byte; no remote panel; a power-on version display",
+  "memory_map": "from the code: the EPROM map with 14.6 KB free, the DSP host port, display latch, EEPROM, the two DSP programs (a 24-band filter cascade, a delay-RAM test)",
+  "boot": "a power-on delay-RAM test; FILTER SELECT + STORE resets; no update route but a new EPROM, no checksum",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "kind": "fx",
+  "form": "rack",
+  "year": 2001,
+  "storage": "A 32 KB EPROM with data bits 3 and 4 swapped on the board, as on the DSP1000P (code); whether it is socketed is not known; presets in a 1 KB I²C EEPROM (V1, P4)",
+  "update": "None: the program runs only from the EPROM and nothing writes it (code); the manual's \"software-upgradeable\" can only mean a new chip (U1, U2)",
+  "emulator": [],
+  "custom_fw": [],
+  "aliases": [
+   "DSP 1124P",
+   "DSP-1124P",
+   "DSP1124"
+  ],
+  "cpu_family": "Intel 8051 family",
+  "processors": {
+   "cpu": {
+    "family": "Intel 8051 family",
+    "part": "8032 class",
+    "rows": [
+     "P1",
+     "H1"
+    ],
+    "chips": [
+     "mcs51"
+    ]
+   },
+   "dsp": {
+    "family": "TI TMS57002",
+    "part": "TMS57002",
+    "rows": [
+     "P2",
+     "H2"
+    ],
+    "chips": [
+     "tms57002"
+    ]
+   }
+  },
+  "capabilities": [
+   "rom-only"
+  ],
+  "last_changed": "2026-12-30",
+  "commit": "bed83d6",
+  "url": "https://wiki.jamtronix.com/dsp1124p/",
+  "pages": [
+   {
+    "title": "Overview",
+    "url": "https://wiki.jamtronix.com/dsp1124p/",
+    "markdown": "https://wiki.jamtronix.com/dsp1124p/index.md"
+   },
+   {
+    "title": "Documented MIDI",
+    "url": "https://wiki.jamtronix.com/dsp1124p/midi-documented/",
+    "markdown": "https://wiki.jamtronix.com/dsp1124p/midi-documented/index.md"
+   },
+   {
+    "title": "Undocumented MIDI",
+    "url": "https://wiki.jamtronix.com/dsp1124p/midi-undocumented/",
+    "markdown": "https://wiki.jamtronix.com/dsp1124p/midi-undocumented/index.md"
+   },
+   {
+    "title": "Hardware",
+    "url": "https://wiki.jamtronix.com/dsp1124p/hardware/",
+    "markdown": "https://wiki.jamtronix.com/dsp1124p/hardware/index.md"
+   },
+   {
+    "title": "Boot and firmware",
+    "url": "https://wiki.jamtronix.com/dsp1124p/boot-and-firmware/",
+    "markdown": "https://wiki.jamtronix.com/dsp1124p/boot-and-firmware/index.md"
+   },
+   {
+    "title": "File formats",
+    "url": "https://wiki.jamtronix.com/dsp1124p/file-formats/",
+    "markdown": "https://wiki.jamtronix.com/dsp1124p/file-formats/index.md"
+   },
+   {
+    "title": "Menu map",
+    "url": "https://wiki.jamtronix.com/dsp1124p/menu-map/",
+    "markdown": "https://wiki.jamtronix.com/dsp1124p/menu-map/index.md"
+   },
+   {
+    "title": "Sources",
+    "url": "https://wiki.jamtronix.com/dsp1124p/sources/",
+    "markdown": "https://wiki.jamtronix.com/dsp1124p/sources/index.md"
+   },
+   {
+    "title": "Changes",
+    "url": "https://wiki.jamtronix.com/dsp1124p/changes/",
+    "markdown": "https://wiki.jamtronix.com/dsp1124p/changes/index.md"
+   }
+  ],
+  "source": "https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/dsp1124p"
+ },
+ {
+  "id": "D154",
+  "slug": "dsp1224p",
+  "name": "Modulizer Pro DSP1224P",
+  "maker": "Behringer",
+  "cpu": "an Intel 8032 + a TI TMS57002 DSP (confirmed from the code): the DSP1000P's design",
+  "firmware": "the public image labelled DSP12XXP_BS_V12_512 (1.2?), its 32 KB program read in full (data bits 3 and 4 swapped back)",
+  "documented": "the DSP1200P's manual: CCs 50–62 (confirmed in the code), program change to 100 presets, store enable (CC 60), bulk dump",
+  "undocumented": "the DSP1000P's undocumented SysEx set F0 00 20 32 dd 04 cc F7 (model 04): 40 identify, 44 read the output meters, 45 the state flags, 4F dump the whole unit on request (146 packed blocks, ends AllOK); a CC 63 off-by-one; no remote panel",
+  "memory_map": "from the code: the EPROM map, seven DSP programs and their coefficient tables, the DSP command port, the 1 KB EEPROM",
+  "boot": "a power-on DSP-memory test with an undocumented \"rr\" fault display; EFFECT + STORE resets; no update route but a new 27C512 (stock chip one-time-programmable), no checksum",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "kind": "fx",
+  "form": "rack",
+  "year": 2001,
+  "storage": "A 64 KB one-time-programmable EPROM holding the 32 KB program twice (code; the chip reported); an HT27C512, data bits 3 and 4 swapped on the board, as on the DSP1000P (code); presets in a 1 KB I²C EEPROM (V1, P4)",
+  "update": "None: the program runs only from the EPROM and nothing writes it (code); a new program means a new chip (U1, U2)",
+  "emulator": [],
+  "custom_fw": [],
+  "aliases": [
+   "DSP 1224P",
+   "DSP-1224P",
+   "DSP1224",
+   "Modulizer Pro",
+   "Behringer Modulizer Pro"
+  ],
+  "cpu_family": "Intel 8051 family",
+  "processors": {
+   "cpu": {
+    "family": "Intel 8051 family",
+    "part": "Intel 8032",
+    "rows": [
+     "P1",
+     "H1"
+    ],
+    "chips": [
+     "mcs51"
+    ]
+   },
+   "dsp": {
+    "family": "TI TMS57002",
+    "part": "TMS57002",
+    "rows": [
+     "P2",
+     "H2"
+    ],
+    "chips": [
+     "tms57002"
+    ]
+   }
+  },
+  "capabilities": [
+   "rom-only"
+  ],
+  "last_changed": "2026-12-30",
+  "commit": "bed83d6",
+  "url": "https://wiki.jamtronix.com/dsp1224p/",
+  "pages": [
+   {
+    "title": "Overview",
+    "url": "https://wiki.jamtronix.com/dsp1224p/",
+    "markdown": "https://wiki.jamtronix.com/dsp1224p/index.md"
+   },
+   {
+    "title": "Documented MIDI",
+    "url": "https://wiki.jamtronix.com/dsp1224p/midi-documented/",
+    "markdown": "https://wiki.jamtronix.com/dsp1224p/midi-documented/index.md"
+   },
+   {
+    "title": "Undocumented MIDI",
+    "url": "https://wiki.jamtronix.com/dsp1224p/midi-undocumented/",
+    "markdown": "https://wiki.jamtronix.com/dsp1224p/midi-undocumented/index.md"
+   },
+   {
+    "title": "Hardware",
+    "url": "https://wiki.jamtronix.com/dsp1224p/hardware/",
+    "markdown": "https://wiki.jamtronix.com/dsp1224p/hardware/index.md"
+   },
+   {
+    "title": "Boot and firmware",
+    "url": "https://wiki.jamtronix.com/dsp1224p/boot-and-firmware/",
+    "markdown": "https://wiki.jamtronix.com/dsp1224p/boot-and-firmware/index.md"
+   },
+   {
+    "title": "File formats",
+    "url": "https://wiki.jamtronix.com/dsp1224p/file-formats/",
+    "markdown": "https://wiki.jamtronix.com/dsp1224p/file-formats/index.md"
+   },
+   {
+    "title": "Menu map",
+    "url": "https://wiki.jamtronix.com/dsp1224p/menu-map/",
+    "markdown": "https://wiki.jamtronix.com/dsp1224p/menu-map/index.md"
+   },
+   {
+    "title": "Sources",
+    "url": "https://wiki.jamtronix.com/dsp1224p/sources/",
+    "markdown": "https://wiki.jamtronix.com/dsp1224p/sources/index.md"
+   },
+   {
+    "title": "Changes",
+    "url": "https://wiki.jamtronix.com/dsp1224p/changes/",
+    "markdown": "https://wiki.jamtronix.com/dsp1224p/changes/index.md"
+   }
+  ],
+  "source": "https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/dsp1224p"
+ },
+ {
+  "id": "D155",
+  "slug": "m300",
+  "name": "Lexicon 300 (M300)",
+  "maker": "Lexicon",
+  "cpu": "Motorola 68008 (inferred, strong) + an 8051 front-panel controller + two proprietary Lexicon DSP engines",
+  "firmware": "3.00 read (U23 + U22 joined, a debug build with source file names); 3.5L and the front panel identified",
+  "documented": "partial: the owner's manual's channels, program-change map, Dynamic MIDI, SysEx and NRPN automation, dumps; the SysEx bytes are in a Lexicon document not read",
+  "undocumented": "in the code: universal F0 7E and F0 7F accepted, not in the chart; no key or display message found",
+  "memory_map": "the 3.00 memory map in part; the DSP programs downloaded by the host",
+  "boot": "a DEBUG> serial monitor in 3.00; update by ROM swap, 3.5 also a custom GAL",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "kind": "fx",
+  "form": "rack",
+  "year": 1997,
+  "storage": "ROMs at U23 and U22, 128 KB each, one after the other on the 68008's 8-bit bus, not interleaved (code); a separate front-panel controller, an 8051 with a 16 KB ROM (code); see V1",
+  "update": "A ROM change, which for 3.5 also needs a custom GAL chip (reported: the collection's note); the image has no MIDI loader (code); Lexicon sold upgrade kits, now gone (U1)",
+  "emulator": [],
+  "custom_fw": [],
+  "aliases": [
+   "Lexicon 300",
+   "Lexicon Model 300",
+   "Model 300",
+   "300L",
+   "Lexicon 300L"
+  ],
+  "cpu_family": "Motorola 68k / ColdFire",
+  "processors": {
+   "cpu": {
+    "family": "Motorola 68k / ColdFire",
+    "part": "68008 (8-bit bus), inferred from the code; an 8051-family front-panel controller",
+    "rows": [
+     "P1",
+     "H1",
+     "H5"
+    ],
+    "chips": [
+     "m68000",
+     "mcs51"
+    ]
+   },
+   "dsp": {
+    "family": "Maker's custom chip",
+    "part": "two proprietary Lexicon DSP engines (Machine A and B), programs downloaded by the host",
+    "rows": [
+     "P2",
+     "H2",
+     "K7"
+    ],
+    "chips": []
+   }
+  },
+  "capabilities": [
+   "service-mode",
+   "rom-only"
+  ],
+  "last_changed": "2026-12-30",
+  "commit": "bed83d6",
+  "url": "https://wiki.jamtronix.com/m300/",
+  "pages": [
+   {
+    "title": "Overview",
+    "url": "https://wiki.jamtronix.com/m300/",
+    "markdown": "https://wiki.jamtronix.com/m300/index.md"
+   },
+   {
+    "title": "Documented MIDI",
+    "url": "https://wiki.jamtronix.com/m300/midi-documented/",
+    "markdown": "https://wiki.jamtronix.com/m300/midi-documented/index.md"
+   },
+   {
+    "title": "Undocumented MIDI",
+    "url": "https://wiki.jamtronix.com/m300/midi-undocumented/",
+    "markdown": "https://wiki.jamtronix.com/m300/midi-undocumented/index.md"
+   },
+   {
+    "title": "Hardware",
+    "url": "https://wiki.jamtronix.com/m300/hardware/",
+    "markdown": "https://wiki.jamtronix.com/m300/hardware/index.md"
+   },
+   {
+    "title": "Boot and firmware",
+    "url": "https://wiki.jamtronix.com/m300/boot-and-firmware/",
+    "markdown": "https://wiki.jamtronix.com/m300/boot-and-firmware/index.md"
+   },
+   {
+    "title": "File formats",
+    "url": "https://wiki.jamtronix.com/m300/file-formats/",
+    "markdown": "https://wiki.jamtronix.com/m300/file-formats/index.md"
+   },
+   {
+    "title": "Menu map",
+    "url": "https://wiki.jamtronix.com/m300/menu-map/",
+    "markdown": "https://wiki.jamtronix.com/m300/menu-map/index.md"
+   },
+   {
+    "title": "Sources",
+    "url": "https://wiki.jamtronix.com/m300/sources/",
+    "markdown": "https://wiki.jamtronix.com/m300/sources/index.md"
+   },
+   {
+    "title": "Changes",
+    "url": "https://wiki.jamtronix.com/m300/changes/",
+    "markdown": "https://wiki.jamtronix.com/m300/changes/index.md"
+   }
+  ],
+  "source": "https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/m300"
+ },
+ {
+  "id": "D156",
+  "slug": "spx990",
+  "name": "SPX990",
+  "maker": "Yamaha",
+  "cpu": "HD63B03YP (HD6303Y) + Yamaha YM6007 DSP, two YM6104, YM3807",
+  "firmware": "revision F (1.4, 1994) read; the collection's other image is a partial dump, its upper half blank",
+  "documented": "complete: every SysEx message to the byte (bulk LM  8A21 M, T, S, I, U), program-change tables, two controllers",
+  "undocumented": "none: the receiver takes exactly the documented SysEx, no download",
+  "memory_map": "the CPU's memory map from the code; each effect's DSP block streamed from the EPROM through the ACIA",
+  "boot": "power-on service test program (15 documented tests and two more, PORT and POWER, in the code); EPROM swap",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "kind": "fx",
+  "form": "rack",
+  "year": 1993,
+  "storage": "One 1 Mbit EPROM, IC3, Yamaha part XM249 (documented); its top 32 KB is the fixed kernel at $8000, the rest paged into an 8 KB window at $6000 (code); see V3",
+  "update": "A chip change: no loader in the image, and the SysEx receiver takes no download (code); Yamaha's revisions are new XM249 parts (documented: U1)",
+  "emulator": [],
+  "custom_fw": [],
+  "aliases": [
+   "SPX-990",
+   "SPX 990",
+   "Yamaha SPX990"
+  ],
+  "cpu_family": "Hitachi 6800 family",
+  "processors": {
+   "cpu": {
+    "family": "Hitachi 6800 family",
+    "part": "HD63B03YP (HD6303Y), 8 MHz",
+    "rows": [
+     "H1"
+    ],
+    "chips": [
+     "hd6303y"
+    ]
+   },
+   "dsp": {
+    "family": "Maker's custom chip",
+    "part": "Yamaha YM6007 (DSP2), two YM6104 (DEQ2), YM3807 (MOD); effect blocks loaded by the host",
+    "rows": [
+     "H6",
+     "H7",
+     "H8",
+     "K3"
+    ],
+    "chips": []
+   }
+  },
+  "capabilities": [
+   "service-mode",
+   "rom-only"
+  ],
+  "last_changed": "2026-12-30",
+  "commit": "bed83d6",
+  "url": "https://wiki.jamtronix.com/spx990/",
+  "pages": [
+   {
+    "title": "Overview",
+    "url": "https://wiki.jamtronix.com/spx990/",
+    "markdown": "https://wiki.jamtronix.com/spx990/index.md"
+   },
+   {
+    "title": "Documented MIDI",
+    "url": "https://wiki.jamtronix.com/spx990/midi-documented/",
+    "markdown": "https://wiki.jamtronix.com/spx990/midi-documented/index.md"
+   },
+   {
+    "title": "Undocumented MIDI",
+    "url": "https://wiki.jamtronix.com/spx990/midi-undocumented/",
+    "markdown": "https://wiki.jamtronix.com/spx990/midi-undocumented/index.md"
+   },
+   {
+    "title": "Hardware",
+    "url": "https://wiki.jamtronix.com/spx990/hardware/",
+    "markdown": "https://wiki.jamtronix.com/spx990/hardware/index.md"
+   },
+   {
+    "title": "Boot and firmware",
+    "url": "https://wiki.jamtronix.com/spx990/boot-and-firmware/",
+    "markdown": "https://wiki.jamtronix.com/spx990/boot-and-firmware/index.md"
+   },
+   {
+    "title": "File formats",
+    "url": "https://wiki.jamtronix.com/spx990/file-formats/",
+    "markdown": "https://wiki.jamtronix.com/spx990/file-formats/index.md"
+   },
+   {
+    "title": "Menu map",
+    "url": "https://wiki.jamtronix.com/spx990/menu-map/",
+    "markdown": "https://wiki.jamtronix.com/spx990/menu-map/index.md"
+   },
+   {
+    "title": "Sources",
+    "url": "https://wiki.jamtronix.com/spx990/sources/",
+    "markdown": "https://wiki.jamtronix.com/spx990/sources/index.md"
+   },
+   {
+    "title": "Changes",
+    "url": "https://wiki.jamtronix.com/spx990/changes/",
+    "markdown": "https://wiki.jamtronix.com/spx990/changes/index.md"
+   }
+  ],
+  "source": "https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/spx990"
  }
 ]
