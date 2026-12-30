@@ -12,11 +12,18 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | PROM A 5 (master, Rev 5) | 8,192 bytes | `3d7adb636cce8beb74de39eab0ece9263fb73012294655ef12fa87c29a03f0af` | a dump shared by an owner; not in MAME |
+| R2 | PROM A 4 (compared) | 8,192 bytes | `d275cee78622e5d89a03acbdd6efca89a49de970e2dc7f80aa612a1945e83ba1` | a dump shared by an owner |
+| R3 | PROM B 3 (module board, Rev 5) | 8,192 bytes | `75cacbd4338dfe8ec8d6a69499e0c25e4c2d5f3f5e9ab885ba396f8cc9f6af43` | a dump shared by an owner |
+| R4 | PROM B 2 (compared) | 8,192 bytes | `dc960b6d38644f71370d19f7e00e4c7724db52301345106fb68ac2c0b6e3128e` | a dump shared by an owner |
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://ghidra-sre.org/) 12.2, built-in 8051 language | the reading of PROM A 5 and PROM B 3 |
 
 ## Prior art
 

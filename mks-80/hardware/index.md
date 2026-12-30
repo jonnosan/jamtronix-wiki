@@ -116,9 +116,18 @@ None known.
 
 ## Memory map
 
-Not known: the service notes give the circuits, not the address decoding, and no one is reported to have mapped the
-program. The 8051's external data space holds the RAM, the cartridge (through the IC9 buffer) and the LCD; its program
-space the 2764 (inferred, by how the 8051 works with an external EPROM).
+From PROM A 5's code: each CPU runs its 2764 as program space `0x0000`–`0x1FFF`, with no banking. The master's external
+data space, reached with port P2 as the high byte:
+
+| ID | Address | Use | Tag |
+|---|---|---|---|
+| M1 | `0x003F` | MIDI channel switch, read at start-up into RAM `0x59` | code |
+| M2 | `0xA0xx` | mode switches, read at start-up into RAM `0x29` (SW-1 JIG among them, by inference) | code; the JIG bit inferred |
+| M3 | `0x40xx`, `0x42xx` | display and latches, written with a strobe on P2.0 | code |
+| M4 | `0x80xx` | output latch, FF at reset, then the panel lights each timer tick | code |
+| M5 | `0x44xx`, `0x45xx` | working buffers | code |
+
+The RAM and the cartridge (through the IC9 buffer) are in the same space; their addresses are not mapped yet.
 
 ## Sources
 

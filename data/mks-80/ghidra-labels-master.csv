@@ -1,0 +1,19 @@
+address,name,kind,note
+0x0000,reset_entry,function,"reset; MOV DPH,#80 write FF ext 0x80xx; AJMP cold_init 0x030a"
+0x000b,isr_timer0,function,timer0 ISR; tick divider RAM 0x5c; services serial
+0x0023,isr_serial_midi,function,UART ISR; MIDI RX/TX via SBUF 0x99; RI/TI (bits 0x98/0x99)
+0x030a,cold_init,function,clear RAM; read DIP; UART 31.25k; IE=0x92 (EA+ES+ET0)
+0x07b0,ext_latch_write,function,MOVX w/ P2.0 (0xA0) strobe to panel/display latch
+0x07f2,load_adj_strings,function,DPTR=0x1aae adj param table -> char driver 0x1746
+0x0f06,sysex_rx_fsm,function,"per-byte SysEx parser (R0=byte pos, R2 count)"
+0x1701,num_to_2digits,function,value -> two ASCII digits (DIV by 10) for the display
+0x1746,char_display,function,character-string display driver (adjustment and message text)
+0x1962,handshake_dat_rx,function,DAT bulk-dump RX loop w/ EOF/ERR/RJC handling
+0x02f9,str_version,data,"""2 MKS-80 ver 5.0"" (ver 4.0 on Rev4); shown via DPTR 0x2fa"
+0x1a60,tbl_handshake_tmpl,data,"""MKS-80"" WSF/RQF handshake body templates"
+0x1a93,tbl_char_map,data,"character map ""&(*,.0123456789:;<<==>>???"""
+0x1aae,tbl_adj_param_names,data,"adj-mode names: D/A offset..VCF resonance, AUTO TUNE (16ch)"
+0x1b6e,tbl_msg_strings,data,"MEMORY PROTECTED, WRITE PATCH, SAVE COMPLETE and other messages"
+0x1d51,tbl_mode_names,data,DUAL/SPL1/SPL2/WHOL/SOLO/UNI/PLY mode labels
+0x1e03,tbl_tone_param_names,data,LFO/VCO/PW/PWM/XMOD/MIX/HPF/VCF/VCA/EG param labels
+0x1fc0,tbl_curve,data,byte curve/velocity table; FF pad from 0x1ff7
