@@ -30,14 +30,16 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland R-8, R-8M, R-8 MkII: Boot and firmware", "url": "https://wiki.jamtronix.com/r-8/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Roland R-8, R-8M, R-8 MkII: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland R-8, R-8M, R-8 MkII: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/r-8/boot-and-firmware/"><meta property="og:description" content="Roland R-8, R-8M, R-8 MkII: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/r-8.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland R-8, R-8M, R-8 MkII: Boot and firmware", "url": "https://wiki.jamtronix.com/r-8/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Roland R-8, R-8M, R-8 MkII: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland R-8, R-8M, R-8 MkII: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/r-8/boot-and-firmware/"><meta property="og:description" content="Roland R-8, R-8M, R-8 MkII: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/r-8.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#the-r-8-mkii-test-mode">The R-8 MkII test mode</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">R-8, R-8M, R-8 MkII pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/r-8/">R-8, R-8M, R-8 MkII</a> › Boot and firmware · last changed 28 Dec 2026 (7ad88b4) · <a id="report" data-title="R-8, R-8M, R-8 MkII Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/r-8/boot-and-firmware.md">GitHub</a> · <a href="/r-8/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland R-8, R-8M, R-8 MkII: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/r-8/boot-and-firmware/ (last changed 28 Dec 2026, 7ad88b4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/r-8/" >Overview</a><a href="/r-8/midi-documented/" >Documented MIDI</a><a href="/r-8/midi-undocumented/" >Undocumented MIDI</a><a href="/r-8/hardware/" >Hardware</a><a href="/r-8/boot-and-firmware/" class="on">Boot and firmware</a><a href="/r-8/file-formats/" >File formats</a><a href="/r-8/menu-map/" >Menu map</a><a href="/r-8/sources/" >Sources</a><a href="/r-8/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-r-8-r-8m-and-r-8-mkii-boot-and-firmware">Roland R-8, R-8M and R-8 MkII: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#the-r-8-test-mode">The R-8 test mode</a></li><li><a href="#the-r-8-mkii-test-mode">The R-8 MkII test mode</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">R-8, R-8M, R-8 MkII pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/r-8/">R-8, R-8M, R-8 MkII</a> › Boot and firmware · last changed 30 Dec 2026 (e2e6017) · <a id="report" data-title="R-8, R-8M, R-8 MkII Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/r-8/boot-and-firmware.md">GitHub</a> · <a href="/r-8/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland R-8, R-8M, R-8 MkII: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/r-8/boot-and-firmware/ (last changed 30 Dec 2026, e2e6017). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/r-8/" >Overview</a><a href="/r-8/midi-documented/" >Documented MIDI</a><a href="/r-8/midi-undocumented/" >Undocumented MIDI</a><a href="/r-8/hardware/" >Hardware</a><a href="/r-8/boot-and-firmware/" class="on">Boot and firmware</a><a href="/r-8/file-formats/" >File formats</a><a href="/r-8/menu-map/" >Menu map</a><a href="/r-8/sources/" >Sources</a><a href="/r-8/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-r-8-r-8m-and-r-8-mkii-boot-and-firmware">Roland R-8, R-8M and R-8 MkII: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>Each model's program is on one 128 KB EPROM (27C010) (<span class="t t-reported">reported</span>: <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_r8.cpp">MAME</a>).
-None was read for this page, and none is linked: Roland did not issue them as downloads.</p>
+The R-8 2.02 image was read, and the R-8M 1.04 image checked for its start-up; both match the CRC32 of MAME's set, and
+their size and SHA-256 are in <a href="/r-8/sources/#firmware-builds-read">Sources</a>. Neither is linked: Roland did not issue
+them as downloads. The image is the program as the CPU sees it from address <code>0</code>, with no header or scrambling (<span class="t t-code">code</span>).</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -55,16 +57,16 @@ None was read for this page, and none is linked: Roland did not issue them as do
 <td>R-8</td>
 <td>2.02</td>
 <td>not found</td>
-<td>the newest R-8 build MAME names; what it changed is not documented anywhere found</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_r8.cpp">MAME</a>)</td>
+<td>the newest R-8 build MAME names; what it changed is not documented anywhere found. Its start-up screen shows <code>Version 2.02</code> (string at <code>19C8F</code>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_r8.cpp">MAME</a>); <span class="t t-code">code</span> (string)</td>
 </tr>
 <tr>
 <td><a class="rid" id="V2" href="#V2">V2</a></td>
 <td>R-8M</td>
 <td>1.04</td>
 <td>not found</td>
-<td>not described</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_r8.cpp">MAME</a>)</td>
+<td>not described; a µPD78213 program that starts at <code>14EA</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_r8.cpp">MAME</a>); <span class="t t-code">code</span> (start)</td>
 </tr>
 <tr>
 <td><a class="rid" id="V3" href="#V3">V3</a></td>
@@ -96,6 +98,26 @@ None was read for this page, and none is linked: Roland did not issue them as do
 <td><a class="rid" id="B2" href="#B2">B2</a></td>
 <td>an SN-R8 card in a slot is checked at power-on or insertion (the R-8M shows "Checking Card" and takes no SysEx meanwhile)</td>
 <td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>R-8: the reset vector (<code>0000</code>, bytes <code>92 01</code>) starts the program at <code>0192</code>: interrupts off, port set-up, stack at <code>FE00</code> in the CPU's own RAM, memory-expansion mode, timers, every interrupt masked. Most unused vectors also point to <code>0192</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>R-8: at <code>021A</code> the program reads port 2 (<code>AND 28H</code>); with either bit set it records a flag and, after the next set-up calls, branches at <code>0238</code> to <code>7343</code>, which sets up the MIDI UART and runs the test mode instead of normal start-up (K4). A second check at <code>0283</code>–<code>0294</code> leads by another flag to <code>709E</code> (what it opens is not traced). Otherwise the start-up screens follow (<code>INTERNAL RAM CHECK</code>, <code>SYSTEM INITIALIZE</code> and the version, text from <code>19C28</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>R-8: no sum or check over the program was found between reset and the start-up screens; a full proof that there is none was not made</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>R-8M: reset vector <code>14EA</code>, the same kind of start-up for a µPD78213 (stack at <code>FE20</code>)</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -136,8 +158,62 @@ None was read for this page, and none is linked: Roland did not issue them as do
 <td>user data, on entry</td>
 <td><span class="t t-reported">reported</span> (<a href="https://www.manualslib.com/manual/4053635/Roland-R-8-Mkii.html?page=10">R-8 MkII service notes, Jan 1993, p. 10</a>)</td>
 </tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>R-8</td>
+<td>keys on port 2 (bits 3 and 5 of the read at <code>021A</code>), which keys not traced; not in the owner's manual</td>
+<td>the R-8 test mode (below)</td>
+<td>not traced</td>
+<td><span class="t t-code">code</span></td>
+</tr>
 </tbody>
 </table></div>
+<h3 id="the-r-8-test-mode">The R-8 test mode</h3>
+<p>From the R-8 2.02 code; never run on a unit. Its screens are text in the image: <code>*** TEST MODE ***</code> (<code>1AE4D</code>), <code>Test
+ended</code> and <code>Good Bye !!</code> (<code>1AE89</code>), and a switch-check list from <code>1C609</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>What the code shows</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>switch check</td>
+<td><code>** SWITCH CHECK **</code> heads the list</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>RAM and RAM card</td>
+<td>named <code>RAM, RAM CARD CHECK</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>tape sync in and out</td>
+<td>named in the list</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>DAC bits and offset, output assign, footswitch, offset adjustment</td>
+<td>named in the list</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>MIDI THROUGH</td>
+<td>a loop that waits for a byte in the UART's receive buffer and writes it to the transmit buffer (<code>1C8AD</code>–<code>1C8B6</code>): MIDI IN copied to MIDI OUT</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Which items erase the battery RAM is not traced. The list is close to the R-8 MkII's below.</p>
 <h3 id="the-r-8-mkii-test-mode">The R-8 MkII test mode</h3>
 <p>From the R-8 MkII service notes, first edition, January 1993, as rendered on
 <a href="https://www.manualslib.com/manual/4053635/Roland-R-8-Mkii.html">ManualsLib</a> (<span class="t t-reported">reported</span>; the text there is an OCR with
@@ -245,8 +321,52 @@ sure?", the key again, "Completed", and back to normal running.</p>
 </tr>
 <tr>
 <td><a class="rid" id="U2" href="#U2">U2</a></td>
-<td>a socketed EPROM can be refitted, so a bad update is undone by refitting the old chip</td>
+<td>a socketed EPROM can be refitted, so a bad update is undone by refitting the old chip; whether the R-8's EPROM is socketed is not stated in anything read</td>
 <td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>All rows: code (our reading of the R-8 2.02 image), unless a row says otherwise. Ghidra has no 78K/II language, so the
+read was done with a disassembler of our own.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Row</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>R-8 2.02, 131,072 bytes, SHA-256 in <a href="/r-8/sources/#R1">Sources</a>; a plain EPROM image, nothing to unpack. The labels file <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/r-8/ghidra-labels.csv">ghidra-labels.csv</a> is for this build, in the addresses the program uses; it is also a plain symbol list (address, name, kind, note) for any other tool</td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td>no Ghidra or Ghidra-Rare module for the 78K/II. We built a standalone disassembler: MAME's <code>upd78kd</code>, <code>upd78k1d</code> and <code>upd78k2d</code> sources and <code>disasmintf.h</code> (from <a href="https://github.com/mamedev/mame/tree/master/src/devices/cpu/upd78k">mamedev/mame</a>), small shims for MAME's integer types and its <code>stream_format</code>, and a <code>main</code> that loads the file and calls the <code>upd78214_disassembler</code> class (the 78210 shares its register names) over a range; built with <code>clang++ -std=c++17</code>. MAME's own <code>unidasm</code> with <code>-arch upd78214</code> should give the same output (not tried)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>the whole image at <code>00000</code>–<code>1FFFF</code> (file offset = address); in MAME's map the battery RAM at <code>20000</code>–<code>27FFF</code> and the LP at <code>70000</code>–<code>7001F</code> (<span class="t t-reported">reported</span>). The program's variables are reached by 16-bit addresses (<code>6C4F</code>, <code>79AB</code>, <code>7AC2</code>, <code>0046</code> …) that fall on program bytes in a flat map, and the LCD by an expanded address (<code>&amp;!C000</code>): the decode from these to the physical map is not traced, so the labels file gives them in a space of their own, <code>DATA::</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>the vector table at <code>0000</code>, 16-bit little-endian: reset <code>0192</code>; <code>06</code> → <code>AAE2</code> (sound chip or periodic); <code>18</code> → <code>A565</code> and <code>24</code> → <code>A998</code> (timers); <code>20</code> → <code>AA67</code> (UART error); <code>22</code> → <code>A9BE</code> (MIDI receive). INTP0 (<code>04</code>) points to <code>0192</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the MIDI receive interrupt at <code>A9BE</code>; the UART set-up at <code>A82C</code> (ASIM <code>89</code>, BRGC <code>85</code>: 31.25 kbaud); the SysEx parser at <code>C217</code> and the RQ1 answer at <code>93B0</code>; the start-up key read at <code>021A</code> and the test mode's MIDI THROUGH at <code>1C8AD</code>; the LCD text writer at <code>A79C</code>. Labels: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/r-8/ghidra-labels.csv">ghidra-labels.csv</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>the program counter is 16 bits, so code in <code>10000</code>–<code>1FFFF</code> (the test mode, much of the text) shows branch targets 64 KB lower, as if it ran from <code>0xxxx</code>: how that half is switched in is not traced. Text and tables lie between code and decode as nonsense instructions (one example follows <code>9381</code>). Many routines are reached by <code>CALLT</code> through the table at <code>0040</code>–<code>007F</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -261,19 +381,31 @@ sure?", the key again, "Completed", and back to normal running.</p>
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>The R-8 MkII test mode's entry keys, and whether the R-8 and R-8M have one (the R-8's own service notes were not read)</td>
+<td>The R-8's and the R-8 MkII's test-mode entry keys (the R-8's are on port 2, read at <code>021A</code>; the R-8's own service notes were not read), and which test items erase user data</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>How an R-8 or R-8M shows its program version</td>
+<td>How an R-8M shows its program version</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
 <td>Earlier program versions and what each changed</td>
 </tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>How the R-8 maps its 16-bit data addresses and the expanded LCD address onto MAME's physical map, and how the upper 64 KB of the program is switched in</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Whether any check of the program exists outside the start-up path read (B5)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>What the second start-up check (<code>0283</code>–<code>0294</code>, then <code>709E</code>) opens</td>
+</tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">R-8, R-8M, R-8 MkII pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/r-8/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/r-8/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/r-8/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/r-8/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/r-8/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/r-8/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/r-8/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/r-8/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 274bcdd · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">R-8, R-8M, R-8 MkII pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/r-8/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/r-8/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/r-8/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/r-8/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/r-8/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/r-8/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/r-8/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/r-8/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from e2e6017 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

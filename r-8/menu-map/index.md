@@ -24,6 +24,11 @@ beyond its initialise keys. Nothing was watched on a unit.
 | C8 | START/STOP, SHIFT | run and stop (SHIFT + START/STOP starts a song in the manual's examples); the second functions | Start, Stop, Continue in MIDI sync | documented |
 | C9 | MULTI, SCOPE, MACRO, DEFINE, CANCEL, FUNCTION, ROLL, FLAM, TEMPO, LEVEL | multi assign, editing scope, macro notes, user functions, rolls and flams, tempo, level | none | documented |
 | C10 | POWER | on and off | none | documented |
+| C11 | Function display, graphic display | the LCD: menu and parameter text above, a grid of the pattern below; contrast set by a knob on the rear edge | none (no screen read found in the code) | documented; remote code |
+| C12 | VOLUME slider | the overall output level | none | documented |
+| C13 | Tempo indicator | a light by START/STOP | none | documented |
+| C14 | Sockets: PHONES, OUTPUT L (MONO) and R, MULTI OUTPUT 1–8, MIDI IN, OUT and THRU, TAPE SYNC IN and OUT, START/STOP, VALUE, DC IN | audio out, MIDI, tape sync, footswitch, expression pedal, power | — | documented |
+| C15 | ROM card slot, RAM card slot | an SN-R8 sound card; an M-256E RAM card for data | none | documented |
 
 ## Overview
 

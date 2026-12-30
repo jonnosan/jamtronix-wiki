@@ -1,7 +1,7 @@
 # Roland R-8, R-8M and R-8 MkII: hardware
 
 The chips and memory map are from [MAME's R-8 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_r8.cpp)
-(a skeleton by AJR and Valley Bell, not working, no sound) and the sound chip from
+(a skeleton by AJR and Valley Bell, not working, no sound), the UART, interrupts and LCD address from our reading of the R-8 2.02 code, and the sound chip from
 [MAME's LP device](https://github.com/mamedev/mame/blob/master/src/devices/sound/roland_lp.cpp); the R-8 MkII's test
 points from its service notes ([ManualsLib](https://www.manualslib.com/manual/4053635/Roland-R-8-Mkii.html)); the sockets
 and specifications from the owner's manuals. The R-8's own 26-page service notes are listed on
@@ -141,6 +141,8 @@ None known.
 | H6 | µPD27C8001 (IC30, IC31, IC82) | R-8 MkII sound ROMs; not dumped | LP space | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_r8.cpp)); ICs also in the [MkII service notes](https://www.manualslib.com/manual/4053635/Roland-R-8-Mkii.html) |
 | H7 | BU3904S | Roland FSK tape-sync modem | interrupt to the CPU | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_r8.cpp)) |
 | H8 | PCM54 (MkII) | 16-bit DAC | — | reported ([MkII service notes](https://www.manualslib.com/manual/4053635/Roland-R-8-Mkii.html)) |
+| H10 | on-chip UART of the µPD78210 | MIDI IN and OUT, 31.25 kbaud | registers `0xFF88`–`0xFF90` ([A7](#A7)) | code |
+| H11 | LCD controller (part not identified) | the display | expanded address `0xC000` ([A9](#A9)) | code |
 | H9 | RAM ICs 10 and 81, op-amp IC16, program ROM IC9 (MkII) | test points named by the service notes | — | reported ([MkII service notes](https://www.manualslib.com/manual/4053635/Roland-R-8-Mkii.html)) |
 
 ## Memory map
@@ -156,6 +158,25 @@ CPU has a 20-bit address space.
 | A4 | `0x70000`–`0x7001F` | LP registers: bank and loop mode, rate, volume, start, end and loop addresses, voice enable, voice select; reading `01` returns sample data, used by the CPU to read tone tables from the sound ROM | reported |
 | A5 | LP space | internal ROMs at `0x000000` and `0x100000`; cards assumed at `0x080000`, `0x180000`, `0x280000` ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_r8.cpp) marks this as unconfirmed) | reported |
 | A6 | `0x18C10` in the R-8 and R-8M program | internal tone-list offsets; the list itself at `0x18CA0`. The MkII program has no tone list | reported |
+| A7 | `0xFF8C`, `0xFF8E`, `0xFF88`, `0xFF90` (CPU registers) | the on-chip UART: receive buffer RXB (MIDI IN), transmit buffer TXS (MIDI OUT), mode ASIM, baud-rate generator BRGC; set to 31.25 kbaud 8N1 at `0xA82C` | code |
+| A8 | `0xFE00` down | the stack, in the CPU's own RAM | code |
+| A9 | `0xC000`, expanded address | the LCD controller, written a byte at a time by the text writer at `0xA79C` (strings end in `$`); the program keeps no copy of the screen | code |
+| A10 | 16-bit data addresses such as `0x0046`, `0x6C4F`–`0x6C5A`, `0x6E6C` (the stored device ID), `0x79AB` (the MIDI-in ring) and `0x7AAE`–`0x7ACE` (the SysEx parser's state, address and size) | the program's variables; they fall on program bytes in a flat map, so data accesses are decoded to RAM in a way not traced (MAME has the battery RAM at `0x20000`) | code |
+
+All A7–A10 rows are from the R-8 2.02 code; the R-8M and MkII were not read for them.
+
+### Interrupts
+
+From the vector table at `0x0000` of the R-8 2.02 image (code).
+
+| ID | Vector | Handler | What it does | Tag |
+|---|---|---|---|---|
+| V1 | `0x00` reset | `0x0192` | start-up ([B3](https://wiki.jamtronix.com/r-8/boot-and-firmware/index.md#B3)) | code |
+| V2 | `0x04` INTP0 | `0x0192` | unused here, though MAME wires the BU3904S tape-sync modem to INTP0 (reported) | code |
+| V3 | `0x06` | `0xAAE2` | the sound chip's interrupt or a periodic task (MAME puts the LP on INTP1; reported) | code; role inferred |
+| V4 | `0x18`, `0x24` | `0xA565`, `0xA998` | timers | code |
+| V5 | `0x20` | `0xAA67` | UART receive error | code |
+| V6 | `0x22` | `0xA9BE` | MIDI receive: reads RXB; with MIDI sync on, acts at once on Song Position, Song Select, Start, Continue, Stop and clock; puts every byte in the ring at `0x79AB` for the main loop | code |
 
 ## Sources
 

@@ -1,0 +1,59 @@
+address,name,kind,note
+0x00000,vector_table,table,78K/II vectors: 16-bit LE; reset = 0x0192 (bytes 92 01)
+0x00040,callt_table,table,CALLT table 0x0040-0x007F
+0x00192,reset_entry,function,DI; ports; SP=FE00; MM=40; timers; mask all interrupts
+0x0021a,boot_key_read,function,power-on key read: MOV A;P2 then AND 28H; sets flag for test mode
+0x00238,boot_to_test,function,flag set: BR 7343 (test mode start)
+0x07343,test_mode_start,function,UART set-up; interrupts masked; the test mode
+0x093b0,rq1_answer,function,valid RQ1: address check then DT1 senders
+0x09361,rq1_address_check,function,first address byte 00/01/02-03; second below 09 for 00
+0x09288,size_to_binary,function,turns the 4 seven-bit size bytes into a count
+0x0930b,size_nonzero,function,zero size = no answer
+0x09114,dt1_send_params,function,DT1 sender for the parameter areas
+0x09a8f,dt1_send_songs,function,DT1 sender for the whole song block
+0x09bf1,dt1_send_patterns_all,function,DT1 sender for all patterns
+0x09c00,dt1_send_pattern,function,DT1 sender for one pattern
+0x09458,dt1_open,function,called before each DT1 sender
+0x0945f,dt1_close,function,called after each DT1 sender
+0x0a565,isr_timer_18,function,timer interrupt (vector 18)
+0x0a79c,lcd_text,function,writes a $-terminated string to the LCD at &C000
+0x0a82c,uart_init,function,ASIM=89 BRGC=85: 31.25 kbaud 8N1
+0x0a998,isr_timer_24,function,timer interrupt (vector 24)
+0x0a9be,isr_midi_rx,function,MIDI IN (vector 22): real-time at once; every byte to the ring
+0x0aa67,isr_uart_error,function,UART receive error (vector 20)
+0x0aae2,isr_06,function,vector 06: sound chip or periodic task
+0x0c217,sysex_parser,function,F0 41 dev 28 11/12 a1-a4 [s1-s4] data sum F7
+0x0c230,sysex_check_maker,function,CMP A;41H (Roland)
+0x0c23f,sysex_check_device,function,device ID against stored DATA::6E6C
+0x0c25c,sysex_check_model,function,CMP A;28H (R-8)
+0x0c26f,sysex_check_command,function,11H RQ1 (flag at C27A) or 12H DT1 (C273)
+0x0c30d,sysex_checksum,function,AND 7FH; zero = good
+0x0c329,sysex_rq1_dispatch,function,RQ1 flag set: CALL 93B0
+0x18c10,tone_list_offsets,table,internal tone-list offsets (MAME)
+0x18ca0,tone_list_data,table,internal tone records; 0x30 bytes each (MAME)
+0x19c28,str_startup,data,INTERNAL RAM CHECK / SYSTEM INITIALIZE / start-up text
+0x19c8f,str_version,data,Version 2.02
+0x19dd7,str_blk_dump,data,BLK DUMP menu entry
+0x1a1c8,str_bulk_dump,data,BULK DUMP: ALL SEQ SETUP and 1 PTN
+0x1a218,str_bulk_load,data,BULK LOAD: ONE WAY or HANDSHAKE
+0x1ae4d,str_test_mode,data,*** TEST MODE *** / Test ended
+0x1ae89,str_good_bye,data,Good Bye !!
+0x1b21e,str_top_menu,data,SONG PTN MIDI ASGN CARD UTIL SND PFM FEEL DEF
+0x1c609,str_switch_check,data,SWITCH CHECK and the test list
+0x1c8ad,test_midi_through,function,polled RXB to TXS copy (MIDI THROUGH test)
+0x20000,battery_ram,ram,battery RAM 0x20000-0x27FFF (MAME)
+0x70000,lp_registers,io,Roland LP registers 0x70000-0x7001F (MAME)
+DATA::0046,boot_flags,ram,bit 0 test mode; bit 1 second start-up path
+DATA::6E6C,sysex_device_id,ram,stored device ID (basic channel - 1)
+DATA::79AB,midi_rx_ring,ram,MIDI-in ring buffer
+DATA::7AAE,sysex_byte,ram,the byte being parsed
+DATA::7AC2,sysex_flags,ram,parser flags: bit 1 reject; bit 2 RQ1
+DATA::7AC3,sysex_state,ram,parser state bits
+DATA::7AC4,sysex_sum,ram,running checksum
+DATA::7AC7,sysex_address,ram,4 address bytes 7AC7-7ACA
+DATA::7ACB,sysex_size,ram,RQ1: 4 size bytes 7ACB-7ACE
+DATA::C000,lcd,io,LCD controller (expanded address &C000)
+DATA::FF88,sfr_asim,io,UART mode (89H)
+DATA::FF8C,sfr_rxb,io,UART receive buffer: MIDI IN
+DATA::FF8E,sfr_txs,io,UART transmit buffer: MIDI OUT
+DATA::FF90,sfr_brgc,io,baud-rate generator (85H = 31.25 kbaud)

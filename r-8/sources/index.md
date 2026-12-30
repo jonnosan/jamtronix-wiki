@@ -4,7 +4,7 @@
 
 | ID | Title | Version, date | Where from | Used for |
 |---|---|---|---|---|
-| D1 | Roland, R-8 owner's manual | 1988–89; MIDI implementation 1.00, 30 Sep 1988 | [Roland's PDF](https://cdn.roland.com/assets/media/pdf/R-8_OM.pdf) | modes, menus, initialise keys, MIDI chapter, implementation, address map, chart, specifications |
+| D1 | Roland, R-8 owner's manual | 1988–89; MIDI implementation 1.00, 30 Sep 1988 (pp. 213–222; printed page = PDF page − 12) | [Roland's PDF](https://cdn.roland.com/assets/media/pdf/R-8_OM.pdf) | modes, menus, initialise keys, panel drawing (p. 11), bulk dump (p. 186), MIDI chapter, implementation (exclusive §4, RQ1 and DT1 with model `28`, p. 217), address map, chart (p. 222), specifications |
 | D2 | Roland, R-8M owner's manual | print code Feb 1991; implementation 1.00 | [Roland's PDF](https://cdn.roland.com/assets/media/pdf/R-8M_OM.pdf) | initialise keys, patches and program change map, SysEx (model `36`, RQ1 answered), address map, sockets |
 | D3 | Roland, R-8 MkII owner's manual | print code Nov 1992 | [Roland's PDF](https://cdn.roland.com/assets/media/pdf/R-8MKII_OM.pdf) | initialise keys, SysEx (model `5E`), address map, R-8 data conversion |
 | D4 | Roland, R-8 MkII service notes | 1st edition, Jan 1993 | [ManualsLib](https://www.manualslib.com/manual/4053635/Roland-R-8-Mkii.html) (an OCR rendering; key names partly missing) | test mode, test points, DAC part |
@@ -15,12 +15,23 @@ initialise keys checked on the page images. Facts are paraphrased, not quoted.
 
 ## Firmware builds read
 
-None. [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_r8.cpp) names R-8 2.02, R-8M 1.04 and R-8 MkII 1.0.3; none is linked here, since Roland did not issue them as
-downloads.
+Not linked here: Roland did not issue the images as downloads. Both match the CRC32 of the ROM set in
+[MAME's R-8 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_r8.cpp), which names R-8 2.02,
+R-8M 1.04 and R-8 MkII 1.0.3.
+
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | R-8 2.02 (`Version  2.02` at `19C8F`), 27C010 | 131,072 bytes | `3035e66e84cd15edf0cf33747a28cc7d9a2b7b9b464278cc370becf2be046aec` | the program EPROM image of MAME's `r8` set (CRC32 `45D0F64F`) |
+| R2 | R-8M 1.04, read for its start-up only | 131,072 bytes | `d5aadff79f26439a4196a6e5d8054a4979eb268d50353cee974aa0302697d586` | the program EPROM image of MAME's `r8m` set (CRC32 `5E95E2F6`) |
+
+The R-8 MkII 1.0.3 image (MAME's `r8mk2`) was not read.
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | A standalone 78K/II disassembler built from MAME's `upd78k2` decoder sources ([mamedev/mame, src/devices/cpu/upd78k](https://github.com/mamedev/mame/tree/master/src/devices/cpu/upd78k)) with a small harness of our own ([how](https://wiki.jamtronix.com/r-8/boot-and-firmware/index.md#ghidra-quick-start)) | the R-8 and R-8M disassembly |
+| T2 | Tesseract OCR | the owner's manuals, which are scans without text |
 
 ## Prior art
 

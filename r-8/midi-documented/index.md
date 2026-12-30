@@ -8,7 +8,7 @@ The MIDI chapters, implementations and charts at the back of the three owner's m
 [R-8](https://cdn.roland.com/assets/media/pdf/R-8_OM.pdf) (implementation version 1.00, 30 Sep 1988),
 [R-8M](https://cdn.roland.com/assets/media/pdf/R-8M_OM.pdf) (version 1.00) and
 [R-8 MkII](https://cdn.roland.com/assets/media/pdf/R-8MKII_OM.pdf). Each includes Roland's generic pages on exclusive
-messages. The scans have no text layer; they were read by OCR, and the model IDs were checked on the page images.
+messages. In the R-8 manual (printed page = PDF page − 12) the MIDI implementation is on pp. 213–222, its exclusive part (§4) on p. 217 and the chart on p. 222. The scans have no text layer; they were read by OCR, and the model IDs were checked on the page images.
 Details in [sources.md](https://wiki.jamtronix.com/r-8/sources/index.md).
 
 ## Conventions
@@ -92,8 +92,11 @@ The R-8 MkII map has the same shape at `00 00 00 00` with its own sizes (documen
 
 ## Where the unit differs from the documents
 
-Nothing was tried on a unit.
+Nothing was tried on a unit. The code rows are our reading of the R-8 2.02 image ([sources.md](https://wiki.jamtronix.com/r-8/sources/index.md#R1)).
 
 | ID | Point | Tag |
 |---|---|---|
-| W1 | The R-8 and MkII document the RQ1 format but none of their listed cases for sending is an answer to one; whether they answer is untried ([midi-undocumented.md](https://wiki.jamtronix.com/r-8/midi-undocumented/index.md)) | documented |
+| W1 | **The R-8 answers RQ1.** Its implementation (p. 217) prints the RQ1 format but lists only the bulk dump and Sound Edit's ENTER as the times it sends; the 2.02 code answers a valid RQ1 with DT1 messages holding the memory at the address asked for, through the bulk dump's own senders (`93B0`; details in [midi-undocumented.md](https://wiki.jamtronix.com/r-8/midi-undocumented/index.md#U1)). The R-8 MkII's code was not read | code; format documented |
+| W2 | The R-8's parser at `C217` takes the frame exactly as printed (X1, X2): device ID compared with the stored one, model `28`, command `11` or `12`, four address bytes, then for RQ1 four size bytes; the checksum test adds every byte from the address on and accepts a total of 0 in seven bits (`C30D`) | code |
+| W3 | This parser takes only `11` and `12` after model `28`; any other command byte, the handshake commands of Roland's generic pages (`40` to `4F`) among them, ends the message there. The panel's BULK LOAD offers ONE WAY and HANDSHAKE, so a handshake load may take another path; it is not traced | code |
+| W4 | A received RQ1 for songs is answered only when it asks for the whole song block (size `01 00 00 00`), and for patterns only for one whole pattern (`00 02 00 00`) or all of them (`01 48 00 00`), the units in which X2 says they are received | code |
