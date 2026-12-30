@@ -1,14 +1,15 @@
 # Akai S1000 family: undocumented MIDI
 
-Everything accepted or sent that the documents read here leave out. No firmware was read for this page: every row is
-someone else's finding, or our inference from one.
+Everything accepted or sent that the documents read here leave out. The S1000's 4.40 image was read for this page, so
+far on its transmit side only; the message rows below are other people's findings, or our inference from one.
 
 ## Summary
 
 The SysEx set travels over SCSI as well as over MIDI, with a raw, faster path for sample data; a script on a SCSI
 initiator can drive the documented editor commands without a MIDI cable. Several rules of the SysEx set (duplicate
 names, program 255, the sample rates) are side effects worth knowing before writing to a unit. No remote front panel,
-no screen read and no memory peek or poke is known on stock firmware.
+no screen read and no memory peek or poke is known on stock firmware. In our read of 4.40 the SysEx transmit side is mapped
+(below); the receive side, where an S950-style peek or poke would show, is not yet traced, so neither is ruled out.
 
 ## Messages
 
@@ -41,9 +42,16 @@ an Akai SCSI document does is not known (inferred).
 | U12 | a standard sample dump at a rate other than 44,100 or 22,050 Hz | kept by a tuning offset, as those two are the only native rates; up to 63 filler words may be added at the start | reported ([lakai](https://lakai.sourceforge.net/docs/s1000_sysex.html)) |
 | U13 | sample names ending `-L` and `-R` | the pair is treated as one stereo sample by the editing pages | reported ([lakai](https://lakai.sourceforge.net/docs/s1000_sysex.html)) |
 
+### What 4.40 sends
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| U14 | Header builder (`0xE39B`) | `F0 47 cc op 49`: Akai's ID, the exclusive channel (from RAM, one of two places by a flag), the function code, then `49`. Akai's document gives `48` as the S1000's model byte ([V1](https://wiki.jamtronix.com/s1000/midi-documented/index.md#V1)); which is right for 4.40, or whether only some messages carry `49`, is open (Q6) | code |
+| U15 | Numbers | 14-bit values go as two 7-bit bytes, low first (`0xEB84`); blocks go as 7-bit groups ending `F7` (`0xE33D`) | code |
+
 ## How it was found
 
-Not found here: this page collects others' work. The SCSI commands were captured and replayed against an S1000 by
+The transmit rows (U14, U15) are from our reading of the 4.40 image in Ghidra, from the MIDI send routine (`0x82B5`) back to its callers. The rest was not found here: it collects others' work. The SCSI commands were captured and replayed against an S1000 by
 [HardwareSecurityModule/akai-s1000-enhanced](https://github.com/HardwareSecurityModule/akai-s1000-enhanced/blob/main/akai_s1000_reverse_engineering/docs/SCSI_BRIDGE.md); the side effects are notes in Frank Neumann's transcription on
 [lakai](https://lakai.sourceforge.net/docs/s1000_sysex.html), from Akai's document.
 
@@ -56,3 +64,5 @@ Not found here: this page collects others' work. The SCSI commands were captured
 | Q3 | What CASPACK (`1D`) does |
 | Q4 | Whether the S1100 and S1100EX use the model byte `48` too |
 | Q5 | Whether MIDI clock, start and stop do anything; the documents read here don't say |
+| Q6 | Whether 4.40 sends the model byte `49` (U14) where Akai's document has `48`, and in which messages |
+| Q7 | The receive side of 4.40: its function-code table, and whether it has an S950-style peek, poke or execute |

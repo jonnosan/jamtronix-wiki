@@ -158,6 +158,8 @@ From [MAME's s1000 driver](https://github.com/mamedev/mame/blob/master/src/mame/
 | A4 | I/O `0x0000`–`0x6FFF` | SCSI, floppy, keys, latch, the two sound chips, LCD, each on its own 4 KB ([Chips](#chips)) | reported ([MAME's s1000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s1000.cpp)) |
 | A5 | wave memory | not in the CPU's map: it sits on the sound chips' bus (24-bit addresses) and is filled by DMA | reported ([MAME's s1000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s1000.cpp), [MAME's L6009 device](https://github.com/mamedev/mame/blob/master/src/devices/sound/l6009.cpp)) |
 | A6 | interrupts | end of DMA IRQ2, SCSI IRQ3, floppy IRQ4, the two dials INTP5 and INTP6 | reported ([MAME's s1000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s1000.cpp)) |
+| A7 | I/O `0x8012`–`0x8036` | ports the 4.40 code uses: MIDI send data `0x8020` and status `0x8022` (bit 0 = ready); `0x8012` bit 7 set while a SysEx message is being sent; `0x8034`, read inverted after a write to `0x8036`, as panel input beside `0x2000` ([H8](#H8)). Which chip answers there is not established; the V50's own peripheral registers, moved there, would fit | code (the ports); inferred (the chip) |
+| A8 | RAM at run time | the boot code copies the OS from ROM into RAM `0x00000`–`0x1FFFF` and runs it there ([B7](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md#B7)) | code |
 
 ## Sources
 

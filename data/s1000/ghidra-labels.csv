@@ -1,0 +1,19 @@
+address,name,kind,note
+0x0,reset_entry_jmp,function,EB 3E: JMP over the init-built IVT to the main entry at 0x0040
+0x40,main_entry,function,main entry after the boot ROM->RAM copy (reached via JMPF 0000:0000)
+0x18f40,boot_copy_stub,function,"boot stub: init I/O 3004/3012, copy 128K ROM to RAM 0 and 0x10000, run at 0"
+0x1fff0,reset_vector,data,CPU reset @FFFF:0000 = EA far JMP F000:8F40 (the boot stub)
+0x82b5,midi_byte_send,function,MIDI TX one byte; F0/F7 toggle the SysEx-active indicator on port 0x8012
+0x827d,panel_strobe_read,function,"strobe port 0x8036, read and invert panel/switch input 0x8034"
+0xe39b,sysex_tx_header,function,build SysEx header F0 47 <ch> <op> 49 (ch from 0x638b or 0x63e2)
+0xe33d,sysex_tx_packer,function,"pack a data block as 7-bit groups, terminate with F7"
+0xeb84,sysex_tx_14bit,function,send a 14-bit value as two 7-bit halves (BL&7f then BH&7f)
+0xae0d,periph_init,function,init the I/O-space peripheral at 0x8001-0x800f (timer/engine control)
+0x181f5,event_dispatch,function,consume ISR mailbox 0x62c4/0x62c5; dispatch display modes @ A B D E F G
+0x4c4,str_hardware_test,data,"HARDWARE TEST service menu text (CPU/waveform tests, DAC/ADC trims)"
+0x4d6,tbl_test_selector,table,service-mode key selector: 81cpu 2wav 3dac 4off 5adl 6adr 7adm boot
+0x7152,tbl_wave_eng_selector,table,waveform engineering page selector: 8prev next prog samp wave bit- bit+ boot
+0x1b7c,str_rx_sysex,data,status string: *** RECEIVING MIDI EXCLUSIVE DATA ***
+0x12e9,str_s1000,data,'S1000' product string (no version or date string anywhere in the image)
+0x4332,tbl_panel_midi_scsi,table,MIDI/SCSI page soft-keys: CHAN FILT PPMs RCVE TRAN EXCL SCSI SEND
+0x3903,tbl_panel_keygroup,table,KEYGROUP page soft-keys: SLCT KGRP SPAN FILT ENV1 ENV2 SMP1 SMP2

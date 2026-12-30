@@ -17,12 +17,20 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. No image was read for these pages; the builds named in [boot-and-firmware.md](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md) are as listed by
-others.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | S1000 OS 4.40: IC9 (even bytes) | 65,536 | `7041837277f600850a9eee224d4c9f3747c27223c2add8ed644a7d9fe440766f` | a dump shared by an owner |
+| R2 | S1000 OS 4.40: IC10 (odd bytes) | 65,536 | `7572eeb797ff69dd99c115b879d6f7b31c91040e45a96531cf53c317f69cada9` | the same |
+| R3 | the two interleaved, as read ([J1](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md#J1)) | 131,072 | `40f2f24ffc12a982726540b9df8697f719c20be7ee95943dc297ef4d7a6cef9c` | made from R1 and R2 |
+
+The image has no version text; 4.40 is the name on the dump's files (inferred). The other builds named in
+[boot-and-firmware.md](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md) are as listed by others.
 
 ## Tools
 
-None: no tool was run.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), `x86:LE:16:Real Mode` | the read of R3 |
 
 ## Prior art
 
