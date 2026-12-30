@@ -79,7 +79,7 @@ None known. A 1997 plan by the author is described in [boot-and-firmware.md](htt
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | CPU | Zilog Z80; clock not found | reported ([Looper's Delight](https://loopersdelight.com/tools/jamman/jamman_diagnostics.html)) |
+| P1 | CPU | Zilog Z80 (Z80 code, interrupt mode 1 set at reset); clock not found | code; reported ([Looper's Delight](https://loopersdelight.com/tools/jamman/jamman_diagnostics.html)) |
 | P2 | Audio processor | Lexicon Lexichip with a writable control store (WCS); the same processor as Lexicon's reverbs of the time | reported ([diagnostics](https://loopersdelight.com/tools/jamman/jamman_diagnostics.html), [upgrades](https://loopersdelight.com/tools/jamman/jamman_upgrade.html)) |
 | P3 | Audio memory | four ZIP DRAMs: 8 s as shipped, 32 s with four 1 M × 4 parts | documented |
 | P4 | Display | one numeric digit pair (0–16) with a decimal point and + and − signs, and mode LEDs | documented |
@@ -93,10 +93,19 @@ None known. A 1997 plan by the author is described in [boot-and-firmware.md](htt
 | H2 | Lexichip | audio processor; four registers give the Z80 its path to the DRAM over the digital audio bus; it runs its own microcode for the DRAM test | — | reported ([Looper's Delight](https://loopersdelight.com/tools/jamman/jamman_diagnostics.html)) |
 | H3 | DRAM U20–U23 | audio memory, ZIP packages in sockets; 1 M × 4 parts named in the guide (Motorola MCM54400AZ, Hitachi HM514400AZP, NEC 424400, Fujitsu MB814400, Mitsubishi M5M44400L, Micron MT4C4001JZ); the copied diagnostics call the stock parts 4464 type | — | documented (upgrade parts); reported (the rest) |
 | H4 | ROM, SRAM, WCS | tested by diagnostics items 5, 2 and 3; parts not named | — | reported ([Looper's Delight](https://loopersdelight.com/tools/jamman/jamman_diagnostics.html)) |
+| H5 | serial chip, 8251-type USART | MIDI in and out | I/O 0xE000 data, 0xE001 control and status | code; inferred (8251-type, from its reset sequence: 00 00 00, 40, then mode 4E and command 27) |
 
 ## Memory map
 
-Not known.
+From the one image read (code).
+
+| ID | Range | What | Tag |
+|---|---|---|---|
+| M1 | 0x0000–0x7FFF | program ROM, 32 KB; the image is used to its last byte | code |
+| M2 | 0xE000–0xFFFF | RAM: the MIDI receive ring buffer at 0xE000, parser state at 0xE250–0xE25B (the unit's channel at 0xE25B), the stack from 0xFFFF | code |
+| M3 | 0x0038 | the mode-1 interrupt: jumps to 0x0DA8 | code |
+| M4 | 0x0066 | the NMI: jumps through a RAM vector at 0xE20F | code |
+| M5 | I/O 0xE000, 0xE001 | the USART ([H5](#H5)); the control byte written last is kept at RAM 0xE211 | code |
 
 ## Sources
 

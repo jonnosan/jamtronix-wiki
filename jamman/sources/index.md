@@ -11,11 +11,13 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Bytes | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | "JamManEnhanced", c. 1994 | 32,768 | `bec7348c22b41b268ff5681e3f9645de481700673e2340d974846184a47c4864` | a public firmware collection |
 
 ## Tools
 
-None.
+Ghidra, `z80:LE:16:default`.
 
 ## Prior art
 
@@ -30,3 +32,5 @@ None.
 | A7 | [Sound On Sound, Dec 1993: Jam Today](https://www.muzines.co.uk/articles/jam-today/10812) | review: price, modes, two units linked for stereo |
 | A8 | [altstrument](https://altstrument.org) | the custom-firmware directory: no JamMan entry (28 Dec 2026) |
 | A9 | [awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | the firmware list: no Lexicon entry (28 Dec 2026) |
+| A10 | [Stec's change list](https://web.archive.org/web/20070904163557/http://www.stecrecords.com/gear/jamman/_04Manual/Changes.htm) | "JamMan Special" versions 0.1 to 0.4: features, controller and program-change maps |
+| A11 | [a 1999 owner's review](https://loopersdelight.com/LDarchive/199903/msg00018.html) | review of the "JamMan Special" 0.2 update: several loops at once, sampler and Mellotron modes |

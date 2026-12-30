@@ -5,6 +5,7 @@
 | ID | Part | Where it lives | Versions | Tag |
 |---|---|---|---|---|
 | V1 | Program ROM | on the main board, read by the Z80; size and socket not found. The author describes it as small, with a jumper that doubles the space | none named | reported ([Looper's Delight](https://loopersdelight.com/tools/jamman/jamman_upgrade.html)) |
+| V2 | Program image read | 32 KB, 0x0000–0x7FFF | start-up text "JamManEnhanced", "c. 1994", no version number; stock or later build not known; it does not match the controller map of "JamMan Special" 0.4 | code; reported (0.4's map: [Stec's change list](https://web.archive.org/web/20070904163557/http://www.stecrecords.com/gear/jamman/_04Manual/Changes.htm)) |
 
 Lexicon published no image or version list.
 
@@ -14,6 +15,7 @@ Lexicon published no image or version list.
 |---|---|---|
 | B1 | outputs muted while power settles; the unit starts in the mode the MODE knob points at, with program changes on channel 1 | documented; that nothing else is kept inferred |
 | B2 | no DRAM test at power-on; the diagnostics menu has one | reported ([Looper's Delight](https://loopersdelight.com/tools/jamman/jamman_diagnostics.html)) |
+| B3 | in the image read, reset runs 0x006C: interrupts off, the USART reset and set up, interrupt mode 1, stack at 0xFFFF, then initialisation | code |
 
 ### Power-on keys
 
@@ -57,7 +59,7 @@ Results: "+" passed, "−" failed, a small "r" while a long test runs (reported)
 
 | ID | Question |
 |---|---|
-| Q1 | The ROM's part, size, socket and version string |
-| Q2 | The Z80's clock and the memory map |
-| Q3 | Whether the Stec ROM shipped, and to whom |
+| Q1 | The ROM's socket, and whether the image read is Lexicon's stock program |
+| Q2 | The Z80's clock |
+| Q3 | How many "JamMan Special" ROMs were sold, and whether an image of one exists |
 | Q4 | Which Lexichip generation is fitted |
