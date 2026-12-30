@@ -1,6 +1,6 @@
 # Casio FZ-10M: menu map
 
-Modes, sub-modes and their functions from the FZ-1 owner's manual, and the System Tools menu from the FZ-1 service manual; no unit was watched and no version is named. The FZ-10M runs the same menus (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)); its panel has fewer keys, which is not fully mapped; MAME's FZ-10M input map has the numeric keys, +/Yes and −/No, the cursors, ENTER, an Escape key, DISPLAY, PLAY, MODIFY, CALL/SET MENU, TRANSPOSE and TUNE (reported: [MAME fz1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)). Complete at the level of sub-modes and functions.
+Modes, sub-modes and their functions from the FZ-1 owner's manual, and the System Tools menu from the FZ-1 service manual; no unit was watched and no version is named. The FZ-10M runs the same menus (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)); the ROM version B program holds the EFFECT/MIDI, MIDI FUNCTION, dump-device and REMOTE MODE menu text (code). The rack panel is drawn in the FZ-20M service manual (documented); the FZ-10M is taken to have the same front (inferred), and MAME's FZ-10M input map has the same keys: the numeric keys, +/Yes and −/No, the cursors, ENTER, Escape, DISPLAY, PLAY, MODIFY, CALL/SET MENU, TRANSPOSE and TUNE (reported: [MAME fz1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)). Complete at the level of sub-modes and functions.
 
 ## Panel
 
@@ -9,9 +9,11 @@ Modes, sub-modes and their functions from the FZ-1 owner's manual, and the Syste
 | C1 | PLAY, MODIFY | the two modes | none | documented |
 | C2 | Cursor keys, ENTER, ESCAPE | move the cursor; go down a level; go up a level | none | documented |
 | C3 | Value slider, value keys (− / NO, + / YES), ten-keys | values, answers, numbers | none | documented |
-| C4 | DISPLAY | page the display; held at power-on, adds System Tools | none | documented (FZ-1 owner's and service manuals) |
+| C4 | DISPLAY | page the display; held at power-on, adds System Tools | none | documented (FZ-1 owner's manual; FZ-1 and FZ-20M service manuals) |
 | C5 | TUNE, TRANSPOSE, CALL/SET MENU | tuning; transposition; stored menu shortcuts | none | documented (FZ-1) |
 | C6 | Volume, sampling level sliders | output, input | none | documented (FZ-1) |
+| C7 | LCD, 96 × 64 dots | menus, values, waveforms | none: no read-back found | documented (FZ-1); the rack's position documented (FZ-20M service manual) |
+| C8 | POWER | on, off; with DISPLAY held, System Tools | none | documented (FZ-20M service manual) |
 
 ## Overview
 
@@ -38,15 +40,15 @@ stateDiagram-v2
 | S6 | `modify.data-dump` | functions | DATA DUMP then ENTER | full, bank, voice, effect dump (load, save, merge, verify, erase); select device (disk, MIDI, port; remote mode); format disk | documented |
 | S7 | `modify.opt-software` | the loaded optional program's menu | OPT SOFTWARE then ENTER | whatever the program offers (diagnostics, HDD Operator on the FZ-20M) | documented (service manual) |
 | S8 | `play` | bank play, voice play, load execute | PLAY | which bank or voice plays; load everything from disk | documented |
-| S9 | `modify.menu-tools` | MAIN MENU with SYSTEM TOOLS added | power-on: DISPLAY | nothing | documented (FZ-1 service manual) |
-| S10 | `system-tools` | FLOPPY CHECK, LCD CHECK; the ROM version | power-on: DISPLAY, SYSTEM TOOLS then ENTER | floppy read or write test by logical sector; LCD test | documented (FZ-1 service manual) |
+| S9 | `modify.menu-tools` | MAIN MENU with SYSTEM TOOLS added | power-on: DISPLAY | nothing | documented (FZ-1 and FZ-20M service manuals) |
+| S10 | `system-tools` | FLOPPY CHECK, LCD CHECK; the ROM version | power-on: DISPLAY, SYSTEM TOOLS then ENTER | floppy read or write test by logical sector; LCD test | documented (FZ-1 and FZ-20M service manuals); both items and the version text are in the FZ-10M program (code) |
 
 ## Moves
 
 | ID | From | Do | To | When | Remote | Tag |
 |---|---|---|---|---|---|---|
 | M1 | `off` | power | `modify.menu` | | none | inferred |
-| M2 | `off` | power-on: DISPLAY | `modify.menu-tools` | | none | documented (FZ-1 service manual) |
+| M2 | `off` | power-on: DISPLAY | `modify.menu-tools` | | none | documented (FZ-1 and FZ-20M service manuals) |
 | M3 | `modify.menu`, `modify.menu-tools` | SOURCE SELECT then ENTER | `modify.source-select` | | none | documented |
 | M4 | `modify.menu`, `modify.menu-tools` | VOICE EDIT then ENTER | `modify.voice-edit` | | none | documented |
 | M5 | `modify.menu`, `modify.menu-tools` | BANK EDIT then ENTER | `modify.bank-edit` | | none | documented |
@@ -82,12 +84,12 @@ stateDiagram-v2
 
 ## Remote navigation
 
-No. MIDI and the port carry notes and data dumps; in remote mode a computer can start a save, load, merge or verify, but nothing presses keys or reads the display.
+No. MIDI and the port carry notes and data dumps; in remote mode a computer can start a save, load, merge or verify (documented), but no document describes a key press or a display read; the program's remote dispatch was not traced, so the code neither confirms nor rules one out.
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | The FZ-10M's own panel keys, beyond MAME's input map |
+| Q1 | Whether the FZ-10M's front matches the FZ-20M drawing in every key (a photo of an FZ-10M front would settle it) |
 | Q2 | The state shown at a normal power-on (the main menu is assumed) |
 | Q3 | The functions inside each optional program |

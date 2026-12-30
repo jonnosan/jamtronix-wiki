@@ -6,13 +6,13 @@ Two kinds: ROMs on the board that start the machine and run the panel, and the o
 
 | ID | Item | Versions known | Tag |
 |---|---|---|---|
-| V1 | Main boot ROM, 8 KB (IC42) | 2.1 (an EII+ chip) and 2.3 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
-| V2 | **Debug EPROM** for the same socket | an optional E-mu service ROM, run with a terminal on the RS-232 port; MAME lists a 1986 version, part IP341, for the EII+ | documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual)); reported (version: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
-| V3 | Scanner ROM, 8 KB (IC28) | 2.1 and 3.1 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
+| V1 | Main boot ROM, 8 KB (IC42) | 2.1 (an EII+ chip) and 2.3, the hard-disk units' boot; both read here ([R1, R2](https://wiki.jamtronix.com/emulator-ii/sources/index.md#firmware-builds-read)): a floppy loader with disk and memory error texts, no monitor | reported (versions: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)); code (contents) |
+| V2 | **Debug EPROM** for the same socket | an optional E-mu service ROM, run with a terminal on the RS-232 port; MAME lists a 1986 chip, part IP341, for the EII+; the image names itself version 0.00 of 4 August 1984 ([R5](https://wiki.jamtronix.com/emulator-ii/sources/index.md#firmware-builds-read)) | documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual)); reported (the 1986 label: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)); code (the version text) |
+| V3 | Scanner ROM, 8 KB (IC28) | 2.1 and 3.1, both read here ([R3, R4](https://wiki.jamtronix.com/emulator-ii/sources/index.md#firmware-builds-read)); the same structure, with a dormant debug monitor in each | reported (versions: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)); code (contents) |
 | V4 | Operating system, on floppy or hard disk | 2.3, the last with a full E-mu manual (1985); 3.1 and 3.1 HD in late 1987. 3.1 needs a new scanner EPROM (3.0 in E-mu's notes, 3.1 in [MAME's list](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)), fitted by a service person | documented ([E-mu's OS 3.1 upgrade notes](https://web.archive.org/web/20030823192037/http://www.emulatorarchive.com:80/assets/PDF/EIIOS31.pdf): versions, scanner EPROM); reported ([EII+ owner's manual, restoration notes](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html?page=13)) |
 | V5 | Boot ROM versions on a unit | under paper labels on the digital board; worth checking before adding a CD-ROM | reported ([synth-diy.org EII list archive](https://synth-diy.org/yg-archives2/group/emulatorII-list/thread/11)) |
 
-MAME's source gives each ROM's CRC and SHA-1 for checking a copy; no image is linked here.
+MAME's source gives each ROM's CRC and SHA-1 for checking a copy; the sizes and SHA-256 of the images read are in [sources.md](https://wiki.jamtronix.com/emulator-ii/sources/index.md#firmware-builds-read); no image is linked here.
 
 ## Boot sequence
 
@@ -70,7 +70,7 @@ All fourteen handlers resolve inside the ROM (below `0x2000`) and line up with t
 | ID | Token | Command | Handler | Body | Tag |
 |---|---|---|---|---|---|
 | X1 | `S` | Set | `0x0B55` | sub `M` sets memory (`0x0B84`), else sets a named Z80 register | code |
-| X2 | `D` | Display | `0x09FA` | sub `M` memory, `P` 256-byte page, else a CPU-register dump (`0x0A8D`) | code |
+| X2 | `D` | Display | `0x09FA` | sub `M` memory, `P` 256-byte page, else the CPU registers, printed under the heading text at `0x0A8D` | code |
 | X3 | `F` | Fill | `0x0C36` | START..LAST = DATA | code |
 | X4 | `M` | Move | `0x0C30` | SRC DEST SIZE | code |
 | X5 | `CP` | Compare | `0x0BF2` | SIZE bytes at two addresses, print the differences | code |
@@ -86,10 +86,11 @@ loader and the same terminal-UART initialisation, and **no** monitor code and no
 Emulator II therefore never enters IP341: reaching the monitor means swapping the EPROM in the boot socket (code).
 
 **A second, dormant monitor in the scanner ROM.** The scanner ROM (both 2.1 and 3.1) carries its own IP341-style
-debug monitor off the normal boot path: a register-saving fault handler at `0x020C` and a Display-style line parser
-at `0x0103` that reads a command line from RAM buffer `0x8300` (`M` memory, `P` page, else a register dump). The
-boot code jumps over it at `0x008F`. How `0x8300` would be fed from outside is not pinned down, so whether this
-monitor can be reached on a running unit is unconfirmed (code; reachability inferred).
+debug monitor off the normal boot path: a register-saving fault handler at `0x020C` and a Display-style command
+handler at `0x0103` that parses the command line through a pointer held in RAM at `0x8300` (`M` memory, `P` page,
+else a register dump, in the IP341's register format). The boot code jumps over it at `0x008F`. How a command line
+would reach it from outside is not pinned down, so whether this monitor can be reached on a running unit is
+unconfirmed (code; reachability inferred).
 
 ## Firmware update
 
@@ -104,19 +105,21 @@ monitor can be reached on a running unit is unconfirmed (code; reachability infe
 
 ## Ghidra quick start
 
-For your own session on your own copy of E-mu's IP341 debug ROM ([R5](https://wiki.jamtronix.com/emulator-ii/sources/index.md#firmware-builds-read)); we publish
-no image. The labels file is [ghidra-labels-diag.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-ii/ghidra-labels-diag.csv), naming the debug monitor's anchors
-from [E-mu's debug ROM](#e-mus-debug-rom), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py)
-([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). It covers the debug ROM only.
+For your own session on your own copies of E-mu's IP341 debug ROM and the scanner ROM
+([R5, R3, R4](https://wiki.jamtronix.com/emulator-ii/sources/index.md#firmware-builds-read)); we publish no image. They are separate programs with the same
+addresses, so each has its own labels file: [ghidra-labels-diag.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-ii/ghidra-labels-diag.csv) for the debug ROM and
+[ghidra-labels-scanner.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-ii/ghidra-labels-scanner.csv) for the scanner ROM, loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). The names are our own, from
+[E-mu's debug ROM](#e-mus-debug-rom) above.
 
 | ID | Step | Detail | Tag |
 |---|---|---|---|
-| J1 | Image | the IP341 debug ROM: 8,192 bytes, SHA-256 `6632df9a4be2a0cc84a804eede03d3a2c158357dedee67eb3eef6cf2c97f2d1e` ([R5](https://wiki.jamtronix.com/emulator-ii/sources/index.md#firmware-builds-read)); MAME's SHA-1 for it checks a copy | code |
+| J1 | Image | the IP341 debug ROM, 8,192 bytes, SHA-256 `6632df9a4be2a0cc84a804eede03d3a2c158357dedee67eb3eef6cf2c97f2d1e`; the scanner ROM, 8,192 bytes, 2.1 `250d16517b93cc4294d195e006e8d3c63082e29df70f9698946f98df516e35d3` or 3.1 `478cf8e0956aadf27c51c58a26f24926d4e6f2658a991877dd3d0f3aa98a6227` (the labels fit both); MAME's SHA-1s check a copy | code |
 | J2 | Language | `z80:LE:16:default`, Ghidra's own, raw binary, base 0 | code |
-| J3 | Memory blocks | ROM `0x0000`–`0x1FFF`; the main board's RAM above it; the terminal UART on I/O ports `0x00`, `0x01` (receive, status) and `0x04` (transmit) | code |
-| J4 | Entry points | reset `0x0000`: the chip takes the main boot ROM's socket, so with it fitted the monitor is the whole firmware | code |
-| J5 | Where to start | the command loop `0x0309` and its table, walked down from `0x037A`; the handlers X1–X11 above, from Set `0x0B55` to Exercise `0x104F`; the register dump `0x0A8D` | code |
-| J6 | Traps | nothing in the stock boot ROMs enters this monitor: it is reached only by swapping the chip. The stock main boot and scanner ROMs carry a floppy loader, error texts and (in the scanner) a dormant monitor, and no labels file is given for them; [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp) models the stock board. The Test and Exercise commands overwrite memory and disk | code |
+| J3 | Memory blocks | debug ROM: ROM `0x0000`–`0x1FFF`, the main board's RAM above it, the terminal UART on I/O ports `0x00`, `0x01` (receive, status) and `0x04` (transmit). Scanner: ROM `0x0000`–`0x1FFF` and RAM `0x8000`–`0x87FF` ([A5, A6](https://wiki.jamtronix.com/emulator-ii/hardware/index.md#memory-map)) | code; reported (scanner map: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
+| J4 | Entry points | both at reset `0x0000`. The debug ROM takes the main boot ROM's socket, so with it fitted the monitor is the whole firmware. The scanner's boot jumps over its monitor at `0x008F`; the monitor's own entry is the fault handler `0x020C` | code |
+| J5 | Where to start | debug ROM: the command loop `0x0309` and its table, walked down from `0x037A`, and the handlers X1–X11 above, from Set `0x0B55` to Exercise `0x104F`. Scanner: the fault handler `0x020C` and the Display handler `0x0103` | code |
+| J6 | Traps | nothing in the stock boot ROMs enters the debug monitor: it is reached only by swapping the chip, and the stock main boot ROMs carry only a floppy loader and error texts, with no labels file here; [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp) models the stock board. The Test and Exercise commands overwrite memory and disk. No image here holds MIDI code: that is in the disk-loaded OS | code |
 
 ## Open questions
 
@@ -124,3 +127,4 @@ from [E-mu's debug ROM](#e-mus-debug-rom), loaded by [import_labels.py](https://
 |---|---|
 | Q2 | What each operating system version added between 2.3 and 3.1 |
 | Q3 | Which boot ROM a given OS or option (hard disk, CD-ROM) needs |
+| Q4 | Whether the scanner ROM's dormant monitor can be reached from outside, and over which line |

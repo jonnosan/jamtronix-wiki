@@ -69,7 +69,7 @@ inferred from the output board's "Timers" sheet and [MAME](https://github.com/ma
 
 ### Logical: inside the Z80, stock firmware
 
-The code was not traced; the split of work is E-mu's ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual)).
+The split of work is E-mu's ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual)). The board ROMs were read ([boot-and-firmware.md](https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/index.md#e-mus-debug-rom)), but the main program that does most of this work, MIDI included, loads from disk and was not read.
 
 ```mermaid
 flowchart LR
@@ -126,16 +126,16 @@ Board positions and parts from the [service manual](https://archive.org/details/
 |---|---|---|---|---|
 | H1 | Z80A (IC21) | main CPU | — | documented |
 | H2 | Z80A (IC66) | scanner: keys, buttons, sliders, wheels, pedal, LEDs, LCD | — | documented |
-| H3 | 2764 EPROM (IC42), 6116 RAM (IC59) | main CPU's boot ROM and static RAM | page space `0x00000`, `0x02000` | documented; reported (addresses: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
-| H4 | 2764 EPROM (IC28), 6116 RAM (IC29) | scanner ROM and RAM | scanner `0x0000`, `0x8000` | documented; reported (addresses: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
+| H3 | 2764 EPROM (IC42), 6116 RAM (IC59) | main CPU's boot ROM and static RAM; the socket also takes E-mu's debug ROM IP341 | page space `0x00000`, `0x02000` | documented; reported (addresses: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
+| H4 | 2764 EPROM (IC28), 6116 RAM (IC29) | scanner ROM and RAM; the ROM (2.1 and 3.1) also holds a dormant debug monitor ([boot-and-firmware.md](https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/index.md#e-mus-debug-rom)) | scanner `0x0000`, `0x8000` | documented; reported (addresses: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)); code (the monitor) |
 | H5 | Z80 CTC (IC60), Z80 PIO (IC24) | main CPU's timers; the PIO runs the floppy drives and the link to the scanner | I/O `0x28`, `0x30` | documented; reported (addresses: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
 | H6 | Z80 CTC (IC45), Z80 PIO (IC46), ADC0809 (IC27) | the scanner's timers, matrix and link, and eight-input converter for sliders, wheels and pedal | scanner I/O `0x60`, `0x50`, `0x34` | documented; reported (addresses: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
 | H7 | Z80 DMA | moves disk and sample data, with its own segment registers | I/O `0x20` | documented (part); reported (address: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
 | H8 | Z80 SIO (IC128) | floppy data, SMPTE encoding and decoding | I/O `0x38` | documented; reported (address: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
-| H9 | SCN2651 USART (IC107) | serial: MIDI and RS-232; its interrupt vector comes from CTC channel 1. The manual's text also credits it with fast disk transfers and block moves, which reads like the DMA's job | I/O `0x00`–`0x07` | documented; inferred (the DMA remark); reported (address: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
+| H9 | SCN2651 USART (IC107) | serial: MIDI and RS-232; its interrupt vector comes from CTC channel 1. The manual's text also credits it with fast disk transfers and block moves, which reads like the DMA's job. The debug ROM drives it as its terminal (transmit `OUT 0x04`, receive `IN 0x00`, status `IN 0x01`), and the stock boot ROMs initialise it | I/O `0x00`–`0x07` | documented; inferred (the DMA remark); reported (address: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)); code (the ROMs' use) |
 | H10 | 74LS670 (IC64) | four 4-bit segment registers: DMA low, DMA high, CPU low, CPU high. CPU low must stay 0 | I/O `0x68`–`0x6B` | documented |
 | H11 | Three 8254-2 (IC1, IC2, IC3), 10 MHz | output board timers, named for channels 0–2, 3–5 and 6–7 | I/O `0x08`, `0x10`, `0x18` | documented (parts); reported (addresses: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)); inferred (the channels' sample clocks) |
-| H12 | 74S472 PROMs (IC135, IC137 in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)), 2149 static RAMs | the microcontroller's program and register file; not dumped | — | documented (parts, sheet names); reported (positions: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)); inferred (which does what) |
+| H12 | 74S472 PROMs (IC135, IC137 in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)), 2149 static RAMs | the microcontroller's program and register file; MAME has no dump of the PROMs, owners' dumps of both are public ([R7, R8](https://wiki.jamtronix.com/emulator-ii/sources/index.md#firmware-builds-read)), not read here | — | documented (parts, sheet names); reported (positions: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)); inferred (which does what) |
 | H13 | 4164 DRAMs | sound memory, 32 on the digital board and 32 on the piggyback board | segments | documented |
 | H14 | 6072, one per channel | companding DAC | — | documented |
 | H15 | SSM2045, one per channel | four-pole filter and VCA | — | documented |

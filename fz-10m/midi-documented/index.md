@@ -65,6 +65,14 @@ The effect command's byte is read from a poor scan as `78` (inferred: it could b
 
 A full memory takes 20 to 30 minutes over MIDI and 40 seconds over the 25-pin port (documented, R2). Program data (file type 5) cannot be sent over MIDI or the port (documented, R2).
 
+Over the 25-pin port the same exchange runs in 17-byte blocks without SysEx framing: the remote block starts `7F`, carries the same eb, ev, sta and mod fields, and ends in a checksum (two's complement of the 16 bytes before it); the open block likewise (documented, R2). A computer drives either only when the unit is set to remote mode first (SELECT DEVICE, REMOTE MODE: [menu map](https://wiki.jamtronix.com/fz-10m/menu-map/index.md#T3)).
+
 ## Where the unit differs from the documents
 
-Nothing measured or read from code.
+| ID | Item | What the FZ-10M's ROM version B does | Tag |
+|---|---|---|---|
+| W1 | SysEx receive | a receiver at `0xFEB54` frames `F0` … `F7` and matches Casio's ID `44`, as V1 expects; the bytes after the ID were not decoded, so the command set has not been checked against R2 | code |
+| W2 | Dump devices | the DUMP VOICE and DUMP BANK functions offer DISK, PORT or MIDI, and the REMOTE MODE item follows them, as R1 describes | code |
+| W3 | MIDI hardware | the V50's own serial unit carries MIDI | reported ([MAME fz1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)); code (set up at boot) |
+
+No difference from the documents found; nothing measured on a unit.

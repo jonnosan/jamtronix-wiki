@@ -1,22 +1,24 @@
 address,name,kind,note
-0x0000,reset,function,IP341 debug ROM reset; takes the main boot ROM's socket
-0x0116,str_banner,data,"banner: Emulator 2 Main CPU Debugging Monitor v0.00, 4 Aug 1984"
-0x0181,str_ramcheck,data,"static RAM check text: address, data written and read on a failure"
-0x0309,command_loop,function,"reads a token, walks the command table down from 0x037A"
-0x037A,command_table,table,"one- or two-letter tokens to hi<<8|lo handlers, 0xFF-terminated"
+0x0000,reset,function,IP341 debug ROM reset; the chip takes the main boot ROM's socket
+0x0116,str_banner,data,banner: Emulator 2 Main CPU Debugging Monitor v0.00 of 4 Aug 1984
+0x0181,str_ramcheck,data,static RAM check text: the address and the data written and read
+0x0309,command_loop,function,reads a token and walks the command table down from 0x037A
+0x037A,command_table,table,one- or two-letter tokens to hi<<8|lo handlers; 0xFF ends it
 0x037B,cmd_help,function,HE: lists the commands; HElp CMD for one
-0x03b1,str_commands,data,help text: Set/Display/Fill/Move/Compare/In/Out/Call/Return/Put/Get/Test
+0x03B1,str_help,data,help texts: Set Display Fill Move Compare In Out Call Return Put Get Test
 0x09DA,cmd_input,function,I: IN (C)
 0x09E9,cmd_output,function,O: OUT (C)
-0x09FA,cmd_display,function,"D: memory (M), page (P), else a register dump"
-0x0A8D,register_dump,function,"Z80 register dump, main and alternate sets, IX IY PC SP"
+0x09FA,cmd_display,function,D: memory (M) or page (P); else the CPU registers
+0x0A8D,str_reg_heading,data,heading text of the register display: main and alternate sets IX IY PC SP
 0x0ADA,cmd_call,function,CA: call a routine
 0x0ADD,cmd_return,function,RE: resume after an NMI or RST 38
-0x0B55,cmd_set,function,"S: memory (M, 0x0B84) or a named Z80 register"
-0x0BF2,cmd_compare,function,"CP: compare SIZE bytes at two addresses, print the differences"
+0x0B55,cmd_set,function,S: memory (M) or a named Z80 register
+0x0B84,set_memory,function,S M: set memory
+0x0BF2,cmd_compare,function,CP: compare SIZE bytes at two addresses and print the differences
 0x0C30,cmd_move,function,M: SRC DEST SIZE
 0x0C36,cmd_fill,function,F: START..LAST = DATA
-0x0C5E,cmd_put_track,function,"P: put disk track; shared body 0x0C6B"
-0x0C62,cmd_get_track,function,"G: get disk track; track 0-0x9F, 19-bit address"
-0x0CAB,cmd_test,function,"T: memory, disk, burst, compatibility tests (destructive)"
-0x104F,cmd_exercise,function,"E: memory, disk, output, input exercisers (destructive)"
+0x0C5E,cmd_put_track,function,P: put a disk track; shares the body at 0x0C6B
+0x0C62,cmd_get_track,function,G: get a disk track; track 0-0x9F and a 19-bit address
+0x0C6B,track_transfer,function,body shared by P and G
+0x0CAB,cmd_test,function,T: memory (M) disk (D) burst (B) compatibility (C); destructive
+0x104F,cmd_exercise,function,E: memory (M) disk (D) output (O) input (I); destructive

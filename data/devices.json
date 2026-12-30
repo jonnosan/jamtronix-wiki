@@ -5823,7 +5823,7 @@
   "cpu": "2 × Z80A, 4 MHz",
   "firmware": "main boot 2.1 and the hard-disk boot, scanner 2.1 and 3.1, E-mu's debug ROM and the hard-disk ROM read off line; other versions from MAME",
   "documented": "MIDI set-up from the restored owner's manual; no SysEx document found",
-  "undocumented": "no MIDI/SysEx in any ROM in hand (the OS loads it from disk); E-mu's debug EPROM (a chip swap) is a serial terminal monitor whose 14-command dispatch is mapped from the code; the stock boot has no monitor, and the scanner ROM holds a dormant debug monitor of its own",
+  "undocumented": "board ROMs only: no MIDI/SysEx in any of them, and the OS that has it loads from disk, not read; E-mu's debug EPROM IP341 (a chip swap) is a serial terminal monitor whose 14-command dispatch is mapped from the code; the stock boot has no monitor, and the scanner ROM holds a dormant debug monitor of its own; Ghidra labels for both",
   "memory_map": "block level and the segment registers from E-mu's service manual; addresses from MAME: paged 512 KB space, I/O ports",
   "boot": "OS from disk (3.1, late 1987); EII+HD boots from hard disk unless a floppy is in; floppy images via HxC",
   "study": [
@@ -5864,10 +5864,10 @@
    },
    "dsp": {
     "family": "None (analogue or discrete circuits)",
-    "part": "discrete logic with a PROM-based controller (by inference)",
+    "part": "E-mu's microcontroller: a state machine in logic with two PROMs",
     "rows": [
-     "H9",
-     "P4"
+     "K6",
+     "H12"
     ],
     "chips": []
    }
@@ -5879,7 +5879,7 @@
    "not-yet-studied"
   ],
   "last_changed": "2026-12-30",
-  "commit": "af2c33b",
+  "commit": "435d7aa",
   "url": "https://wiki.jamtronix.com/emulator-ii/",
   "pages": [
    {
@@ -8418,7 +8418,7 @@
    "recoverable"
   ],
   "last_changed": "2026-12-30",
-  "commit": "ad7eadc",
+  "commit": "f7f05ae",
   "url": "https://wiki.jamtronix.com/s-550/",
   "pages": [
    {
@@ -9448,13 +9448,13 @@
   "name": "FZ-10M (FZ-1, FZ-20M)",
   "maker": "Casio",
   "cpu": "NEC V50 (µPD70216), 16 MHz",
-  "firmware": "none read (documents only); ROM version B (FZ-20M: C) named",
-  "documented": "Casio's programmer's reference: F0 44 02 00 7n transfer protocol (remote save/load, open, data, OK, close)",
-  "undocumented": "none found; DISPLAY held at power-on adds a System Tools menu (FZ-1 service manual); program files on disk run at 6000h",
-  "memory_map": "yes, reported from MAME and Rainer Buchty",
-  "boot": "EPROM swaps only; diagnostic floppy; disk format reported",
+  "firmware": "FZ-10M ROM version B read (code); ROM version C (FZ-20M) named",
+  "documented": "Casio's programmer's reference: F0 44 02 00 7n transfer protocol (remote save/load, open, data, OK, close), over MIDI and the 25-pin port",
+  "undocumented": "none found; SysEx receiver matches Casio's ID, commands not decoded; DISPLAY held at power-on adds a System Tools menu (FZ-1 and FZ-20M service manuals; its items in the FZ-10M code); REMOTE MODE drives dumps from a computer",
+  "memory_map": "yes, reported from MAME and Rainer Buchty; ROM place and boot checked in code",
+  "boot": "EPROM swaps only; boot jump F000:0650; program files on disk run at 6000h; diagnostic floppy; disk format reported",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
@@ -9512,7 +9512,7 @@
    "not-yet-studied"
   ],
   "last_changed": "2026-12-30",
-  "commit": "d990058",
+  "commit": "e120d75",
   "url": "https://wiki.jamtronix.com/fz-10m/",
   "pages": [
    {

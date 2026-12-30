@@ -2,13 +2,16 @@
 
 ## Summary
 
-None found. No SysEx document for the Emulator II was found, and E-mu's 1985 service manual describes none; no one else's report of an
-undocumented message was found either. The board ROM images in hand — main boot 2.1, the hard-disk boot, scanner
-2.1 and 3.1, the IP341 debug ROM and the hard-disk/SCSI ROM — were read off line, and none of them carries any MIDI
-or SysEx handling: those ROMs are a floppy loader, the panel scanner, a service monitor and Adaptec bridge glue.
-The operating system that implements MIDI loads from floppy at every start, and no OS disk image was read, so the
-MIDI surface the OS exposes is still unknown. What the computer port carries is the more likely place for more: it
-is RS-422 on most units, and editors use it.
+**Scope: the board ROMs only, not the operating system.** The operating system that implements MIDI loads from
+floppy at every start, and no OS disk image was read, so the MIDI surface the unit offers is still unknown: what
+follows says only that the board ROMs carry none.
+
+None found. No SysEx document for the Emulator II was found, and E-mu's 1985 service manual describes none; no one
+else's report of an undocumented message was found either. The board ROM images in hand — main boot 2.1, the
+hard-disk boot, scanner 2.1 and 3.1, the IP341 debug ROM and the hard-disk/SCSI ROM — were read off line, and none
+of them carries any MIDI or SysEx handling: those ROMs are a floppy loader, the panel scanner, a service monitor and
+Adaptec SCSI bridge code (code). What the computer port carries is the more likely place for more: it is RS-422 on
+most units, and editors use it.
 
 ## Messages
 
@@ -33,3 +36,4 @@ read of the board ROM images with a disassembler. Nothing was tried on a unit.
 |---|---|
 | Q1 | Whether the operating system accepts any SysEx |
 | Q2 | The RS-422 protocol: which commands Sound Designer and the newer editors send |
+| Q3 | What the OS on disk does with MIDI and SysEx: needs an OS disk image |

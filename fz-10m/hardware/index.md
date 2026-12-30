@@ -9,7 +9,7 @@ All rows: documented (FZ-1 owner's manual), unless a row says otherwise.
 | IO1 | Line out 1–8 | out | jack | mono; balancing not stated | 1 kΩ, 0.3 V RMS on the FZ-1; one voice each |
 | IO2 | Mix out | out | jack | mono; balancing not stated | 1 kΩ, 2.4 V RMS on the FZ-1 |
 | IO3 | Mic in, line in | in | jack | mono | 10 kΩ, 4 mV; 100 kΩ, 100 mV on the FZ-1 |
-| IO4 | MIDI In, Out, Thru | in, out, thru | 5-pin DIN | MIDI | |
+| IO4 | MIDI In, Out, Thru | in, out, thru | 5-pin DIN | MIDI | on the V50's own serial unit, no separate UART; Thru is fed from In (reported: [MAME fz1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)); the boot code sets that unit up (code) |
 | IO5 | External port | in, out | 25-pin D | parallel data link, not RS-232 | FZ to FZ, or to a PC with a cable and software |
 | IO6 | Foot switch, foot volume | in | jack | switch; pedal | FZ-1; the FZ-10M's are not stated |
 | IO7 | Floppy drive | in, out | built in | 3.5-inch 2HD | |
@@ -58,7 +58,7 @@ From the FZ-1 service manual (documented) and [MAME](https://github.com/mamedev/
 
 ```mermaid
 flowchart LR
-  subgraph CPU["V50 program (not read)"]
+  subgraph CPU["V50 program, ROM version B"]
     direction LR
     v["voices: start, loop, pitch"]:::dig
     e["DCA and DCF envelopes, LFO"]:::dig
@@ -75,7 +75,7 @@ flowchart LR
   classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
 ```
 
-The split of jobs is inferred from the voice parameters the owner's manual lists (DCA and DCF envelopes, LFO).
+The split of jobs is inferred from the voice parameters the owner's manual lists (DCA and DCF envelopes, LFO); the program was read only as far as boot, the MIDI serial unit and the SysEx receiver (code).
 
 ### Logical: modified firmware
 
@@ -109,14 +109,14 @@ None known. Loadable program files (Casio's optional software) run alongside the
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | NEC V50 µPD70216 | CPU, with timer, UART, interrupt and DMA units inside | internal units at I/O C0h–F0h | documented; reported ([Rainer Buchty](http://www.buchty.net/casio/)) |
+| H1 | NEC V50 µPD70216 | CPU, with timer, UART, interrupt and DMA units inside | internal units at I/O C0h–F0h; their control registers at FFF0h–FFFFh | documented; reported ([Rainer Buchty](http://www.buchty.net/casio/)); code: the boot code writes FFF0h–FFFFh, and the serial (MIDI) data and status are read in the C0h–E2h range |
 | H2 | GAA µPD65081G-012 | wave RAM address generator | I/O 00h | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp), [Rainer Buchty](http://www.buchty.net/casio/)) |
 | H3 | GAB µPD65042G-052 | PCM interrupt and sample-and-hold timing | I/O 08h | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
 | H4 | GAS µPD65012G-074 | bus arbiter, DRAM refresh | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
 | H5 | GAX MB653121 | sample RAM output to two DACs | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
 | H6 | µPD72065 (765-compatible) | floppy controller | I/O 10h | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
 | H7 | 2 × 8255 | parallel I/O: external port, LEDs | I/O 18h, 20h | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
-| H8 | MB87186 × 4 | filter and amplifier | I/O 80h–BFh | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
+| H8 | MB87186 × 4 | filter and amplifier | I/O 80h–9Fh (write only); A0h–BFh is RAM | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
 | H9 | GAL µPD65012G-046, HD44350 + 2 × HD44251 | LCD interface and controllers | I/O 70h | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
 | H10 | MB89352 | SCSI controller (FZ-20M) | I/O 30h | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
 | H11 | µPD8049 and MSM6200 | key scanning and velocity (FZ-1 keyboard only) | — | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
@@ -127,12 +127,12 @@ None known. Loadable program files (Casio's optional software) run alongside the
 |---|---|---|---|
 | A1 | `0x00000`–`0x0FFFF` | work RAM | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
 | A2 | `0x10000`–`0x1FFFF` | 64 KB window on wave RAM, banked | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
-| A3 | `0x80000`–`0xFFFFF` | program ROM (64 KB, mirrored) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
+| A3 | `0x80000`–`0xFFFFF` | program ROM (64 KB, mirrored); the program runs as one segment from the top copy, `F000:0000` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)); the top copy code |
 | A4 | `0x06000` up | where a program file from disk is loaded | documented (programmer's reference) |
 | A5 | I/O `0x28`, `0x48`–`0x58` | unused, free for added hardware | reported ([Rainer Buchty](http://www.buchty.net/casio/)) |
 
-Found by MAME's authors and Rainer Buchty from the schematics and code; not checked here.
+Found by MAME's authors and Rainer Buchty from the schematics and code; only the ROM's place and the boot jump were checked against the FZ-10M image here (code).
 
 ## Sources
 
-The FZ-1 service manual ([Rainer Buchty's copy](http://www.buchty.net/casio/)) and the FZ-20M service manual ([Florian Anwander's page](http://www.florian-anwander.de/casio_fz20m/)); [MAME fz1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp). Details in [sources.md](https://wiki.jamtronix.com/fz-10m/sources/index.md).
+The FZ-1 service manual ([Rainer Buchty's copy](http://www.buchty.net/casio/)) and the FZ-20M service manual ([Florian Anwander's page](http://www.florian-anwander.de/casio_fz20m/)); [MAME fz1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp); our read of the FZ-10M's ROM version B. Details in [sources.md](https://wiki.jamtronix.com/fz-10m/sources/index.md).
