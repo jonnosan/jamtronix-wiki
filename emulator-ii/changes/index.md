@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-ii/panel.json) | Front panel drawing from listing photos |
 | C7 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels-diag.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-ii/ghidra-labels-diag.csv) | Ghidra quick start and labels for the debug ROM |
 | C6 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/emulator-ii/sources/index.md) | More related projects credited |
 | C5 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/emulator-ii/index.md) | Firmware-starter rows I9 to I13 |
