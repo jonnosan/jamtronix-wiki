@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C14 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/td-3/panel.json) | Panel re-measured from photos of a unit; legends added |
 | C13 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/td-3/panel.json) | Top panel drawing, from the quick start guide |
 | C12 | 30 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/td-3/file-formats/index.md), [hardware.md](https://wiki.jamtronix.com/td-3/hardware/index.md) | Tag line on single-source tables |
 | C11 | 30 Dec 2026 | [compare-td-3-tb-303.md](https://wiki.jamtronix.com/td-3/compare-td-3-tb-303/index.md) | TB-303 loader named line-gated |

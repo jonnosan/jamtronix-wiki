@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C15 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/panel.json) | Panel re-measured from photos of a unit; lights, legends added |
 | C14 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/panel.json) | Top panel drawing, from the owner's manual |
 | C13 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/tr-8/hardware/index.md) | Tag line on single-source tables |
 | C12 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/tr-8/index.md), [hardware.md](https://wiki.jamtronix.com/tr-8/hardware/index.md) | Second processor's USB and MIDI role; sources |
