@@ -5,6 +5,11 @@ the E-Loader manual and the technical documents; nothing was watched on a unit. 
 Classic EOS, mapped in full in the [E6400 menu map](https://wiki.jamtronix.com/e6400/menu-map/index.md); the Ultras add effects and RFX pages, the Beat Munger
 and MIDI triggers, not mapped here. Soft keys are named by their labels. Sources: [sources.md](https://wiki.jamtronix.com/eos-ultra/sources/index.md).
 
+The panel drawing is the E6400's: E-mu's Ultra parts list gives the Ultra front panel the same parts as the E6400's (38 switches,
+8 red and 2 green LEDs, the 240 × 64 LCD, the same bezel, insert panel, mounting plate and knobs), with its own overlay and lens
+(documented: technical documents, pp. 114–115 and 136–137). The printed names drawn are the E6400 overlay's; the Ultra overlay was
+not read.
+
 ## Panel
 
 | ID | Control | What it does | Remote | Tag |
@@ -15,6 +20,9 @@ and MIDI triggers, not mapped here. Soft keys are named by their labels. Sources
 | C4 | Cursor keys, data wheel, Inc, Dec, keypad | fields and values | remote-panel key press and wheel | documented; reported |
 | C5 | Assignable keys, Audition | jump to a chosen screen; play | remote-panel key press | documented; reported |
 | C6 | ASCII keyboard (D-WAM socket) | the panel's functions and naming | — | documented |
+| C7 | Previous Page, Next Page | the pages of a group | remote-panel key press | documented |
+| C8 | Volume | the output level | none | documented |
+| C9 | floppy drive | banks, MIDI, WAVE and AIFF files, OS updates | none | documented |
 
 ## Overview
 

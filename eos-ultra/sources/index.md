@@ -1,5 +1,10 @@
 # E-mu EOS Ultra series: sources
 
+Most of what this folder says about the inside of EOS 4.70 comes from
+[rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta) (A1 below), hardware-confirmed there on an E4 Ultra and
+not re-derived here; this folder collates and links it, checks the headline facts against the 4.70 image (R1, R2) and ties it
+to the Classic EOS read in [e6400](https://wiki.jamtronix.com/e6400/index.md) and [emulator-iv](https://wiki.jamtronix.com/emulator-iv/index.md).
+
 ## Documents
 
 | ID | Title | Version, date | Where from | Used for |
@@ -16,12 +21,22 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None here. EOS 4.61 (Ultra), the Ultra Flash Prep and the Primary Loader 01f05 were compared with the Classic OS in the
+None of these files are in this repo. Check your own copy against the SHA-256.
+
+| ID | Build | File | Size (bytes) | SHA-256 | Where from |
+|---|---|---|---|---|---|
+| R1 | **EOS 4.70** (Ultra; the main subject) | E-mu's EOS 4.70 update image: the 1.44 MB OS floppy, header name `EOS v4.70` | 1,474,560 | `275bbaa9cd0d564f5cdcee0123b71dc7e71e5e6eea4424fc79925b57a28e114b` | E-mu's EOS 4.70 update image; no copy of E-mu's own download page for it was found |
+| R2 | EOS 4.70, decompressed (from R1) | the raw OS image, loaded at `0x20000` | 1,965,696 (`0x1DFE80`) | `b2f40bd9a9c513abb92455938565f900c0343adfa9475d8b1fa4d36b049a0af3` | R1, unpacked as in [boot-and-firmware.md](https://wiki.jamtronix.com/eos-ultra/boot-and-firmware/index.md#J1) |
+
+EOS 4.61 (Ultra), the Ultra Flash Prep and the Primary Loader 01f05 were compared with the Classic OS in the
 [E6400 folder](https://wiki.jamtronix.com/e6400/sources/index.md#firmware-builds-read), with their sizes and SHA-256.
 
 ## Tools
 
-None used beyond reading the documents.
+| ID | Tool | Use |
+|---|---|---|
+| T1 | Our own Python script | the LZ77 unpacker for R1, written from the format in [boot-and-firmware.md](https://wiki.jamtronix.com/eos-ultra/boot-and-firmware/index.md#M6); checked by the header checksum |
+| T2 | Ghidra 12.2, language `68000:BE:32:Coldfire` (stock) | the reset code and strings of R2 |
 
 ## Prior art
 
@@ -29,7 +44,7 @@ The Classic EOS, read and tried on a unit, with Ultra images compared, is in thi
 
 | ID | Project | What it covers |
 |---|---|---|
-| A1 | [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta) | an unofficial EOS 4.71-beta2 for Ultras, built as a patch to the owner's 4.70; notes on the image format, the CPU and its map, the editor SysEx, the ASCII keyboard, 4.70's bugs |
+| A1 | [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta) | an unofficial EOS 4.71-beta2 for Ultras, built as a patch to the owner's 4.70 (E-mu's code is not distributed); its [TECHNICAL.md](https://github.com/rfidmusic/EOS-4.71-beta/blob/main/docs/TECHNICAL.md), [eos_sysex.md](https://github.com/rfidmusic/EOS-4.71-beta/blob/main/notes/eos_sysex.md) and [disk_units.md](https://github.com/rfidmusic/EOS-4.71-beta/blob/main/notes/disk_units.md) are the source of this folder's memory map, editor and remote SysEx addresses, parameter table and disk-unit architecture; also the image format, the ASCII keyboard, 4.70's bugs, Ghidra scripts |
 | A2 | [lentferj/eosed](https://github.com/lentferj/eosed) | a terminal editor and front panel, worked out on an E4XT Ultra with 4.70 |
 | A3 | [chrispurusha/EmuUtility](https://github.com/chrispurusha/EmuUtility) | a macOS front-panel app; notes from an E5000 |
 | A4 | [midimachines, "Talking SysEx with E-MU Ultra" (2016)](https://midimachines.wordpress.com/2016/04/30/arduino-midi-and-sampler-ultra-series/) | the remote panel's session and key messages, captured on an Ultra |

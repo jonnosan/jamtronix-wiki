@@ -104,7 +104,7 @@ also had filters modelled on the CEM3320, dropped in build 3.
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | P1 | CPU | ColdFire 5206, 3.3 V | documented (parts list) |
-| P2 | CPU, as read from the code | MCF5206e (ColdFire V2) | reported ([rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta/blob/main/docs/TECHNICAL.md)) |
+| P2 | CPU, as read from the code | ColdFire: the 4.70 reset code sets the ColdFire base registers MBAR and RAMBAR by `movec` (code); MCF5206e (ColdFire V2), big-endian (reported: [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta/blob/main/docs/TECHNICAL.md)) | code; reported |
 | P3 | CPU RAM | 8 MB, about 4 MB usable | documented (EOS 4.0 manual) |
 | P4 | Sample RAM | 72-pin SIMMs, two places, up to 128 MB; as shipped 64 MB (E4XT), 16 MB (E-Synth, E6400), 4 MB (E5000) | documented |
 | P5 | Display | 240 × 64 LCD; green on the E5000 | documented; reported ([Sound On Sound](https://www.soundonsound.com/reviews/emu-e5000-ultra)) |
@@ -118,7 +118,7 @@ From the Ultra main board parts list (documented). Chip-select addresses are fro
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | ColdFire 5206 (U65) | CPU | registers at `0x20000000` | documented; reported (address) |
+| H1 | ColdFire 5206 (U65) | CPU | registers at `0x20000000` | documented; code (address, set at reset) |
 | H2 | Altera FLEX 6016 (U45), an E-mu-programmed part | FPGA, loaded at boot | — | documented |
 | H3 | 2 × E-mu G2.0-chip | sound engine | — | documented |
 | H4 | 4 × E-mu H1.5-chip | digital filters | — | documented |
@@ -135,18 +135,34 @@ From the Ultra main board parts list (documented). Chip-select addresses are fro
 
 ## Memory map
 
-From the 4.70 reset code (reported: [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta/blob/main/docs/TECHNICAL.md)).
+From the 4.70 reset code: the rows marked code were read from the bytes at the entry `0x20602`; the rest is reported by
+[rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta/blob/main/docs/TECHNICAL.md).
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
-| A1 | `0x00000000`–`0x0001FFFF` | flash: the boot loader | reported |
-| A2 | `0x00020000` up | flash: EOS, entry `0x00020602` | reported |
-| A3 | `0x02000000`, `0x03000000`, `0x04000000`, `0x05000000`, `0x06000000`, `0x08000000` | other chip selects; `0x03000000` the most used I/O | reported |
-| A4 | `0x10000000`–`0x107FFFFF` | 8 MB OS DRAM; vector base at its start | reported |
-| A5 | `0x107FE000` | 8 KB on-chip SRAM | reported |
-| A6 | `0x20000000` | ColdFire module registers | reported |
+| A1 | `0x00000000`–`0x0001FFFF` | flash on chip select 0: the boot loader | reported |
+| A2 | `0x00020000` up | flash: EOS, run in place; entry `0x00020602` | code (entry); reported |
+| A3 | `0x02000000`, `0x03000000`, `0x04000000`, `0x05000000`, `0x06000000`, `0x08000000` | other chip selects; `0x03000000` the most used I/O, `0x08000800` much used | reported |
+| A4 | `0x10000000`–`0x107FFFFF` | 8 MB OS DRAM; the vector base and the first stack at `0x10000000`, then the stack at `0x10800000` | code (vector base, stacks); reported (size) |
+| A5 | `0x107FE000` | 8 KB on-chip SRAM (RAMBAR) | code |
+| A6 | `0x20000000` | ColdFire module registers (MBAR) | code |
+| A7 | `0x10200000` | where the boot loader unpacks the image and checks its sum before writing flash | reported |
+
+**Disk units in 4.70**, loaded at `0x20000`.
+
+All rows: reported ([rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta/blob/main/notes/disk_units.md)), unless a row says otherwise.
+
+| ID | Item | What is reported |
+|---|---|---|
+| U1 | Units | 0–44, SCSI ID × 4 + partition; SCSI ID 11 is the floppy drive; a drive letter maps to a unit as (letter − A) div 4 |
+| U2 | Driver | one generic block driver, `0x7F8B8`, serves every unit through two identical tables of 45 records of 22 bytes, `0x7F9CE` and `0x7FDAC` |
+| U3 | Floppy and SCSI | the floppy driver `0x41B30`; SCSI read `0x1133B8` (CDB `08`/`28`) and write `0x113470` (`0A`/`2A`) |
+| U4 | State | 0x8A bytes per SCSI ID from `0x1030CE5C`; a flag at `0x102BFF44` makes the driver skip the partition offset |
+
+The disk strings ("No Floppy Disk", "Floppy CRC Error", "Disk Write Protected", "Mounting IDE drive", "Mounting SCSI drive") are in
+the 4.70 image (code).
 
 ## Sources
 
-E-mu's *EOS Technical Documents* (Ultra parts list and schematic SK10485, boot diagnostics) and comparison chart;
-[rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta) for the addresses. Details in [sources.md](https://wiki.jamtronix.com/eos-ultra/sources/index.md).
+E-mu's *EOS Technical Documents* (Ultra parts list and schematic SK10485, boot diagnostics) and comparison chart; the 4.70
+image's reset code; [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta) for the other addresses. Details in [sources.md](https://wiki.jamtronix.com/eos-ultra/sources/index.md).
