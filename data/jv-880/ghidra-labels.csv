@@ -1,0 +1,40 @@
+address,name,kind,note
+0x00000,vector_table,data,H8/500 max-mode 4-byte vectors; reset=00 00 07 da (CP0 PC07da)
+0x0007da,reset_entry,function,reset target: RAMCR/port/timer/SCI init then RAM clear + task boot
+0x00052e,kern_syscall_trapa48,function,trapa #0x48: wake task/post event; task-ready bitmap @0x8022
+0x00057b,kern_syscall_trapa40,function,trapa #0x40 syscall handler (OS primitive)
+0x000426,kern_syscall_trapa44,function,trapa #0x44 syscall handler (OS primitive)
+0x000283,kern_syscall_trapa4c,function,trapa #0x4c syscall handler (create task)
+0x000617,task_scheduler,function,preemptive-kernel scheduler/context switch; per-task SP @0x803e
+0x003492,lcd_flush,function,flush LCD write-FIFO @0x6338 (reg/byte pairs) to 0xf404 and 0xf405
+0x003513,panel_scan,function,key-matrix scan: write io_sd@0xf401 fe/fd/ff read P7DR; word@0xa6472
+0x0036db,panel_adc_card,function,ADC read (knobs) + data-card @0xe0000 presence poll
+0x006aa5,midi_parse_loop,function,MIDI RX parse loop; RX FIFO @0xa4aae read-idx @0xa4baf
+0x006b04,midi_status_classify,function,status route F0->6eb3 F7->6f5c FE act-sense realtime chan
+0x006eb3,sysex_header_parse,function,SysEx hdr: a48ae=0x41 Roland / a48af=dev=unit&1f / a48b0=model
+0x006ecd,sysex_model_cmp,function,model-ID compare 0x46=JV-80/880 (documented); alt 3f-42 flag-gated
+0x006f5c,sysex_eox,function,F7/EOX: verify checksum @0xa4bd3 then dispatch via trapa #0x48
+0x007111,sysex_tx_dt1,function,build+send DT1: F0 41 dev 46 12 data sum F7; src buf @0xa61bb
+0x0071be,midi_tx_byte,function,transmit one MIDI byte via SCI TDR 0xffdb
+0x02e800,ic17_sysex_tx_helper,function,IC17 CODE (not data): DT1 addr/data buffer prep; pjsr from 0x7159
+0x0f401,ga_scan_lcd_sel,io,GA 0xf401: io_sd key-scan column out + LCD-enable strobe
+0x08000,work_ram,ram,24KB static work RAM; mirror at +0xa0000
+0x0f000,tc6116_pcm,io,Roland GP TC6116 PCM tone-generator regs (0xf000-0xf3ff)
+0x0f400,gate_array,io,gate array IRQ/control ga_r/ga_w (0xf400-0xf403)
+0x0f402,ga_int_trigger,io,gate-array interrupt-source read; clears IRQ0
+0x0f404,hd44780_lcd,io,"HD44780 LCD, 24 characters x 2 lines (0xf404-0xf405)"
+0x0f406,ga_unknown,io,unknown gate-array regs (write-ignored in MAME)
+0xa0000,ram_ext,ram,external RAM 0xa0000-0xbffff
+0xc0000,nvram,ram,battery NVRAM 0xc0000-0xd7fff (user patch/perf/rhythm)
+0xe0000,data_card_slot,data,DATA/RAM card slot; reads 0xff empty (M-256E)
+0xffd8,sci_smr,io,on-chip SCI = MIDI (ffd8 SMR..ffdd RDR); single SCI
+0xfff0,h8_sfr_block,io,H8/532 on-chip SFRs 0xff80-0xffff (ports/timers/ADC/INTC)
+0x40001,patch_group_A,data,IC17[0] preset patch/tone group A; ~60B records 12-char names
+0x10001,perf_patch_block,data,IC17[0x10000] preset performances+patches (Roland JV-80)
+0x20000,demo_songs,data,IC17[0x20000] demo songs (Intro/Guitars/Synthony/Piano Hop)
+0x2c000,param_tables,data,IC17[0x2c000] binary param tables (TVF/env/pitch) + code ~0x2e800
+0x3c000,lcd_menu_templates,data,IC17[0x3c000] LCD templates = full Patch/System/Util/Test menu
+0x3f132,version_banner,data,JV-880 TEST MODE VERSION 1.01 92/12/14 (fw v1.01 build date)
+0x3f17c,test_menu,data,1LCD 2Memory 3RAM-CARD 4Expansion-PCB 5Switch 6LED&ENC 7MIDI 8Sound
+0x3d45f,midi_unit_number,data,System MIDI Unit number = SysEx device ID; Exclusive Rx @0x3d63f
+0x3e5e2,util_bulk_dump,data,Util Bulk dump INT/CARD~MIDI; Temp dump PERF/PATCH/RHYTHM/ALL

@@ -4,7 +4,7 @@
 |---|---|---|
 | I1 | Maker | Roland |
 | I2 | Model(s) covered | the **JV-880** (1992, 1U rack: the JV-80's sound engine) and the **JV-1080** (1994, 2U rack, 64 voices, four expansion slots), with their SR-JV80 wave expansion boards, PCM cards and DATA cards. The JV-2080, XP-50 and JV-1010 are later relatives, named where others' work on them applies |
-| I3 | Firmware studied | none read. JV-880 versions 1.00 and 1.01 named by [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jv80.cpp); no JV-1080 version list found. Addresses in this folder are [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jv80.cpp)'s for the JV-880 |
+| I3 | Firmware studied | none read here; the JV-880's 1.01 has since been read, in its own folder, [jv-880](https://wiki.jamtronix.com/jv-880/index.md). JV-880 versions 1.00 and 1.01 named by [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jv80.cpp); no JV-1080 version list found. Addresses in this folder are [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jv80.cpp)'s for the JV-880 |
 | I4 | Units examined | none |
 | I5 | Findings as of | 28 Dec 2026 |
 | I6 | Study level | documents only |
