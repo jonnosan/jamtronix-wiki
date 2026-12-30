@@ -2,7 +2,7 @@
 
 ## Firmware images
 
-No image was read here. The sizes and versions are those [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp) lists; hashes are in MAME's driver.
+3.12 was read here: its two 262,144-byte halves, the low (even) and high (odd) bytes, interleaved into one 524,288-byte image ([sources.md R1](https://wiki.jamtronix.com/mpc3000/sources/index.md#R1)); each half is the same as in MAME's 3.12 set. The other sizes and versions are those [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp) lists; hashes are in MAME's driver.
 
 | ID | Version | Chips | What is known | Tag |
 |---|---|---|---|---|
@@ -17,12 +17,13 @@ No image was read here. The sizes and versions are those [MAME](https://github.c
 
 | ID | Step | Tag |
 |---|---|---|
-| B1 | the OS runs from the EPROMs; Akai's own versions need no disk to start | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp)); inferred |
+| B1 | the OS runs from the EPROMs; Akai's own versions need no disk to start | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp)); code (3.12: no copy to RAM, code at `0x80000` up) |
+| B5 | 3.12 at reset: `FFFF:0000` holds `EA 00 00 F0 FF`, a far jump to `FFF0:0000` (`0xFFF00`); that code first writes the V53's own peripheral registers (I/O `0xFFE0`–`0xFFFF`), then starts the rest | code |
 | B2 | with a floppy in the drive at power-on, the first `.APS` file is loaded with its sounds; with none, up to 24 `.PGM` files; then the first `.ALL` file | documented |
 | B3 | with no floppy and a SCSI hard disk, `STARTUP.APS` (with its sounds) and `STARTUP.ALL` are loaded from partition A | documented |
 | B4 | with a floppy (or Gotek image) holding an OS file (`STARTUP.SYS`) in the drive at power-on, that OS is loaded and run in place of the EPROMs' own; it is looked for on the floppy only, not on SCSI | reported ([3K PLUS on altstrument.org](https://altstrument.org/firmware/akai-mpc3000/3k-plus), [SPODMOD on altstrument.org](https://altstrument.org/firmware/akai-mpc3000/spodmod-mpc3000xl), [Deep88](https://www.deep88.com/vibecod/mpc3000/)) |
 
-No key held at power-on, test mode or diagnostics was found in the manual, the service manual or any other source read.
+No key held at power-on, test mode or diagnostics was found in the manual, the service manual or any other source read, nor in the 3.12 code: its only service text is the crash screen's line sending the owner to a service centre (code).
 
 ## Firmware update
 
@@ -36,6 +37,17 @@ No key held at power-on, test mode or diagnostics was found in the manual, the s
 
 | ID | Question |
 |---|---|
-| Q1 | Whether a test mode exists, as on the [MPC2000](https://wiki.jamtronix.com/mpc2000/boot-and-firmware/index.md#boot-sequence) |
+| Q1 | Whether a test mode exists, as on the [MPC2000](https://wiki.jamtronix.com/mpc2000/boot-and-firmware/index.md#boot-sequence): none in 3.12's text or found in its code; the panel processor's own program was not read |
 | Q2 | What changed in 3.11 and 3.12 |
 | Q3 | Whether Vailixi 3.50 changes any MIDI message handling beyond what its product page lists |
+
+## Ghidra quick start
+
+| ID | Row | What to do |
+|---|---|---|
+| J1 | Image | OS 3.12: interleave the low-byte EPROM (even addresses) and the high-byte EPROM (odd) into one 524,288-byte file ([sources.md R1](https://wiki.jamtronix.com/mpc3000/sources/index.md#R1)); a far jump at file offset `0x7FFF0` confirms the order (code) |
+| J2 | Language | `x86:LE:16:Real Mode`, built into Ghidra; the V53 runs 8086 code (code) |
+| J3 | Memory blocks | the image at `8000:0000` (physical `0x80000`–`0xFFFFF`, the EPROMs' upper copy; [A1](https://wiki.jamtronix.com/mpc3000/hardware/index.md#A1)); RAM `0x300000`–`0x3FFFFF` and battery-backed RAM `0x500000`–`0x500FFF` lie above 1 MB, reached through the V53's extended addressing (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp)) |
+| J4 | Entry points | reset `0xFFFF0`, a far jump to `0xFFF00` ([B5](#B5)) (code) |
+| J5 | Where to start | the MIDI receive dispatcher `0xDAE36`; the event framer `0xDCE14`, which writes the Akai ID `47`; the universal SysEx branch `0xF13AE`; the byte dispatcher `0xDF14A` ([C2](https://wiki.jamtronix.com/mpc3000/midi-undocumented/index.md#C2)); all in [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mpc3000/ghidra-labels.csv) (code) |
+| J6 | Traps | the reset vector's segment is `FFF0`, not `F000`: starting at `0xF0000` lands in an unrelated routine. The two EPROMs must be interleaved before loading. Ghidra cannot decode some V53-only instructions and warns; the listing is sound. I/O ports and RAM variables are left out of the labels: ports are in the x86 I/O space, and the RAM variables are offsets in a data segment not pinned here, which in a flat load would land on the EPROMs' lower copy. The panel's µPD78C10 has its own image, not covered (code) |

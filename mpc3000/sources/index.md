@@ -11,12 +11,17 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. No image was downloaded or read; the versions and chip sizes on these pages are those [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp)
-lists, with its hashes.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | OS 3.12, the two EPROM halves interleaved (low byte even, high byte odd) | 524,288 | `ad9974c9c541e14eae1740825edb23edf58c1f0c3a9f6868e62fcf8f6f9f7eb8` | a dump shared by an owner; each half matches MAME's 3.12 set (CRC32 `d4fb6439` low, `80ee0ab9` high) |
+
+The other versions and chip sizes on these pages are those [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp) lists, with its hashes.
 
 ## Tools
 
-None: no tool was run for this page.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | Ghidra, built-in `x86:LE:16:Real Mode` | reading 3.12 ([Ghidra quick start](https://wiki.jamtronix.com/mpc3000/boot-and-firmware/index.md#ghidra-quick-start)) |
 
 ## Prior art
 
