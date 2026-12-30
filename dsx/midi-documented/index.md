@@ -2,7 +2,7 @@
 
 The DSX has no MIDI port: it predates MIDI and talks to its synth over Oberheim's parallel computer interface. This
 page restates what Oberheim documents about that interface and about the one route from the DSX to MIDI, through an
-OB-8's MIDI option. Nothing was tried on a unit.
+OB-8's MIDI option. Nothing was tried on a unit; the 3.04 code was read.
 
 ## Sources
 
@@ -47,4 +47,4 @@ The synth's RAM locations are in [hardware.md](https://wiki.jamtronix.com/dsx/ha
 
 ## Where the unit differs from the documents
 
-Nothing was tried on a unit. [Encore Electronics](https://encoreelectronics.com/cont_ob8mk.html) reports a note-locking fault in Oberheim's own OB-8 MIDI interface, fixed in its OB8-MK kit, which also passes DSX notes to MIDI (reported).
+Nothing was tried on a unit. The 3.04 code agrees with the protocol above and shows no difference: its NMI entry at `0x0066` answers the synth's interrupt, and it addresses `4010`–`4017`, `402E`, `40AA` and `40E0`–`40EF` as the service manual gives them (code; [F9](https://wiki.jamtronix.com/dsx/index.md#F9)). How it reads the vector and which of the eight voices it fills on each call were not traced. [Encore Electronics](https://encoreelectronics.com/cont_ob8mk.html) reports a note-locking fault in Oberheim's own OB-8 MIDI interface, fixed in its OB8-MK kit, which also passes DSX notes to MIDI (reported).

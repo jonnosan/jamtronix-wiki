@@ -4,7 +4,7 @@ From Oberheim's DSX service manual of February 1982 ([Electrongate](https://www.
 processor-board, switch-board and rear-panel schematics of 1 Dec 1981 ([sheet 1](https://www.electrongate.com/obfiles/dsx_sch1.png),
 [sheet 2](https://www.electrongate.com/obfiles/dsx_sch2.png), [sheet 3](https://www.electrongate.com/obfiles/dsx_sch3.png),
 [switch board](https://www.electrongate.com/obfiles/dsx_sch5.png), [rear panel](https://www.electrongate.com/obfiles/dsx_sch6.png)) unless a
-row says otherwise. Schematic facts are tagged documented; what we read into them is inferred.
+row says otherwise. Schematic facts are tagged documented; what we read into them is inferred; what the 3.04 image shows is tagged code.
 
 ## I/O
 
@@ -120,7 +120,7 @@ None known. Hardware add-ons are on the synth side: [Encore Electronics' OB8-MK]
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | Z80 (U65) | CPU | — | documented |
-| H2 | 2732 EPROMs U76, U63, U75 | program, labelled `-0`, `-1`, `-2` in that order | below `8000`; exact ranges not settled | documented; region inferred |
+| H2 | 2732 EPROMs U76, U63, U75 | program, labelled `-0`, `-1`, `-2` in that order | `0000`–`2FFF`, 4 KB each in that order | documented; addresses code (3.04 runs as one image in that order) |
 | H3 | 6116 RAM U55–U58, U68–U71 | basic memory, RAM0–RAM7 | `8000`–`BFFF`, 2 KB each | documented; addresses inferred from the decoder |
 | H4 | 6116 RAM U59–U62, U72–U74 | memory expansion, RAM8–RAM14 | `C000`–`F7FF` | documented; addresses inferred |
 | H5 | 74LS139 U50, 74LS42 U49 and U34 | program and I/O decoding below `8000`: converter, gate, timer, interface, NMI, cassette, LED, display and metronome strobes | not settled | documented |
@@ -133,12 +133,15 @@ None known. Hardware add-ons are on the synth side: [Encore Electronics' OB8-MK]
 
 ## Memory map
 
-From the processor-board schematic (inferred); the service manual gives no addresses for the DSX itself, only for the synth's RAM.
+From the processor-board schematic (inferred) and the 3.04 code; the service manual gives no addresses for the DSX itself, only for the synth's RAM.
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
 | A1 | `0000`–`7FFF` | program EPROMs and memory-mapped I/O, split by a 74LS139 on A13–A14 and two 74LS42s on A10–A12 | inferred |
-| A2 | `8000`–`BFFF` | RAM0–RAM7, the basic memory, battery backed | inferred |
+| A1a | `0000`–`2FFF` | the program, EPROMs `-0`, `-1`, `-2` | code |
+| A1b | `4400` | computer-interface control latch; start-up writes `20` to it | code; the bit meanings not read |
+| A1c | `6000`–`60E6` | called by the program as code; the read takes it for code copied there at boot, though the schematic shows no DSX RAM here ([Q6](https://wiki.jamtronix.com/dsx/boot-and-firmware/index.md#Q6)) | code; the conflict inferred |
+| A2 | `8000`–`BFFF` | RAM0–RAM7, the basic memory, battery backed; the program's working variables are here too (from `8000`) | inferred; the variables code |
 | A3 | `C000`–`F7FF` | RAM8–RAM14, the memory expansion | inferred |
 | A4 | synth `4001`–`4009` | the synth's held-keys buffer, read by the DSX | documented |
 | A5 | synth `4010`–`4017` | the note for each of the synth's eight voices: bits 0–5 the note, bit 6 hold, bit 7 gate; written by the DSX | documented |
@@ -146,8 +149,10 @@ From the processor-board schematic (inferred); the service manual gives no addre
 | A7 | synth `40AA` | the synth's computer-interface flag | documented |
 | A8 | synth `40E0`–`40EF` | the OB-Xa's (not the OB-X's or OB-SX's) panel switch and key bits | documented |
 
-The schematic carries hand corrections around the third EPROM's select (ECO 202), so the exact EPROM ranges are left open.
+The 3.04 code addresses the synth locations A5 to A8 at those same addresses while it holds the bus (code). The schematic carries hand corrections around the third EPROM's select (ECO 202); the code runs as one 12 KB block, which settles the program's place for 3.04 (code).
+
+The read also finds `IN` and `OUT` instructions on a handful of port numbers (`09`, `10`, `2A`, `2E`, `AA`, `C6`, `CC`, `E8`, `ED`, `EE`), which it takes for the cassette, clock and display latches (code). Our reading of the schematic puts the I/O strobes on memory addresses below `8000` ([A1](#A1), inferred), and some of these numbers may be data read as code, so which, if any, are real ports is open.
 
 ## Sources
 
-The service manual's technical notes, computer interface description, connector and parts lists, and schematics; the ECOs. Full list in [sources.md](https://wiki.jamtronix.com/dsx/sources/index.md).
+The service manual's technical notes, computer interface description, connector and parts lists, and schematics; the ECOs; the 3.04 image read in Ghidra ([R1](https://wiki.jamtronix.com/dsx/sources/index.md#R1)). Full list in [sources.md](https://wiki.jamtronix.com/dsx/sources/index.md).
