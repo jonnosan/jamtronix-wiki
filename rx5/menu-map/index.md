@@ -1,6 +1,7 @@
 # Yamaha RX5: menu map
 
-From the [RX5 owner's manual](https://usa.yamaha.com/files/download/other_assets/3/317313/RX5E.pdf); nothing was watched
+From the [RX5 owner's manual](https://usa.yamaha.com/files/download/other_assets/3/317313/RX5E.pdf), and the hidden
+test screens from the code of V1.12 ([boot-and-firmware.md](https://wiki.jamtronix.com/rx5/boot-and-firmware/index.md#power-on-keys)); nothing was watched
 on a unit. The RX5 starts in Pattern mode. PATTERN/SONG swaps Pattern and Song modes; the pattern and song keys have
 two printed functions, the upper one for Pattern mode and the lower one for Song mode. Seven mode keys open the other
 modes (EDIT VOICE, CHAIN, KEY ASSIGN, CASSETTE/CARTRIDGE, SYNC, UTILITY, MIDI), each remembering its last job; JOB
@@ -30,6 +31,8 @@ mode's row.
 stateDiagram-v2
     off --> pattern_select: power-on
     off --> cart_new: power-on, new cartridge
+    off --> test_entry: power-on, switch combination
+    test_entry --> test_run: +1/YES
     pattern_select --> song_select: PATTERN/SONG
     song_select --> pattern_select: PATTERN/SONG
     pattern_select --> voice: EDIT VOICE
@@ -73,6 +76,10 @@ stateDiagram-v2
 | S26 | `midi.rxbulk` | Receive Bulk ? | MIDI, JOB 09 | +1/YES sends a request | documented |
 | S27 | `midi.txbulk` | Transmit Bulk ? | MIDI, JOB 10 | +1/YES sends | documented |
 | S28 | `cart.new` | a prompt to take the new cartridge's voices | power-on: no key | | documented |
+| S29 | `test.entry` | the version (V1.12, 20 Dec 1986) and a test entry yes/no prompt | power-on: a switch combination (not traced) | | code |
+| S30 | `test.run` | a test number to enter, then the test's name and its result | power-on: a switch combination (not traced), +1/YES | tests 1, 2 and 4–14 | code; that the prompt's yes is +1/YES inferred |
+| S31 | `boot.demo` | a prompt to load the demo data, then "Are you sure" | power-on: one key (not traced) | | code |
+| S32 | `boot.nobattery` | no battery, change it; the unit stops here | power-on: no key | the battery is flat | code |
 
 ## Moves
 
@@ -116,6 +123,12 @@ stateDiagram-v2
 | M36 | `midi.rxbulk` | +1/YES | same | sends a request; shows Receiving Bulk, then Bulk Received | none | documented |
 | M37 | `midi.txbulk` | +1/YES | same | sends; shows Now Transmitting | a request from the other unit | documented |
 | M38 | `any` | PATTERN/SONG | `pattern.select` | leaving a mode | none | documented; which of the two modes inferred |
+| M39 | `off` | power-on: a switch combination (not traced) | `test.entry` | | none | code |
+| M40 | `test.entry` | +1/YES | `test.run` | | none | code; the key inferred |
+| M41 | `test.entry` | -1/NO | `pattern.select` | the boot goes on | none | code; the key and the end state inferred |
+| M42 | `off` | power-on: one key (not traced) | `boot.demo` | | none | code |
+| M43 | `boot.demo` | +1/YES x2 | `pattern.select` | loads the demo data | none | code; the key and the end state inferred |
+| M44 | `off` | power-on: no key | `boot.nobattery` | the battery reads below the lower threshold | none | code |
 
 ## Tasks
 
@@ -137,11 +150,14 @@ stateDiagram-v2
 | K4 | `util.clearpat`, `util.clearsong` | clear all patterns or songs | documented |
 | K5 | `cartridge` | job #30 formats the cartridge; load jobs replace memory | documented |
 | K6 | M6 | the new cartridge's voices replace the voice edit memory | documented |
+| K7 | `test.run` | Test 1 (ROM and RAM) and Test 8 (RAM cartridge) write and read RAM, and may overwrite what is there | inferred |
+| K8 | M43 | loads the demo data over the patterns and songs it covers | inferred |
 
 ## Remote navigation
 
 No. MIDI notes, program change (tunable mode), song select, clock and transport reach the RX5, and a bulk dump
-moves its whole memory, but nothing presses a key or reads the LCD.
+moves its whole memory, but nothing presses a key or reads the LCD. In the code the LCD text and the key scan both sit
+in RAM ([memory map](https://wiki.jamtronix.com/rx5/hardware/index.md#memory-map)), so a modified program could offer both; the stock one doesn't (code).
 
 ## Open questions
 
@@ -150,3 +166,4 @@ moves its whole memory, but nothing presses a key or reads the LCD.
 | Q1 | Whether CASSETTE/CARTRIDGE steps between the two modes as mapped |
 | Q2 | Which mode PATTERN/SONG returns to from another mode |
 | Q3 | The jobs of Edit Voice, Key Assign and Chain modes page by page |
+| Q4 | Which keys open `test.entry` and `boot.demo`, and the screens of each service test |

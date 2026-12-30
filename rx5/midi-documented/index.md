@@ -17,7 +17,7 @@ the chart checked on the page image). No SysEx document was found. Details in [s
 | N3 | Note assignment | **note number mode**: each note 0–127 plays its assigned voice, shared by transmit and receive; **tunable note mode**: one voice per MIDI channel, played chromatically by notes 36–96 (job #04); job #05 restores the default note numbers of all 64 instruments | documented |
 | N4 | Channel messages on/off | job #01 | documented |
 | N5 | Device number | job #08: off or 1–16; must be on, and match the other unit, for bulk dumps | documented |
-| N6 | SysEx | Yamaha's (`F0 43 …`); "voice and sequence" data, per the chart; bytes not given | documented (chart); `43` inferred (Yamaha's maker ID) |
+| N6 | SysEx | Yamaha's (`F0 43 …`); "voice and sequence" data, per the chart; bytes not given | documented (chart); `43` code ([U1](https://wiki.jamtronix.com/rx5/midi-undocumented/index.md#U1)) |
 
 ## Messages
 
@@ -38,4 +38,13 @@ the chart checked on the page image). No SysEx document was found. Details in [s
 
 ## Where the unit differs from the documents
 
-Nothing was tried on a unit, and no byte-level document exists to compare against.
+Read in the code of V1.12 (both EPROMs, off line); nothing was tried on a unit. Yamaha gives no bytes, so these rows
+add to the documents rather than contradict them; the bytes themselves are in [midi-undocumented.md](https://wiki.jamtronix.com/rx5/midi-undocumented/index.md).
+
+| ID | Documented | In the code | Tag |
+|---|---|---|---|
+| X1 | the device number (job #08) must be on for bulk dumps | the SysEx parser drops everything after `F0` while the device number is off, and otherwise needs the byte after `43` to match it | code |
+| X2 | a received bulk dump erases all data first; memory protect refuses it | the dump is gathered in a buffer from `0x4000`, and its length and checksum are checked; the order of the erase and the check was not traced | code |
+| X3 | messages on screen during a dump: Receiving Bulk, Bulk Received, checksum error | the same messages, plus "wrong signature!" for a dump from another model, "MIDI DATA ERROR!" and "MIDI BUFFER FULL" | code |
+| X4 | Clock, Start, Continue, Stop are received | Start, Continue and Stop arrive through the YM3802's real-time message interrupt, apart from the receive buffer | code |
+| X5 | Note off is not recognised | the receive handler keeps running status and passes channel messages on to the main loop; note-off handling there not traced | code |

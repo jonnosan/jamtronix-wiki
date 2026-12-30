@@ -48,5 +48,7 @@ wave ROMs' layout has not been published.
 
 ### Data cartridge, tape and bulk dump
 
-Not decoded. [MaxPastushkov/rx5cart](https://github.com/MaxPastushkov/rx5cart) reads and writes a RAM4 replacement's
+The bulk dump's header is known from the code: Yamaha's ID, the device byte, format `7E`, a two-byte count and the
+signature `LM  8512  `, then the data and a checksum ([U1](https://wiki.jamtronix.com/rx5/midi-undocumented/index.md#U1), code). The data's layout, and
+the data cartridge and tape formats, are not decoded. [MaxPastushkov/rx5cart](https://github.com/MaxPastushkov/rx5cart) reads and writes a RAM4 replacement's
 contents as a raw file (reported, untested by its author).

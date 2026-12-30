@@ -34,11 +34,12 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-ym3907-and-ym3908-stock-firmware">Logical: inside the YM3907 and YM3908, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">RX5 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/rx5/">RX5</a> › Hardware · last changed 30 Dec 2026 (57f24cd) · <a id="report" data-title="RX5 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rx5/hardware.md">GitHub</a> · <a href="/rx5/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha RX5: Hardware. jamtronix wiki, https://wiki.jamtronix.com/rx5/hardware/ (last changed 30 Dec 2026, 57f24cd). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/rx5/" >Overview</a><a href="/rx5/midi-documented/" >Documented MIDI</a><a href="/rx5/midi-undocumented/" >Undocumented MIDI</a><a href="/rx5/hardware/" class="on">Hardware</a><a href="/rx5/boot-and-firmware/" >Boot and firmware</a><a href="/rx5/file-formats/" >File formats</a><a href="/rx5/menu-map/" >Menu map</a><a href="/rx5/sources/" >Sources</a><a href="/rx5/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-rx5-hardware">Yamaha RX5: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-ym3907-and-ym3908-stock-firmware">Logical: inside the YM3907 and YM3908, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#the-ym3802-as-the-firmware-uses-it">The YM3802 as the firmware uses it</a></li><li><a href="#key-matrix">Key matrix</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">RX5 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/rx5/">RX5</a> › Hardware · last changed 30 Dec 2026 (7c7449b) · <a id="report" data-title="RX5 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rx5/hardware.md">GitHub</a> · <a href="/rx5/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha RX5: Hardware. jamtronix wiki, https://wiki.jamtronix.com/rx5/hardware/ (last changed 30 Dec 2026, 7c7449b). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/rx5/" >Overview</a><a href="/rx5/midi-documented/" >Documented MIDI</a><a href="/rx5/midi-undocumented/" >Undocumented MIDI</a><a href="/rx5/hardware/" class="on">Hardware</a><a href="/rx5/boot-and-firmware/" >Boot and firmware</a><a href="/rx5/file-formats/" >File formats</a><a href="/rx5/menu-map/" >Menu map</a><a href="/rx5/sources/" >Sources</a><a href="/rx5/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-rx5-hardware">Yamaha RX5: hardware</h1>
 <p>From Yamaha's RX5 overall circuit diagram, one A1 sheet with the parts list and the address map
 (<a href="https://www.polynominal.com/site/studio/gear/drum/yamaha_rx5/yamaha-rx5-service-manual.pdf">Polynominal's copy</a>), and the
 <a href="https://usa.yamaha.com/files/download/other_assets/3/317313/RX5E.pdf">owner's manual</a> for the sockets and
-specifications, unless a row says otherwise.</p>
+specifications, unless a row says otherwise. Rows tagged code come from an off-line read of both program EPROMs
+(<a href="/rx5/boot-and-firmware/">Boot and firmware</a>); nothing was tried on a unit.</p>
 <h2 id="io">I/O</h2>
 <p>All rows: documented (the owner's manual's sockets and specifications), unless a row says otherwise.</p>
 <div class="tw"><table>
@@ -352,7 +353,7 @@ RAM chips (<a href="https://github.com/MaxPastushkov/RXProg">MaxPastushkov/RXPro
 <tr>
 <td><a class="rid" id="H2" href="#H2">H2</a></td>
 <td>512AV100 (IC21), 512BV100 (IC77)</td>
-<td>program EPROMs, ROM #1 and #2</td>
+<td>program EPROMs, ROM #1 and #2, picked by the ROMS line from the YM3802's P6 pin</td>
 <td><code>0x8000</code>–<code>0xFFFF</code>, one at a time</td>
 <td><span class="t t-documented">documented</span></td>
 </tr>
@@ -366,9 +367,9 @@ RAM chips (<a href="https://github.com/MaxPastushkov/RXProg">MaxPastushkov/RXPro
 <tr>
 <td><a class="rid" id="H4" href="#H4">H4</a></td>
 <td>YM3802 (IC25)</td>
-<td>MIDI communication (MCS)</td>
+<td>MIDI communication (MCS): the MIDI serial port, MIDI clock, timers and an 8-bit port (P0–P7) that carries the key-row select, the ROMS line, the foot switch, SYNC FLG, TONE and CLICK</td>
 <td><code>0x0000</code>–<code>0x001F</code></td>
-<td><span class="t t-documented">documented</span></td>
+<td><span class="t t-documented">documented</span>; how the firmware uses it below (<span class="t t-code">code</span>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="H5" href="#H5">H5</a></td>
@@ -401,9 +402,16 @@ RAM chips (<a href="https://github.com/MaxPastushkov/RXProg">MaxPastushkov/RXPro
 <tr>
 <td><a class="rid" id="H9" href="#H9">H9</a></td>
 <td>M58990P-1 (IC12)</td>
-<td>ADC, for the sliders (<span class="t t-inferred">inferred</span>)</td>
+<td>ADC, for the sliders (<span class="t t-inferred">inferred</span>) and the battery level (<span class="t t-inferred">inferred</span>)</td>
 <td><code>0x0080</code> read, <code>0x00A0</code> start</td>
 <td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>LCD module</td>
+<td>2 × 16 characters; the code polls a busy flag in bit 7 of its command register and writes text through its data register, as on an HD44780-type controller</td>
+<td><code>0x0060</code> command, <code>0x0061</code> data</td>
+<td><span class="t t-documented">documented</span> (address); controller type <span class="t t-inferred">inferred</span> from the <span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="H10" href="#H10">H10</a></td>
@@ -463,6 +471,67 @@ RAM chips (<a href="https://github.com/MaxPastushkov/RXProg">MaxPastushkov/RXPro
 <td><code>0x8000</code>–<code>0xFFFF</code></td>
 <td>ROM #1 when the ROMS line is 1 or at reset, ROM #2 when it is 0</td>
 <td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Inside the RAM, from the code (IC21 and IC77 agree):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>0x2C00</code>–<code>0x2CFF</code></td>
+<td>MIDI transmit ring buffer</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td><code>0x2D00</code>–<code>0x2DFF</code></td>
+<td>MIDI receive ring buffer, filled by the interrupt handler; the running status is put back into it, and the main loop parses it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td><code>0x3384</code>–<code>0x33A3</code></td>
+<td>the LCD's text as shown (32 characters)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A9" href="#A9">A9</a></td>
+<td><code>0x33A4</code>–<code>0x33C3</code></td>
+<td>the text to show; a refresh copies what differs to the LCD</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A10" href="#A10">A10</a></td>
+<td><code>0x33C4</code></td>
+<td>copy of the YM3802 P0–P7 output</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A11" href="#A11">A11</a></td>
+<td><code>0x33C5</code>–<code>0x33D4</code></td>
+<td>key scan image, two bytes per row</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A12" href="#A12">A12</a></td>
+<td><code>0x37FF</code></td>
+<td>initial stack</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A13" href="#A13">A13</a></td>
+<td><code>0x4000</code> onwards</td>
+<td>bulk dump receive buffer</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -545,7 +614,7 @@ RAM chips (<a href="https://github.com/MaxPastushkov/RXProg">MaxPastushkov/RXPro
 <td><code>0xCC</code></td>
 <td>—</td>
 <td>switch data</td>
-<td><span class="t t-documented">documented</span></td>
+<td><span class="t t-documented">documented</span>; read for the row the YM3802's P0–P2 select (<a href="#key-matrix">key matrix</a>, <span class="t t-code">code</span>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="O11" href="#O11">O11</a></td>
@@ -573,16 +642,90 @@ RAM chips (<a href="https://github.com/MaxPastushkov/RXProg">MaxPastushkov/RXPro
 <td><code>0xE0</code>–<code>0xFF</code></td>
 <td>not used</td>
 <td>—</td>
-<td><span class="t t-documented">documented</span></td>
+<td><span class="t t-documented">documented</span>; the firmware reads <code>0xE0</code>–<code>0xE3</code> at power-on for the factory-test values (<a href="/rx5/boot-and-firmware/#K3">K3</a>, <span class="t t-code">code</span>)</td>
 </tr>
 </tbody>
 </table></div>
 <p>The CPU's read of wave ROM data at <code>0xC0</code> is presumably how it checks a newly inserted cartridge's voice table
 (<span class="t t-inferred">inferred</span>).</p>
+<h3 id="the-ym3802-as-the-firmware-uses-it">The YM3802 as the firmware uses it</h3>
+<p>The YM3802 has four fixed registers and four banked ones: the firmware writes a group number 0–9 to register 1, then
+reads or writes registers 4–7 of that group (<span class="t t-code">code</span>: 51 such selects in IC77, 33 in IC21). The register names are
+those of <a href="https://github.com/mamedev/mame/blob/master/src/devices/machine/ym3802.h">MAME's YM3802 model</a> (<span class="t t-reported">reported</span>);
+each use matches the code.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Register</th>
+<th>Use in the code</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Y1" href="#Y1">Y1</a></td>
+<td><code>0x01</code></td>
+<td>group select, written before every banked access</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y2" href="#Y2">Y2</a></td>
+<td><code>0x02</code></td>
+<td>interrupt status, read by the IRQ handlers, which dispatch on its bits: <code>0x20</code> MIDI byte received, <code>0x40</code> transmit buffer empty, <code>0x01</code> real-time message (Start, Continue, Stop), <code>0x80</code> general timer; others to their own handlers</td>
+<td><span class="t t-code">code</span>; bit names <span class="t t-reported">reported</span> (MAME)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Y3" href="#Y3">Y3</a></td>
+<td><code>0x03</code></td>
+<td>interrupt clear: each handler writes its bit back</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y4" href="#Y4">Y4</a></td>
+<td>group 3, <code>0x04</code> and <code>0x06</code></td>
+<td>receive status (bit 7 data ready, bits 4–5 errors) and the received MIDI byte</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y5" href="#Y5">Y5</a></td>
+<td>group 5, <code>0x04</code> and <code>0x06</code></td>
+<td>transmit status (bit 6 ready) and the byte to send</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y6" href="#Y6">Y6</a></td>
+<td>group 1, <code>0x06</code></td>
+<td>the real-time message byte read on interrupt bit <code>0x01</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y7" href="#Y7">Y7</a></td>
+<td>groups 7 and 8, <code>0x06</code>/<code>0x07</code></td>
+<td>written as 16-bit pairs; in the YM3802 these are the sequencer counters and the general and MIDI clock timers</td>
+<td><span class="t t-code">code</span>; purpose <span class="t t-reported">reported</span> (MAME)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Y8" href="#Y8">Y8</a></td>
+<td>group 9, <code>0x05</code></td>
+<td>the P0–P7 output, kept in RAM at <code>0x33C4</code>: bits 0–2 select the key row, bit 6 is the ROMS line</td>
+<td><span class="t t-code">code</span>; the wiring <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y9" href="#Y9">Y9</a></td>
+<td>group 9, <code>0x06</code></td>
+<td>the P0–P7 input; bit 7 (P7) is the foot switch</td>
+<td><span class="t t-code">code</span>; the wiring <span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="key-matrix">Key matrix</h3>
+<p>The key scan (IC77 <code>0x808B</code>) puts each of 8 rows on P0–P2 and reads the switch port <code>0xCC</code>, keeping two bytes per
+row at <code>0x33C5</code>–<code>0x33D4</code> (<span class="t t-code">code</span>). Which key sits on which row and bit was not traced.</p>
 <h2 id="sources">Sources</h2>
-<p>Yamaha's overall circuit diagram (parts list, address map, clocks) and owner's manual (sockets, specifications).
-Details in <a href="/rx5/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">RX5 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/rx5/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/rx5/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/rx5/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/rx5/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/rx5/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/rx5/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/rx5/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/rx5/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from dff44d8 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<p>Yamaha's overall circuit diagram (parts list, address map, clocks, the YM3802's port wiring), owner's manual
+(sockets, specifications) and an off-line read of the two program EPROMs (V1.12). Details in <a href="/rx5/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">RX5 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/rx5/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/rx5/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/rx5/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/rx5/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/rx5/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/rx5/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/rx5/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/rx5/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 7c7449b · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

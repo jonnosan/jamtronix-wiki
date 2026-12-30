@@ -4,19 +4,31 @@
 
 | ID | Title | Version, date | Where from | Used for |
 |---|---|---|---|---|
-| D1 | Yamaha, RX5 owner's manual | 1986–87; MIDI chart version 1.0, 1986 | [Yamaha's PDF](https://usa.yamaha.com/files/download/other_assets/3/317313/RX5E.pdf) | panel, modes and jobs, cartridge and cassette jobs, MIDI jobs and chart, power-on preset reload, error messages, specifications |
-| D2 | Yamaha, RX5 overall circuit diagram | one sheet with parts list and address map | [Polynominal's copy](https://www.polynominal.com/site/studio/gear/drum/yamaha_rx5/yamaha-rx5-service-manual.pdf) | CPU, chips and their roles, address and I/O map, clocks |
+| D1 | Yamaha, RX5 owner's manual | 1986–87; MIDI chart version 1.0, 1986 | [Yamaha's PDF](https://usa.yamaha.com/files/download/other_assets/3/317313/RX5E.pdf) | panel and its drawing (the positions in panel.json), modes and jobs, cartridge and cassette jobs, MIDI jobs and chart, power-on preset reload, error messages, specifications |
+| D2 | Yamaha, RX5 overall circuit diagram | one sheet with parts list and address map | [Polynominal's copy](https://www.polynominal.com/site/studio/gear/drum/yamaha_rx5/yamaha-rx5-service-manual.pdf) | CPU, chips and their roles, address and I/O map, clocks, the ROMS line and the YM3802's port wiring |
 
 Both are scans; they were read by OCR and the parts list and address map checked on the page image. Facts are
 paraphrased, not quoted.
 
 ## Firmware builds read
 
-None.
+An owner's dump of both program EPROMs, shared in a community archive of EPROM images; the files are marked with
+Yamaha's part numbers XB722 (IC21) and XB723 (IC77). Read off line on 30 Dec 2026; never redistributed.
+
+| ID | Image | Build | Size | SHA-256 |
+|---|---|---|---|---|
+| R1 | IC21 (ROM #1, 512AV100) | V1.12 (the version string is in IC77) | 32,768 bytes | `598d2f4dec3f7c3b6db04e72b94019b1ddfac9bce5d924c9f9e09db222c1f1bf` |
+| R2 | IC77 (ROM #2, 512BV100) | V1.12, 20 Dec 1986 | 32,768 bytes | `2f38bf05c9584f717b2996b14d8038805a08c59c85dbd5e25c773c50ee5a5077` |
+
+MAME has no RX5 driver, so there is no MAME set to compare with. The wave ROMs (M5M23C100) were not read.
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [radare2](https://github.com/radareorg/radare2), m680x in 6809 mode | the disassembly of both images, mapped at `0x8000` |
+| T2 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), `6809:BE:16:default` | the alternative given in the [Ghidra quick start](https://wiki.jamtronix.com/rx5/boot-and-firmware/index.md#ghidra-quick-start) |
+| T3 | [MAME's YM3802 model](https://github.com/mamedev/mame/blob/master/src/devices/machine/ym3802.h) | the YM3802's register names and interrupt bits, matched against the code |
 
 ## Prior art
 

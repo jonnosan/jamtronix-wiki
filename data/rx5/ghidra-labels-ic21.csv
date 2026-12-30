@@ -1,0 +1,48 @@
+address,name,kind,note
+0x0001,mcs_group,io,YM3802 register 1: group select 0-9 for registers 4-7
+0x0002,mcs_isr,io,YM3802 interrupt status; bits 20 RX 40 TX 01 real-time 80 timer
+0x0003,mcs_icr,io,YM3802 interrupt clear; write the handled bit
+0x0004,mcs_r4,io,YM3802 banked register 4 (group 3 RX status / group 5 TX status)
+0x0005,mcs_r5,io,YM3802 banked register 5 (group 9 port output P0-P7)
+0x0006,mcs_r6,io,YM3802 banked register 6 (group 3 RX data / group 5 TX data / group 9 input)
+0x0007,mcs_r7,io,YM3802 banked register 7 (high byte of 16-bit counters and timers)
+0x0020,adg1,io,YM3907 sound chip 1 (write only)
+0x0040,adg2,io,YM3907 sound chip 2 (write only)
+0x0060,lcd_cmd,io,LCD command and busy flag (bit 7)
+0x0061,lcd_data,io,LCD data
+0x0080,adc_out,io,ADC result
+0x00a0,adc_start,io,ADC channel latch and start
+0x00c0,wrom_data,io,wave ROM data read
+0x00c4,cart_addr_hi,io,data cartridge high address bits
+0x00c8,cart_status,io,cartridge status
+0x00cc,switch_data,io,key matrix columns for the row set on YM3802 P0-P2
+0x00d0,firq_clear,io,clear the FIRQ counter
+0x00d4,ext_sync,io,external clock sync
+0x00d8,led1,io,LED latch 1
+0x00dc,led2,io,LED latch 2
+0x00e0,test_cookie,io,unused I/O range read at power-on for the factory-test values
+0x1000,cart_window,data,data cartridge 4 KB window
+0x2c00,midi_tx_ring,ram,MIDI transmit ring 2C00-2CFF
+0x2d00,midi_rx_ring,ram,MIDI receive ring 2D00-2DFF
+0x3384,lcd_shown,ram,LCD text as shown (32 characters)
+0x33a4,lcd_pending,ram,LCD text to show; refresh copies what differs
+0x33c4,mcs_port_copy,ram,copy of YM3802 P0-P7 output; bit 6 = ROMS line
+0x33c5,key_image,ram,key scan image 33C5-33D4; two bytes per row
+0x37ff,stack_top,ram,initial stack
+0x8001,gate_call,function,bank gate: flips ROMS (P6) so the next fetch is in the other ROM
+0x801b,gate_return_ic77,function,return gate to IC77: switch then RTS in IC77
+0x8029,gate_entry_from_ic77,function,entry from the IC77 gate at 8019: dispatch through 8033
+0x8033,task_table,table,IC21 task table used by IC77 calls through 8019
+0x8072,reset,function,reset entry (ROM 1 is mapped at reset); also NMI and SWI
+0xd233,bulk_transmit,function,Transmit Bulk path (Now Transmitting screen)
+0xd273,bulk_signature,data,10-character bulk signature compared on receive
+0xea6a,sysex_rx,function,SysEx receive state machine; needs the device number on
+0xea7d,sysex_fmt_7e,function,format byte 7E check; to the bulk header handler
+0xea84,sysex_id_43,function,Yamaha ID 43 check
+0xea8c,sysex_device,function,device byte check against the stored setting at 3628
+0xeae2,sysex_sig_cmp,function,signature compare byte by byte
+0xeb6d,bulk_header,function,bulk header handler; starts bulk receive
+0xfab4,irq,function,IRQ handler
+0xfea0,firq,function,FIRQ handler
+0x3628,sysex_device_set,ram,stored device setting (0 = off)
+0x3464,sysex_state,ram,SysEx receive state counter

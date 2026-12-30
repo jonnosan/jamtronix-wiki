@@ -299,6 +299,38 @@
    "Path": "power-on: no key",
    "Set here": "",
    "Tag": "documented"
+  },
+  "test.entry": {
+   "ID": "S29",
+   "State": "`test.entry`",
+   "You see": "the version (V1.12, 20 Dec 1986) and a test entry yes/no prompt",
+   "Path": "power-on: a switch combination (not traced)",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "test.run": {
+   "ID": "S30",
+   "State": "`test.run`",
+   "You see": "a test number to enter, then the test's name and its result",
+   "Path": "power-on: a switch combination (not traced), +1/YES",
+   "Set here": "tests 1, 2 and 4–14",
+   "Tag": "code; that the prompt's yes is +1/YES inferred"
+  },
+  "boot.demo": {
+   "ID": "S31",
+   "State": "`boot.demo`",
+   "You see": "a prompt to load the demo data, then \"Are you sure\"",
+   "Path": "power-on: one key (not traced)",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "boot.nobattery": {
+   "ID": "S32",
+   "State": "`boot.nobattery`",
+   "You see": "no battery, change it; the unit stops here",
+   "Path": "power-on: no key",
+   "Set here": "the battery is flat",
+   "Tag": "code"
   }
  },
  "moves": [
@@ -719,6 +751,72 @@
    "when": "leaving a mode",
    "remote": "none",
    "tag": "documented; which of the two modes inferred"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: a switch combination (not traced)",
+   "to": "test.entry",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "test.entry"
+   ],
+   "do": "+1/YES",
+   "to": "test.run",
+   "when": "",
+   "remote": "none",
+   "tag": "code; the key inferred"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "test.entry"
+   ],
+   "do": "-1/NO",
+   "to": "pattern.select",
+   "when": "the boot goes on",
+   "remote": "none",
+   "tag": "code; the key and the end state inferred"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: one key (not traced)",
+   "to": "boot.demo",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "boot.demo"
+   ],
+   "do": "+1/YES x2",
+   "to": "pattern.select",
+   "when": "loads the demo data",
+   "remote": "none",
+   "tag": "code; the key and the end state inferred"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "boot.nobattery",
+   "when": "the battery reads below the lower threshold",
+   "remote": "none",
+   "tag": "code"
   }
  ],
  "take_care": [
@@ -757,6 +855,18 @@
    "Where": "M6",
    "What happens": "the new cartridge's voices replace the voice edit memory",
    "Tag": "documented"
+  },
+  {
+   "ID": "K7",
+   "Where": "`test.run`",
+   "What happens": "Test 1 (ROM and RAM) and Test 8 (RAM cartridge) write and read RAM, and may overwrite what is there",
+   "Tag": "inferred"
+  },
+  {
+   "ID": "K8",
+   "Where": "M43",
+   "What happens": "loads the demo data over the patterns and songs it covers",
+   "Tag": "inferred"
   }
  ],
  "traps": []

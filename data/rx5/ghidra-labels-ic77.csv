@@ -1,0 +1,52 @@
+address,name,kind,note
+0x0001,mcs_group,io,YM3802 register 1: group select 0-9 for registers 4-7
+0x0002,mcs_isr,io,YM3802 interrupt status; bits 20 RX 40 TX 01 real-time 80 timer
+0x0003,mcs_icr,io,YM3802 interrupt clear; write the handled bit
+0x0004,mcs_r4,io,YM3802 banked register 4 (group 3 RX status / group 5 TX status)
+0x0005,mcs_r5,io,YM3802 banked register 5 (group 9 port output P0-P7)
+0x0006,mcs_r6,io,YM3802 banked register 6 (group 3 RX data / group 5 TX data / group 9 input)
+0x0007,mcs_r7,io,YM3802 banked register 7 (high byte of 16-bit counters and timers)
+0x0020,adg1,io,YM3907 sound chip 1 (write only)
+0x0040,adg2,io,YM3907 sound chip 2 (write only)
+0x0060,lcd_cmd,io,LCD command and busy flag (bit 7)
+0x0061,lcd_data,io,LCD data
+0x0080,adc_out,io,ADC result
+0x00a0,adc_start,io,ADC channel latch and start
+0x00c0,wrom_data,io,wave ROM data read
+0x00c4,cart_addr_hi,io,data cartridge high address bits
+0x00c8,cart_status,io,cartridge status
+0x00cc,switch_data,io,key matrix columns for the row set on YM3802 P0-P2
+0x00d0,firq_clear,io,clear the FIRQ counter
+0x00d4,ext_sync,io,external clock sync
+0x00d8,led1,io,LED latch 1
+0x00dc,led2,io,LED latch 2
+0x00e0,test_cookie,io,unused I/O range read at power-on for the factory-test values
+0x1000,cart_window,data,data cartridge 4 KB window
+0x2c00,midi_tx_ring,ram,MIDI transmit ring 2C00-2CFF
+0x2d00,midi_rx_ring,ram,MIDI receive ring 2D00-2DFF
+0x3384,lcd_shown,ram,LCD text as shown (32 characters)
+0x33a4,lcd_pending,ram,LCD text to show; refresh copies what differs
+0x33c4,mcs_port_copy,ram,copy of YM3802 P0-P7 output; bit 6 = ROMS line
+0x33c5,key_image,ram,key scan image 33C5-33D4; two bytes per row
+0x37ff,stack_top,ram,initial stack
+0x8001,gate_call,function,bank gate: flips ROMS (P6) so the next fetch is in the other ROM
+0x8011,gate_entry_from_ic21,function,entry from the IC21 gate at 8001: dispatch through 802C
+0x8019,gate_call_ic21,function,call gate to IC21 tasks (table at IC21 8033)
+0x802c,task_table,table,IC77 task table used by IC21 calls through 8001
+0x8083,vector_stub,function,reset NMI and SWI vectors: hand over to IC21
+0x808b,key_scan,function,key scan: rows on YM3802 P0-P2 and columns from CC
+0x80fe,power_on_task,function,task 4 at boot: test values; keys; battery
+0xa48e,dmtest_check,function,factory test entry: 5A35 at 00E0 and CAA5 at 00E2
+0xa4c2,dmtest_loop,function,factory test loop: waits for a MIDI byte
+0xa507,dmtest_table,table,factory test command table (38 entries)
+0xaa52,dmtest_banner,data,DM Sheet Test Program V1.0 banner
+0xde29,svc_test_entry,function,service test entry prompt (switch combination at power-on)
+0xf094,version_string,data,version and test entry prompt (V1.12 20 Dec 1986)
+0xf35c,midi_rx_read,function,read the received MIDI byte (group 3)
+0xf3e1,irq_ack,function,write a bit to the interrupt clear register
+0xf45c,irq,function,IRQ handler: dispatch on YM3802 interrupt status
+0xf4b3,midi_tx_isr,function,transmit buffer empty: next byte (group 5)
+0xf542,midi_rx_isr,function,MIDI byte received: into the receive ring
+0xf751,midi_rt_isr,function,real-time message: Start Continue Stop (group 1)
+0xf7e7,firq,function,FIRQ handler: software countdown timers
+0x345f,midi_run_status,ram,running status of the receive handler
