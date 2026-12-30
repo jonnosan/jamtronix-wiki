@@ -4,7 +4,7 @@
 
 | ID | Title | Version, date | Where from | Used for |
 |---|---|---|---|---|
-| D1 | SP-404MKII Reference Manual (HTML) | 5.50; MIDI chart version 5, 1 Jul 2025 | [static.roland.com](https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/index.html); PDF edition [SP-404mk2_v550_reference_eng04_W.pdf](https://static.roland.com/assets/media/pdf/SP-404mk2_v550_reference_eng04_W.pdf); all editions on [Roland's manuals page](https://www.roland.com/global/support/by_product/sp-404mk2/owners_manuals/) | MIDI chart, note map, CC effect numbers, system settings, card folders, image formats, specifications, panel and shortcuts |
+| D1 | SP-404MKII Reference Manual (HTML) | 5.50; MIDI chart version 5, 1 Jul 2025 | [static.roland.com](https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/index.html); PDF edition [SP-404mk2_v550_reference_eng04_W.pdf](https://static.roland.com/assets/media/pdf/SP-404mk2_v550_reference_eng04_W.pdf); all editions on [Roland's manuals page](https://www.roland.com/global/support/by_product/sp-404mk2/owners_manuals/) | MIDI chart, note map, CC effect numbers, system settings, card folders, image formats, specifications, panel and shortcuts; the [Panel descriptions](https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/7878631578441099.html) drawing for [panel-mk2.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sp-404/panel-mk2.json) |
 | D2 | SP-404MKII System Program 5.52 page | Jun 2026, with history back to 4.04 | [roland.com](https://www.roland.com/global/support/by_product/sp-404mk2/updates_drivers/174cc2fc-ddb2-4128-87a0-848b882cdcea/) | versions, update procedure, version check |
 | D3 | SP-404MKII System Program 4.04 page | Apr 2024, with history back to 3.00 | [tr.roland.com](https://tr.roland.com/support/by_product/sp-404mk2/updates_drivers/508400) | 3.x versions |
 | D4 | SP-404MKII System Program 3.02 page | May 2023, with history back to 1.11 | [tw.roland.com](https://tw.roland.com/support/by_product/sp-404mk2/updates_drivers/507270) | 1.x and 2.x versions |
@@ -21,11 +21,19 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. No firmware was downloaded or read for this folder.
+None of these files are in this repo. Roland issues them free from its [5.52 page](https://www.roland.com/global/support/by_product/sp-404mk2/updates_drivers/174cc2fc-ddb2-4128-87a0-848b882cdcea/); check your own copy against the SHA-256. The APP1 hash is the stock file [klangfeld-labs/doom-os](https://github.com/klangfeld-labs/doom-os/blob/main/checksums.txt) patches. No SX or SP-404 image was read.
+
+| ID | Build | File | Size (bytes) | SHA-256 | Where from |
+|---|---|---|---|---|---|
+| R1 | MKII system program **5.52** | `sp404mk2_sys_v552.zip`, holding R2 and R3 | 1,966,465 | `ffe5cbbbc971383bcbef34959ea32cb36470d3c9eadad296f52bc4ea6a3cb3c5` | [Roland's 5.52 page](https://www.roland.com/global/support/by_product/sp-404mk2/updates_drivers/174cc2fc-ddb2-4128-87a0-848b882cdcea/) |
+| R2 | **APP0**, the BMC's program; header `App1_Main`, `2026/06/12 08:51`, `5.520001`; banner `TD003_C0A` 1.03, build 07426 | `SP404MKII_APP0.bin` | 2,359,296 | `3e35ff30137f741a715566e205384f9b434ca7ac3847e247bad3f0c9c8a2bd23` | in R1 |
+| R3 | **APP1**, the main processor's program, 5.52, `2026/06/12` | `SP404MKII_APP1.bin` | 2,652,672 | `4a3d67711e14dcc97d50249a4eee7dd6df0251a2f37757cbbe2556c233730d80` | in R1 |
 
 ## Tools
 
-None run. The folder was written from documents and other people's published work.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | `strings -t x` and short Python scripts | string offsets, headers, the vector table, byte entropy, and the run addresses that string references fit |
 
 ## Prior art
 
@@ -38,7 +46,7 @@ None run. The folder was written from documents and other people's published wor
 | A5 | [nickpetty/dm-404](https://github.com/nickpetty/dm-404) | MKII emulator: Roland's 5.52 program on an emulated i.MX RT1060 in QEMU, with a DAW plug-in |
 | A6 | [gsterlin/sp404mk2-tools](https://github.com/gsterlin/sp404mk2-tools) | early notes and scripts on the MKII's `PADCONF.BIN` and pattern files |
 | A7 | [oblivia-simplex/404-stems](https://github.com/oblivia-simplex/404-stems) | MKII project files arranged as stems |
-| A8 | [klangfeld-labs/doom-os](https://github.com/klangfeld-labs/doom-os) ([site](https://klangfeldlabs.com/doom-os)) | a modified 5.52 for the MKII with a sequencer, piano roll and instruments; web patcher |
+| A8 | [klangfeld-labs/doom-os](https://github.com/klangfeld-labs/doom-os) ([site](https://klangfeldlabs.com/doom-os), [checksums](https://github.com/klangfeld-labs/doom-os/blob/main/checksums.txt)) | a modified 5.52 for the MKII with a sequencer, piano roll and instruments; web patcher; patches APP1 only |
 | A9 | [tracelistener/SP-ETC](https://github.com/tracelistener/SP-ETC) | a fork of [DOOM OS](https://github.com/klangfeld-labs/doom-os) for the MKII with a sound generator and drum kits |
 | A10 | [Side-Piece](https://freakierfirmware.com/sp-404mk2/) | an added OS layer for the MKII built from the owner's 5.52 file |
 | A11 | [izzieg-byte/tallfree](https://github.com/izzieg-byte/tallfree) | screen-reader firmware for the MKII, from 5.52 |
@@ -65,3 +73,5 @@ None run. The folder was written from documents and other people's published wor
 | A32 | [filouDeNesque/sp404-A_VST](https://github.com/filouDeNesque/sp404-A_VST) | a VST3 and AU companion plug-in for the SX and A |
 | A33 | [irpina/Sampson-Sample-Manager](https://github.com/irpina/Sampson-Sample-Manager) | a sample manager for several samplers, the MKII among them |
 | A34 | [joanroig/nitools](https://github.com/joanroig/nitools) | exports Native Instruments Maschine groups and sounds for the MKII |
+| A35 | [austinatchley/sp404-firmware-notes](https://github.com/austinatchley/sp404-firmware-notes) | notes toward a custom MKII OS, each claim tagged as fact or guess: the update files, the image layout the [DOOM OS](https://github.com/klangfeld-labs/doom-os) patcher shows, recovery rules |
+| A36 | [alei1180/sp-404mk2-screen-customizer](https://github.com/alei1180/sp-404mk2-screen-customizer) | makes custom MKII start-up screens |

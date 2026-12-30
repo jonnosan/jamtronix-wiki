@@ -21,6 +21,8 @@ are given in outline at the end; the SP-404's power-on keys are in [boot-and-fir
 | C9 | BUS FX, MFX, effect buttons 1–5 | effects | CC#19, 83 on the bus channel | documented |
 | C10 | REMAIN, HOLD, ROLL, GATE, LOOP, REVERSE, BPM SYNC, START/END, PITCH/SPEED | play modes and edits | none | documented |
 | C11 | EXT SOURCE | input monitoring | note 35 (mode A) or 0 (mode B) | documented |
+| C12 | PATTERN EDIT, RECORD SETTING | pattern editing; pattern recording settings | none | documented |
+| C13 | VOLUME | output level | none | documented |
 
 ## Overview
 

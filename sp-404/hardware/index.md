@@ -1,6 +1,6 @@
 # Roland SP-404 family: hardware
 
-Nothing here was measured or traced by us. The MKII rows come from Roland's reference manual and from board photographs
+Nothing here was measured or traced by us; the MKII processor and OS rows are also checked against strings in Roland's 5.52 images ([R2](https://wiki.jamtronix.com/sp-404/sources/index.md#R2), [R3](https://wiki.jamtronix.com/sp-404/sources/index.md#R3)). The MKII rows come from Roland's reference manual and from board photographs
 and firmware work published by [jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md);
 the SX rows from its owner's manual and from [jeromeboivin/404next](https://github.com/jeromeboivin/404next/blob/main/docs/hardware/soc.md),
 which cites Roland's SX service notes; the SP-404 rows from Roland's SP-404 service notes.
@@ -198,7 +198,7 @@ the examples of [jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main
 | P5 | Sequencer | 480 ticks per quarter note; 1–64 bars | 96 ticks; 1–99 bars; about 16,000 notes | 96 ticks; 1–99 bars; about 8,000 notes | documented |
 | P6 | Pads | 16 + sub pad, velocity sensitive, RGB | 12 + sub pad | 12 | documented |
 | P7 | Display | 128 × 64 OLED | 3-character 7-segment LED | 3-character 7-segment LED | documented |
-| P8 | CPU | NXP i.MX RT1062, Cortex-M7, rated 600 MHz | Renesas SH7263 (SH-2A with FPU), probably 200 MHz | NEC µPD703107 (V850E family) | reported (MKII, SX); documented (SP-404), the family inferred from the part number |
+| P8 | CPU | NXP i.MX RT1062, Cortex-M7, rated 600 MHz | Renesas SH7263 (SH-2A with FPU), probably 200 MHz | NEC µPD703107 (V850E family) | reported (MKII, SX); for the MKII the RT1060 family also code ([H1](#H1)); documented (SP-404), the family inferred from the part number |
 | P9 | Power | adaptor 1,100 mA; USB 1,500 mA; 6 × AA | adaptor or 6 × AA | 9 V DC, 300 mA, or 6 × AA | documented |
 | P10 | Size, weight | 178 × 276 × 71 mm, 1.1 kg | not restated | 177.6 × 256.7 × 72.1 mm, 1.3 kg | documented |
 
@@ -206,8 +206,8 @@ the examples of [jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | NXP i.MX RT1062 (Cortex-M7, FPU) | MKII main processor; runs APP1 on micro T-Kernel | — | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
-| H2 | Roland BMC (trade records name a Fujitsu custom IC MB8AL1031) | MKII effects processor and, by others' notes, USB audio and MIDI; runs APP0 | — | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
+| H1 | NXP i.MX RT1062 (Cortex-M7, FPU) | MKII main processor; runs APP1 on micro T-Kernel. APP1 5.52 names the RT1060 family (`MIRXRT1060-EVK.bin`, `i.MX ReBoot Menu`, `PAD 2: IMX`), carries the banner `micro T-Kernel Version 2.00.44`, and is little-endian Thumb-2 code with a Cortex-M vector table; it holds LLVM libc++abi's recursive-initialisation message, which points to a Clang-based compiler such as Arm Compiler 6 rather than GCC | — | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)); code (strings, vector table); inferred (the compiler; [nickpetty/dm-404](https://github.com/nickpetty/dm-404) reports an Arm Compiler scatter table) |
+| H2 | Roland BMC (trade records name a Fujitsu custom IC MB8AL1031) | MKII effects processor and, by others' notes, USB audio and MIDI; runs APP0. A co-processor beside the i.MX, not the main CPU: APP1 5.52 talks to it (`send sysexc to enable BMC out`, `BMC Erase...`, `BMC: %s`) and its update menu lists it beside the i.MX (`PAD 1: BMC`, `PAD 2: IMX`); APP0's banner names `TD003_C0A`, version 1.03, build 07426 | — | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)); code (strings) |
 | H3 | ESMT M12L5121632A (64 MB), M12L2561616A (32 MB) | MKII SDRAM for the CPU and the BMC | — | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
 | H4 | 16 GB eMMC; two MX25L3233F (4 MB NOR each) | MKII storage; one NOR holds the CPU's loader and APP1 | — | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
 | H5 | Microchip USB2422 | MKII two-port USB hub (`0424:2422`) | — | reported ([TuscanPL/SparkyMK2](https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/00-findings.md)) |
@@ -223,6 +223,11 @@ the examples of [jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main
 | H15 | AK4552VT | SP-404 24-bit codec (IC20) | — | documented |
 | H16 | BU2090FS ×2, PC-400T | SP-404 LED drivers; MIDI IN opto-coupler | — | documented |
 
+Across devices: the MKII pairs a Cortex-M7 microcontroller running a named commercial RTOS (micro T-Kernel) with a
+maker's effects chip. The other recent samplers here use larger processors: the ColdFire of the [EOS Ultra](https://wiki.jamtronix.com/eos-ultra/index.md)
+and of the [Octatrack](https://wiki.jamtronix.com/octatrack/index.md), and the ARM926 of the [electribe 2](https://wiki.jamtronix.com/electribe-2/index.md), and none of their folders
+names a commercial RTOS (inferred, from those folders).
+
 ## Memory map
 
 The MKII map is from the code of 5.52, the SX map from the code of 1.07; both reported by others.
@@ -233,8 +238,8 @@ The MKII map is from the code of 5.52, the SX map from the code of 1.07; both re
 | A2 | `0x20000000`–`0x2001FFFF` | MKII DTCM: data, audio output banks | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
 | A3 | `0x20200000`–`0x202BFFFF` | MKII OCRAM | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
 | A4 | `0x60000000`–`0x6007FFFF` | MKII NOR: the loader, which no update file contains | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
-| A5 | `0x60080000`–`0x603FEFFF` | MKII NOR: APP1, run in place | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
-| A6 | `0x80000000`–`0x83FFFFFF` | MKII SDRAM: main code, heap, samples; the top 64 KB uncached | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
+| A5 | `0x60080000`–`0x603FEFFF` | MKII NOR: APP1, run in place; 5.52's vector table (file offset `0x6EC`, so `0x600806EC`) points reset to `0x60080001` | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)); code (the vector table) |
+| A6 | `0x80000000`–`0x83FFFFFF` | MKII SDRAM: main code, heap, samples; the top 64 KB uncached. The tail of APP1 5.52 (strings from about file offset `0x250000`) is referenced there at file offset + `0x7FFDE540` | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)); code (the references) |
 | A7 | `0x4018C000` | MKII LPUART3, the link to the BMC | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
 | A8 | `0x0C080000` up | SX SDRAM: the application, unpacked from flash | reported ([good-scoop-labs/sp-404sx-extrafirmware](https://github.com/good-scoop-labs/sp-404sx-extrafirmware/blob/main/docs/DEV_NOTES.md)) |
 | A9 | `0x20000000`–`0x2007FFFF` | SX NOR: bootloader | reported ([good-scoop-labs/sp-404sx-extrafirmware](https://github.com/good-scoop-labs/sp-404sx-extrafirmware/blob/main/docs/DEV_NOTES.md)) |

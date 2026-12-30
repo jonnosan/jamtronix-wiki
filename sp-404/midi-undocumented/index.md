@@ -1,6 +1,6 @@
 # Roland SP-404 family: undocumented MIDI
 
-Everything here was found by other people and is linked to where they published it. Nothing was tried by us.
+Most of this was found by other people and is linked to where they published it; U7 and U8 come from our own string read of the MKII's 5.52 system program ([R3](https://wiki.jamtronix.com/sp-404/sources/index.md#R3)). Nothing was tried by us.
 
 ## Summary
 
@@ -12,6 +12,8 @@ Everything here was found by other people and is linked to where they published 
 | U4 | Inside the MKII, effect parameters go from the main processor to the BMC as **Roland DT1 packets**, cut into 4-byte packets shaped like USB-MIDI events; the SHIFT key is read by the BMC and reported as a service packet | the base for effect mods; not reachable from outside | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
 | U5 | USB MIDI out from the MKII carries a loop marker (channel 13, note 48) at each pattern loop start | follow pattern loops from a computer | reported ([moahbeatlab/404tui](https://github.com/moahbeatlab/404tui/blob/main/docs/unit-messages.md)) |
 | U6 | No undocumented MIDI or SysEx on the 5-pin or mini-jack MIDI ports of any model has been published | — | — |
+| U7 | APP1 5.52 names a **Serato SysEx handshake**: `SYSEX_SERATO_HELLO`, `SYSEX_SERATO_STUDIO_HELLO`, `SYSEX_SERATO_STUDIO_HELLO_FROM_HIDDEN`, `SYSEX_SERATO_INTRO_HELLO`, the matching `…GOODBYE` names, and `CSeratoManager::Serato_ChkStudioHello`. Roland documents Serato DJ and Serato Studio control since 5.00 but no SysEx; the bytes behind these names are not traced | a starting point for capturing the Serato link | code (strings); documented (the Serato control) |
+| U8 | APP1 5.52 holds `CONTROLED VIA MIDI` and `Press [REMAIN]` among its factory test strings ([B17](https://wiki.jamtronix.com/sp-404/boot-and-firmware/index.md#B17)) | perhaps a test mode driven over MIDI; not traced | code (strings) |
 
 ## Messages
 
@@ -62,7 +64,7 @@ Everything here was found by other people and is linked to where they published 
 | E3 | `06` | write; the last chunk carries flag `40`, which commits it to flash | reported ([iare-digital/open404](https://github.com/iare-digital/open404/blob/main/docs/PROTOCOL.md)) |
 | E4 | `0A` | delete | reported ([iare-digital/open404](https://github.com/iare-digital/open404/blob/main/docs/PROTOCOL.md)) |
 | E5 | `12`, `13` | query and stat; meanings not settled | reported ([iare-digital/open404](https://github.com/iare-digital/open404/blob/main/docs/PROTOCOL.md)) |
-| E6 | paths | the unit's storage under the prefix `/SP404REMOTE//`, then `ROLAND\SP-404MKII\PROJECT_nn/…`; the SD card at `/` (its `IMPORT`, `EXPORT` and backup folders and its root). [TuscanPL/SparkyMK2](https://github.com/TuscanPL/SparkyMK2) also lists directories and copies at about 2 MB/s | reported ([TuscanPL/SparkyMK2](https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md)) |
+| E6 | paths | the unit's storage under the prefix `/SP404REMOTE//` (the string is in APP1 5.52: code), then `ROLAND\SP-404MKII\PROJECT_nn/…`; the SD card at `/` (its `IMPORT`, `EXPORT` and backup folders and its root). [TuscanPL/SparkyMK2](https://github.com/TuscanPL/SparkyMK2) also lists directories and copies at about 2 MB/s | reported ([TuscanPL/SparkyMK2](https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md)) |
 
 ### MKII internal link (main processor to BMC)
 
@@ -73,6 +75,13 @@ Everything here was found by other people and is linked to where they published 
 | B3 | RQ1 for an effect type | no reply was seen on the one unit tried | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
 | B4 | MIDI from the USB port | reaches the main processor through the same packet table as the BMC's packets, so incoming USB MIDI passes through the BMC | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)); inferred |
 
+### Remote panel
+
+The MKII is not a remote front panel: MIDI notes, CCs and program changes play pads, set effects and choose patterns
+(documented), and the serial link presses EXIT ([C1](#C1), reported), but no screen read has been published or found in
+5.52's strings, which hold only stored images (start-up and screen-saver bitmaps). [littletools404/404busdriver](https://github.com/littletools404/404busdriver)
+works with documented MIDI messages alone: its page asks the browser for MIDI without SysEx access (reported, from its source).
+
 ## How it was found
 
 | ID | Finding | How | Tag |
@@ -80,6 +89,7 @@ Everything here was found by other people and is linked to where they published 
 | H1 | U1–U3 | USB captures of Roland's app, strings in its binary, and tools that then drove a real unit ([TuscanPL/SparkyMK2](https://github.com/TuscanPL/SparkyMK2), tested on 5.52; [iare-digital/open404](https://github.com/iare-digital/open404), on 5.51) | reported |
 | H2 | U4 | disassembly of the 5.52 system program, an emulator, and runs of modified firmware on a unit ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab)) | reported |
 | H3 | U5 | listening to the USB MIDI port while playing the unit ([moahbeatlab/404tui](https://github.com/moahbeatlab/404tui/blob/main/docs/unit-messages.md)) | reported |
+| H4 | U7, U8 | strings in Roland's 5.52 APP1, read by us ([R3](https://wiki.jamtronix.com/sp-404/sources/index.md#R3)) | code |
 
 ## Open questions
 
@@ -90,3 +100,4 @@ Everything here was found by other people and is linked to where they published 
 | Q3 | Which MIDI CC map is right for the effect knobs: Roland's chart or the one in [iare-digital/open404](https://github.com/iare-digital/open404/blob/main/docs/PROTOCOL.md)? |
 | Q4 | Can the serial link press keys other than EXIT, or read the screen? |
 | Q5 | Does the SX or the SP-404 react to SysEx at all? |
+| Q6 | What bytes make up the MKII's Serato handshake ([U7](#U7)), and on which port it runs |

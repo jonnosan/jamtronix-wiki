@@ -1,17 +1,18 @@
 # Roland SP-404 family: boot and firmware
 
-No image was read by us, and none is linked here except from Roland's own pages.
+We read Roland's MKII 5.52 images (strings, headers and APP1's vector table, without disassembly: [R1](https://wiki.jamtronix.com/sp-404/sources/index.md#R1) to [R3](https://wiki.jamtronix.com/sp-404/sources/index.md#R3)); no image is linked here except from Roland's own pages. The SX and SP-404 images were not read.
 
 ## Firmware images
 
 | ID | Model | What Roland issues | Contents | Tag |
 |---|---|---|---|---|
 | V1 | MKII | `sp404mk2_sys_v552.zip` from [Roland's 5.52 page](https://www.roland.com/global/support/by_product/sp-404mk2/updates_drivers/174cc2fc-ddb2-4128-87a0-848b882cdcea/) | two files for the card's root: `SP404MKII_APP0.bin` and `SP404MKII_APP1.bin` | documented |
-| V2 | MKII | `SP404MKII_APP1.bin` | the main processor's program, written to NOR from `0x60080000` and run in place; at most `0x37F000` bytes fit; not signed or checked by the loader | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
-| V3 | MKII | `SP404MKII_APP0.bin` | the BMC's program; encrypted | reported ([nickpetty/dm-404](https://github.com/nickpetty/dm-404), [jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/docs/SAFETY.md)) |
+| V2 | MKII | `SP404MKII_APP1.bin` | the main processor's program, written to NOR from `0x60080000` and run in place; at most `0x37F000` bytes fit; not signed or checked by the loader. In 5.52 (2,652,672 bytes) the file starts with Thumb code, and its vector table at file offset `0x6EC` gives the stack `0x202BE008` (OCRAM) and reset `0x60080001`, so file offset 0 is `0x60080000` | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)); code (5.52's size and vector table) |
+| V3 | MKII | `SP404MKII_APP0.bin` | the BMC's program; encrypted. In 5.52 (2,359,296 bytes): a plaintext header naming `App1_Main`, the date `2026/06/12 08:51` and `5.520001`; high-entropy bytes (8.0 bits per byte) up to a plaintext banner `Roland TD003_C0AVER.1.03-BLD.07426` at `0x4BC00`; then mostly erased (`FF`) space with further blocks. APP1 names a file `A:/TD003_ROM.bin`, and its update menu lists `PAD 1: BMC` and `PAD 2: IMX`, so TD003 is probably Roland's name for the BMC program | reported ([nickpetty/dm-404](https://github.com/nickpetty/dm-404), [jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/docs/SAFETY.md)); code (5.52's header, entropy, banner, strings); inferred (TD003 is the BMC) |
 | V4 | SX and A | `sp404_sys_v107.zip` from [Roland's 1.07 page](https://www.roland.com/us/support/by_product/sp-404sx/updates_drivers/39ba2f11-6740-46d0-9286-0229f3c71bf7/) | `sp404sx_up.bin` (468,176 bytes) for the card's root; the SP-404A takes the same file, which replaces a factory 1.08 for good (U15) | documented; the size and the A reported ([good-scoop-labs/sp-404sx-extrafirmware](https://github.com/good-scoop-labs/sp-404sx-extrafirmware/blob/main/docs/DEV_NOTES.md)) |
 | V5 | SX and A | container of `sp404sx_up.bin` | a big-endian length and unpacked size, an LZSS stream (the classic 4 KB-window scheme), padding, a 16-bit byte sum, then a 48-byte tag naming `MI059APLI` and the version and build; a bootloader update would be `sp404sx_bup.bin`, tagged `MI059BOOT` | reported ([good-scoop-labs/sp-404sx-extrafirmware](https://github.com/good-scoop-labs/sp-404sx-extrafirmware/blob/main/docs/DEV_NOTES.md)) |
 | V6 | SP-404 | system update 1.04, a zip with a readme, from [Roland's 1.04 page](https://www.roland.com/global/support/by_product/sp-404/updates_drivers/21b13e64-a247-438e-85bb-2589ce9fc656/) | `DCOAPL.BIN` for the card's root, by the service notes | documented |
+| V7 | MKII | the 5.52 images | APP1 holds `2026/06/12`, `8:42`, `5.52` and `bb58d79` side by side, and a `Smpl Engine Build` banner; sizes and SHA-256 of both files and the zip in [sources.md](https://wiki.jamtronix.com/sp-404/sources/index.md#firmware-builds-read) | code |
 
 ### MKII system program versions
 
@@ -67,6 +68,7 @@ The first version shipped is not stated by Roland. [jjjadeRRR/404Lab](https://gi
 | B14 | SP-404 | DEL, CANCEL and REMAIN held at power-on, with an initialisation card | `ini`; REC restores the factory data from the card's `FCTRY` folder | documented (service notes) |
 | B15 | SP-404 | PITCH, VINYL SIM and HOLD held at power-on, with a test card | test mode, `tSt`: a device check of 11 items (version, CPU ROM and RAM, NOR, NAND, SDRAM, DSP, card, MIDI, audio, demo data), then jack, mic, switch and LED, knob, demo and noise checks, chosen by TAP TEMPO + pads 1–7. **User data is erased** | documented (service notes) |
 | B16 | MKII with [DOOM OS](https://github.com/klangfeld-labs/doom-os) | REMAIN + SUB PAD | opens its added screens | reported ([klangfeld-labs/doom-os](https://github.com/klangfeld-labs/doom-os)) |
+| B17 | MKII | factory test | APP1 5.52 holds a test menu (`TEST MENU  [Ent]`, `%d. TEST SET MODE`, `AUDIO TEST`, `LED TEST Menu`, `LCD Check`, `NOW TEST MODE`, `CONTROLED VIA MIDI` beside `Press [REMAIN]`), service entries (`ENT:iMX Reboot`, `Debug iMXReboot`, `Debug TestMode`) and a factory-data loader (`FCTRY DATA : COPY`, `EXEC`, `VERIFY`, `FOUND`, `NONE`, `ERROR`; `B:/FCTRY/FACTORY.svd`, `A:/FACTORY*.SVD`, `Put FACTORY*.SVD in SDCARD`). The key combination or file that opens the menu is not traced, and nobody has published one | code (strings) |
 
 ## Firmware update
 
@@ -81,6 +83,7 @@ The first version shipped is not stated by Roland. [jjjadeRRR/404Lab](https://gi
 | U5 | the loader erases only the APP1 area (`0x80000`–`0x3FEFFF`) and writes the file there; it does not read back what it wrote; its own area is never touched, so a bad APP1 can be redone from the card | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
 | U6 | **files that can brick a unit if on the card**: `SP404MKII_APP1W.bin` (offered as a whole-flash update when no `SP404MKII_APP1.bin` is there; erases the loader too), `SP404MKII_APP0W.bin` (an alternative BMC image), and `SP404MKII_APP1U.bin` and `MIRXRT1060-EVK.bin`, used by factory console commands in APP1 that erase the loader first | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/docs/SAFETY.md)) |
 | U7 | a program on a computer can write files to the card's root over the USB serial link, so it could place one of U6's files there; no tool is known to do so | reported ([jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/docs/SAFETY.md)); inferred |
+| U16 | Roland: a power failure during the update leaves the unit unable to start normally, and it then needs Roland service; Roland gives no owner recovery for that case | documented ([Roland 5.52 page](https://www.roland.com/global/support/by_product/sp-404mk2/updates_drivers/174cc2fc-ddb2-4128-87a0-848b882cdcea/)) |
 | U8 | the third-party firmwares are made in a browser or by a script from the owner's copy of Roland's 5.52 `SP404MKII_APP1.bin` and installed by U1–U2 ([DOOM OS](https://github.com/klangfeld-labs/doom-os) asks for a FAT32 card: the updater does not read exFAT); Roland's own file restores stock | reported ([klangfeld-labs/doom-os](https://github.com/klangfeld-labs/doom-os), [tracelistener/SP-ETC](https://github.com/tracelistener/SP-ETC), [jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab)) |
 
 ### SX and A
@@ -100,6 +103,22 @@ The first version shipped is not stated by Roland. [jjjadeRRR/404Lab](https://gi
 | U13 | copy `DCOAPL.BIN` to the root of a card the SP-404 formatted; switch on: the pads light in turn while the display counts down from 100 to `000` | documented (service notes) |
 | U14 | if it fails twice, remake the card; if it still fails, the service notes call for a new main board | documented (service notes) |
 
+## Ghidra quick start
+
+For your own session on your own copy of Roland's 5.52 `SP404MKII_APP1.bin` ([R3](https://wiki.jamtronix.com/sp-404/sources/index.md#R3)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sp-404/ghidra-labels.csv) (the reset handler, the vector table and 18 strings, as `0x60080000` + file
+offset; all code), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). APP0 is the
+BMC's encrypted program and is not a Ghidra target. The loader (NOR `0x60000000`–`0x6007FFFF`) is in no update file.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | `SP404MKII_APP1.bin` from Roland's `sp404mk2_sys_v552.zip`, 2,652,672 bytes, SHA-256 in [R3](https://wiki.jamtronix.com/sp-404/sources/index.md#R3); no unpacking | code |
+| J2 | Language | Ghidra's built-in `ARM:LE:32:Cortex` (Thumb-2), compiler spec default, raw binary loader | code (little-endian Thumb code from offset 0) |
+| J3 | Memory blocks | the file at `0x60080000` (file offset = address − `0x60080000`); ITCM `0x00000000` (128 KB), DTCM `0x20000000` (128 KB), OCRAM `0x20200000`–`0x202BFFFF`, SDRAM `0x80000000` (64 MB); peripherals from `0x40000000` | code (`0x60080000`); reported (RAM ranges, [jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md)) |
+| J4 | Entry points | the vector table at `0x600806EC`: stack `0x202BE008`, reset `0x60080001` (the code at file offset 0, which sets up the system control block: its literals name `0xE000ED0C` and `0xE000ED08`, the AIRCR and VTOR registers); later vectors point into ITCM (`0x47C5`, `0x47D1`) and SDRAM (`0x8003C921` and others) | code |
+| J5 | Where to start | the strings in the labels file: the micro T-Kernel banner (task set-up nearby, `inittsk`), the Serato SysEx names, the BMC enable message, the test menu and the update menu; a string's users are found by its address, as J6 says | code |
+| J6 | Traps | APP1 is scatter-loaded: code and data are copied at start to ITCM, DTCM, OCRAM and SDRAM (reported, [nickpetty/dm-404](https://github.com/nickpetty/dm-404)), so references in the code use run-time addresses, not `0x6008xxxx`. For the strings from about file offset `0x250000` to the end, about 2,750 of some 3,400 are referenced at run address = file offset + `0x7FFDE540` (in SDRAM): add that range again as an SDRAM block there. Other regions' run addresses were not found; many mid-image strings are reached PC-relative | code (the fit); reported (the scatter table) |
+
 ## Open questions
 
 | ID | Question |
@@ -107,5 +126,5 @@ The first version shipped is not stated by Roland. [jjjadeRRR/404Lab](https://gi
 | Q1 | Which version did the first MKII units ship with, and what changed in versions Roland does not list (1.12, 4.00–4.03)? |
 | Q2 | Which SX keys enter its factory test pages? |
 | Q3 | How the MKII's BMC is updated from APP0, and whether a damaged APP0 can be redone |
-| Q4 | Whether the MKII has a factory test mode reachable from the panel, as the SP-404 does |
+| Q4 | How the MKII's test menu ([B17](#B17)) is entered: a key combination at power-on, a file on the card, or a MIDI message |
 | Q5 | Where the console that runs the MKII's factory commands listens |
