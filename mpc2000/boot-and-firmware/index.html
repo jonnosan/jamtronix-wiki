@@ -30,13 +30,14 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Akai MPC2000 and MPC2000XL: Boot and firmware", "url": "https://wiki.jamtronix.com/mpc2000/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Akai MPC2000 and MPC2000XL: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Akai MPC2000 and MPC2000XL: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/mpc2000/boot-and-firmware/"><meta property="og:description" content="Akai MPC2000 and MPC2000XL: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/mpc2000.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Akai MPC2000 and MPC2000XL: Boot and firmware", "url": "https://wiki.jamtronix.com/mpc2000/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Akai MPC2000 and MPC2000XL: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Akai MPC2000 and MPC2000XL: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/mpc2000/boot-and-firmware/"><meta property="og:description" content="Akai MPC2000 and MPC2000XL: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/mpc2000.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#the-xl-flash-image">The XL flash image</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">MPC2000 and MPC2000XL pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/mpc2000/">MPC2000 and MPC2000XL</a> › Boot and firmware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="MPC2000 and MPC2000XL Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mpc2000/boot-and-firmware.md">GitHub</a> · <a href="/mpc2000/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai MPC2000 and MPC2000XL: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/mpc2000/boot-and-firmware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mpc2000/" >Overview</a><a href="/mpc2000/midi-documented/" >Documented MIDI</a><a href="/mpc2000/midi-undocumented/" >Undocumented MIDI</a><a href="/mpc2000/hardware/" >Hardware</a><a href="/mpc2000/boot-and-firmware/" class="on">Boot and firmware</a><a href="/mpc2000/file-formats/" >File formats</a><a href="/mpc2000/menu-map/" >Menu map</a><a href="/mpc2000/sources/" >Sources</a><a href="/mpc2000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-mpc2000-and-mpc2000xl-boot-and-firmware">Akai MPC2000 and MPC2000XL: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#the-xl-flash-image">The XL flash image</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">MPC2000 and MPC2000XL pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/mpc2000/">MPC2000 and MPC2000XL</a> › Boot and firmware · last changed 30 Dec 2026 (4cbe59c) · <a id="report" data-title="MPC2000 and MPC2000XL Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mpc2000/boot-and-firmware.md">GitHub</a> · <a href="/mpc2000/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai MPC2000 and MPC2000XL: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/mpc2000/boot-and-firmware/ (last changed 30 Dec 2026, 4cbe59c). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mpc2000/" >Overview</a><a href="/mpc2000/midi-documented/" >Documented MIDI</a><a href="/mpc2000/midi-undocumented/" >Undocumented MIDI</a><a href="/mpc2000/hardware/" >Hardware</a><a href="/mpc2000/boot-and-firmware/" class="on">Boot and firmware</a><a href="/mpc2000/file-formats/" >File formats</a><a href="/mpc2000/menu-map/" >Menu map</a><a href="/mpc2000/sources/" >Sources</a><a href="/mpc2000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-mpc2000-and-mpc2000xl-boot-and-firmware">Akai MPC2000 and MPC2000XL: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
-<p>No image was read here. Sizes, dates and checks are as <a href="https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp">MAME</a> and the
+<p>The MPC2000XL OS 1.20 image was read (<a href="/mpc2000/sources/#R1">sources.md R1</a>); the other versions were checked against MAME's hashes and not
+compared by instruction. Sizes and dates of the rest are as <a href="https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp">MAME</a> and the
 emulator projects give them.</p>
 <div class="tw"><table>
 <thead>
@@ -53,7 +54,7 @@ emulator projects give them.</p>
 <td><a class="rid" id="V1" href="#V1">V1</a></td>
 <td>MPC2000 boot ROM</td>
 <td>—</td>
-<td>32,768 bytes; the CPU starts in it</td>
+<td>32,768 bytes; the CPU starts in it; not read here</td>
 <td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp">MAME</a>)</td>
 </tr>
 <tr>
@@ -95,8 +96,8 @@ emulator projects give them.</p>
 <td><a class="rid" id="V7" href="#V7">V7</a></td>
 <td>MPC2000XL 1.20</td>
 <td>7 Feb 2005</td>
-<td>as V3; the last</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp">MAME</a>)</td>
+<td>as V3; the last; read here, one flat image (no byte-wide halves to interleave), banner <code>MPC2000XL</code>, version shown as <code>1.2</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp">MAME</a>); <span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="V8" href="#V8">V8</a></td>
@@ -140,8 +141,8 @@ emulator projects give them.</p>
 <tr>
 <td><a class="rid" id="X3" href="#X3">X3</a></td>
 <td>Boot area</td>
-<td><code>0x78000</code>–<code>0x7FFFF</code>; the reset vector at <code>0x7FFF0</code> jumps to <code>FC00:0400</code></td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/dariuszchynek/mpc2000xl-emulator">dariuszchynek/mpc2000xl-emulator</a>)</td>
+<td><code>0x78000</code>–<code>0x7FFFF</code>; the reset vector at <code>0x7FFF0</code> jumps to <code>FC00:0400</code>. In 1.20 the bytes there are <code>EA 00 04 00 FC</code>, a far jump to physical <code>0xFC400</code> (file offset <code>0x7C400</code>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/dariuszchynek/mpc2000xl-emulator">dariuszchynek/mpc2000xl-emulator</a>); <span class="t t-code">code</span> (1.20 bytes)</td>
 </tr>
 <tr>
 <td><a class="rid" id="X4" href="#X4">X4</a></td>
@@ -161,6 +162,11 @@ emulator projects give them.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td><strong>MPC2000XL 1.20</strong>: the reset vector at <code>FFFF:0000</code> jumps to <code>FC00:0400</code>; the code there first sets the V53's own peripheral registers (I/O <code>0xFFFC</code>–<code>0xFFFF</code>), as the MPC3000's start-up code does, then brings the system up</td>
+<td><span class="t t-code">code</span></td>
+</tr>
 <tr>
 <td><a class="rid" id="B1" href="#B1">B1</a></td>
 <td><strong>MPC2000</strong>: the boot ROM loads <code>MPC2000.SYS</code> and <code>MPC2000.EXE</code> from a disk at every power-on; without them there is no OS</td>
@@ -183,7 +189,8 @@ emulator projects give them.</p>
 </tr>
 </tbody>
 </table></div>
-<p>No key held at power-on is documented.</p>
+<p>| B6 | <strong>MPC2000XL 1.20 test menu</strong>: the image holds a test menu of its own: VER. (shows the OS version), INIT, a pad test (velocity, pressure and the slider), a CPU memory test with an OK or NG result, a jog wheel test (left and right) and a wave memory check in three passes. Its items differ from the service manual's Classic list (B3), as B4 warns they may. Which keys open it on the XL was not traced in the code; owners report the B2 keys work on the XL | code; reported (<a href="https://www.mpc-forums.com/viewtopic.php?p=1023040">mpc-forums.com</a>) |</p>
+<p>No key held at power-on is documented, and none was found in the 1.20 code.</p>
 <h2 id="firmware-update">Firmware update</h2>
 <div class="tw"><table>
 <thead>
@@ -209,6 +216,53 @@ emulator projects give them.</p>
 <td><strong>MPC2000XL</strong>: the flash is a boot-block part, so the boot area can survive a failed write (<span class="t t-inferred">inferred</span>, from X3 and the part)</td>
 <td><span class="t t-inferred">inferred</span></td>
 </tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td><strong>MPC2000XL 1.20's flash writer</strong>: the OS loads the update file (its loader names <code>MPC2KXL.BIN</code>) and writes the flash itself, switching the programming voltage. Its messages cover a boot-ROM check, boot block erase, a completed boot write, and errors for a missing boot ROM, erase, write, programming voltage and command. Whether an ordinary update rewrites the boot block was not traced</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Row</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>MPC2000XL OS 1.20, one 524,288-byte file (<a href="/mpc2000/sources/#R1">sources.md R1</a>); load it as it is: unlike the <a href="/mpc3000/boot-and-firmware/#ghidra-quick-start">MPC3000</a> there are no two halves to interleave (<span class="t t-code">code</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>x86:LE:16:Real Mode</code>, built into Ghidra; the V53 runs 8086 code (<span class="t t-code">code</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>the image at <code>8000:0000</code> (physical <code>0x80000</code>–<code>0xFFFFF</code>; <a href="/mpc2000/hardware/#A2">A2</a>); RAM below it from <code>0x000000</code>, and the XL's further RAM blocks above 1 MB (<a href="/mpc2000/hardware/#A4">A4</a>), reached through the V53's extended addressing (<span class="t t-reported">reported</span>: <a href="https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>reset <code>0xFFFF0</code>, a far jump to <code>0xFC400</code> (<a href="#B5">B5</a>) (<span class="t t-code">code</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the MIDI serial routine <code>0xFC84A</code> (more at <code>0xFC8B6</code> and <code>0xFC96C</code>), which works on I/O <code>0x182</code>; the Universal SysEx branch <code>0xBD7C0</code>; both in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mpc2000/ghidra-labels.csv">ghidra-labels.csv</a> (<span class="t t-code">code</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>the reset vector's segment is <code>FC00</code>: starting at <code>0xF0000</code> is wrong. By <a href="https://github.com/dariuszchynek/mpc2000xl-emulator">dariuszchynek/mpc2000xl-emulator</a> the boot code copies the OS into RAM and sets the V53's paging (<span class="t t-reported">reported</span>), so the flat load gives flash addresses, not where all code runs. I/O ports are in the x86 I/O space and left out of the labels. The panel's µPD78C10 has its own 32 KB image, not covered (<span class="t t-code">code</span>)</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="open-questions">Open questions</h2>
@@ -220,6 +274,22 @@ emulator projects give them.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Which keys open the XL 1.20 test menu (B6), and whether it is the B2 test mode by another name</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>Whether an ordinary OS update rewrites the boot block (U4), and how the 1.20 loader checks the file</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q7" href="#Q7">Q7</a></td>
+<td>The Classic's 32 KB boot ROM (V1): not obtained here, not read</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q8" href="#Q8">Q8</a></td>
+<td>How the XL versions 1.07 to 1.14 differ from 1.20 in the code</td>
+</tr>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
 <td>What the XL does at power-on when its flash OS fails the checksum</td>
@@ -237,8 +307,8 @@ emulator projects give them.</p>
 <td>Whether the test mode differs on the XL</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">MPC2000 and MPC2000XL pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/mpc2000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/mpc2000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/mpc2000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/mpc2000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/mpc2000/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/mpc2000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/mpc2000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/mpc2000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from a047b54 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">MPC2000 and MPC2000XL pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/mpc2000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/mpc2000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/mpc2000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/mpc2000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/mpc2000/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/mpc2000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/mpc2000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/mpc2000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 8bb98a6 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

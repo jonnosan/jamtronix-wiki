@@ -1,7 +1,7 @@
 # Akai MPC2000 and MPC2000XL: hardware
 
 From the MPC2000 service manual ([Internet Archive](https://archive.org/details/lost_manuals_Akai--MPC2000--service--ID9621)), the MPC2000XL
-manual, reviews, and [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp) by R. Belmont. No XL service manual was read.
+manual, reviews, [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp) by R. Belmont, and a read of the XL's OS 1.20 (tagged code). No XL service manual was read.
 
 ## I/O
 
@@ -114,12 +114,13 @@ choice, SP-1200 and S900 style sampling modes, and a longer EB16 delay (reported
 | H1 | NEC V53 (µPD70236 family) | CPU | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
 | H2 | NEC µPD78C10AGQ, 12 MHz | panel processor, own 32 KB ROM (version 1.0) | own bus | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
 | H3 | L7A1045 L6028 DSP-A | sound | I/O `0x80`–`0x8F` | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
-| H4 | MB89371A | two serial channels: MIDI A and B | I/O `0x180`, `0x1A0` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
+| H4 | MB89371A | two serial channels: MIDI A and B; the 1.20 MIDI routines read and write I/O `0x182` | I/O `0x180`, `0x1A0` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)); code (`0x182`) |
 | H5 | MB89352 | SCSI controller | I/O `0x00`–`0x1F` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
 | H6 | µPD72068 / 72069 | floppy controller | I/O `0x20`–`0x23` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
-| H7 | LC7981 | LCD controller, two of them in the I/O map | I/O `0x60`, `0x100` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
+| H7 | LC7981 | LCD controller, two of them in the I/O map; the OS writes the screen, and no path that sends its contents out was found in 1.20 | I/O `0x60`, `0x100` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)); code (not found in the read) |
 | H8 | ATA interface (XL) | IDE, shared interrupt with the floppy | I/O `0xE0`, `0x1E0` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
-| H9 | E28F016SA | flash, listed in the MPC2000 parts list (the flash board, inferred) | — | documented (part); inferred (role) |
+| H9 | E28F016SA | flash, listed in the MPC2000 parts list (the flash board, inferred); MAME puts eight 28F016SA in the sound chip's address space, not the CPU's | — | documented (part); inferred (role); reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
+| H10 | NEC V53 on-chip peripherals | DMA, timers, interrupts and serial unit; set first by the 1.20 start-up code | I/O `0xFFFC`–`0xFFFF` written at start-up | code |
 
 ## Memory map
 
@@ -135,7 +136,9 @@ From [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/m
 | A6 | I/O `0xC0` | sampling A/D start and stop | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
 | A7 | I/O `0x140`, `0x160` | LED latches | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
 | A8 | I/O `0x1C0` | SMPTE (LTC) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
+| A9 | I/O `0xE0`–`0xFF`, `0x1E0`–`0x1FF` | ATA (XL) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
+| A10 | `0xFFFF0` | the reset vector, in the flash's top 16 bytes (file offset `0x7FFF0`) | code |
 
 ## Sources
 
-The MPC2000 service manual (specifications, parts list, test mode); [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp). Details in [sources.md](https://wiki.jamtronix.com/mpc2000/sources/index.md).
+The MPC2000 service manual (specifications, parts list, test mode); [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp); the XL OS 1.20 read. Details in [sources.md](https://wiki.jamtronix.com/mpc2000/sources/index.md).

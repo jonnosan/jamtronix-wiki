@@ -50,4 +50,12 @@ Details in [sources.md](https://wiki.jamtronix.com/mpc2000/sources/index.md).
 
 ## Where the unit differs from the documents
 
-Nothing measured or read from the code here.
+Nothing measured. Read from the XL's OS 1.20 code:
+
+| ID | Message | What the code does | Tag |
+|---|---|---|---|
+| W1 | `F0 7E …` (Universal Non-Real-Time) | taken by one branch at `0xBD7C0`; Sample Dump is in this family. Whether an Identity Request is answered was not traced | code |
+| W2 | `F0 7F …` (Universal Real-Time) | taken by the same branch; MMC is in this family; the image has Receive MMC and Send MMC settings | code |
+| W3 | Other SysEx | recorded into the sequence as an event; the record filter lists note, pitch bend, control change, program change, channel and poly pressure, exclusive and mixer events | code |
+| W4 | Sync | MIDI clock, MIDI Time Code and SMPTE choices; MIDI files of type 0 and 1 read and written | code |
+| W5 | Ports | the MIDI routines read and write I/O `0x182` of the MB89371A serial chip | code |

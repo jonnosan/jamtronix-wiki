@@ -9,7 +9,7 @@ was not read.
 
 | ID | Control | What it does | Remote | Tag |
 |---|---|---|---|---|
-| C1 | 16 pads, BANK A–D (XL), FULL LEVEL, 16 LEVELS, NOTE VARIATION slider | play sounds | MIDI notes 35–98 | documented |
+| C1 | 16 pads, PAD BANK A–D (XL), FULL LEVEL, 16 LEVELS, NOTE VARIATION slider and its AFTER key | play sounds | MIDI notes 35–98 | documented |
 | C2 | Number keys with SHIFT | open a mode: 1 SONG, 2 MISC, 3 LOAD, 4 SAMPLE, 5 TRIM, 6 PROGRAM, 7 MIXER, 8 OTHER, 9 MIDI/SYNC | none | documented |
 | C3 | MAIN SCREEN | back to the main (sequence) screen from any page | none | documented |
 | C4 | OPEN WINDOW | open the window of the selected field; again to close | none | documented |
@@ -17,6 +17,9 @@ was not read.
 | C6 | PLAY, PLAY START, STOP, REC, OVER DUB, LOCATE | transport | MIDI Start, Stop, Song Position (inferred from the chart) | documented |
 | C7 | DATA wheel, cursor keys, ENTER, number keys | values | none | documented |
 | C8 | NEXT SEQ, TRACK MUTE (XL) | sequence and mute pages | none | documented; reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-mpc2000xl)) |
+| C9 | TAP TEMPO / NOTE REPEAT | tempo by tapping; held with a pad, repeats it in time | none | documented (XL manual) |
+| C10 | UNDO SEQ, ERASE | undo the last recording or edit; erase notes from a track | none | documented (XL manual) |
+| C11 | REC GAIN, MAIN VOLUME knobs | sampling input level; stereo out and phones level | none | documented (XL manual) |
 
 ## Overview
 
