@@ -1,0 +1,518 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland Juno-106: Hardware · jamtronix wiki</title><meta name="description" content="Roland Juno-106: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/juno-106/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
+.panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland Juno-106: Hardware", "url": "https://wiki.jamtronix.com/juno-106/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Roland Juno-106: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland Juno-106: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/juno-106/hardware/"><meta property="og:description" content="Roland Juno-106: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/juno-106.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-slave-µpd78107811-stock-firmware">Logical: inside the slave µPD7810/7811, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Juno-106 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/juno-106/">Juno-106</a> › Hardware · last changed 31 Dec 2026 (f1008b6) · <a id="report" data-title="Juno-106 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/juno-106/hardware.md">GitHub</a> · <a href="/juno-106/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland Juno-106: Hardware. jamtronix wiki, https://wiki.jamtronix.com/juno-106/hardware/ (last changed 31 Dec 2026, f1008b6). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/juno-106/" >Overview</a><a href="/juno-106/midi-documented/" >Documented MIDI</a><a href="/juno-106/midi-undocumented/" >Undocumented MIDI</a><a href="/juno-106/hardware/" class="on">Hardware</a><a href="/juno-106/boot-and-firmware/" >Boot and firmware</a><a href="/juno-106/file-formats/" >File formats</a><a href="/juno-106/menu-map/" >Menu map</a><a href="/juno-106/sources/" >Sources</a><a href="/juno-106/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-juno-106-hardware">Roland Juno-106: hardware</h1>
+<p>From the Juno-106 service notes (first edition, 31 Jul 1984: block diagram, circuit descriptions, parts list) and
+the owner's manual (<span class="t t-documented">documented</span>), and <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp">MAME's juno106 driver</a>,
+a skeleton by AJR that runs no sound (<span class="t t-reported">reported</span>).</p>
+<h2 id="io">I/O</h2>
+<p>All rows: documented (owner's manual), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>OUTPUT MONO</td>
+<td>out</td>
+<td>1/4" jack, rear</td>
+<td>mono unbalanced</td>
+<td>the output level switch (L, M, H) sets −30, −15 or 0 dBm (<span class="t t-documented">documented</span>: service notes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>OUTPUT stereo pair</td>
+<td>out</td>
+<td>1/4" jacks, rear</td>
+<td>the chorus's two sides</td>
+<td>the manual lists the output jacks as mono and stereo; mono unbalanced each (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>PHONES</td>
+<td>out</td>
+<td>1/4" jack</td>
+<td>stereo</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>PEDAL HOLD</td>
+<td>in</td>
+<td>1/4" jack</td>
+<td>footswitch (DP-2)</td>
+<td>also sent as hold over MIDI</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>PATCH SHIFT</td>
+<td>in</td>
+<td>1/4" jack</td>
+<td>footswitch (DP-2)</td>
+<td>each press steps to the next patch in the bank</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>TAPE SAVE, TAPE LOAD</td>
+<td>out; in</td>
+<td>1/4" jacks</td>
+<td>audio-level tape data</td>
+<td>to a cassette recorder</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>MIDI IN, OUT, THRU</td>
+<td>in; out</td>
+<td>5-pin DIN (one triple socket)</td>
+<td>MIDI</td>
+<td>triple socket from the parts list (<span class="t t-documented">documented</span>: service notes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO8" href="#IO8">IO8</a></td>
+<td>MEMORY PROTECT</td>
+<td>—</td>
+<td>slide switch, rear</td>
+<td>memory protect</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO9" href="#IO9">IO9</a></td>
+<td>MIDI FUNCTION</td>
+<td>—</td>
+<td>slide switch, rear, three positions</td>
+<td>I, II, III (<a href="/juno-106/midi-documented/#N2">N2</a>)</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO10" href="#IO10">IO10</a></td>
+<td>TUNE</td>
+<td>—</td>
+<td>knob, rear</td>
+<td>±50 cents</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO11" href="#IO11">IO11</a></td>
+<td>Mains</td>
+<td>in</td>
+<td>IEC inlet (detachable cord); fixed cable on later Japanese units</td>
+<td>AC, 25 W</td>
+<td>documented (service notes)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>Digital control on two CPUs; DCOs, filters, amplifiers and chorus are analogue (<span class="t t-documented">documented</span>: service notes block diagram).</p>
+<pre class="mermaid">flowchart LR
+  io([keys, panel, MIDI, tape]):::ext -.-&gt; m[&quot;master CPU IC1: µPD7810/7811, EPROM IC2, 2 KB battery RAM&quot;]:::dig
+  m -.-&gt;|&quot;31.25 kbaud serial&quot;| s[&quot;slave CPU IC29: µPD7810/7811, EPROM IC37&quot;]:::dig
+  s -.-&gt; t[&quot;2 × 8253 timers IC33, IC34&quot;]:::dig
+  s -.-&gt; da[&quot;12-bit D/A, S/H demultiplexers&quot;]:::conv
+  t -.-&gt; w[&quot;3 × MC5534A wave generators&quot;]:::ana
+  da -.-&gt; w
+  da -.-&gt; v[&quot;6 × 80017A VCF and VCA&quot;]:::ana
+  w --&gt; v
+  v --&gt; h[&quot;HPF, VCA level&quot;]:::ana
+  h --&gt; c[&quot;chorus, BBD IC8–IC11&quot;]:::ana
+  c --&gt; o([OUTPUT, PHONES]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-slave-µpd78107811-stock-firmware">Logical: inside the slave µPD7810/7811, stock firmware</h3>
+<p>From the service notes' list of the slave's jobs (<span class="t t-documented">documented</span>); the program itself is unread.</p>
+<pre class="mermaid">flowchart LR
+  rx[&quot;key and parameter data from the master&quot;]:::dig -.-&gt; env[&quot;envelopes&quot;]:::dig
+  rx -.-&gt; lfo[&quot;LFO, portamento, bend&quot;]:::dig
+  lfo -.-&gt; div[&quot;divide data to the 8253s&quot;]:::dig
+  env -.-&gt; mix[&quot;CV sums: DCO, VCF, VCA, PWM, sub, noise&quot;]:::dig
+  lfo -.-&gt; mix
+  mix -.-&gt; dac[&quot;12-bit D/A&quot;]:::conv
+  div -.-&gt; dco[&quot;DCOs&quot;]:::ana
+  dac -.-&gt; vcf[&quot;VCF, VCA&quot;]:::ana
+  dco --&gt; vcf
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None known as a read or published program. The commercial <a href="https://kiwitechnics.com/kiwi-106.htm">Kiwi-106</a> upgrade
+adds 512 flash patches, a second envelope and LFO, an arpeggiator and sequencer, and CC and SysEx control (<span class="t t-reported">reported</span>);
+how it is built is not described here.</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>DCO</td>
+<td>one counter of an 8253 a voice divides an 8 MHz master clock by the slave's divide data; the counter clocks the wave generator</td>
+<td>digital timers, analogue</td>
+<td><span class="t t-documented">documented</span> (service notes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Waves</td>
+<td>the MC5534A makes a square (sub oscillator, a divide by two), a sawtooth charged by the DCO CV so its level stays even across range and keyboard, and a pulse by comparing the sawtooth with the PWM CV; range is chosen by a 4052 switching the charge resistor</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span> (service notes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Noise</td>
+<td>a noise source with a level CV</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span> (service notes block diagram)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>VCF, VCA</td>
+<td>one 80017A a voice; the VCF CV sums cutoff, envelope, LFO, key follow and bend; the VCA CV the envelope or gate</td>
+<td>analogue (80017A), CVs from the D/A</td>
+<td><span class="t t-documented">documented</span> (service notes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Envelope, LFO</td>
+<td>one envelope and one LFO for all voices, computed by the slave CPU</td>
+<td>digital (slave CPU)</td>
+<td><span class="t t-documented">documented</span> (service notes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>HPF</td>
+<td>a four-position switched high-pass after the voices</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span> (service notes block diagram)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>Chorus</td>
+<td>two modes, I and II, from bucket-brigade lines with their own LFO; output in stereo</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span> (owner's manual; service notes block diagram)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td>Effects other than chorus</td>
+<td>none</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>CPU</td>
+<td>two NEC µPD7810G or µPD7811G at 12 MHz (ceramic resonators): IC1 master on the CPU board, IC29 slave on the module board</td>
+<td><span class="t t-documented">documented</span> (service notes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Program memory</td>
+<td>per CPU, a 2764 EPROM (8 KB) beside a µPD7810G, or the program inside a µPD7811G-101 (CPU board) or µPD7811G-102 (module board); 8 KB images</td>
+<td><span class="t t-documented">documented</span> (service notes); <span class="t t-reported">reported</span> (size: <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>RAM</td>
+<td>TC5517APL or MB8416-20L (2 KB static) with a BR2325 lithium cell, for the patches; the CPUs' own 256 bytes</td>
+<td><span class="t t-documented">documented</span> (service notes); <span class="t t-inferred">inferred</span> (size, from the parts and MAME's 2000–27FF)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Sound engine</td>
+<td>six voices, each a DCO with pulse, sawtooth and sub oscillator, noise, VCF and VCA</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Display</td>
+<td>a two-digit LED display (LB-602VA2)</td>
+<td><span class="t t-documented">documented</span> (service notes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>Keyboard</td>
+<td>61 keys, five octaves, C to C</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>Size and weight</td>
+<td>992 × 320 × 120 mm, 10 kg</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<p>All rows: documented (service notes), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>µPD7810G or µPD7811G-101 (IC1, CPU board)</td>
+<td>master: keyboard, switches and LEDs, the 16 panel pots and bender by its A/D, patch memory, MIDI, tape, the serial link to the slave</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>µPD7810G or µPD7811G-102 (IC29, module board)</td>
+<td>slave: envelopes, LFO, portamento, tune, bend and modulation; divide data to the 8253s; D/A data and switch data to the voices</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>2764 EPROMs (A649 at IC2, B650 at IC37)</td>
+<td>the programs, only with a µPD7810 or a µPD7811 of another model's program; a mode pin chooses internal or external ROM</td>
+<td>0000–1FFF</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (address: <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>TC5517APL or MB8416-20L</td>
+<td>battery RAM, the 128 patches</td>
+<td>2000–27FF (master)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (address: <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>2 × M82C53 (IC33, IC34)</td>
+<td>DCO timers, three counters each</td>
+<td>written at 0000–2FFF (slave), chosen by A12 and A13</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (address: <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>6 × A1QH80017A (IC3, 5, 7, 9, 11, 13, module board)</td>
+<td>one-chip VCF and VCA a voice; the 80017A replaced the 800170 and the two are compatible, but Roland advises not mixing them in a unit</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>3 × MC5534A (IC4, 8, 12)</td>
+<td>wave generators, two voices each; early boards have the MC5534 or MC5534-1, two of which share one footprint</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>RKM14L503F</td>
+<td>12-bit R-2R resistor ladder of the D/A</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>4051 (IC23, 24, 26), 4052</td>
+<td>the D/A's demultiplexers to the sample-and-holds; range switching</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>TC40H373, TC40H138</td>
+<td>address latch and decode on both boards</td>
+<td>—</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The master CPU sends MIDI OUT and the slave's serial data from the same port at the same rate; port C bit 2 steers the
+gate (high to the slave, low to MIDI OUT), and the data to the slave is not MIDI (<span class="t t-documented">documented</span>: service notes).</p>
+<h2 id="memory-map">Memory map</h2>
+<p>From <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp">MAME</a> (<span class="t t-reported">reported</span>), not checked against a
+program; the µPD7810's own RAM and registers are on the chip.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>0000–1FFF (master)</td>
+<td>program, the CPU board's EPROM; a write here goes to the CPU latch</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>2000–27FF, mirrored to 3FFF (master)</td>
+<td>battery RAM</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>0000–0FFF, mirrored to 3FFF (slave)</td>
+<td>program as MAME maps it, though its image is 8 KB (<a href="#Q2">Q2</a>)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td>0000–2FFF writes (slave)</td>
+<td>the two 8253s; A12 low the first, A13 low the second; A8–A9 the register</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td>3000 (slave)</td>
+<td>the module latch</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td>FF00–FFFF</td>
+<td>the µPD7810's internal RAM</td>
+<td><span class="t t-inferred">inferred</span> (the part)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<p>The service notes for chips, ports and the voice path; the owner's manual for connectors;
+<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp">MAME</a> for the address maps. Full list in
+<a href="/juno-106/sources/">Sources</a>.</p>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>What the µPD7811G-101 and -102 hold, given that the µPD7811 has 4 KB inside and the EPROM images are 8 KB</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Whether the slave's program is 4 KB or 8 KB: MAME maps 0000–0FFF of an 8 KB region</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>The serial protocol between master and slave, including the test program command</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>How the CPU latch at A1 and the module latch at A5 are wired</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">Juno-106 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/juno-106/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/juno-106/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/juno-106/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/juno-106/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/juno-106/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/juno-106/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/juno-106/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/juno-106/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from baf9e91 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

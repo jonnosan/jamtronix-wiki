@@ -1,0 +1,750 @@
+{
+ "device": "dx7",
+ "home": [
+  "play.internal"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "VOLUME slider",
+   "What it does": "output and headphone level",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "DATA ENTRY slider",
+   "What it does": "coarse value change over the whole range; master tune in function 1",
+   "Remote": "CC 6",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "NO (−1, OFF), YES (+1, ON)",
+   "What it does": "step a value, switch off or on, move the cursor in naming, answer prompts",
+   "Remote": "`F0 43 1n 08 28 7F F7`, `… 29 …`",
+   "Tag": "documented; remote reported"
+  },
+  {
+   "ID": "C4",
+   "Control": "STORE (W)",
+   "What it does": "held, then a voice key: store the edit buffer; held in edit, then an operator key: EG copy",
+   "Remote": "`F0 43 1n 08 20 7F F7`",
+   "Tag": "documented; remote reported"
+  },
+  {
+   "ID": "C5",
+   "Control": "MEMORY PROTECT INTERNAL (X), CARTRIDGE (Y)",
+   "What it does": "show and switch memory protect, with NO and YES",
+   "Remote": "`F0 43 1n 08 21 7F F7`, `… 22 …`",
+   "Tag": "documented; remote reported"
+  },
+  {
+   "ID": "C6",
+   "Control": "OPERATOR SELECT (Z)",
+   "What it does": "choose the operator to edit, 1 to 6 in turn",
+   "Remote": "`F0 43 1n 08 23 7F F7`",
+   "Tag": "documented; remote reported"
+  },
+  {
+   "ID": "C7",
+   "Control": "EDIT/COMPARE (CHARACTER)",
+   "What it does": "edit mode; in edit, compare with the stored voice; held, then keys, writes the voice name",
+   "Remote": "`F0 43 1n 08 24 7F F7`",
+   "Tag": "documented; remote reported"
+  },
+  {
+   "ID": "C8",
+   "Control": "MEMORY SELECT INTERNAL (−), CARTRIDGE (.)",
+   "What it does": "play mode, internal or cartridge voices",
+   "Remote": "`F0 43 1n 08 25 7F F7`, `… 26 …`",
+   "Tag": "documented; remote reported"
+  },
+  {
+   "ID": "C9",
+   "Control": "FUNCTION (SPACE)",
+   "What it does": "function mode",
+   "Remote": "`F0 43 1n 08 27 7F F7`",
+   "Tag": "documented; remote reported"
+  },
+  {
+   "ID": "C10",
+   "Control": "Keys 1–32",
+   "What it does": "in play, voices 1–32; in edit, the parameter printed above; in function, the function printed below; in naming, the character at the key's corner; 1–6 in edit turn operators off and on",
+   "Remote": "`F0 43 1n 08 00 7F F7` to `… 1F …`; in play also program change `Cn 00`–`1F`",
+   "Tag": "documented; remote reported"
+  },
+  {
+   "ID": "C11",
+   "Control": "PITCH BEND wheel",
+   "What it does": "pitch bend over the range set in function 3",
+   "Remote": "pitch bend",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "MODULATION wheel",
+   "What it does": "LFO depth to pitch, amplitude or EG bias as set in functions 17–20",
+   "Remote": "CC 1",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play.internal": {
+   "ID": "S1",
+   "State": "`play.internal`",
+   "You see": "`INTERNAL VOICE` and the voice number and name; the voice number on the LED",
+   "Path": "(home)",
+   "Set here": "voice 1–32",
+   "Tag": "documented"
+  },
+  "play.cartridge": {
+   "ID": "S2",
+   "State": "`play.cartridge`",
+   "You see": "`CARTRIDGE VOICE`, number and name",
+   "Path": "MEMORY SELECT CARTRIDGE",
+   "Set here": "voice 1–32 of the half chosen by the cartridge's switch",
+   "Tag": "documented"
+  },
+  "protect.internal": {
+   "ID": "S3",
+   "State": "`protect.internal`",
+   "You see": "`MEMORY PROTECT INTERNAL` with ON or OFF",
+   "Path": "MEMORY PROTECT INTERNAL",
+   "Set here": "internal protect",
+   "Tag": "documented"
+  },
+  "protect.cartridge": {
+   "ID": "S4",
+   "State": "`protect.cartridge`",
+   "You see": "`MEMORY PROTECT CARTRIDGE` with ON or OFF",
+   "Path": "MEMORY PROTECT CARTRIDGE",
+   "Set here": "cartridge protect",
+   "Tag": "documented"
+  },
+  "function.tune": {
+   "ID": "S5",
+   "State": "`function.tune`",
+   "You see": "`MASTER TUNE ADJ`",
+   "Path": "FUNCTION, 1",
+   "Set here": "master tune with the slider, about 150 cents",
+   "Tag": "documented"
+  },
+  "function.polymono": {
+   "ID": "S6",
+   "State": "`function.polymono`",
+   "You see": "POLY or MONO",
+   "Path": "FUNCTION, 2",
+   "Set here": "poly or mono",
+   "Tag": "documented"
+  },
+  "function.bend": {
+   "ID": "S7",
+   "State": "`function.bend`",
+   "You see": "pitch bend RANGE or STEP",
+   "Path": "FUNCTION, 3",
+   "Set here": "range 0–12 (key 3), step 0–12 (key 4)",
+   "Tag": "documented"
+  },
+  "function.porta": {
+   "ID": "S8",
+   "State": "`function.porta`",
+   "You see": "portamento mode, glissando or time",
+   "Path": "FUNCTION, 5",
+   "Set here": "mode (key 5), glissando (6), time 0–99 (7)",
+   "Tag": "documented"
+  },
+  "function.midich": {
+   "ID": "S9",
+   "State": "`function.midich`",
+   "You see": "`MIDI CH=`",
+   "Path": "FUNCTION, 8",
+   "Set here": "receive channel 1–16",
+   "Tag": "documented"
+  },
+  "function.sysinfo": {
+   "ID": "S10",
+   "State": "`function.sysinfo`",
+   "You see": "`SYS INFO AVAIL` or `UNAVAIL`",
+   "Path": "FUNCTION, 8, 8",
+   "Set here": "SysEx on or off",
+   "Tag": "documented"
+  },
+  "function.transmit": {
+   "ID": "S11",
+   "State": "`function.transmit`",
+   "You see": "`MIDI TRANSMIT ?`",
+   "Path": "FUNCTION, 8, 8, 8",
+   "Set here": "YES sends the 32 internal voices",
+   "Tag": "documented"
+  },
+  "function.recall": {
+   "ID": "S12",
+   "State": "`function.recall`",
+   "You see": "`EDIT RECALL ?` then `ARE YOU SURE ?`",
+   "Path": "FUNCTION, 9",
+   "Set here": "YES, YES brings back the last edit",
+   "Tag": "documented"
+  },
+  "function.init": {
+   "ID": "S13",
+   "State": "`function.init`",
+   "You see": "`VOICE INIT ?` then `ARE YOU SURE ?`",
+   "Path": "FUNCTION, 10",
+   "Set here": "YES, YES: an initial voice, then edit",
+   "Tag": "documented"
+  },
+  "function.format": {
+   "ID": "S14",
+   "State": "`function.format`",
+   "You see": "`CARTRIDGE FORM ?` then `ARE YOU SURE ?`",
+   "Path": "FUNCTION, 11",
+   "Set here": "YES, YES formats a RAM cartridge",
+   "Tag": "documented"
+  },
+  "function.battery": {
+   "ID": "S15",
+   "State": "`function.battery`",
+   "You see": "the battery voltage",
+   "Path": "FUNCTION, 14",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "function.save": {
+   "ID": "S16",
+   "State": "`function.save`",
+   "You see": "`SAVE MEMORY ALL OF MEMORY ?`, `ARE YOU SURE ?`, `UNDER WRITING !`",
+   "Path": "FUNCTION, 15",
+   "Set here": "YES, YES: internal voices to the RAM cartridge",
+   "Tag": "documented"
+  },
+  "function.load": {
+   "ID": "S17",
+   "State": "`function.load`",
+   "You see": "`LOAD MEMORY ALL OF MEMORY ?`, `ARE YOU SURE ?`",
+   "Path": "FUNCTION, 16",
+   "Set here": "YES, YES: the cartridge into internal memory",
+   "Tag": "documented"
+  },
+  "function.controllers": {
+   "ID": "S18",
+   "State": "`function.controllers`",
+   "You see": "a controller's range, pitch, amplitude or EG bias",
+   "Path": "FUNCTION, 17",
+   "Set here": "modulation wheel (17–20), foot (21–24), breath (25–28), aftertouch (29–32)",
+   "Tag": "documented"
+  },
+  "edit": {
+   "ID": "S19",
+   "State": "`edit`",
+   "You see": "`ALG n` with the six operator flags and the operator, then the parameter and value",
+   "Path": "EDIT/COMPARE",
+   "Set here": "the parameter of the key pressed (7–32), the operator (OPERATOR SELECT), operators on or off (1–6)",
+   "Tag": "documented"
+  },
+  "compare": {
+   "ID": "S20",
+   "State": "`compare`",
+   "You see": "the stored voice, its number flashing",
+   "Path": "EDIT/COMPARE, EDIT/COMPARE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "name": {
+   "ID": "S21",
+   "State": "`name`",
+   "You see": "the voice name with a cursor",
+   "Path": "EDIT/COMPARE, 32",
+   "Set here": "characters: EDIT/COMPARE (CHARACTER) held with a key",
+   "Tag": "documented"
+  },
+  "store": {
+   "ID": "S22",
+   "State": "`store`",
+   "You see": "`MEMORY STORE` and the target",
+   "Path": "EDIT/COMPARE, STORE+voice key",
+   "Set here": "the voice number to store into",
+   "Tag": "documented"
+  },
+  "egcopy": {
+   "ID": "S23",
+   "State": "`egcopy`",
+   "You see": "`EG COPY from OPn to OP?`",
+   "Path": "EDIT/COMPARE, STORE+1–6",
+   "Set here": "the operator to copy to",
+   "Tag": "documented"
+  },
+  "test.entry": {
+   "ID": "S24",
+   "State": "`test.entry`",
+   "You see": "the version and date, `Test Entry ?`",
+   "Path": "FUNCTION, 16+32",
+   "Set here": "",
+   "Tag": "reported ([Dave Benson's DX7 page](https://homepages.abdn.ac.uk/d.j.benson/pages/html/dx7.html), [ajxs/yamaha_dx7_rom_disassembly](https://github.com/ajxs/yamaha_dx7_rom_disassembly))"
+  },
+  "test.run": {
+   "ID": "S25",
+   "State": "`test.run`",
+   "You see": "` TEST ` and the stage name (`1 LEVEL` … `8 CRT RW`)",
+   "Path": "FUNCTION, 16+32, YES",
+   "Set here": "the stage",
+   "Tag": "reported ([ajxs/yamaha_dx7_rom_disassembly](https://github.com/ajxs/yamaha_dx7_rom_disassembly))"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "play.internal",
+   "when": "the mode in use at power-off returns; mapped here as play",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "any"
+   ],
+   "do": "MEMORY SELECT INTERNAL",
+   "to": "play.internal",
+   "when": "",
+   "remote": "`F0 43 1n 08 25 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "any"
+   ],
+   "do": "MEMORY SELECT CARTRIDGE",
+   "to": "play.cartridge",
+   "when": "a cartridge inserted",
+   "remote": "`F0 43 1n 08 26 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "play.*"
+   ],
+   "do": "1–32",
+   "to": "same",
+   "when": "another voice",
+   "remote": "program change",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "any"
+   ],
+   "do": "MEMORY PROTECT INTERNAL",
+   "to": "protect.internal",
+   "when": "",
+   "remote": "`F0 43 1n 08 21 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "any"
+   ],
+   "do": "MEMORY PROTECT CARTRIDGE",
+   "to": "protect.cartridge",
+   "when": "",
+   "remote": "`F0 43 1n 08 22 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "play.*",
+    "edit"
+   ],
+   "do": "FUNCTION",
+   "to": "function.tune",
+   "when": "the last function page in use is shown; mapped here as master tune",
+   "remote": "`F0 43 1n 08 27 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "function.*"
+   ],
+   "do": "1",
+   "to": "function.tune",
+   "when": "",
+   "remote": "`F0 43 1n 08 00 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "function.*"
+   ],
+   "do": "2",
+   "to": "function.polymono",
+   "when": "",
+   "remote": "`F0 43 1n 08 01 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "function.*"
+   ],
+   "do": "3",
+   "to": "function.bend",
+   "when": "",
+   "remote": "`F0 43 1n 08 02 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "function.*"
+   ],
+   "do": "5",
+   "to": "function.porta",
+   "when": "",
+   "remote": "`F0 43 1n 08 04 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "function.*"
+   ],
+   "do": "8",
+   "to": "function.midich",
+   "when": "from another page",
+   "remote": "`F0 43 1n 08 07 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "function.midich"
+   ],
+   "do": "8",
+   "to": "function.sysinfo",
+   "when": "",
+   "remote": "`F0 43 1n 08 07 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "function.sysinfo"
+   ],
+   "do": "8",
+   "to": "function.transmit",
+   "when": "SYS INFO AVAIL",
+   "remote": "`F0 43 1n 08 07 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "function.*"
+   ],
+   "do": "9",
+   "to": "function.recall",
+   "when": "",
+   "remote": "`F0 43 1n 08 08 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "function.*"
+   ],
+   "do": "10",
+   "to": "function.init",
+   "when": "",
+   "remote": "`F0 43 1n 08 09 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "function.*"
+   ],
+   "do": "11",
+   "to": "function.format",
+   "when": "",
+   "remote": "`F0 43 1n 08 0A 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "function.*"
+   ],
+   "do": "14",
+   "to": "function.battery",
+   "when": "",
+   "remote": "`F0 43 1n 08 0D 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "function.*"
+   ],
+   "do": "15",
+   "to": "function.save",
+   "when": "",
+   "remote": "`F0 43 1n 08 0E 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "function.*"
+   ],
+   "do": "16",
+   "to": "function.load",
+   "when": "",
+   "remote": "`F0 43 1n 08 0F 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "function.*"
+   ],
+   "do": "17",
+   "to": "function.controllers",
+   "when": "",
+   "remote": "`F0 43 1n 08 10 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "function.init"
+   ],
+   "do": "YES x2",
+   "to": "edit",
+   "when": "an initial voice in the edit buffer",
+   "remote": "`F0 43 1n 08 29 7F F7` twice",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "play.*",
+    "function.*"
+   ],
+   "do": "EDIT/COMPARE",
+   "to": "edit",
+   "when": "",
+   "remote": "`F0 43 1n 08 24 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "edit"
+   ],
+   "do": "EDIT/COMPARE",
+   "to": "compare",
+   "when": "the voice was changed",
+   "remote": "`F0 43 1n 08 24 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "compare"
+   ],
+   "do": "EDIT/COMPARE",
+   "to": "edit",
+   "when": "",
+   "remote": "`F0 43 1n 08 24 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "edit"
+   ],
+   "do": "32",
+   "to": "name",
+   "when": "",
+   "remote": "`F0 43 1n 08 1F 7F F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "name"
+   ],
+   "do": "EDIT/COMPARE+1–32",
+   "to": "same",
+   "when": "writes the key's character and moves the cursor",
+   "remote": "the EDIT/COMPARE press, the key, then both releases",
+   "tag": "documented; remote inferred"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "edit"
+   ],
+   "do": "STORE+voice key",
+   "to": "store",
+   "when": "memory protect off; STORE held",
+   "remote": "the STORE press, then the key",
+   "tag": "documented; remote inferred"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "store"
+   ],
+   "do": "release STORE",
+   "to": "play.internal",
+   "when": "the voice is written",
+   "remote": "`F0 43 1n 08 20 00 F7`",
+   "tag": "documented; remote reported"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "edit"
+   ],
+   "do": "STORE+1–6",
+   "to": "egcopy",
+   "when": "copies the selected operator's EG to the key's operator",
+   "remote": "the STORE press, then the key",
+   "tag": "documented; remote inferred"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "egcopy"
+   ],
+   "do": "release STORE",
+   "to": "edit",
+   "when": "",
+   "remote": "`F0 43 1n 08 20 00 F7`",
+   "tag": "inferred"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "function.*"
+   ],
+   "do": "16+32",
+   "to": "test.entry",
+   "when": "key 16 held",
+   "remote": "`F0 43 1n 08 0F 7F F7`, then `… 1F 7F F7`",
+   "tag": "reported ([ajxs/yamaha_dx7_rom_disassembly](https://github.com/ajxs/yamaha_dx7_rom_disassembly))"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "test.entry"
+   ],
+   "do": "YES",
+   "to": "test.run",
+   "when": "",
+   "remote": "`F0 43 1n 08 29 7F F7`",
+   "tag": "reported ([ajxs/yamaha_dx7_rom_disassembly](https://github.com/ajxs/yamaha_dx7_rom_disassembly))"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "test.entry"
+   ],
+   "do": "NO",
+   "to": "function.tune",
+   "when": "any key but YES leaves; the function page in use returns",
+   "remote": "`F0 43 1n 08 28 7F F7`",
+   "tag": "reported ([ajxs/yamaha_dx7_rom_disassembly](https://github.com/ajxs/yamaha_dx7_rom_disassembly))"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "test.run"
+   ],
+   "do": "YES to stage 8, then YES",
+   "to": "play.internal",
+   "when": "past stage 8 the program restarts",
+   "remote": "none",
+   "tag": "reported ([ajxs/yamaha_dx7_rom_disassembly](https://github.com/ajxs/yamaha_dx7_rom_disassembly))"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "protect.*"
+   ],
+   "do": "NO, YES",
+   "to": "same",
+   "when": "protect off, on",
+   "remote": "`F0 43 1n 08 28 7F F7`, `… 29 …`",
+   "tag": "documented; remote reported"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`function.load`",
+   "What happens": "replaces all 32 internal voices",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`function.save`",
+   "What happens": "replaces the RAM cartridge's contents",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`function.format`",
+   "What happens": "clears the RAM cartridge to initial voices",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "M29",
+   "What happens": "overwrites the target voice",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "`function.init`",
+   "What happens": "replaces the edit buffer (EDIT RECALL can bring back the last edit)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K6",
+   "Where": "`test.run`",
+   "What happens": "stages 7 and 8 write and clear the RAM cartridge; the run ends in a restart",
+   "Tag": "reported ([ajxs/yamaha_dx7_rom_disassembly](https://github.com/ajxs/yamaha_dx7_rom_disassembly))"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "R1",
+   "Trap": "`test.run`",
+   "Why": "MIDI is not serviced while the test program runs, so SysEx key presses stop working",
+   "Can a script get in": "yes, by M32 and M33",
+   "Way out": "the panel's YES through to stage 8, or a power cycle",
+   "Tag": "reported ([ajxs/yamaha_dx7_rom_disassembly](https://github.com/ajxs/yamaha_dx7_rom_disassembly))"
+  },
+  {
+   "ID": "R2",
+   "Trap": "a CC 0 sent",
+   "Why": "the program resets and some function settings, the SYS INFO switch among them perhaps, are cleared",
+   "Can a script get in": "yes",
+   "Way out": "wait for the restart; set SYS INFO again by hand if it was cleared",
+   "Tag": "reported ([VDX7](https://github.com/chiaccona/VDX7)); the SYS INFO part inferred"
+  }
+ ]
+}

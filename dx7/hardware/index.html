@@ -1,0 +1,531 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yamaha DX7: Hardware · jamtronix wiki</title><meta name="description" content="Yamaha DX7: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/dx7/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
+.panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha DX7: Hardware", "url": "https://wiki.jamtronix.com/dx7/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Yamaha DX7: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha DX7: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/dx7/hardware/"><meta property="og:description" content="Yamaha DX7: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/dx7.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-main-cpu-hd63b03rp-stock-firmware">Logical: inside the main CPU HD63B03RP, stock firmware</a></li><li><a href="#logical-inside-the-egs-and-ops">Logical: inside the EGS and OPS</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Yamaha DX7 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/dx7/">Yamaha DX7</a> › Hardware · last changed 31 Dec 2026 (02376d5) · <a id="report" data-title="Yamaha DX7 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dx7/hardware.md">GitHub</a> · <a href="/dx7/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha DX7: Hardware. jamtronix wiki, https://wiki.jamtronix.com/dx7/hardware/ (last changed 31 Dec 2026, 02376d5). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dx7/" >Overview</a><a href="/dx7/midi-documented/" >Documented MIDI</a><a href="/dx7/midi-undocumented/" >Undocumented MIDI</a><a href="/dx7/hardware/" class="on">Hardware</a><a href="/dx7/boot-and-firmware/" >Boot and firmware</a><a href="/dx7/file-formats/" >File formats</a><a href="/dx7/menu-map/" >Menu map</a><a href="/dx7/sources/" >Sources</a><a href="/dx7/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-dx7-hardware">Yamaha DX7: hardware</h1>
+<p>Chips, RAM and ROM map from the <a href="https://archive.org/details/yamaha_dx7_9_service_manual">DX7/DX9 service manual</a>
+(<span class="t t-documented">documented</span>); peripheral addresses from <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME's preliminary DX7 driver</a>,
+which boots no sound, and <a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs/yamaha_dx7_rom_disassembly</a>
+(<span class="t t-reported">reported</span>); connectors from the owner's manual and the service manual's specifications (<span class="t t-documented">documented</span>).</p>
+<h2 id="io">I/O</h2>
+<p>All rows: documented (owner's manual, service manual specifications), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>OUTPUT</td>
+<td>out</td>
+<td>1/4" jack, rear</td>
+<td>mono unbalanced</td>
+<td>mono inferred: one output jack; the service manual's adjustment sets −10 dBm</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>PHONES</td>
+<td>out</td>
+<td>1/4" jack, front left under the wheels</td>
+<td>stereo jack, mono signal inferred</td>
+<td>follows VOLUME</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>BREATH CONTROLLER</td>
+<td>in</td>
+<td>jack, front left</td>
+<td>BC1 breath controller</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>FOOT SWITCH: SUSTAIN, PORTAMENTO</td>
+<td>in</td>
+<td>two 1/4" jacks, rear</td>
+<td>FC-4 or FC-5 switches</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>FOOT CONTROLLER: MODULATION, VOLUME</td>
+<td>in</td>
+<td>two 1/4" jacks, rear</td>
+<td>FC-3A pedals</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>MIDI IN, OUT, THRU</td>
+<td>in; out</td>
+<td>5-pin DIN, rear</td>
+<td>MIDI; IN through an opto-coupler to the main CPU's P23, OUT from P24</td>
+<td>the wiring documented (service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>Voice cartridge</td>
+<td>in, out</td>
+<td>slot on the top panel</td>
+<td>ROM cartridges (64 voices, A and B halves by a switch on the cartridge) or a RAM cartridge (32 voices)</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO8" href="#IO8">IO8</a></td>
+<td>POWER</td>
+<td>in</td>
+<td>mains cable, switch at the rear right</td>
+<td>AC, 40 W (UL, CSA, general), 30 W (Japan)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>All digital up to the DAC; the output stage, volume and filters are analogue (<span class="t t-documented">documented</span>: service manual).</p>
+<pre class="mermaid">flowchart LR
+  kb([keyboard, panel keys, wheels, pedals]):::ext -.-&gt; sub[&quot;sub-CPU HD6805S1, mask ROM&quot;]:::dig
+  sub -.-&gt; adc[&quot;M58990 A/D&quot;]:::conv
+  sub -.-&gt; cpu[&quot;main CPU HD63B03RP, ROM 16 KB, RAM 6 KB&quot;]:::dig
+  midi([MIDI IN, OUT]):::ext -.-&gt; cpu
+  cart([cartridge]):::ext -.-&gt; cpu
+  cpu -.-&gt; lcd[&quot;8255, LCD, LEDs&quot;]:::dig
+  cpu -.-&gt; egs[&quot;EGS YM21290&quot;]:::dig
+  egs -.-&gt; ops[&quot;OPS YM21280&quot;]:::dig
+  ops --&gt; dac[&quot;DAC&quot;]:::conv
+  dac --&gt; out[&quot;volume, filters, output amplifier&quot;]:::ana
+  out --&gt; jack([OUTPUT, PHONES]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-main-cpu-hd63b03rp-stock-firmware">Logical: inside the main CPU HD63B03RP, stock firmware</h3>
+<p>From <a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs/yamaha_dx7_rom_disassembly</a>'s account of V1.8 (<span class="t t-reported">reported</span>):
+the timer interrupt runs the software LFO, pitch envelope and modulation; voices are assigned and loaded into the EGS
+and OPS.</p>
+<pre class="mermaid">flowchart LR
+  ev[&quot;key and panel events from the sub-CPU&quot;]:::dig -.-&gt; main[&quot;main loop: UI, voice add and remove&quot;]:::dig
+  midi[&quot;MIDI interrupt: buffer, parser&quot;]:::dig -.-&gt; main
+  main -.-&gt; tmr[&quot;timer interrupt: LFO, pitch EG, modulation&quot;]:::dig
+  tmr -.-&gt; egs[&quot;EGS: operator pitch, EG rates and levels, amp mod&quot;]:::dig
+  main -.-&gt; egs
+  main -.-&gt; ops[&quot;OPS: algorithm, feedback, mode&quot;]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-egs-and-ops">Logical: inside the EGS and OPS</h3>
+<p>The EGS takes 8-bit data from the CPU and makes envelope and frequency data for the OPS; the OPS makes six operators
+from a sine table and combines them in 32 algorithms with feedback, and sends samples to the DAC (<span class="t t-documented">documented</span>: service
+manual). <a href="https://www.righto.com/2021/11/reverse-engineering-yamaha-dx7.html">Ken Shirriff's die analysis</a> maps the
+OPS in detail (<span class="t t-reported">reported</span>).</p>
+<pre class="mermaid">flowchart LR
+  cpu[&quot;CPU writes&quot;]:::dig -.-&gt; egs[&quot;EGS: envelopes, pitch per voice and operator&quot;]:::dig
+  egs -.-&gt; ops[&quot;OPS: 6 operators x 16 voices, algorithm, feedback&quot;]:::dig
+  ops --&gt; dac[&quot;DAC, volume&quot;]:::conv
+  dac --&gt; amp[&quot;filters, output&quot;]:::ana
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>The Special Edition ROM and E! change what the main CPU does, not the sound chips (<span class="t t-documented">documented</span>:
+<a href="https://homepages.abdn.ac.uk/d.j.benson/pages/dx7/manuals/se_rom.pdf">Special Edition guide</a>; <span class="t t-reported">reported</span>:
+<a href="https://www.muzines.co.uk/articles/grey-matter-response-e/2082">E! review</a>).</p>
+<pre class="mermaid">flowchart LR
+  rom[&quot;Special Edition ROM or E! board in the ROM sockets&quot;]:::dig -.-&gt; cpu[&quot;main CPU&quot;]:::dig
+  cpu -.-&gt; egs[&quot;EGS&quot;]:::dig
+  egs -.-&gt; ops[&quot;OPS&quot;]:::dig
+  ops --&gt; dac[&quot;DAC&quot;]:::conv
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Operators</td>
+<td>six a voice, sine table, frequency ratio or fixed, 16 voices</td>
+<td>digital (YM21280 OPS)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Algorithms, feedback</td>
+<td>32 algorithms, feedback 0–7 on one operator</td>
+<td>digital (OPS)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Envelopes</td>
+<td>a four-rate, four-level EG for each operator</td>
+<td>digital (YM21290 EGS)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Pitch EG, LFO</td>
+<td>made by the main CPU's program and written to the EGS</td>
+<td>digital (main CPU)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs/yamaha_dx7_rom_disassembly</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>DAC, volume</td>
+<td>a DAC whose analogue volume is set by a 3-bit value from the CPU</td>
+<td>converter</td>
+<td><span class="t t-reported">reported</span> (<a href="https://ajxs.me/blog/Yamaha_DX7_Technical_Analysis.html">ajxs, technical analysis</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Filter</td>
+<td>none in the voice; only the output filters</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>Effects</td>
+<td>none</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>CPU</td>
+<td>main HD63B03RP, 4.713 MHz at EXTAL, divided by four inside; sub HD6805S1P-A33, 4 MHz</td>
+<td><span class="t t-documented">documented</span> (service manual: the parts); <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>: the clocks)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Program memory</td>
+<td>16 KB at <code>C000</code>–<code>FFFF</code> (two 8 KB 2764s in early units); 2 KB inside the sub-CPU</td>
+<td><span class="t t-documented">documented</span>; the sub-CPU size <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>RAM</td>
+<td>three 2 KB CMOS RAMs (M5M511BP-15 as the service manual prints it), battery-backed: 4 KB voice memory, 2 KB working area</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Sound engine</td>
+<td>six-operator FM, 32 algorithms, 16 voices</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Display</td>
+<td>LCD, 2 lines of 16 characters (HD44780-type controller), and a two-digit LED voice number</td>
+<td><span class="t t-documented">documented</span>; the controller <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>Keyboard</td>
+<td>61 keys, velocity and aftertouch</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>Battery</td>
+<td>backs the voice memory; working range 2.2–3 V; replaced by a dealer</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>Size, weight</td>
+<td>101.8 × 10.2 × 32.9 cm, 14.2 kg</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>HD63B03RP</td>
+<td>main CPU, expanded multiplexed mode</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>HD6805S1P-A33 (IC13)</td>
+<td>sub-CPU: keyboard on/off and velocity, panel switches, analogue inputs; hands two bytes per event to the main CPU through an interrupt</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (service manual); the part <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>ROM IC14 (and IC15 in early units)</td>
+<td>main program</td>
+<td><code>C000</code>–<code>FFFF</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>2 KB RAM IC19, IC20</td>
+<td>voice memory</td>
+<td><code>1000</code>–<code>17FF</code>, <code>1800</code>–<code>1FFF</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>2 KB RAM IC21</td>
+<td>working area</td>
+<td><code>2000</code>–<code>27FF</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>8255 (IC12)</td>
+<td>LCD data and control, sustain and portamento pedals, LCD busy</td>
+<td><code>2800</code>–<code>2803</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>, <a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>YM21280 OPS</td>
+<td>operators</td>
+<td><code>2804</code>–<code>2805</code> (mode; algorithm and feedback)</td>
+<td><span class="t t-documented">documented</span> (role); <span class="t t-reported">reported</span> (address)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>DAC volume</td>
+<td>output level</td>
+<td><code>280A</code>–<code>280B</code></td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>ACEPT latch (IC5)</td>
+<td>acknowledges the sub-CPU</td>
+<td><code>280C</code>–<code>280D</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>LED drivers</td>
+<td>two-digit voice number</td>
+<td><code>280E</code>–<code>280F</code></td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>YM21290 EGS</td>
+<td>envelopes, operator pitch</td>
+<td><code>3000</code>–<code>37FF</code> (write only)</td>
+<td><span class="t t-documented">documented</span> (role); <span class="t t-reported">reported</span> (address)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>M58990P-1</td>
+<td>A/D converter for wheels, slider, pedals, breath, aftertouch, battery</td>
+<td>on the sub-CPU's bus</td>
+<td><span class="t t-documented">documented</span> (service manual); the part <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H13" href="#H13">H13</a></td>
+<td>40H240 line driver</td>
+<td>puts the sub-CPU's data on the main CPU's port 1</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H14" href="#H14">H14</a></td>
+<td>cartridge interface</td>
+<td>voice cartridge</td>
+<td><code>4000</code>–<code>4FFF</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory-map">Memory map</h2>
+<p>Main CPU. The RAM and ROM ranges are the service manual's; the peripheral decoding is MAME's (two 74LS138s) and ajxs's
+(<span class="t t-reported">reported</span>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>0000</code>–<code>001F</code></td>
+<td>HD6303R internal registers</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>0080</code>–<code>00FF</code></td>
+<td>internal RAM</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>1000</code>–<code>1FFF</code></td>
+<td>voice memory, 32 voices (IC19, IC20)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><code>2000</code>–<code>27FF</code></td>
+<td>working area (IC21)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><code>2800</code>–<code>280F</code></td>
+<td>8255, OPS, DAC, ACEPT, LEDs (H6–H10)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>3000</code>–<code>37FF</code></td>
+<td>EGS buffers: voice pitch <code>3000</code>, operator pitch <code>3020</code>, detune <code>3030</code>, EG rates <code>3040</code>, EG levels <code>3060</code>, operator levels <code>3080</code>, keyboard scaling <code>30E0</code>, amp mod <code>30F0</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td><code>4000</code>–<code>4FFF</code></td>
+<td>cartridge</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td><code>C000</code>–<code>FFFF</code></td>
+<td>program ROM; in the two-ROM set <code>C000</code>–<code>DFFF</code> IC14, <code>E000</code>–<code>FFFF</code> IC15 with the test program at <code>F000</code>–<code>FFFF</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Sub-CPU: its 2 KB ROM is inside the chip at <code>0000</code>–<code>07FF</code> of its own space (<span class="t t-reported">reported</span>:
+<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>).</p>
+<h2 id="sources">Sources</h2>
+<p>The <a href="https://archive.org/details/yamaha_dx7_9_service_manual">service manual</a> for chips and the RAM and ROM map;
+<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a> and
+<a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs/yamaha_dx7_rom_disassembly</a> for peripheral addresses. Full
+list in <a href="/dx7/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Yamaha DX7 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dx7/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dx7/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dx7/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dx7/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dx7/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dx7/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dx7/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dx7/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from baf9e91 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

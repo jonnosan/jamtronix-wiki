@@ -1,0 +1,473 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland SH-101: Hardware · jamtronix wiki</title><meta name="description" content="Roland SH-101: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/sh-101/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
+.panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland SH-101: Hardware", "url": "https://wiki.jamtronix.com/sh-101/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Roland SH-101: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland SH-101: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/sh-101/hardware/"><meta property="og:description" content="Roland SH-101: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/sh-101.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-tmp80c49-stock-firmware">Logical: inside the TMP80C49, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">SH-101 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/sh-101/">SH-101</a> › Hardware · last changed 31 Dec 2026 (e4ed72d) · <a id="report" data-title="SH-101 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sh-101/hardware.md">GitHub</a> · <a href="/sh-101/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland SH-101: Hardware. jamtronix wiki, https://wiki.jamtronix.com/sh-101/hardware/ (last changed 31 Dec 2026, e4ed72d). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/sh-101/" >Overview</a><a href="/sh-101/midi-documented/" >Documented MIDI</a><a href="/sh-101/midi-undocumented/" >Undocumented MIDI</a><a href="/sh-101/hardware/" class="on">Hardware</a><a href="/sh-101/boot-and-firmware/" >Boot and firmware</a><a href="/sh-101/file-formats/" >File formats</a><a href="/sh-101/menu-map/" >Menu map</a><a href="/sh-101/sources/" >Sources</a><a href="/sh-101/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-sh-101-hardware">Roland SH-101: hardware</h1>
+<p>From the SH-101 service notes (1 Nov 1982: block diagram, CPU program, parts list; documented) and the owner's manual's
+connections and specifications (<span class="t t-documented">documented</span>). The CPU's port and RAM use is from the comments of
+<a href="https://github.com/joebritt/SH101_Disassembled">joebritt/SH101_Disassembled</a> (<span class="t t-reported">reported</span>). MAME has no SH-101 driver.</p>
+<h2 id="io">I/O</h2>
+<p>All rows: documented (owner's manual), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>OUTPUT</td>
+<td>out</td>
+<td>1/4" jack</td>
+<td>mono unbalanced (<span class="t t-inferred">inferred</span>: one jack, no balanced mention)</td>
+<td>rated 6 dBm at most</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>PHONES</td>
+<td>out</td>
+<td>1/4" jack</td>
+<td>stereo</td>
+<td>8 Ω</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>CV OUT, GATE OUT</td>
+<td>out</td>
+<td>jacks</td>
+<td>1 V/oct, 0.415–5 V; gate 0 V / 10 V</td>
+<td>keyboard, arpeggiator and sequencer</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>CV IN, GATE IN</td>
+<td>in</td>
+<td>jacks</td>
+<td>1 V/oct, 0–7 V; gate at +2.5 V or more</td>
+<td>a plug cuts the internal CV and gate</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>EXT CLK IN</td>
+<td>in</td>
+<td>jack</td>
+<td>+2.5 V or more, one step a pulse</td>
+<td>a plug cuts the internal clock</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>HOLD</td>
+<td>in</td>
+<td>jack</td>
+<td>DP-2 pedal switch</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>DC IN</td>
+<td>in</td>
+<td>jack</td>
+<td>9–12 V DC, from a PSA-120, 220 or 240 adaptor; polarity not stated</td>
+<td>or six size-C (UM-2) cells</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO8" href="#IO8">IO8</a></td>
+<td>Modulation grip</td>
+<td>in</td>
+<td>connection jacks</td>
+<td>the MG-1 grip</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>One digital chip, the 80C49, makes every control voltage through one D/A; the voice is analogue (<span class="t t-documented">documented</span>: service
+notes' block diagram; <span class="t t-reported">reported</span>, the D/A routing: <a href="https://github.com/joebritt/SH101_Disassembled">joebritt/SH101_Disassembled</a>).</p>
+<pre class="mermaid">flowchart LR
+  kb([keyboard, buttons, switches]):::ext -.-&gt; cpu[&quot;TMP80C49P-6-7301, mask ROM&quot;]:::dig
+  clk([EXT CLK, HOLD, LFO]):::ext -.-&gt; cpu
+  cpu -.-&gt; dac[&quot;6-bit D/A&quot;]:::conv
+  dac -.-&gt; mux[&quot;4052: CV OUT, VCO, random&quot;]:::ana
+  mux -.-&gt; cvo([CV OUT, GATE OUT]):::ext
+  cvi([CV IN, GATE IN]):::ext -.-&gt; vco
+  mux -.-&gt; vco[&quot;CEM3340 VCO, sub osc, noise&quot;]:::ana
+  vco --&gt; vcf[&quot;IR3109 VCF&quot;]:::ana
+  vcf --&gt; vca[&quot;BA662A VCA&quot;]:::ana
+  vca --&gt; out([OUTPUT, PHONES]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-tmp80c49-stock-firmware">Logical: inside the TMP80C49, stock firmware</h3>
+<p>The service notes' flowchart: one loop, run every 1.5 to 3.5 ms (<span class="t t-documented">documented</span>). The 80C49 makes no sound itself; it sets
+pitch CV, gate and the random level.</p>
+<pre class="mermaid">flowchart LR
+  rd[&quot;range and switch read&quot;]:::dig -.-&gt; kbd[&quot;keyboard read, note priority&quot;]:::dig
+  kbd -.-&gt; clk[&quot;clock check: random value&quot;]:::dig
+  clk -.-&gt; seq[&quot;arpeggio or sequencer step&quot;]:::dig
+  seq -.-&gt; cv[&quot;CV to the D/A&quot;]:::conv
+  seq -.-&gt; gate[&quot;gate, LEDs on port 2&quot;]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p><a href="https://tubbutec.de/sh-1oh1/">Tubbutec's SH-1oh1</a> replaces the CPU with its own board: MIDI in and out, an accent
+envelope, a second ADSR and a filter LFO on top of the stock voice, 32 sequences of 120 steps (<span class="t t-reported">reported</span>).</p>
+<pre class="mermaid">flowchart LR
+  midi([MIDI in]):::ext -.-&gt; mod[&quot;SH-1oh1 board in the CPU socket&quot;]:::dig
+  kb([keyboard, buttons]):::ext -.-&gt; mod
+  mod -.-&gt; cv[&quot;CVs: pitch, accent, ADSR 2, LFO&quot;]:::conv
+  mod -.-&gt; mo([MIDI out]):::ext
+  cv -.-&gt; voice[&quot;stock VCO, VCF, VCA&quot;]:::ana
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>VCO</td>
+<td>one oscillator, saw and pulse, with PWM by hand, LFO or envelope; range 16' to 2'</td>
+<td>analogue (CEM3340)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Sub oscillator</td>
+<td>pulse one octave down, or two octaves down in two shapes</td>
+<td>analogue (4013 flip-flops)</td>
+<td><span class="t t-documented">documented</span> (shapes); <span class="t t-inferred">inferred</span> (the 4013 as divider)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Noise</td>
+<td>a noise transistor (2SC945)</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>VCF</td>
+<td>24 dB/oct low-pass with resonance to self-oscillation</td>
+<td>analogue (IR3109)</td>
+<td><span class="t t-documented">documented</span> (chip); <span class="t t-reported">reported</span> (slope: <a href="https://github.com/cozycactus/sh-101">cozycactus/sh-101</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>VCA</td>
+<td>envelope or gate</td>
+<td>analogue (BA662A)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Envelope</td>
+<td>one ADSR, triggered by gate, gate+trigger or the LFO</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>LFO and S/H</td>
+<td>triangle, square, random (sample and hold) or noise; its clock also drives arpeggio and sequencer</td>
+<td>analogue; the random level made by the CPU through the D/A</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td>D/A</td>
+<td>six data-bus bits; the 4052 picks CV OUT, VCO or random as destination</td>
+<td>converter (resistor ladder, inferred)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/SH101_Disassembled">joebritt/SH101_Disassembled</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K9" href="#K9">K9</a></td>
+<td>Effects, chorus</td>
+<td>none</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>CPU</td>
+<td>Toshiba TMP80C49P-6-7301 (MCS-48), 6 MHz ceramic resonator (CSA 6 MHz)</td>
+<td><span class="t t-documented">documented</span> (service notes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Program memory</td>
+<td>the CPU's internal mask ROM, 2 KB</td>
+<td><span class="t t-inferred">inferred</span> (the 8049 part); <span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/SH101_Disassembled">joebritt/SH101_Disassembled</a>: 2,048 bytes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>RAM</td>
+<td>the CPU's internal 128 bytes, battery-backed; no RAM chip in the parts list</td>
+<td><span class="t t-documented">documented</span> (parts list, battery back-up); <span class="t t-inferred">inferred</span> (128 bytes, from the part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Sound engine</td>
+<td>monophonic analogue voice</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Keyboard</td>
+<td>32 keys, F to C</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>Power</td>
+<td>batteries (six C cells, about 10 hours) or 9–12 V adaptor</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>Size, weight</td>
+<td>570 × 311 × 80 mm, 4.1 kg without batteries</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<p>All rows: documented (service notes, parts list), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>TMP80C49P-6-7301 (IC6)</td>
+<td>CPU: key assigner, arpeggiator, sequencer</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>CEM3340 (IC13)</td>
+<td>VCO</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>IR3109 (IC14)</td>
+<td>VCF</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>BA662A (IC15)</td>
+<td>VCA</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>TC4052BP (IC10)</td>
+<td>dual 4-channel multiplexer: where the D/A goes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>HD14556B (IC8)</td>
+<td>dual 1-of-4 decoder: LED drive</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>HD14050B (IC7)</td>
+<td>hex buffer</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>MB84013B (IC17)</td>
+<td>dual D flip-flop</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>M5218L, TL062, IR9022</td>
+<td>op-amps</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory-map">Memory map</h2>
+<p>The 80C49's own spaces; no external memory (<span class="t t-documented">documented</span>: none in the parts list). Rows from
+<a href="https://github.com/joebritt/SH101_Disassembled">joebritt/SH101_Disassembled</a>'s comments (<span class="t t-reported">reported</span>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>program <code>000</code>–<code>7FF</code></td>
+<td>the mask program</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>RAM <code>00</code>–<code>07</code></td>
+<td>working registers: range, octave, switch state</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>RAM <code>08</code>–<code>17</code></td>
+<td>stack (one call deep) and key bank, arpeggio and random state</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td>RAM <code>1B</code>–<code>7F</code></td>
+<td>the 100 sequencer steps</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td>port P1 (in)</td>
+<td>button, switch and key-bank returns, active low</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td>port P2 (out)</td>
+<td>LED select, portamento off, clock reset, gate</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-documented">documented</span> (gate, clock reset and LEDs on port 2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td>data bus (out)</td>
+<td>D/A bits and the scan commons; bits 6–7 the D/A destination</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td>T0, T1</td>
+<td>hold pedal; clock (LFO or EXT CLK)</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-documented">documented</span> (T1)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<p>The service notes and owner's manual; the disassembly's comments for the CPU's ports and RAM. Full list in
+<a href="/sh-101/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">SH-101 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/sh-101/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/sh-101/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/sh-101/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/sh-101/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/sh-101/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/sh-101/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/sh-101/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/sh-101/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from baf9e91 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

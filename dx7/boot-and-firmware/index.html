@@ -1,0 +1,372 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yamaha DX7: Boot and firmware · jamtronix wiki</title><meta name="description" content="Yamaha DX7: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/dx7/boot-and-firmware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
+.panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha DX7: Boot and firmware", "url": "https://wiki.jamtronix.com/dx7/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Yamaha DX7: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha DX7: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/dx7/boot-and-firmware/"><meta property="og:description" content="Yamaha DX7: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/dx7.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#dumps-that-mames-dx7-set-names">Dumps that MAME's dx7 set names</a></li><li><a href="#other-programs">Other programs</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#test-program">Test program</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Yamaha DX7 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/dx7/">Yamaha DX7</a> › Boot and firmware · last changed 31 Dec 2026 (02376d5) · <a id="report" data-title="Yamaha DX7 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dx7/boot-and-firmware.md">GitHub</a> · <a href="/dx7/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha DX7: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/dx7/boot-and-firmware/ (last changed 31 Dec 2026, 02376d5). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dx7/" >Overview</a><a href="/dx7/midi-documented/" >Documented MIDI</a><a href="/dx7/midi-undocumented/" >Undocumented MIDI</a><a href="/dx7/hardware/" >Hardware</a><a href="/dx7/boot-and-firmware/" class="on">Boot and firmware</a><a href="/dx7/file-formats/" >File formats</a><a href="/dx7/menu-map/" >Menu map</a><a href="/dx7/sources/" >Sources</a><a href="/dx7/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-dx7-boot-and-firmware">Yamaha DX7: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<p>No image was read for this folder. The program runs on the main CPU from external ROM; the sub-CPU runs from the ROM
+inside its own chip. Yamaha never issued an image for download. Dumps of several Yamaha builds and of the sub-CPU's mask
+ROM are known to exist: <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a> names them with
+their CRC32 and SHA-1 (the images MAME's dx7 set names), and owners' dumps of V1.8 and of the Special Edition ROM
+circulate on synth-dump sites (<span class="t t-reported">reported</span>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Where it lives</th>
+<th>Versions</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>Main program, 16 KB</td>
+<td>one ROM at IC14, read at <code>C000</code>–<code>FFFF</code>, in units from serial number 2661; a 16 KB mask ROM (HN613128PC86 for IG11461)</td>
+<td>IG11461 (the first single-ROM part), then IG11464, IG11467, IG11468 and IG11469 (V1.8, 24 Oct 1985)</td>
+<td><span class="t t-documented">documented</span> (service manual parts list: one ROM from #2661); <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>: the part numbers, V1.8's date)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>Main program, two 8 KB EPROMs</td>
+<td>IC14 at <code>C000</code>–<code>DFFF</code> and IC15 at <code>E000</code>–<code>FFFF</code> (2764s), units up to serial number 2660</td>
+<td>IG10570 (ROM1) and IG10575 (ROM2)</td>
+<td><span class="t t-documented">documented</span> (service manual: the map and, in the parts list, ROM1 and ROM2 up to #2660); the part numbers <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>Test program</td>
+<td>inside the main program; the two-ROM map puts it at <code>F000</code>–<code>FFFF</code></td>
+<td>every build</td>
+<td><span class="t t-documented">documented</span> (service manual memory map); <span class="t t-reported">reported</span> (its entry: <a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs/yamaha_dx7_rom_disassembly</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>Sub-CPU program, 2 KB</td>
+<td>inside the HD6805S1P-A33 (IC13), a mask ROM</td>
+<td>one known</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>: CRC32 <code>ac1d84b3</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>IG11464</td>
+<td>IC14</td>
+<td>dumped; MAME notes it carries no version string, <a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs/yamaha_dx7_rom_disassembly</a> calls a build of that number version 1.6</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dumps-that-mames-dx7-set-names">Dumps that MAME's dx7 set names</h3>
+<p>All rows: reported (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Image</th>
+<th>Size</th>
+<th>CRC32</th>
+<th>SHA-1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>IG11469, V1.8</td>
+<td>16,384 bytes</td>
+<td><code>6cbb0865</code></td>
+<td><code>715dbb8e96a4df2a7f096b368334a7654860bb26</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>IG11464</td>
+<td>16,384 bytes</td>
+<td><code>126c5a98</code></td>
+<td><code>ce4df31878dda9ec27b31c7bc172f16419264b90</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>IG11461</td>
+<td>16,384 bytes</td>
+<td><code>fb50c62b</code></td>
+<td><code>21c4995d65d0ae6f4868ac89bf7a4ae81dc3bd31</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>HD6805S1P-A33 internal ROM</td>
+<td>2,048 bytes</td>
+<td><code>ac1d84b3</code></td>
+<td><code>ee0ebb118dd0d282d7c195d3b246a0094b2cb6ad</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="other-programs">Other programs</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Build</th>
+<th>Where it goes</th>
+<th>What it is</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>Special Edition ROM (Yamaha Canada)</td>
+<td>the IC14 socket; two-ROM units first need a change to the board so a single ROM fits (the guide's Appendix A, by serial number)</td>
+<td>function settings stored with each voice in internal memory or a RAM cartridge; the master tune shown; MIDI channel-information and system-information on/off; omni or any channel for receive; single-voice and all-voice function initialise; keys 1, 8, 10, 12 and 13 work differently from the standard ROM</td>
+<td><span class="t t-documented">documented</span> (<a href="https://homepages.abdn.ac.uk/d.j.benson/pages/dx7/manuals/se_rom.pdf">instruction guide, version 1.3, 14 Feb 1989</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>E! (Grey Matter Response)</td>
+<td>a board that plugs into the sockets of the Yamaha program ROMs</td>
+<td>a new operating system with more memory, patch maps, velocity curves and limits, key limits, microtuning, MIDI merge and filter settings, MIDI volume</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/grey-matter-response-e/2082">Music Technology review, 1987</a>, <a href="https://homepages.abdn.ac.uk/d.j.benson/pages/dx7/e-board.txt">E! function list</a>, <a href="https://homepages.abdn.ac.uk/d.j.benson/pages/dx7/E-midispec.txt">E! MIDI specification</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>V1.8, reassembled</td>
+<td>an EPROM at IC14</td>
+<td><a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs/yamaha_dx7_rom_disassembly</a>: an annotated disassembly that assembles back to the same bytes with dasm; a base for changes</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>DX9/7</td>
+<td>the DX9, not the DX7</td>
+<td><a href="https://github.com/ajxs/yamaha_dx97">ajxs/yamaha_dx97</a>: a new DX9 program that makes it a six-operator DX7-compatible synth; shows the two machines share hardware design</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Neither firmware directory lists a DX7 firmware: <a href="https://altstrument.org/devices/yamaha-dx7">altstrument</a> has editors
+only, and the <a href="https://github.com/Lapin/awesome-music-gear-firmware#yamaha">awesome list's Yamaha heading</a> has no DX7
+entry (both searched 31 Dec 2026).</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>At power-on the screen shows a Yamaha DX7 synthesizer greeting; after a few seconds the mode in use at power-off comes back (play, edit or function), with the same voice</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>The main CPU starts in expanded multiplexed mode, set by levels on P20–P22 at reset</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>The reset vector at <code>0xFFFE</code> leads to the reset handler, which sets up the peripherals and memory and falls through to the main loop; the timer interrupt runs the LFO and envelopes, the serial interrupt MIDI</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs/yamaha_dx7_rom_disassembly</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="power-on-keys">Power-on keys</h3>
+<p>Neither the owner's manual nor the service manual gives a key held at power-on, and none is reported.</p>
+<h3 id="test-program">Test program</h3>
+<p>Entered from the running program, not at power-on: in function mode, hold key <strong>16</strong> and press key <strong>32</strong>. The screen
+shows the version and date (in V1.8 <code>V1.8 24-Oct-85</code>) and <code>Test Entry ?</code>; YES starts the tests, any other key goes back
+(<span class="t t-reported">reported</span>: <a href="https://homepages.abdn.ac.uk/d.j.benson/pages/html/dx7.html">Dave Benson's DX7 page</a>,
+<a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs/yamaha_dx7_rom_disassembly</a>; the service manual's adjustment
+table uses TEST 1 for the output level and TEST 5 for the aftertouch sensor, <span class="t t-documented">documented</span>). The internal RAM test keeps
+the memory's contents (<span class="t t-reported">reported</span>: <a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs/yamaha_dx7_rom_disassembly</a>).</p>
+<p>All rows: reported (<a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs/yamaha_dx7_rom_disassembly</a>, V1.8), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Stage</th>
+<th>Screen</th>
+<th>What it does</th>
+<th>Erases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>1</td>
+<td><code>1 LEVEL</code></td>
+<td>a RAM test, then a 440 Hz sine for setting the output level</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>2</td>
+<td><code>1 LEVEL</code></td>
+<td>the same name is shown again; what differs is not settled</td>
+<td>not known</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>3</td>
+<td><code>3 SW</code></td>
+<td>press the panel switches in turn, starting from 1 on the LED</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>4</td>
+<td><code>4 KBD</code></td>
+<td>the keyboard</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>5</td>
+<td><code>5 A/D</code></td>
+<td>the analogue inputs: wheels, slider, pedals, breath, aftertouch, battery</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>6</td>
+<td><code>6 CRT R</code></td>
+<td>reads a cartridge written with a fixed test pattern</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>7</td>
+<td><code>7 CRT W</code></td>
+<td>writes both cartridge memory chips, shows <code>WRITE OK</code></td>
+<td>the RAM cartridge</td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>8</td>
+<td><code>8 CRT RW</code></td>
+<td>clears the cartridge, checks every byte can be written and read, clears it again; past stage 8 the program restarts</td>
+<td>the RAM cartridge</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="firmware-update">Firmware update</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>Yamaha's updates were ROM swaps by a service centre. A unit with one ROM at IC14 takes a new 28-pin ROM there; a unit with two ROMs (IC14 and IC15) needs a change to the board before a single ROM fits</td>
+<td><span class="t t-documented">documented</span> (<a href="https://homepages.abdn.ac.uk/d.j.benson/pages/dx7/manuals/se_rom.pdf">Special Edition guide</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>The guide warns that mains voltages are exposed with the case open, and advises saving the voices to a RAM cartridge or by MIDI before the swap</td>
+<td><span class="t t-documented">documented</span> (<a href="https://homepages.abdn.ac.uk/d.j.benson/pages/dx7/manuals/se_rom.pdf">Special Edition guide</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>No program is loaded over MIDI or from a cartridge: the ROM holds the program, the cartridge port only voices (and, for E!, a board in the ROM sockets)</td>
+<td><span class="t t-inferred">inferred</span> (no loader in the documents or in <a href="https://github.com/ajxs/yamaha_dx7_rom_disassembly">ajxs/yamaha_dx7_rom_disassembly</a>'s labels)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>The sub-CPU's program is in its mask ROM and can't be changed</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymdx7.cpp">MAME</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>What changed between IG11461, IG11464, IG11467, IG11468 and IG11469, and which version number each shows</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The Special Edition ROM's part number and how its test entry differs</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Whether the test program's stage 2 differs from stage 1, and whether any stage copies the cartridge into internal voices (V1.8 has a routine for it)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Whether the early two-ROM builds have the same test entry</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">Yamaha DX7 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dx7/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dx7/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dx7/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/dx7/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dx7/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dx7/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dx7/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dx7/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from baf9e91 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

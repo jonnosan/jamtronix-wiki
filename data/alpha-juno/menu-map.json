@@ -1,0 +1,790 @@
+{
+ "device": "alpha-juno",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Alpha dial",
+   "What it does": "changes the value or parameter of the current state",
+   "Remote": "IPR, when editing",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "OCT TRANSPOSE DOWN, NORMAL",
+   "What it does": "the keyboard an octave down, or back",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "VOLUME slider",
+   "What it does": "output level; MIDI volume works within it",
+   "Remote": "`Bn 07`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "PORTAMENTO",
+   "What it does": "portamento on or off",
+   "Remote": "`Bn 41`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "CHORD MEMORY",
+   "What it does": "chord memory on or off; with WRITE records the held chord",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Pitch bender / modulation lever",
+   "What it does": "sideways bend, forward modulation",
+   "Remote": "`En`, `Bn 01`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "DATA TRANSFER",
+   "What it does": "held with a NUMBER button: bulk dump, bulk load, tape save, verify, load",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "TUNE/FUNCTION",
+   "What it does": "steps the six tune/function pages",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "KEY TRANSPOSE",
+   "What it does": "held with a key: transposes the keyboard; again turns it off",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "MIDI",
+   "What it does": "steps the eleven MIDI function pages",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "TONE MODIFY: MOD RATE, MOD DEPTH, BRILLIANCE, ENV TIME",
+   "What it does": "the dial then changes that aspect of the current tone",
+   "Remote": "IPR parameter 48 is sent",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "PARAMETER SELECT",
+   "What it does": "edit: the dial chooses a parameter",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "VALUE",
+   "What it does": "edit: the dial changes the value",
+   "Remote": "IPR",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "NAME",
+   "What it does": "naming: steps the cursor; the dial chooses the character",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "WRITE",
+   "What it does": "held with BANK and NUMBER: writes the tone; with TUNE/FUNCTION, MIDI or CHORD MEMORY: writes those",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C16",
+   "Control": "GROUP: PRESET, MEMORY (JU-2 also CARTRIDGE)",
+   "What it does": "the tone group",
+   "Remote": "program change 64–127 preset, 0–63 memory",
+   "Tag": "documented; the CARTRIDGE button reported ([Reverb listing 99665811](https://reverb.com/item/99665811))"
+  },
+  {
+   "ID": "C17",
+   "Control": "BANK 1–8",
+   "What it does": "the tone bank",
+   "Remote": "program change",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C18",
+   "Control": "NUMBER 1–8",
+   "What it does": "the tone number; with DATA TRANSFER, 1 bulk dump, 2 bulk load, 3 tape save, 4 verify, 5 tape load",
+   "Remote": "program change",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C19",
+   "Control": "Memory protect switch (rear)",
+   "What it does": "off to write or load",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C20",
+   "Control": "Power switch (rear)",
+   "What it does": "with keys held: the power-on modes",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "the group, bank and number (`P-11`, `M-11`) and the tone name",
+   "Path": "(home)",
+   "Set here": "tone, octave, portamento, chord memory",
+   "Tag": "documented"
+  },
+  "modify": {
+   "ID": "S2",
+   "State": "`modify`",
+   "You see": "the tone-modify aspect and its value",
+   "Path": "MOD RATE",
+   "Set here": "the aspect of the button pressed",
+   "Tag": "documented"
+  },
+  "edit.param": {
+   "ID": "S3",
+   "State": "`edit.param`",
+   "You see": "a parameter's number, name and value",
+   "Path": "PARAMETER SELECT",
+   "Set here": "which parameter",
+   "Tag": "documented"
+  },
+  "edit.value": {
+   "ID": "S4",
+   "State": "`edit.value`",
+   "You see": "the parameter, its old and new value",
+   "Path": "PARAMETER SELECT, VALUE",
+   "Set here": "the value",
+   "Tag": "documented"
+  },
+  "name": {
+   "ID": "S5",
+   "State": "`name`",
+   "You see": "the tone name with a cursor",
+   "Path": "PARAMETER SELECT, NAME",
+   "Set here": "characters",
+   "Tag": "documented"
+  },
+  "write": {
+   "ID": "S6",
+   "State": "`write`",
+   "You see": "the source tone and the flashing destination",
+   "Path": "WRITE",
+   "Set here": "destination bank and number",
+   "Tag": "documented"
+  },
+  "function.tune": {
+   "ID": "S7",
+   "State": "`function.tune`",
+   "You see": "`TUNE` and the pitch, A4 430–454 Hz, with flat and sharp marks",
+   "Path": "TUNE/FUNCTION",
+   "Set here": "tuning",
+   "Tag": "documented"
+  },
+  "function.modsens": {
+   "ID": "S8",
+   "State": "`function.modsens`",
+   "You see": "modulation sensitivity 0–127",
+   "Path": "TUNE/FUNCTION x2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "function.porta": {
+   "ID": "S9",
+   "State": "`function.porta`",
+   "You see": "portamento time 0–127",
+   "Path": "TUNE/FUNCTION x3",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "function.bend": {
+   "ID": "S10",
+   "State": "`function.bend`",
+   "You see": "`PRESET BEND`: the presets' bend range 0–12",
+   "Path": "TUNE/FUNCTION x4",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "function.foot": {
+   "ID": "S11",
+   "State": "`function.foot`",
+   "You see": "`FOOT CNT`: volume, aftertouch or dynamics",
+   "Path": "TUNE/FUNCTION x5",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "function.pedal": {
+   "ID": "S12",
+   "State": "`function.pedal`",
+   "You see": "`PEDAL SW`: program shift, portamento or chord memory",
+   "Path": "TUNE/FUNCTION x6",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi.channel": {
+   "ID": "S13",
+   "State": "`midi.channel`",
+   "You see": "`MIDI CH` 1–16",
+   "Path": "MIDI",
+   "Set here": "channel",
+   "Tag": "documented"
+  },
+  "midi.omni": {
+   "ID": "S14",
+   "State": "`midi.omni`",
+   "You see": "`MIDI OMNI`",
+   "Path": "MIDI x2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi.local": {
+   "ID": "S15",
+   "State": "`midi.local`",
+   "You see": "`MIDI LOCAL`",
+   "Path": "MIDI x3",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi.after": {
+   "ID": "S16",
+   "State": "`midi.after`",
+   "You see": "MIDI aftertouch",
+   "Path": "MIDI x4",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi.bender": {
+   "ID": "S17",
+   "State": "`midi.bender`",
+   "You see": "MIDI bender",
+   "Path": "MIDI x5",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi.excl": {
+   "ID": "S18",
+   "State": "`midi.excl`",
+   "You see": "`MIDI EXCL`",
+   "Path": "MIDI x6",
+   "Set here": "SysEx on or off",
+   "Tag": "documented"
+  },
+  "midi.hold": {
+   "ID": "S19",
+   "State": "`midi.hold`",
+   "You see": "MIDI hold",
+   "Path": "MIDI x7",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi.mod": {
+   "ID": "S20",
+   "State": "`midi.mod`",
+   "You see": "MIDI modulation",
+   "Path": "MIDI x8",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi.progc": {
+   "ID": "S21",
+   "State": "`midi.progc`",
+   "You see": "`MIDI PROG C`",
+   "Path": "MIDI x9",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi.volume": {
+   "ID": "S22",
+   "State": "`midi.volume`",
+   "You see": "MIDI volume",
+   "Path": "MIDI x10",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi.porta": {
+   "ID": "S23",
+   "State": "`midi.porta`",
+   "You see": "MIDI portamento",
+   "Path": "MIDI x11",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "transfer.dump": {
+   "ID": "S25",
+   "State": "`transfer.dump`",
+   "You see": "bulk dump to MIDI, then its end message",
+   "Path": "DATA TRANSFER+NUMBER 1",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "transfer.load": {
+   "ID": "S26",
+   "State": "`transfer.load`",
+   "You see": "waiting for a bulk load",
+   "Path": "DATA TRANSFER+NUMBER 2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "transfer.tape": {
+   "ID": "S27",
+   "State": "`transfer.tape`",
+   "You see": "tape save, verify or load in progress",
+   "Path": "DATA TRANSFER+NUMBER 3",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "service.ramcheck": {
+   "ID": "S28",
+   "State": "`service.ramcheck`",
+   "You see": "`RAM CHECK OK!!` or `RAM wr/rd ERR!!`; MIDI toggles every LCD segment",
+   "Path": "power-on: OCT TRANSPOSE DOWN+MIDI",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "service.init": {
+   "ID": "S29",
+   "State": "`service.init`",
+   "You see": "`Initlz Funct ram`",
+   "Path": "power-on: PORTAMENTO+DATA TRANSFER",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "service.copy": {
+   "ID": "S30",
+   "State": "`service.copy`",
+   "You see": "`Copy Prest > Memry`",
+   "Path": "power-on: PORTAMENTO+KEY TRANSPOSE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "service.test": {
+   "ID": "S31",
+   "State": "`service.test`",
+   "You see": "`$ADJ/INS MODE!!`",
+   "Path": "power-on: OCT TRANSPOSE DOWN+TUNE/FUNCTION",
+   "Set here": "the four test switches",
+   "Tag": "documented"
+  },
+  "service.version": {
+   "ID": "S32",
+   "State": "`service.version`",
+   "You see": "the version and a date, briefly",
+   "Path": "power-on: PORTAMENTO+MOD RATE",
+   "Set here": "",
+   "Tag": "reported ([llamamusic](https://llamamusic.com/mks50/mks-50_info.html#roms))"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: OCT TRANSPOSE DOWN+MIDI",
+   "to": "service.ramcheck",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PORTAMENTO+DATA TRANSFER",
+   "to": "service.init",
+   "when": "memory protect off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PORTAMENTO+KEY TRANSPOSE",
+   "to": "service.copy",
+   "when": "memory protect off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: OCT TRANSPOSE DOWN+TUNE/FUNCTION",
+   "to": "service.test",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PORTAMENTO+MOD RATE",
+   "to": "service.version",
+   "when": "",
+   "remote": "none",
+   "tag": "reported ([llamamusic](https://llamamusic.com/mks50/mks-50_info.html#roms))"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "service.version"
+   ],
+   "do": "wait",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "reported ([llamamusic](https://llamamusic.com/mks50/mks-50_info.html#roms))"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "play"
+   ],
+   "do": "MOD RATE",
+   "to": "modify",
+   "when": "likewise MOD DEPTH, BRILLIANCE, ENV TIME",
+   "remote": "IPR 48 sent",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "play"
+   ],
+   "do": "PARAMETER SELECT",
+   "to": "edit.param",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "edit.param"
+   ],
+   "do": "VALUE",
+   "to": "edit.value",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "edit.value"
+   ],
+   "do": "PARAMETER SELECT",
+   "to": "edit.param",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "edit.*"
+   ],
+   "do": "NAME",
+   "to": "name",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "play"
+   ],
+   "do": "WRITE",
+   "to": "write",
+   "when": "held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "edit.*"
+   ],
+   "do": "WRITE",
+   "to": "write",
+   "when": "held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "write"
+   ],
+   "do": "BANK",
+   "to": "play",
+   "when": "with NUMBER, WRITE held, memory protect off: writes the tone",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "play"
+   ],
+   "do": "TUNE/FUNCTION",
+   "to": "function.tune",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "function.*"
+   ],
+   "do": "TUNE/FUNCTION",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "play"
+   ],
+   "do": "MIDI",
+   "to": "midi.channel",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "midi.*"
+   ],
+   "do": "MIDI",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "function.*"
+   ],
+   "do": "WRITE+TUNE/FUNCTION",
+   "to": "same",
+   "when": "writes the tune/function settings",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "midi.*"
+   ],
+   "do": "WRITE+MIDI",
+   "to": "same",
+   "when": "writes the MIDI settings",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "play"
+   ],
+   "do": "DATA TRANSFER+NUMBER 1",
+   "to": "transfer.dump",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "play"
+   ],
+   "do": "DATA TRANSFER+NUMBER 2",
+   "to": "transfer.load",
+   "when": "memory protect off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "play"
+   ],
+   "do": "DATA TRANSFER+NUMBER 3",
+   "to": "transfer.tape",
+   "when": "likewise NUMBER 4 verify, 5 load",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "transfer.*"
+   ],
+   "do": "wait",
+   "to": "play",
+   "when": "the transfer ends",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "modify"
+   ],
+   "do": "BANK",
+   "to": "play",
+   "when": "or NUMBER or GROUP: another tone",
+   "remote": "program change",
+   "tag": "inferred"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "edit.*"
+   ],
+   "do": "BANK",
+   "to": "play",
+   "when": "or NUMBER or GROUP; the edit is lost unless written",
+   "remote": "program change",
+   "tag": "inferred"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "function.*"
+   ],
+   "do": "BANK",
+   "to": "play",
+   "when": "or NUMBER or GROUP",
+   "remote": "program change",
+   "tag": "inferred"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "midi.*"
+   ],
+   "do": "BANK",
+   "to": "play",
+   "when": "or NUMBER or GROUP",
+   "remote": "program change",
+   "tag": "inferred"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "name"
+   ],
+   "do": "BANK",
+   "to": "play",
+   "when": "or NUMBER or GROUP",
+   "remote": "program change",
+   "tag": "inferred"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "play"
+   ],
+   "do": "KEY TRANSPOSE+a key",
+   "to": "same",
+   "when": "transposes; KEY TRANSPOSE again clears",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "play"
+   ],
+   "do": "CHORD MEMORY+WRITE",
+   "to": "same",
+   "when": "records the held chord",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "play"
+   ],
+   "do": "BANK",
+   "to": "same",
+   "when": "or NUMBER or GROUP: another tone",
+   "remote": "program change",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`service.copy`",
+   "What happens": "the 64 memory tones are overwritten by the presets",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`service.init`",
+   "What happens": "the tune/function and MIDI settings go to defaults",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "M15",
+   "What happens": "overwrites the tone at the destination",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`transfer.load`",
+   "What happens": "a received dump overwrites the memory tones",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

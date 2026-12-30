@@ -45,6 +45,31 @@
     ]
    }
   },
+  "alpha-juno": {
+   "cpu": {
+    "family": "Intel 8051 family",
+    "part": "P8032AH (8052-class, ROM-less), 12 MHz, with a 27128 EPROM",
+    "rows": [
+     "P1",
+     "H1"
+    ],
+    "chips": [
+     "mcs51"
+    ]
+   },
+   "dsp": {
+    "family": "Maker's custom chip",
+    "part": "Roland MB87123 DCO; analogue IR3R05 filter and amplifier a voice",
+    "rows": [
+     "H5",
+     "H6",
+     "K1"
+    ],
+    "chips": [
+     "roland-mb87123"
+    ]
+   }
+  },
   "asr-10": {
    "cpu": {
     "family": "Motorola 68k / ColdFire",
@@ -640,6 +665,33 @@
     "chips": []
    }
   },
+  "dx7": {
+   "cpu": {
+    "family": "Hitachi 6800 family",
+    "part": "HD63B03RP main CPU; HD6805S1P-A33 sub-CPU (6805 family, mask ROM) for keyboard, panel and A/D",
+    "rows": [
+     "P1",
+     "H1",
+     "H2"
+    ],
+    "chips": [
+     "hd6303r",
+     "hd6805s1"
+    ]
+   },
+   "dsp": {
+    "family": "Maker's custom chip",
+    "part": "Yamaha YM21290 EGS (envelopes, pitch) and YM21280 OPS (six-operator FM)",
+    "rows": [
+     "H7",
+     "H11",
+     "K1"
+    ],
+    "chips": [
+     "ym21280-ym21290"
+    ]
+   }
+  },
   "e6400": {
    "cpu": {
     "family": "Motorola 68k / ColdFire",
@@ -1105,6 +1157,54 @@
     "chips": [
      "roland-esp"
     ]
+   }
+  },
+  "juno-106": {
+   "cpu": {
+    "family": "NEC 8-bit (µPD78xx)",
+    "part": "two µPD7810G (with 2764 EPROMs) or µPD7811G-101/-102, 12 MHz: master and slave",
+    "rows": [
+     "P1",
+     "H1",
+     "H2"
+    ],
+    "chips": [
+     "upd7811"
+    ]
+   },
+   "dsp": {
+    "family": "None (analogue or discrete circuits)",
+    "part": "six A1QH80017A VCF/VCA chips, three MC5534A wave generators, DCOs clocked by two 8253s",
+    "rows": [
+     "H6",
+     "H7",
+     "K1"
+    ],
+    "chips": []
+   }
+  },
+  "juno-60": {
+   "cpu": {
+    "family": "Intel MCS-48",
+    "part": "two NEC µPD8049C mask-ROM parts: IC56 assigner (-238, later -380), IC14 panel (-028)",
+    "rows": [
+     "P1",
+     "H1",
+     "H2"
+    ],
+    "chips": [
+     "mcs48"
+    ]
+   },
+   "dsp": {
+    "family": "None (analogue or discrete circuits)",
+    "part": "six DCOs clocked by two 8253 counters; IR3109 VCF, BA662 VCA per voice; MN3009 chorus",
+    "rows": [
+     "K1",
+     "H9",
+     "H10"
+    ],
+    "chips": []
    }
   },
   "jv-1080": {
@@ -2655,6 +2755,29 @@
     "chips": [
      "l7a1045"
     ]
+   }
+  },
+  "sh-101": {
+   "cpu": {
+    "family": "Intel MCS-48",
+    "part": "Toshiba TMP80C49P-6-7301 (80C49, mask ROM), 6 MHz",
+    "rows": [
+     "P1",
+     "H1"
+    ],
+    "chips": [
+     "mcs48"
+    ]
+   },
+   "dsp": {
+    "family": "None (analogue or discrete circuits)",
+    "part": "CEM3340 VCO, IR3109 VCF, BA662A VCA",
+    "rows": [
+     "H2",
+     "H3",
+     "H4"
+    ],
+    "chips": []
    }
   },
   "sp-12": {
@@ -5122,6 +5245,30 @@
     }
    ]
   },
+  "hd6805s1": {
+   "chip": "Hitachi HD6805S1 (6805 family, mask ROM)",
+   "found": [
+    {
+     "name": "MAME m6805 (HD6805S1)",
+     "url": "https://github.com/mamedev/mame/blob/master/src/devices/cpu/m6805/m68705.cpp",
+     "match": "exact part",
+     "status": "not stated",
+     "scope": "the HD6805S1 on MAME's 6805 core; used by MAME's DX7 skeleton with the dumped internal ROM"
+    }
+   ]
+  },
+  "ym21280-ym21290": {
+   "chip": "Yamaha YM21280 (OPS) and YM21290 (EGS)",
+   "found": [
+    {
+     "name": "chiaccona/VDX7 OPS and EGS",
+     "url": "https://github.com/chiaccona/VDX7/blob/main/src/OPS.h",
+     "match": "exact part",
+     "status": "working",
+     "scope": "bit-accurate models of the DX7's OPS and EGS, driven by the real program on an emulated HD6303R"
+    }
+   ]
+  },
   "ym2409-ym2412": {
    "chip": "Yamaha YM2409 (GEW) and YM2412 (ADF)",
    "found": [
@@ -5746,6 +5893,18 @@
    "chip": "Toshiba TC23SC140AF (Roland 15239126, U-220 effects)",
    "found": []
   },
+  "roland-mb87123": {
+   "chip": "Roland MB87123 (Alpha Juno DCO)",
+   "found": [
+    {
+     "name": "alanmarcero/OpenAM-AlphaJuno2",
+     "url": "https://github.com/alanmarcero/OpenAM-AlphaJuno2",
+     "match": "exact part",
+     "status": "not stated",
+     "scope": "a behavioural model of the DCO's waveforms and tuning, run by the JU-2 EPROM on an emulated 8032"
+    }
+   ]
+  },
   "roland-la32": {
    "chip": "Roland LA32 (MB87136A)",
    "found": [
@@ -5873,6 +6032,18 @@
      "match": "exact part",
      "status": "working",
      "scope": "ES5505 sample playback with filters, as used by MAME's VFX and SD-1 drivers"
+    }
+   ]
+  },
+  "mcs48": {
+   "chip": "MCS-48 (8048/8049/80C49)",
+   "found": [
+    {
+     "name": "MAME mcs48",
+     "url": "https://github.com/mamedev/mame/tree/master/src/devices/cpu/mcs48",
+     "match": "same family",
+     "status": "working",
+     "scope": "8035/8039/8048/8049/8050 and CMOS variants, with timer, ports and bus"
     }
    ]
   }
@@ -6679,6 +6850,30 @@
     {
      "name": "dsp56300/dsp56300",
      "url": "https://github.com/dsp56300/dsp56300"
+    }
+   ]
+  },
+  "Intel MCS-48": {
+   "id": "P31",
+   "ghidra": "built in",
+   "ghidra_how": "8048, which covers the 8049 and 8039; program memory in 2 KB banks (SEL MB0, MB1)",
+   "ghidra_url": "https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors/8048",
+   "disassemblers": [
+    {
+     "name": "MAME unidasm",
+     "url": "https://github.com/mamedev/mame/blob/master/src/devices/cpu/mcs48/mcs48dsm.cpp"
+    }
+   ],
+   "compilers": [
+    {
+     "name": "AS (8048, 8041, 8021, 8022)",
+     "url": "http://john.ccac.rwth-aachen.de:8000/as/cpulist.html"
+    }
+   ],
+   "emulators": [
+    {
+     "name": "MAME mcs48",
+     "url": "https://github.com/mamedev/mame/tree/master/src/devices/cpu/mcs48"
     }
    ]
   }
