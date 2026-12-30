@@ -13,8 +13,8 @@ upper part of the 6809's address space, where the OS EPROM sits by the memory ma
 calls a routine at the address given, with a checksum, and that the documented dumps are three such calls into the
 OS. If so, the same message with another address would run other code in the OS, which is a debugging surface and a
 hazard at once. All of this is inferred from the published bytes; the code read so far (below) finds the SysEx test but
-not yet the command handler, and nothing was tried. By the memory map, `0xFE42`–`0xFE46` would be file `0x7E42`–`0x7E46`
-in the OS EPROM (inferred), the place to look ([Q3](#Q3)).
+not the command handlers, which are reached through a RAM pointer, and nothing was tried. `0xFE42`–`0xFE46` is file
+`0x7E42`–`0x7E46`, in the fixed half of the OS EPROM (code: the placement, [J3](https://wiki.jamtronix.com/h3000/boot-and-firmware/index.md#J3)), the place to look ([Q3](#Q3)).
 
 ## Messages
 
@@ -29,14 +29,14 @@ That the dumps travel as ASCII hex is consistent with U1: the format carries eve
 
 ## From the 2.16 code
 
-All rows: code (SE 2.16 OS EPROM, file offsets), unless a row says otherwise.
+All rows: code (SE 2.16 OS EPROM; run-time addresses, or file offsets where marked), unless a row says otherwise.
 
 | ID | What | Detail |
 |---|---|---|
-| C1 | SysEx test | compares a byte with `F0` (`0x0634`) and then with `1C` (`0x065E`), the documented Eventide leader; further `F0` and `1C` compares at `0x4B56`, `0x7710` and `0x77D8` |
-| C2 | Header it sends | `F0 1C` at `0x907D`, the start of the documented leader `F0 1C 60 dd 00` |
-| C3 | Dumps and bank select | screen text for sending presets, the current program and the map table, and for bank select by SysEx or by NRPN: the documented dumps (D2–D4) and bank select (P2); their command bytes in the code wait for the pages to be placed |
-| C4 | Remote panel | no screen read or key press over MIDI found; the handler is not yet read |
+| C1 | SysEx test | compares bytes with `F0` (`0x8634`), Eventide's `1C` (`0x865E`) and the H3000 model byte `60` (`0x8669`), the documented leader ([V2](https://wiki.jamtronix.com/h3000/midi-documented/index.md#V2)); `7F` (`0x8658`) leads to a universal-SysEx path (`0x871C`); each step puts the handler for the next byte in a RAM pointer at `0x608B`; further `F0` and `1C` compares at `0xCB56`, `0xF710` and `0xF7D8` |
+| C2 | Header it sends | `F0 1C` at file `0x907D` (paged), the start of the documented leader `F0 1C 60 dd 00` |
+| C3 | Dumps and bank select | screen text for sending presets, the current program and the map table, and for bank select by SysEx or by NRPN: the documented dumps (D2–D4) and bank select (P2); the command parser (`0x8672`) reads its data a byte at a time through `0xA761`, which sets RAM `0x600C` to `A0` around a call to `0xFAAB` (code; by the map `A0` is the NVRAM page, [A1](https://wiki.jamtronix.com/h3000/hardware/index.md#A1): inferred), and the command handlers are reached through the RAM pointer, so their command bytes can't be listed statically |
+| C4 | Remote panel | no screen read or key press over MIDI found; the command handlers behind the RAM pointer are not read |
 
 ## How it was found
 

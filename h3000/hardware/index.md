@@ -144,7 +144,7 @@ for OS 2.17); the page latch, PAL and EPROM wiring it implements are described i
 | A5 | `0x8060`–`0x8063` | LCD | reported ([Tranilaudio/H3500_plugin](https://github.com/Tranilaudio/H3500_plugin)) |
 | A6 | `0x80A0`–`0x80A7` | bit latches; `0x80A7` clears the 1 kHz NMI | reported ([Tranilaudio/H3500_plugin](https://github.com/Tranilaudio/H3500_plugin)) |
 | A7 | `0x8300`–`0x8301` | MIDI ACIA: status and control, data | reported ([Tranilaudio/H3500_plugin](https://github.com/Tranilaudio/H3500_plugin)) |
-| A8 | `0x8400`–`0xFFFF` | the OS EPROM, fixed (its bytes from `0x0400` to `0x7FFF`), vectors included | reported ([Tranilaudio/H3500_plugin](https://github.com/Tranilaudio/H3500_plugin)) |
+| A8 | `0x8400`–`0xFFFF` | the OS EPROM, fixed (its bytes from `0x0400` to `0x7FFF`), vectors included | reported ([Tranilaudio/H3500_plugin](https://github.com/Tranilaudio/H3500_plugin)); code (the 2.16 vectors, [J4](https://wiki.jamtronix.com/h3000/boot-and-firmware/index.md#J4)) |
 
 ### The DSP side
 

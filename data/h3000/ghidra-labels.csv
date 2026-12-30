@@ -1,27 +1,23 @@
 address,name,kind,note
-0x05f7,cmp_a_f0,function,"CMPA #$F0 near the SysEx RX parser (Rom1 file offset; runtime awaits placement)"
-0x0634,sysex_rx_gate_f0,function,"CMPB #$F0 SysEx-start test; sits 0x2a before the 0x1C mfr-ID gate"
-0x065e,sysex_rx_gate_1c,function,"CMPB #$1C Eventide mfr-ID gate (F0 1C envelope); read from code"
-0x4b56,cmp_f0_site2,function,"CMPB #$F0 second SysEx-check site"
-0x7710,cmp_1c_site2,function,"CMPB #$1C second Eventide mfr-ID check site"
-0x77d8,cmp_f0_site3,function,"CMPB #$F0 third SysEx-check site"
-0x7d6c,handler_ptr_table,table,"pointer table to code $C720..$C75C (step 7); code bank maps near $C000"
-0x907d,sysex_out_header,data,"F0 1C Eventide SysEx header template (transmitted dumps)"
-0x049b,str_welcome,data,"'Welcome to the H3000 ULTRA HARMONIZER' banner"
-0x0538,str_nonvol_error,data,"'non-volatile error' (NVRAM check message)"
-0x359b,str_clear_maptable,data,"'Clear the entire MIDI Map Table ?' prompt"
-0x477e,str_copyright,data,"'COPYRIGHT 1987 EVENTIDE INC' ident/version block"
-0x480b,str_factory_menu,data,"'Factory Functions; Service People only !' (service mode entry)"
-0x493e,str_selftest,data,"'(Selftest)' self-test suite item"
-0x6b87,str_midimon,data,"'(MIDI-Mon)' diagnostic MIDI monitor item"
-0x6b9f,str_midimon_help,data,"'MIDI Input in Hex, Bypass to Esc' (MIDI-Mon help line)"
-0x8331,str_midi_functions,data,"'MIDI Functions' top-level menu"
-0x866a,str_expert_midi,data,"'Expert MIDI Functions' submenu"
-0x86bd,str_overrun_reset,data,"'MIDI Overrun Catcher Has been Reset'"
-0x887f,str_banksel_syx,data,"'Bank Select uses System Exclusive (SyX)' option"
-0x88b1,str_banksel_par,data,"'Bank Select uses MIDI Parameter (Par)' option"
-0x898d,str_seq_enabled,data,"'MIDI Sequence mode is now Enabled'"
-0x9376,str_pgm_change_fn,data,"'MIDI Program Change Functions' submenu"
-0x9678,str_send_cur_pgm,data,"'Sending Current Edited Program to MIDI' (SysEx dump)"
-0x96f1,str_send_presets,data,"'Sending Presets to MIDI' (SysEx bulk dump)"
-0x975b,str_send_maptable,data,"'Sending Map Table to MIDI' (program->preset map dump)"
+0x8400,reset_init,function,6809 RESET: ORCC #$50; clears RAM $6000-$7FFF; LDS #$6500
+0x85b4,irq_handler,function,IRQ handler (MIDI RX / timer); dispatches RAM-installed vectors
+0x8858,firq_handler,function,FIRQ vector handler
+0x8806,nmi_handler,function,NMI vector handler
+0x85f7,midi_status_cmp_f0,function,CMPA #$F0 in the MIDI status-byte classifier
+0x8634,sysex_rx_gate,function,MIDI RX: CMPB #$F0 SysEx start; installs body handler at RAM $608b
+0x8656,sysex_body_mfr,function,SysEx body handler; Eventide mfr gate CMPB #$1C at $865E else reset
+0x8667,sysex_body_model,function,SysEx body handler; H3000 model gate CMPB #$60 at $8669 else reset
+0x8672,sysex_body_cmd,function,SysEx command parser: paged buffer read (X=$290) via read_paged_byte
+0x871c,sysex_universal,function,Universal SysEx path (reached by CMPB #$7F at $8658)
+0xa761,read_paged_byte,function,"reads a byte: sets RAM $600c to $A0, calls $faab, restores $600c"
+0x600c,page_value,ram,RAM: set to $A0 around read_paged_byte (page value; A0 = NVRAM by the map)
+0x608b,midi_rx_handler_ptr,ram,RAM: installed next-MIDI/SysEx-byte handler pointer (RX state machine)
+0xfd6c,sysex_handler_ptr_table,table,pointer table to fixed-bank handlers $C720..$C75C (step 7)
+0x849b,str_welcome,data,'Welcome to the H3000 ULTRA HARMONIZER' banner
+0x8538,str_nonvol_error,data,'non-volatile error' NVRAM check message
+0xb59b,str_clear_maptable,data,'Clear the entire MIDI Map Table ?' prompt
+0xc77e,str_copyright,data,'COPYRIGHT 1987 EVENTIDE INC' ident/version block
+0xc80b,str_factory_menu,data,'Factory Functions; Service People only !' service-mode menu
+0xc93e,str_selftest,data,'(Selftest)' self-test suite item (file 0x493e)
+0xeb87,str_midimon,data,'(MIDI-Mon)' diagnostic MIDI monitor item
+0xeb9f,str_midimon_help,data,"'MIDI Input in Hex, Bypass to Esc' MIDI-Mon help line"

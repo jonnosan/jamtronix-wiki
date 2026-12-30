@@ -27,8 +27,11 @@ All the code is in socketed EPROMs: one for the 6809's operating system (U53) an
 
 The service manual counts six OS versions over the S, B and SE models (documented). Eventide never published an image.
 The SE 2.16 OS EPROM was read here (an owner's dump, [R1](https://wiki.jamtronix.com/h3000/sources/index.md#R1)): its banner reads "COPYRIGHT 1987 EVENTIDE INC" (code). The
-top of the 64 KB file is blank `FF`; by the memory map ([A1](https://wiki.jamtronix.com/h3000/hardware/index.md#A1), [A8](https://wiki.jamtronix.com/h3000/hardware/index.md#A8)) the 6809's vectors would sit at file
-`0x7FF0`, the top of the fixed half, which this read did not check (inferred).
+6809's vectors sit at file `0x7FF0`, the top of the fixed half (the file's own top is blank `FF`): RESET `0x8400`, IRQ
+`0x85B4`, FIRQ `0x8858`, NMI `0x8806`, and SWI, SWI2 and SWI3 into RAM at `0x67xx`, handlers set up at run time (code). So
+file `0x0400`–`0x7FFF` runs fixed at `0x8400`–`0xFFFF`, the run-time address being the file offset plus `0x8000` (code),
+as the memory map has it ([A1](https://wiki.jamtronix.com/h3000/hardware/index.md#A1), [A8](https://wiki.jamtronix.com/h3000/hardware/index.md#A8)); the rest of the file is paged into
+`0x0000`–`0x3FFF`, and which page holds which part is not yet placed.
 
 ## Boot sequence
 
@@ -67,12 +70,12 @@ addresses are **file offsets in the EPROM, not 6809 addresses**: the OS is paged
 
 | ID | Step | Detail | Tag |
 |---|---|---|---|
-| J1 | Image | the SEROM1 operating system 2.16, 65,536 bytes; hash in [sources.md](https://wiki.jamtronix.com/h3000/sources/index.md#R1). The base 1.53 BIGROM and SMALLROM were looked at beside it | code |
+| J1 | Image | the SEROM1 operating system 2.16, 65,536 bytes; hash in [sources.md](https://wiki.jamtronix.com/h3000/sources/index.md#R1). Two labels files: [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/h3000/ghidra-labels.csv) for the fixed half at run-time addresses, [ghidra-labels-banked.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/h3000/ghidra-labels-banked.csv) for the paged part as file offsets. The base 1.53 BIGROM and SMALLROM were looked at beside it | code |
 | J2 | Language | `6809:BE:16:default`, built into Ghidra | code |
-| J3 | Memory blocks | load the file raw at address `0` so that the labels line up; this is not the run-time map. By the memory map ([A1](https://wiki.jamtronix.com/h3000/hardware/index.md#A1), [A8](https://wiki.jamtronix.com/h3000/hardware/index.md#A8)) file `0x0400`–`0x7FFF` runs fixed at `0x8400`–`0xFFFF`, and the rest is paged into `0x0000`–`0x3FFF` in 16 KB pages: a second pass can rebase on that | code (the raw load); inferred (the run-time placement) |
-| J4 | Entry points | not placed: no vectors at the file's top (blank `FF`); by J3 they would be at file `0x7FF0` | code; inferred (where) |
-| J5 | Where to start | the SysEx receive test at `0x0634` (`F0`) and `0x065E` (`1C`), further `F0` and `1C` compares at `0x4B56`, `0x7710` and `0x77D8`, the `F0 1C` header at `0x907D`, a table of code pointers at `0x7D6C` (`0xC720`–`0xC75C`, which by J3 is file `0x4720` on), and the screen text from `0x049B` to `0x9784` | code |
-| J6 | Traps | a raw load analyses without complaint but finds no cross-references, the sign that the pages aren't placed; runs of `FF` read as valid `STU $FFFF` instructions, so blank space can look like code | code |
+| J3 | Memory blocks | file `0x0400`–`0x7FFF` loaded at `0x8400` (run-time address = file offset + `0x8000`), with RAM at `0x4000`–`0x7FFF`, for ghidra-labels.csv; the paged part (file `0x8000` up) isn't placed, so for ghidra-labels-banked.csv load the whole file raw at `0` in a second program, where the addresses are file offsets. The placement agrees with the memory map ([A1](https://wiki.jamtronix.com/h3000/hardware/index.md#A1), [A8](https://wiki.jamtronix.com/h3000/hardware/index.md#A8)) | code |
+| J4 | Entry points | RESET `0x8400` (clears RAM `0x6000`–`0x7FFF`, stack at `0x6500`), IRQ `0x85B4` (MIDI receive and timer), FIRQ `0x8858`, NMI `0x8806`; SWI, SWI2 and SWI3 point into RAM at `0x67xx`; vectors at file `0x7FF0` | code |
+| J5 | Where to start | the SysEx receive path: the `F0` test at `0x8634`, which puts the next-byte handler in the RAM pointer at `0x608B`; the handlers at `0x8656` (`7F` at `0x8658` leads to the universal path at `0x871C`; Eventide's `1C` at `0x865E`) and `0x8667` (the model byte `60` at `0x8669`), then the command parser at `0x8672`; further `F0` and `1C` compares at `0xCB56`, `0xF710` and `0xF7D8`; the pointer table at `0xFD6C` (handlers `0xC720`–`0xC75C`); the screen text from `0x849B`; the `F0 1C` header at file `0x907D` (paged) | code |
+| J6 | Traps | a raw load analyses without complaint but finds no cross-references; loaded at `0x8400` it finds about 150 functions. `0x8656` and `0x8667` are handler entries, not the compares, which are a few bytes in (`0x865E`, `0x8669`). The SysEx command handlers are reached through the RAM pointer at `0x608B`, so static analysis doesn't list them. Runs of `FF` read as valid `STU $FFFF` instructions, so blank space can look like code | code |
 
 ## Open questions
 
@@ -82,5 +85,5 @@ addresses are **file offsets in the EPROM, not 6809 addresses**: the OS is paged
 | Q2 | Whether the H3500's OS and EPROM layout match the H3000's, as the emulator suggests |
 | Q3 | Whether the OS checks the effect EPROMs (a checksum or a signature) before loading code from them |
 | Q4 | The format of an effect EPROM: how algorithms, DSP code and presets are laid out and found |
-| Q5 | How the factory menu ("Factory Functions; Service People only !") is reached, and whether any of its items erase memory |
-| Q6 | The run-time placement of the 2.16 OS: confirming J3's reading of the memory map against the vectors and the pointer tables, so that the SysEx handler can be read command by command |
+| Q5 | How the factory menu ("Factory Functions; Service People only !", `0xC80B`) is reached (its entry goes through a RAM vector, not traced), and whether any of its items erase memory |
+| Q6 | Which page holds which part of the paged half (file `0x8000` up), and which command handlers the RAM pointer at `0x608B` takes, so that the SysEx handler can be read command by command |
