@@ -9,12 +9,14 @@
 | V3 | Effects programs | in the program, loaded into the ES5510 at run time | — | inferred (the ES5510 has no program ROM of its own) |
 
 Ensoniq published no image. The SQ-2's upper EPROM is 128 KB in MAME's set, so the later builds are larger (reported).
+The 1.02 image read here starts its text with "  ENSONIQ SQ-R  ", "  Sound Module  " and "1.02" at `0xC05524` (code).
 
 ## Boot sequence
 
 | ID | Step | Tag |
 |---|---|---|
-| B1 | the 68000 reads its vectors from the ROM, which the board maps at address 0 for supervisor fetches | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/esq5505.cpp)) |
+| B1 | the 68000 reads its vectors from the ROM, which the board maps at address 0 for supervisor fetches: stack `0`, reset `0xC0FEF2`; every exception vector points into the image | code (the vectors); the mapping reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/esq5505.cpp)) |
+| B4 | reset `0xC0FEF2` checks a word at `0x000144` for `0x102` (1.02) and counts boots; a missing signature, or too many boots, reinitialises RAM | code |
 | B2 | the last sound or preset comes back; settings kept by the battery | documented |
 | B3 | a low battery gives a warning at power-up | documented (the manual's battery section) |
 
@@ -23,8 +25,9 @@ Ensoniq published no image. The SQ-2's upper EPROM is 128 KB in MAME's set, so t
 | ID | Keys | What happens | Erases | Tag |
 |---|---|---|---|---|
 | K1 | **SYSTEM held, then Down arrow** (not at power-on); answer Up arrow (yes) | asks to reinitialise all RAM, then reloads the 80 ROM sounds into internal memory | yes: every internal sound and preset | documented ([SQ-R musician's manual](https://www.manualslib.com/manual/1309129/Ensoniq-Sq-R.html)) |
+| K2 | not traced | the image holds "Analog Tests" (`0xC055AC`), a demo mode ("H to stop demo") and "Re-initialize all RAM?" (`0xC0563C`) | not known | code (the text) |
 
-No test mode is documented or reported for the SQ-R. The SQ-1 Plus and SQ-2 reinitialise with SYSTEM and Screen 9 in
+No test mode is documented or reported for the SQ-R; the 1.02 image holds the text of one ([K2](#K2)). The SQ-1 Plus and SQ-2 reinitialise with SYSTEM and Screen 9 in
 Edit Sequence/Preset mode instead (documented: [SQ-1 Plus/SQ-2 musician's manual](https://soundprogramming.net/synthesizers/ensoniq/ensoniq-sq-1/)).
 
 ## Firmware update
@@ -38,6 +41,17 @@ Edit Sequence/Preset mode instead (documented: [SQ-1 Plus/SQ-2 musician's manual
 
 | ID | Question |
 |---|---|
-| Q1 | Whether the SQ-R has a hidden diagnostic like the ASR's and EPS's |
+| Q1 | How "Analog Tests" is reached ([K2](#K2)) |
 | Q2 | Whether "1.2" is 1.02 or a later SQ-R build, and what changed if so |
 | Q3 | Whether the SQ-R Plus/32 runs on the KS-32's faster clock and larger ROMs |
+
+## Ghidra quick start
+
+| ID | Row | What it says | Tag |
+|---|---|---|---|
+| J1 | Image | 1.02: lower EPROM 65,536 bytes, SHA-256 `a6c89e2a91d72327a4b520d9ff36ca071a3c131bbf9f13f490475a36a3473642`; upper 65,536 bytes, SHA-256 `52ac500f071bb3ae88dba64129c8eaf992334216630adb15b3a88b6f36ec4b89` (the CRC32s match [MAME](https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/esq5505.cpp)). Interleave them, upper byte first: image[2i] = upper[i], image[2i+1] = lower[i], giving 131,072 bytes | code |
+| J2 | Language | `68000:BE:32:default`, built into Ghidra | code |
+| J3 | Memory blocks | the image at `0xC00000`; RAM `0x000000`–`0x03FFFF`, `0x330000`–`0x3BFFFF` and `0xFF0000`–`0xFFFFFF`; ES5505 `0x200000`, ES5510 `0x260000`, DUART `0x280000` (odd bytes) | code (the base); the rest reported (MAME) |
+| J4 | Entry points | reset `0xC0FEF2`; the exception vectors at the image's start | code |
+| J5 | Where to start | MIDI receive `0xC10D4C` and its channel-message table `0xC111FE`; the SysEx type reader `0xC12288`; the nibble reader `0xC12398`; the string table near `0xC05200`; the labels file [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sq-r/ghidra-labels.csv) | code |
+| J6 | Traps | the wrong interleave gives byte-swapped garbage; the vectors at address 0 are the ROM seen by supervisor fetches, so the code's base is `0xC00000`; `0xC0EA66`–`0xC0EAAE` decompile as empty but return buffer pointers in A1 and A2; the strings are a table looked up by number, so they have no direct references | code |

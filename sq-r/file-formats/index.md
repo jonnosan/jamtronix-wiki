@@ -15,5 +15,5 @@ Cards can go in and out with the power on, except while being written (documente
 
 ## Formats
 
-Not decoded. Ensoniq's external MIDI specification gives the sound and preset records; a card very probably holds the
+Not decoded. Ensoniq's SysEx specification gives the sound and preset records (a sound is 204 data bytes, its name at offset 177: reported, [ensqsqed sq/messages.py](https://github.com/lentferj/ensqsqed/blob/main/sq/messages.py)); a card very probably holds the
 same records (inferred).

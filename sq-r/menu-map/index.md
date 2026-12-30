@@ -86,8 +86,9 @@ stateDiagram-v2
 
 ## Remote navigation
 
-No. MIDI selects sounds and presets and SysEx moves them, but no documented message presses a key or reads the
-display; whether the external specification has a virtual button press, as Ensoniq's samplers do, is not known.
+Partly. Ensoniq's SysEx specification has a virtual button press, and an SQ-R Plus takes its own eighteen button
+numbers (reported: [ensqsqed BUTTON-MAP.md](https://github.com/lentferj/ensqsqed/blob/main/docs/BUTTON-MAP.md); [T7](https://wiki.jamtronix.com/sq-r/midi-documented/index.md#T7)), so a script can press keys. Nothing reads the display back, so a
+script can't see where it is.
 
 ## Open questions
 

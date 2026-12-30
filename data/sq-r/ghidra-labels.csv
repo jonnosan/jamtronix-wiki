@@ -1,0 +1,40 @@
+address,name,kind,note
+0xc0fef2,reset_entry,function,68000 reset; cooperative kernel init; cold-boot if RAM sig != 0x102
+0xc10d4c,midi_rx_statemachine,function,DUART channel A MIDI receive; data/status split; F0-FF switch
+0xc10d2e,midi_get_byte,function,fetch next received MIDI byte into D1
+0xc123fa,midi_get_byte_timed,function,get MIDI byte with 100-tick timeout (vector 0xc1236e)
+0xc10e4a,midi_channel_match,function,MIDI channel filter (omni/single/multi per DAT_ffffde08)
+0xc12288,sysex_type_reader,function,reads the SysEx message type; drops types above 5 (mask 0x3f)
+0xc12398,sysex_nibble_read,function,read nibble-pair payload into the buffer until F7
+0xc123da,sysex_skip_bytes,function,consume N payload bytes without storing
+0xc12376,sysex_end,function,SysEx finalize; clears in-progress flag ffffe6cb
+0xc105c8,midi_clock_poll,function,MIDI realtime/clock (F8) and poll handler
+0xc107d8,ringB_enqueue,function,push a byte into the 32-byte ring at ffe352 (drained to DUART channel B)
+0xc1082c,ringB_drain_isr,function,TX interrupt: drain the ffe352 ring to DUART THRB (channel B; MIDI Out open)
+0xc1076a,vfd_write_byte,function,polled write one byte to VFD/panel via DUART THRB
+0xc1073e,vfd_init,function,VFD/panel init; sends 0x83 command byte
+0xc0fc0c,sysex_finish,function,called when a SysEx message ends (trap-based send per the read)
+0xc114bc,copy_init_block,function,copy init data DAT_00c00134 into low RAM at reset
+0xc1078a,copy_defaults,function,copy defaults block c1bfa4 into RAM ffffd926
+0xc00000,rom_base,data,OS ROM base; ROM[0]=SSP ROM[4]=reset PC; vectors mirror at addr 0
+0xc05524,str_ident,data,ident: '  ENSONIQ SQ-R  ' / 'Sound Module' / '1.02'
+0xc055ac,str_analog_tests,data,'Analog Tests' diagnostic string (entry route not traced)
+0xc0563c,str_reinit_all,data,'Re-initialize all RAM?' (reported SYSTEM+Down reinit)
+0xc111fe,midi_voice_handler_tbl,data,"channel-voice handler table, index (status&0x70)>>2"
+0x200000,otis_es5505,io,ES5505 (OTIS) wavetable voice registers (0x200000-0x20001f)
+0x260000,esp_es5510,io,ES5510 (ESP) effects DSP host regs (odd byte lane)
+0x280003,duart_SRA,io,MC68681 channel A status (MIDI in)
+0x280007,duart_RHRA,io,MC68681 channel A receive = MIDI in
+0x280013,duart_SRB,io,MC68681 channel B status
+0x280015,duart_CRB,io,MC68681 channel B command register
+0x280017,duart_THRB,io,MC68681 channel B transmit (MAME: front panel; also the ring above)
+0xffffde06,var_device_id,data,SysEx device/unit ID + base MIDI channel (match byte)
+0xffffde08,var_midi_mode,data,MIDI receive mode: 0 omni / 1 single / 2-3 multi
+0xffffde0d,var_sysex_enable,data,System Excl on/off flag; gates F0 reception
+0xffffe6cb,var_sysex_inprog,data,SysEx reception in-progress flag
+0xffffe436,var_sxbuf_start,data,SysEx receive buffer start ptr (default 0xffe419)
+0xffffe43a,var_sxbuf_end,data,SysEx receive buffer end ptr (default 0xffe42d; 20-byte buf)
+0xffffe352,ringB_buffer,data,32-byte ring (ffe352-ffe371) drained to DUART channel B
+0x000144,var_boot_sig,data,cold/warm boot signature; 0x102 = initialised at v1.02
+0xc0ea9c,sysex_buf_sound,function,SysEx type 02: buffer = one 408-byte sound at ffffd37a (A2/A1)
+0xc0eaae,sysex_buf_allsounds,function,SysEx type 03: buffer = 16320 bytes at ffff938e (A2/A1)
