@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Oberheim DMX: Boot and firmware", "url": "https://wiki.jamtronix.com/dmx/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Oberheim DMX: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Oberheim DMX: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/dmx/boot-and-firmware/"><meta property="og:description" content="Oberheim DMX: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/dmx.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Oberheim DMX: Boot and firmware", "url": "https://wiki.jamtronix.com/dmx/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Oberheim DMX: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Oberheim DMX: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/dmx/boot-and-firmware/"><meta property="og:description" content="Oberheim DMX: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/dmx.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys-and-hidden-keys">Power-on keys and hidden keys</a></li><li><a href="#the-diagnostic-eprom">The diagnostic EPROM</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">DMX pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/oberheim/">Oberheim</a> › <a href="/dmx/">DMX</a> › Boot and firmware · last changed 28 Dec 2026 (7ad88b4) · <a id="report" data-title="DMX Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dmx/boot-and-firmware.md">GitHub</a> · <a href="/dmx/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Oberheim DMX: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/dmx/boot-and-firmware/ (last changed 28 Dec 2026, 7ad88b4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dmx/" >Overview</a><a href="/dmx/midi-documented/" >Documented MIDI</a><a href="/dmx/midi-undocumented/" >Undocumented MIDI</a><a href="/dmx/hardware/" >Hardware</a><a href="/dmx/boot-and-firmware/" class="on">Boot and firmware</a><a href="/dmx/file-formats/" >File formats</a><a href="/dmx/menu-map/" >Menu map</a><a href="/dmx/sources/" >Sources</a><a href="/dmx/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="dmx-boot-and-firmware">DMX: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#what-has-been-read">What has been read</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys-and-hidden-keys">Power-on keys and hidden keys</a></li><li><a href="#the-diagnostic-eprom">The diagnostic EPROM</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">DMX pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/oberheim/">Oberheim</a> › <a href="/dmx/">DMX</a> › Boot and firmware · last changed 30 Dec 2026 (fe6d885) · <a id="report" data-title="DMX Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dmx/boot-and-firmware.md">GitHub</a> · <a href="/dmx/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Oberheim DMX: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/dmx/boot-and-firmware/ (last changed 30 Dec 2026, fe6d885). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dmx/" >Overview</a><a href="/dmx/midi-documented/" >Documented MIDI</a><a href="/dmx/midi-undocumented/" >Undocumented MIDI</a><a href="/dmx/hardware/" >Hardware</a><a href="/dmx/boot-and-firmware/" class="on">Boot and firmware</a><a href="/dmx/file-formats/" >File formats</a><a href="/dmx/menu-map/" >Menu map</a><a href="/dmx/sources/" >Sources</a><a href="/dmx/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="dmx-boot-and-firmware">DMX: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>The program is in two 2732 EPROMs, U18 ("0") and U17 ("1"), labelled with the software's revision letter (<span class="t t-documented">documented</span>:
 <a href="https://polynominal.com/repair/oberheim-dmx/oberheim-dmx-service-manual.pdf">service manual, March 1982</a>).</p>
@@ -110,6 +110,14 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </table></div>
 <p>How the letter revisions (B, C, F) line up with Revisions 2 to 4 is not stated; 2.00 and 2.21 are 2,000-note
 software, so probably "Revision 2" (<span class="t t-inferred">inferred</span>). No image is reproduced or linked here.</p>
+<h3 id="what-has-been-read">What has been read</h3>
+<p>Three images were read in Ghidra: <strong>2.21</strong> (Revision F), <strong>1.00</strong> (Revision B) and the <strong>diagnostic EPROM</strong>, which
+names itself <code>DMX TEST VER.E</code>; each matches <a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/dmx.cpp">MAME</a>'s
+<code>obdmx</code> set (hashes in <a href="/dmx/sources/#R1">Sources</a>). All three are <strong>pre-MIDI</strong>: they touch only I/O ports <code>00</code>–<code>60</code>
+and contain no serial-port code (<span class="t t-code">code</span>). <strong>The Revision 4 MIDI / Memory Expansion software has not been found as an
+image</strong>, so everything on this site about its MIDI and SysEx comes from Oberheim's addendum alone
+(<a href="/dmx/midi-documented/">Documented MIDI</a>). Each program image starts with its version banner at <code>0x0003</code>:
+<code>DMX 2.21 (C)1982 OBERHEIM</code> and <code>DMX 1.00 (C)1981 OBERHEIM</code> (<span class="t t-code">code</span>).</p>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -139,6 +147,26 @@ software, so probably "Revision 2" (<span class="t t-inferred">inferred</span>).
 <td><a class="rid" id="B4" href="#B4">B4</a></td>
 <td>the unit comes up in Select Sequence</td>
 <td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>in the 2.21 code: reset jumps over the banner to <code>0x001C</code>, which waits, puts the stack at <code>0x2080</code>, sets up the ports and enables interrupts; <code>0x003B</code> copies a table into RAM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>the RAM check is a <strong>valid byte at <code>0x2080</code></strong>: if it is not <code>0x55</code>, <code>0x008D</code> re-initialises memory (and sets interrupt mode 1). This is the code behind B2's power-on memory check, here in a pre-MIDI build</td>
+<td><span class="t t-code">code</span>; the link to B2 <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B7" href="#B7">B7</a></td>
+<td>start-up ends in the main loop at <code>0x01C3</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B8" href="#B8">B8</a></td>
+<td>the tempo timer (or Clock In, or tape sync) interrupts the Z80: a normal start never sets an interrupt mode, so the Z80 stays in mode 0 and, with the data bus reading <code>0xFF</code> during the acknowledge, executes <code>RST 38</code>; <code>0x0038</code> jumps to the tempo tick at <code>0x1926</code>, which toggles the click (port <code>50</code> bit 5) and steps the sequencer's counters at <code>0x20AB</code>–<code>0x20F1</code></td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -252,6 +280,86 @@ software, so probably "Revision 2" (<span class="t t-inferred">inferred</span>).
 </tbody>
 </table></div>
 <p>Some tests scan the keys only between runs, so a key may need holding a few seconds (<span class="t t-documented">documented</span>).</p>
+<p>In the dumped diagnostic EPROM (<code>DMX TEST VER.E</code>) the program starts at <code>0x0100</code>, the test selector. Its menu names
+two tests differently from the service manual's descriptions, and two of its tests write RAM (<span class="t t-code">code</span>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Digit</th>
+<th>Menu name in the image</th>
+<th>Writes RAM</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E0" href="#E0">E0</a></td>
+<td>0</td>
+<td>DISPLAY TEST; cycles digits, every panel key's name and the drum names</td>
+<td>no</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td>1</td>
+<td>MEMORY TEST; its result messages name each memory</td>
+<td><strong>yes</strong>: a test pattern</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (T1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>2</td>
+<td>SWITCHBD. TEST</td>
+<td>no</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td>3</td>
+<td>METRONOME TEST (the manual's interrupt test, T3)</td>
+<td>no</td>
+<td><span class="t t-code">code</span>; the match <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td>4</td>
+<td>TRIGGERS TEST</td>
+<td>no</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td>5</td>
+<td>BATTERY CHECK: RECORD writes, COPY tests after a power cycle</td>
+<td><strong>yes</strong>: a test pattern in battery RAM</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (T5)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E6" href="#E6">E6</a></td>
+<td>6</td>
+<td>TESTS BEEP</td>
+<td>no</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E7" href="#E7">E7</a></td>
+<td>7</td>
+<td>CASSETTE TEST</td>
+<td>no (uses the tape)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E8" href="#E8">E8</a></td>
+<td>8</td>
+<td>SYNC TO TAPE</td>
+<td>no</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The image also holds names for every rear switch, trigger input and footswitch (the switch test's messages), and two
+unexplained labels, <code>BOTCH ART 1</code> and <code>BOTCH ART 2</code>, whose use has not been traced (<span class="t t-code">code</span>).</p>
 <h2 id="firmware-update">Firmware update</h2>
 <div class="tw"><table>
 <thead>
@@ -284,6 +392,49 @@ software, so probably "Revision 2" (<span class="t t-inferred">inferred</span>).
 </tr>
 </tbody>
 </table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>All rows: code (our reading of the 2.21 image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Row</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>2.21 (Revision F), 8,192 bytes: U18 ("F0") at <code>0x0000</code> and U17 ("F1") at <code>0x1000</code>, joined in that order (<a href="/dmx/sources/#R1">Sources</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>z80:LE:16:default</code> (built into Ghidra), base <code>0x0000</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>ROM <code>0x0000</code>–<code>0x1FFF</code>; RAM <code>0x2000</code>–<code>0x3FFF</code>; the map repeats every 16 KB (<span class="t t-documented">documented</span>, <a href="/dmx/hardware/#A3">A3</a>); I/O ports <code>00</code>–<code>60</code> are Z80 I/O space, not memory (<a href="/dmx/hardware/#O1">O1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>reset <code>0x0000</code> (jumps to <code>0x001C</code>); interrupt <code>0x0038</code> (<code>RST 38</code>; mode 0 with the bus reading <code>0xFF</code>, or mode 1 after <code>0x008D</code>) jumps to the tempo tick at <code>0x1926</code>. The diagnostic EPROM, a separate 4 KB image, starts at <code>0x0100</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the start-up chain <code>0x001C</code> → <code>0x003B</code> → <code>0x01C3</code>; the key scan at <code>0x0974</code>; the display messages from <code>0x1C2E</code> (SELECT SEQ, RECORD SEQ, the cassette messages). Labels: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dmx/ghidra-labels.csv">ghidra-labels.csv</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>everything outside ROM and RAM is on <code>IN</code>/<code>OUT</code> ports, so mark the port numbers rather than memory; the banner at <code>0x0003</code>–<code>0x001B</code> is text, not code; addresses here are for 2.21, not 1.00</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -299,7 +450,7 @@ software, so probably "Revision 2" (<span class="t t-inferred">inferred</span>).
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>What changed in 2.21</td>
+<td>What changed in 2.21 (both 1.00 and 2.21 are read; not yet compared instruction by instruction)</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
@@ -309,9 +460,21 @@ software, so probably "Revision 2" (<span class="t t-inferred">inferred</span>).
 <td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
 <td>Whether 3 + 5 + 7 still shows the version on Revision 4</td>
 </tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>The Revision 4 image itself: without it the MIDI and SysEx byte formats can't be read from code</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>What the diagnostic EPROM's BOTCH ART 1 and 2 do</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q7" href="#Q7">Q7</a></td>
+<td>The sequence and song layout in RAM (only the tempo tick's counters are placed)</td>
+</tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">DMX pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dmx/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dmx/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dmx/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/dmx/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dmx/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dmx/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dmx/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dmx/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from a872211 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">DMX pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dmx/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dmx/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dmx/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/dmx/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dmx/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dmx/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dmx/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dmx/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from fe6d885 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

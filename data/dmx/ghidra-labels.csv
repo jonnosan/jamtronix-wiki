@@ -1,0 +1,11 @@
+address,name,kind,note
+0x0000,reset,function,Z80 reset: JP 0x001C over the version banner at 0x0003-0x001B (2.21 image)
+0x001c,cold_init,function,power-on: delay loop; stack at 0x2080; port set-up; interrupts on
+0x0038,irq_rst38,function,tempo interrupt: JP tempo_isr (IM 0; bus 0xFF = RST 38)
+0x003b,boot_setup,function,copies a table to RAM; calls ram_init unless [0x2080]==0x55; JP main_loop
+0x008d,ram_init,function,bad-RAM start (DATA MAY BE BAD); the only IM 1
+0x01c3,main_loop,function,main dispatch loop; boot ends here and most handlers return here
+0x0968,delay,function,busy-wait helper used in start-up loops
+0x0974,key_scan,function,panel button-matrix scan (IN 0x01 and 0x02)
+0x1926,tempo_isr,function,tempo tick: click phase (OUT 0x50 bit 5); sequencer counters 0x20AB-0x20F1
+0x2080,ram_valid,ram,RAM-valid byte: 0x55 when memory is good; also the top of the stack

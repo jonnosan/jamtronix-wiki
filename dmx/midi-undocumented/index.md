@@ -4,7 +4,12 @@
 
 None found. Early units have no MIDI at all (documented). Revision 4's MIDI is described by Oberheim only as
 functions ([addendum](https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf)): the SysEx used for its sequence, song and memory dumps has
-no published layout, and no one is reported to have decoded it. No firmware was read for this page.
+no published layout, and no one is reported to have decoded it. The firmware that has been read (1.00, 2.21 and the
+diagnostic EPROM) is all pre-MIDI: it has no serial-port code at all (code). The Revision 4 image, which would hold
+the SysEx handler, has not been found.
+
+**No remote panel** in the read builds: the display is written through `OUT` ports `00`–`0F` and can't be read back,
+and with no MIDI there is no way to press a key from outside (code).
 
 ## Messages
 
@@ -17,7 +22,7 @@ no published layout, and no one is reported to have decoded it. No firmware was 
 
 ## How it was found
 
-From Oberheim's Revision 4 addendum and the retrofit makers' pages. No firmware was read and nothing was sent to a unit.
+From Oberheim's Revision 4 addendum and the retrofit makers' pages, and a read of the 1.00, 2.21 and diagnostic images in Ghidra (code; [boot-and-firmware.md](https://wiki.jamtronix.com/dmx/boot-and-firmware/index.md#what-has-been-read)). Nothing was sent to a unit.
 
 ## Open questions
 

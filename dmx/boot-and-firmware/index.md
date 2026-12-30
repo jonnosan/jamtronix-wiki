@@ -18,6 +18,16 @@ The program is in two 2732 EPROMs, U18 ("0") and U17 ("1"), labelled with the so
 How the letter revisions (B, C, F) line up with Revisions 2 to 4 is not stated; 2.00 and 2.21 are 2,000-note
 software, so probably "Revision 2" (inferred). No image is reproduced or linked here.
 
+### What has been read
+
+Three images were read in Ghidra: **2.21** (Revision F), **1.00** (Revision B) and the **diagnostic EPROM**, which
+names itself `DMX TEST VER.E`; each matches [MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/dmx.cpp)'s
+`obdmx` set (hashes in [sources.md](https://wiki.jamtronix.com/dmx/sources/index.md#R1)). All three are **pre-MIDI**: they touch only I/O ports `00`–`60`
+and contain no serial-port code (code). **The Revision 4 MIDI / Memory Expansion software has not been found as an
+image**, so everything on this site about its MIDI and SysEx comes from Oberheim's addendum alone
+([midi-documented.md](https://wiki.jamtronix.com/dmx/midi-documented/index.md)). Each program image starts with its version banner at `0x0003`:
+`DMX 2.21 (C)1982 OBERHEIM` and `DMX 1.00 (C)1981 OBERHEIM` (code).
+
 ## Boot sequence
 
 | ID | Step | Tag |
@@ -26,6 +36,10 @@ software, so probably "Revision 2" (inferred). No image is reproduced or linked 
 | B2 | a RAM check runs at every power-on: bad data makes the DMX beep and show DATA MAY BE BAD, then a prompt to press both arrows to clear (Revision 4) | documented ([addendum](https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf)) |
 | B3 | then a data check of every sequence and song; a bad one is offered for deletion with ERASE, any other key keeps it (Revision 4; also on leaving cassette mode) | documented ([addendum](https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf)) |
 | B4 | the unit comes up in Select Sequence | documented |
+| B5 | in the 2.21 code: reset jumps over the banner to `0x001C`, which waits, puts the stack at `0x2080`, sets up the ports and enables interrupts; `0x003B` copies a table into RAM | code |
+| B6 | the RAM check is a **valid byte at `0x2080`**: if it is not `0x55`, `0x008D` re-initialises memory (and sets interrupt mode 1). This is the code behind B2's power-on memory check, here in a pre-MIDI build | code; the link to B2 inferred |
+| B7 | start-up ends in the main loop at `0x01C3` | code |
+| B8 | the tempo timer (or Clock In, or tape sync) interrupts the Z80: a normal start never sets an interrupt mode, so the Z80 stays in mode 0 and, with the data bus reading `0xFF` during the acknowledge, executes `RST 38`; `0x0038` jumps to the tempo tick at `0x1926`, which toggles the click (port `50` bit 5) and steps the sequencer's counters at `0x20AB`–`0x20F1` | code |
 
 ### Power-on keys and hidden keys
 
@@ -52,6 +66,24 @@ software, so probably "Revision 2" (inferred). No image is reproduced or linked 
 
 Some tests scan the keys only between runs, so a key may need holding a few seconds (documented).
 
+In the dumped diagnostic EPROM (`DMX TEST VER.E`) the program starts at `0x0100`, the test selector. Its menu names
+two tests differently from the service manual's descriptions, and two of its tests write RAM (code):
+
+| ID | Digit | Menu name in the image | Writes RAM | Tag |
+|---|---|---|---|---|
+| E0 | 0 | DISPLAY TEST; cycles digits, every panel key's name and the drum names | no | code |
+| E1 | 1 | MEMORY TEST; its result messages name each memory | **yes**: a test pattern | code; documented (T1) |
+| E2 | 2 | SWITCHBD. TEST | no | code |
+| E3 | 3 | METRONOME TEST (the manual's interrupt test, T3) | no | code; the match inferred |
+| E4 | 4 | TRIGGERS TEST | no | code |
+| E5 | 5 | BATTERY CHECK: RECORD writes, COPY tests after a power cycle | **yes**: a test pattern in battery RAM | code; documented (T5) |
+| E6 | 6 | TESTS BEEP | no | code |
+| E7 | 7 | CASSETTE TEST | no (uses the tape) | code |
+| E8 | 8 | SYNC TO TAPE | no | code |
+
+The image also holds names for every rear switch, trigger input and footswitch (the switch test's messages), and two
+unexplained labels, `BOTCH ART 1` and `BOTCH ART 2`, whose use has not been traced (code).
+
 ## Firmware update
 
 | ID | Step | Tag |
@@ -61,11 +93,27 @@ Some tests scan the keys only between runs, so a key may need holding a few seco
 | U3 | sounds are changed by swapping a voice card's EPROM; 2732 and 2764 parts and their CMOS and EEPROM equivalents are used; replacement cards ([1554E](https://www.electrongate.com/dmxfiles/dmx1554e.html)) take a switchable pair of samples | documented; reported ([Electrongate DMX FAQ](https://www.electrongate.com/dmxfiles/dmxfiles_faq.html)) |
 | U4 | recovery: nothing is written to a chip, so a failed update is undone by refitting the old EPROMs (inferred) | inferred |
 
+## Ghidra quick start
+
+All rows: code (our reading of the 2.21 image), unless a row says otherwise.
+
+| ID | Row | Value |
+|---|---|---|
+| J1 | Image | 2.21 (Revision F), 8,192 bytes: U18 ("F0") at `0x0000` and U17 ("F1") at `0x1000`, joined in that order ([sources.md](https://wiki.jamtronix.com/dmx/sources/index.md#R1)) |
+| J2 | Language | `z80:LE:16:default` (built into Ghidra), base `0x0000` |
+| J3 | Memory blocks | ROM `0x0000`–`0x1FFF`; RAM `0x2000`–`0x3FFF`; the map repeats every 16 KB (documented, [A3](https://wiki.jamtronix.com/dmx/hardware/index.md#A3)); I/O ports `00`–`60` are Z80 I/O space, not memory ([O1](https://wiki.jamtronix.com/dmx/hardware/index.md#O1)) |
+| J4 | Entry points | reset `0x0000` (jumps to `0x001C`); interrupt `0x0038` (`RST 38`; mode 0 with the bus reading `0xFF`, or mode 1 after `0x008D`) jumps to the tempo tick at `0x1926`. The diagnostic EPROM, a separate 4 KB image, starts at `0x0100` |
+| J5 | Where to start | the start-up chain `0x001C` → `0x003B` → `0x01C3`; the key scan at `0x0974`; the display messages from `0x1C2E` (SELECT SEQ, RECORD SEQ, the cassette messages). Labels: [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dmx/ghidra-labels.csv) |
+| J6 | Traps | everything outside ROM and RAM is on `IN`/`OUT` ports, so mark the port numbers rather than memory; the banner at `0x0003`–`0x001B` is text, not code; addresses here are for 2.21, not 1.00 |
+
 ## Open questions
 
 | ID | Question |
 |---|---|
 | Q1 | The version numbers of Revisions 3 and 4, and how they relate to 2.21 |
-| Q2 | What changed in 2.21 |
+| Q2 | What changed in 2.21 (both 1.00 and 2.21 are read; not yet compared instruction by instruction) |
 | Q3 | Where the expansion RAM is mapped, and whether the MIDI board adds its own program EPROM |
 | Q4 | Whether 3 + 5 + 7 still shows the version on Revision 4 |
+| Q5 | The Revision 4 image itself: without it the MIDI and SysEx byte formats can't be read from code |
+| Q6 | What the diagnostic EPROM's BOTCH ART 1 and 2 do |
+| Q7 | The sequence and song layout in RAM (only the tempo tick's counters are placed) |

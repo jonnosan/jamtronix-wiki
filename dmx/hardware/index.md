@@ -145,8 +145,10 @@ None known as firmware. The retrofits replace hardware: Oberheim's and [Electron
 | A2 | `0x2000`–`0x3FFF` | RAM | documented |
 | A3 | everything | address lines 14 and 15 are not decoded, so the map repeats every 16 KB | documented |
 | A4 | where expansion RAM sits | not found | — |
+| A5 | `0x2080` | RAM-valid byte, `0x55` when memory is good; the stack starts here | code |
+| A6 | `0x20AB`–`0x20F1` | the sequencer's timing counters, stepped by the tempo tick | code |
 
-I/O ports, low seven address bits only (documented, with the names from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/dmx.cpp), reported):
+I/O ports, low seven address bits only (documented, with the names from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/dmx.cpp), reported). Every port below is used by an `IN` or `OUT` in the 2.21 code (code), and no other port is:
 
 | ID | Port | Write | Read | Tag |
 |---|---|---|---|---|
@@ -156,8 +158,8 @@ I/O ports, low seven address bits only (documented, with the names from [MAME](h
 | O4 | `10`, `20` | voice triggers (GEN0, GEN1) | — | documented; reported |
 | O5 | `30` | tempo timer preset | — | documented; reported |
 | O6 | `40` | metronome click | — | documented |
-| O7 | `50` | cassette latch; bit 4 sets the click's loudness | — | documented |
-| O8 | `60` | click into the mix on or off | — | documented |
+| O7 | `50` | cassette latch; bit 4 sets the click's loudness; the tempo tick toggles bit 5 | — | documented; bit 5 code |
+| O8 | `60` | click into the mix on or off; start-up sets it on | — | documented; start-up code |
 
 ## Sources
 
