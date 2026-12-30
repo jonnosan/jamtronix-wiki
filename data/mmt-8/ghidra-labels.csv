@@ -1,0 +1,60 @@
+address,name,kind,note
+0x0000,reset,function,8051 reset vector; long jump to 0x00FB
+0x0003,ext0_tape_sync_isr,function,external interrupt 0: adds 1 to the tick counter (tape sync in)
+0x000B,timer0_tempo_isr,function,timer 0: reloads TH0/TL0 from 0x7E/0x7F then adds 1 to the tick counter
+0x0013,ext1_isr,function,external interrupt 1: returns at once
+0x001B,timer1_vector,function,timer 1 vector; jumps to 0x76B2
+0x0023,serial_midi_isr,function,MIDI UART: RX byte to the in ring (bank 3); TX from the out ring (bank 2)
+0x00FB,start,function,start-up: SP 0x2F; TMOD 21 TCON 51 IP 01 SCON 70 TH1/TL1 FF; clears iRAM
+0x011D,io_enable_init,function,writes 0x01 to 0xFF00 then the LCD init 38/06/0E/01 at 0xFF08
+0x014A,poweron_keyscan,function,reset key scan via 0xFF06 and P1: clear-memory and self-test combos
+0x01A0,signature_check,function,checks 27 B5 at XDATA 0x02FE; initialises memory if missing
+0x0B26,midi_next_byte,function,takes the next byte from the MIDI in ring; status bytes to 0x0B3F
+0x0B3F,midi_status_dispatch,function,jumps by status high nibble through the table at 0x0B47
+0x0B47,midi_status_table,table,8 AJMPs: 8n 9n An Bn Cn Dn En Fn handlers
+0x0B57,midi_note_off,function,note off handler
+0x0B95,midi_note_on,function,note on handler
+0x0BF0,midi_control_change,function,control change handler
+0x0C3E,midi_program_change,function,program change handler
+0x0C7C,midi_channel_pressure,function,channel pressure handler
+0x0CBA,midi_pitch_bend,function,pitch bend handler
+0x0DB3,midi_system_dispatch,function,jumps by status low nibble through the table at 0x0DBB
+0x0DBB,midi_system_table,table,16 AJMPs for F0 to FF
+0x0DE6,sysex_dump_receive,function,checks 00 00 0E 00 after F0; loads memory from 0x0400
+0x0E8F,midi_song_position_rx,function,song position pointer received
+0x0EC4,midi_clock_rx,function,MIDI clock: adds 4 to the tick counter
+0x0ED0,midi_start_rx,function,start; acted on only if 0xFF0E and 0xFF1A read 1
+0x0EF6,midi_continue_rx,function,continue; same gate as start
+0x0F1C,midi_stop_rx,function,stop; same gate as start
+0x0F35,midi_drop,function,drop path for ignored messages
+0x1470,sysex_event_play,function,plays a recorded SysEx event wrapped in F0 and F7
+0x2130,lcd_buffer_load,function,copies 32 bytes of screen text to the buffer at XDATA 0x05E0
+0x2289,str_banner,data,screen text * ALESIS MMT-8 ** VERSION 1.11 *
+0x2309,str_credit_hardware,data,credit screen: hardware
+0x24DF,str_credit_software,data,credit screen: software
+0x25AB,str_credit_fastforward,data,credit screen: software house
+0x30B1,midi_song_position_tx,function,sends F2 LSB MSB then FB (continue)
+0x315E,lcd_show_two_lines,function,shows 32 bytes of text at DPTR then waits
+0x744D,sysex_dump_send,function,shows SENDING OUT DATA; at 0x748B writes F0 00 00 0E 00 then packed data then F7
+0x7548,tape_write_header,function,tape save: ten 00 bytes then 55 80 01
+0x7B13,self_test,function,self test: RAM then EPROM then LEDs then MIDI then tape; restarts at 0x00FB
+0x7BE5,self_test_midi_loop,function,sends 00 then 55 and expects 55 back on MIDI In
+0x7C4F,lcd_show_line2,function,shows the 16 bytes after DPTR on line 2
+0x7C68,str_self_test,data,self test screen texts (MMT8 DIAGNOSTICS and results)
+0x7FFE,eprom_check_word,data,EPROM check word (0x9319 in 1.11) compared by the self test
+INTMEM::0x7D,tick_counter,ram,internal RAM; tick counter (timer 0 / tape sync / MIDI clock)
+INTMEM::0x7E,tempo_reload_hi,ram,internal RAM; timer 0 reload high byte
+INTMEM::0x7F,tempo_reload_lo,ram,internal RAM; timer 0 reload low byte
+EXTMEM::0x0000,midi_out_ring,ram,XDATA 0x0000-0x00FF; MIDI out ring buffer
+EXTMEM::0x0100,midi_in_ring,ram,XDATA 0x0100-0x01FF; MIDI in ring buffer
+EXTMEM::0x02FE,memory_signature,ram,XDATA; 27 B5 when memory is set up
+EXTMEM::0x0400,dump_image,ram,XDATA; start of the memory the SysEx dump carries
+EXTMEM::0x05E0,screen_buffer,ram,XDATA 0x05E0-0x05FF; the two screen lines
+EXTMEM::0xFF00,io_ff00,io,written 0x01 once at reset
+EXTMEM::0xFF02,io_track_leds,io,track LEDs 1-8 (active low)
+EXTMEM::0xFF04,io_mode_leds,io,mode LEDs (active low); read back as RAM
+EXTMEM::0xFF06,io_key_columns,io,key matrix column strobe (walking zero); rows on P1
+EXTMEM::0xFF08,lcd_cmd,io,HD44780 command
+EXTMEM::0xFF09,lcd_data,io,HD44780 data
+EXTMEM::0xFF0E,var_ff0e,ram,variable; gates MIDI start/continue/stop with 0xFF1A
+EXTMEM::0xFF1A,var_ff1a,ram,variable; gates MIDI start/continue/stop with 0xFF0E

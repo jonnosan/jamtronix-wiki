@@ -28,6 +28,7 @@ Nothing was watched on a unit.
 stateDiagram-v2
     off --> part: power-on
     off --> diag: power-on LOOP+QUANT
+    diag --> part: all tests pass
     part --> song: SONG
     song --> part: PART
     part --> edit_part: EDIT
@@ -78,7 +79,7 @@ stateDiagram-v2
 | S32 | `tape.load-all` | load all parts and songs | TAPE held, PAGE UP x2 | RECORD starts | documented; the order inferred |
 | S33 | `tape.load-part` | load one part | TAPE held, PAGE UP x3 | keypad picks the part | documented; the order inferred |
 | S34 | `tape.load-song` | load one song | TAPE held, PAGE UP x4 | keypad picks the song | documented; the order inferred |
-| S35 | `diag` | factory self test: RAM, EPROM, LED test, MIDI in/out, tape I/O in turn | power-on: LOOP+QUANT | | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#if-something-goes-wrong), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)) |
+| S35 | `diag` | factory self test: MMT8 DIAGNOSTICS, then RAM, EPROM, LED TEST, MIDI IN/OUT TEST and TAPE IN/OUT TEST in turn, each with an OK or ERROR line; an error stays on screen | power-on: LOOP+QUANT | | the screens and order code ([boot-and-firmware.md](https://wiki.jamtronix.com/mmt-8/boot-and-firmware/index.md#self-test)); the keys reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#if-something-goes-wrong), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)) |
 
 ## Moves
 
@@ -86,7 +87,8 @@ stateDiagram-v2
 |---|---|---|---|---|---|---|
 | M1 | `off` | power-on: no key | `part` | | none | inferred |
 | M2 | `off` | power-on: ERASE+PAGE UP+PAGE DOWN | `part` | memory cleared | none | documented |
-| M3 | `off` | power-on: LOOP+QUANT | `diag` | | none | reported |
+| M3 | `off` | power-on: LOOP+QUANT | `diag` | | none | reported; a two-key combination in the reset code (code) |
+| M32 | `diag` | every test passes | `part` | memory initialised | none | code |
 | M4 | `part`, `edit-part` | SONG | `song` | | none | documented |
 | M5 | `song`, `edit-song` | PART | `part` | | none | documented |
 | M6 | `part` | EDIT | `edit-part` | the part is not empty (1.11) | none | documented |
@@ -135,7 +137,7 @@ stateDiagram-v2
 | K2 | `func.erase` | erases a part, track, song or selected data | documented |
 | K3 | M30, on the load-all page | replaces memory with the tape's contents | documented |
 | K4 | any state, a SysEx dump arriving | replaces memory without asking | documented |
-| K5 | `diag` | what the self test does to memory is not known | reported |
+| K5 | `diag` | the RAM test writes over all of memory; the unit then starts with memory initialised | code |
 
 ## Remote navigation
 
@@ -151,5 +153,4 @@ simulated unit, which is the practical way to script the stock panel (reported).
 |---|---|
 | Q1 | The order of the tape pages after verify, and whether PAGE DOWN from the dump page wraps |
 | Q2 | The subject of the third clock page |
-| Q3 | The self test's pages and how it ends |
 | Q4 | Whether the filter order in the review matches every version |

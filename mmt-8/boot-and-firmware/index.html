@@ -34,7 +34,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#software-history">Software history</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">MMT-8 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/mmt-8/">MMT-8</a> › Boot and firmware · last changed 30 Dec 2026 (cda0f64) · <a id="report" data-title="MMT-8 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mmt-8/boot-and-firmware.md">GitHub</a> · <a href="/mmt-8/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Alesis MMT-8: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/mmt-8/boot-and-firmware/ (last changed 30 Dec 2026, cda0f64). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mmt-8/" >Overview</a><a href="/mmt-8/midi-documented/" >Documented MIDI</a><a href="/mmt-8/midi-undocumented/" >Undocumented MIDI</a><a href="/mmt-8/hardware/" >Hardware</a><a href="/mmt-8/boot-and-firmware/" class="on">Boot and firmware</a><a href="/mmt-8/file-formats/" >File formats</a><a href="/mmt-8/menu-map/" >Menu map</a><a href="/mmt-8/sources/" >Sources</a><a href="/mmt-8/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="alesis-mmt-8-boot-and-firmware">Alesis MMT-8: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#software-history">Software history</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#self-test">Self test</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">MMT-8 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/mmt-8/">MMT-8</a> › Boot and firmware · last changed 30 Dec 2026 (602e816) · <a id="report" data-title="MMT-8 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mmt-8/boot-and-firmware.md">GitHub</a> · <a href="/mmt-8/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Alesis MMT-8: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/mmt-8/boot-and-firmware/ (last changed 30 Dec 2026, 602e816). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mmt-8/" >Overview</a><a href="/mmt-8/midi-documented/" >Documented MIDI</a><a href="/mmt-8/midi-undocumented/" >Undocumented MIDI</a><a href="/mmt-8/hardware/" >Hardware</a><a href="/mmt-8/boot-and-firmware/" class="on">Boot and firmware</a><a href="/mmt-8/file-formats/" >File formats</a><a href="/mmt-8/menu-map/" >Menu map</a><a href="/mmt-8/sources/" >Sources</a><a href="/mmt-8/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="alesis-mmt-8-boot-and-firmware">Alesis MMT-8: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -57,8 +57,10 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tbody>
 </table></div>
 <p>No image is linked here; Alesis never published one. The 1.11 image is 32,768 bytes and <a href="https://github.com/ewanuno/SLOP-8">SLOP-8</a>
-gives its EPROM checksum as <code>91C7</code> so an owner can check a read of their own chip (<span class="t t-reported">reported</span>). A full disassembly and
-decompilation of 1.11 is public in <a href="https://github.com/audiodestrukt/mmt8">audiodestrukt/mmt8</a> (<span class="t t-reported">reported</span>).</p>
+gives its EPROM checksum as <code>91C7</code> so an owner can check a read of their own chip (<span class="t t-reported">reported</span>); the image read here, the one
+published by <a href="https://github.com/audiodestrukt/mmt8">audiodestrukt/mmt8</a>, sums to <code>91C7</code> as well (<span class="t t-code">code</span>). The program's own check is different: the self test adds <code>01FE</code>
+and the bytes <code>0000</code>–<code>7FFD</code> and compares the 16-bit result with the word at <code>7FFE</code>, high byte first (<code>9319</code> in 1.11; code,
+<a href="#T2">T2</a>). A full disassembly and decompilation of 1.11 is public in <a href="https://github.com/audiodestrukt/mmt8">audiodestrukt/mmt8</a> (<span class="t t-reported">reported</span>).</p>
 <h3 id="software-history">Software history</h3>
 <p>From the service manual's software history (<a href="https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=11">pages 1</a>,
 <a href="https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=12">2</a>, <a href="https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=13">3</a>);
@@ -164,7 +166,27 @@ all documented. Each version's fixes are listed under its own date line; the row
 <tr>
 <td><a class="rid" id="B4" href="#B4">B4</a></td>
 <td>the 8031 sends a byte before its MIDI test, as some 8051 UARTs give bad data at power-up (1.03 on)</td>
-<td><span class="t t-documented">documented</span></td>
+<td><span class="t t-documented">documented</span>; in 1.11 the self test sends <code>00</code> before its test byte (<span class="t t-code">code</span>, <a href="#T4">T4</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>the start-up at <code>00FB</code> sets the stack to <code>2F</code>, the timers (TMOD <code>21</code>, TCON <code>51</code>), the serial port (SCON <code>70</code>, TH1 and TL1 <code>FF</code>: 31250 baud at 12 MHz) and clears internal RAM <code>02</code>–<code>7F</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>it writes <code>01</code> to <code>FF00</code>, then sets up the LCD at <code>FF08</code>: <code>38</code> four times with pauses, then <code>06</code>, <code>0E</code>, <code>01</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B7" href="#B7">B7</a></td>
+<td>it scans the keys once, a column at a time through <code>FF06</code> with the rows on port 1: a three-key pattern (one key in the first column, two in the third) clears memory (<a href="#K1">K1</a>); two keys in the sixth column start the self test at <code>7B13</code> (<a href="#K2">K2</a>)</td>
+<td><span class="t t-code">code</span>; which keys they are, from the names in <a href="#K1">K1</a> and <a href="#K2">K2</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="B8" href="#B8">B8</a></td>
+<td>with no keys, it checks for the signature <code>27 B5</code> at data <code>02FE</code>–<code>02FF</code>: if it is missing, or after the clearing keys, memory is initialised and the signature written</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -185,14 +207,66 @@ all documented. Each version's fixes are listed under its own date line; the row
 <td><strong>ERASE + PAGE UP + PAGE DOWN</strong> held at power-on for about 3 s</td>
 <td>clears memory and sets every variable to its starting value</td>
 <td>yes: everything</td>
-<td><span class="t t-documented">documented</span> (<a href="https://www.manualslib.com/manual/207506/Alesis-Mmt-8.html?page=41">owner's manual</a>); found in the reset <span class="t t-code">code</span> by <a href="https://github.com/audiodestrukt/mmt8">audiodestrukt/mmt8</a> (<span class="t t-reported">reported</span>)</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.manualslib.com/manual/207506/Alesis-Mmt-8.html?page=41">owner's manual</a>); found in the reset <span class="t t-code">code</span> by <a href="https://github.com/audiodestrukt/mmt8">audiodestrukt/mmt8</a> (<span class="t t-reported">reported</span>); the 1.11 reset <span class="t t-code">code</span> tests a three-key pattern first (<span class="t t-code">code</span>, <a href="#B7">B7</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="K2" href="#K2">K2</a></td>
 <td><strong>LOOP + QUANT</strong> held at power-on</td>
-<td>factory self test: RAM, EPROM, an LED test, MIDI in/out and tape I/O, each shown on the display; it stops at a failure</td>
-<td>not stated</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/audiodestrukt/mmt8">audiodestrukt/mmt8</a>, from the reset <span class="t t-code">code</span> and its simulator; <a href="https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#if-something-goes-wrong">SLOP-8 manual</a>, which removes it); the service manual says a self test exists and should follow every repair (<span class="t t-documented">documented</span>)</td>
+<td>factory self test: RAM, EPROM, an LED test, MIDI in/out and tape I/O, each shown on the display (<a href="#self-test">Self test</a>); it stops at a failure, and after a pass the unit starts as usual</td>
+<td><strong>yes: everything</strong> (<span class="t t-code">code</span>: the RAM test writes over all of memory, <a href="#B8">B8</a>)</td>
+<td>keys <span class="t t-reported">reported</span> (<a href="https://github.com/audiodestrukt/mmt8">audiodestrukt/mmt8</a>, from the reset <span class="t t-code">code</span> and its simulator; <a href="https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#if-something-goes-wrong">SLOP-8 manual</a>, which removes it); a two-key combination in the reset <span class="t t-code">code</span> (<span class="t t-code">code</span>, <a href="#B7">B7</a>); the steps <span class="t t-code">code</span> (1.11); the service manual says a self test exists and should follow every repair (<span class="t t-documented">documented</span>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="self-test">Self test</h3>
+<p>What the 1.11 self test does, in order; each step shows MMT8 DIAGNOSTICS or its own title on the display. A failure
+shows its error line and stops there until power-off.</p>
+<p>All rows: code (our reading of the 1.11 image).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>What it does</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>RAM</td>
+<td>writes a pattern (each byte 3 more than the last) over data <code>0000</code>–<code>FEFF</code>, then reads it back; ERROR IN RAM on a mismatch</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>EPROM</td>
+<td>adds <code>01FE</code> and the bytes <code>0000</code>–<code>7FFD</code> in 16 bits and compares with the word at <code>7FFE</code>; ERROR IN EPROM on a mismatch</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>LED TEST</td>
+<td>all lights on, then one light at a time along the seven mode lights (<code>FF04</code>) and the eight track lights (<code>FF02</code>)</td>
+<td>eyes</td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>MIDI IN/OUT TEST</td>
+<td>sends <code>00</code>, then <code>55</code>, and passes when <code>55</code> comes back on MIDI In</td>
+<td>a cable from MIDI Out to MIDI In</td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>TAPE IN/OUT TEST</td>
+<td>switches tape out (port 3 bit 4) and waits for an edge on tape in (external interrupt 0)</td>
+<td>a cable from tape out to tape in</td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>end</td>
+<td>jumps back to the start-up at <code>00FB</code>; the signature check there finds memory overwritten and initialises it (<a href="#B8">B8</a>)</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
@@ -233,6 +307,49 @@ all documented. Each version's fixes are listed under its own date line; the row
 </tr>
 </tbody>
 </table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>All rows: code (our reading of the 1.11 image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Row</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>1.11, 32,768 bytes, SHA-256 in <a href="/mmt-8/sources/#R1">Sources</a>; the raw file loads as it is: no address scramble, unlike the <a href="/hr-16/boot-and-firmware/#V3">HR-16</a>'s</td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>8051:BE:16:default</code> (built into Ghidra), raw binary, base <code>0000</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>CODE <code>0000</code>–<code>7FFF</code> = the file; EXTMEM <code>0000</code>–<code>FEFF</code> the battery RAM (the dump's image starts at <code>0400</code>), <code>FF00</code>–<code>FF09</code> the panel (<a href="/mmt-8/hardware/#A11">A11</a> to <a href="/mmt-8/hardware/#A8">A8</a>); writes to the other <code>FFxx</code> addresses are read back as variables (<a href="/mmt-8/hardware/#A13">A13</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>reset <code>0000</code> (jumps to <code>00FB</code>); external interrupt 0 <code>0003</code> (tape sync tick); timer 0 <code>000B</code> (tempo tick); external interrupt 1 <code>0013</code> (returns at once); timer 1 <code>001B</code> (jumps to <code>76B2</code>); serial <code>0023</code> (MIDI in and out rings)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the MIDI parser at <code>0B26</code> and its jump tables at <code>0B47</code> (status) and <code>0DBB</code> (system messages); the dump receiver at <code>0DE6</code> and sender at <code>748B</code>; the reset key scan at <code>014A</code>; the self test at <code>7B13</code> and its screens at <code>7C68</code>; the screen text from <code>2289</code>. Labels: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mmt-8/ghidra-labels.csv">ghidra-labels.csv</a> (RAM and the panel as <code>EXTMEM::</code>, internal RAM as <code>INTMEM::</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>about two thirds of the image is text and tables, which Ghidra's 8051 output can show as code, with made-up port and SysEx meanings: check each claim against the bytes. Much of the RAM is reached with <code>MOVX @R0</code> or <code>@R1</code>, whose high address byte is whatever was last put in port 2, so set it by hand when you follow one. The screen-text helper at <code>7C4F</code> shows the 16 bytes <em>after</em> the address it is given. A read of an <code>FFxx</code> address returns RAM, not the latch (<span class="t t-inferred">inferred</span> from the decoder, which acts on writes: <a href="/mmt-8/hardware/#H5">H5</a>)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -244,15 +361,15 @@ all documented. Each version's fixes are listed under its own date line; the row
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>Whether the self test erases memory as the <a href="/hr-16/boot-and-firmware/#K1">HR-16</a>'s does, and how it ends</td>
+<td>Which keys, at which moment, bring up the three credit screens chosen at <code>0634</code></td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
 <td>Whether 1.02–1.07 were also sold on a different EPROM part number</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">MMT-8 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/mmt-8/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/mmt-8/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/mmt-8/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/mmt-8/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/mmt-8/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/mmt-8/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/mmt-8/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/mmt-8/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 472c34c · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">MMT-8 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/mmt-8/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/mmt-8/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/mmt-8/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/mmt-8/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/mmt-8/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/mmt-8/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/mmt-8/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/mmt-8/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 602e816 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -3,7 +3,7 @@
 From Alesis's MMT-8 service manual 1.00 ([ManualsLib](https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html)) unless
 a row says otherwise; addresses from the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp)
 and the I/O tables of [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8), a disassembly of 1.11 with a simulator, and of [OpenMMT-8](https://github.com/uAdvanced/openmmt-8), a
-replacement program that runs on real units.
+replacement program that runs on real units. Rows tagged code are from our reading of the 1.11 image.
 The service manual's text and its parts list number some chips differently (the decoder is U13 in one, U5 in the
 other); rows give the text's numbers, and the parts list's where only it names the part.
 
@@ -13,11 +13,11 @@ other); rows give the text's numbers, and the parts list's where only it names t
 |---|---|---|---|---|---|
 | IO1 | MIDI In | in | 5-pin DIN | MIDI to the 80C31's RXD through an opto-isolator | documented |
 | IO2 | MIDI Out | out | 5-pin DIN | MIDI from the 80C31's TXD (pin 11) through a Darlington pair | documented; revision A boards may need an external pull-up (documented) |
-| IO3 | MIDI Thru | out | 5-pin DIN | a copy of MIDI In | reported ([Music Technology, Feb 1988](https://www.muzines.co.uk/articles/alesis-mmt8-sequencer/2238)) |
+| IO3 | MIDI Thru | out | 5-pin DIN | a copy of MIDI In | socket documented (the instruction manual's rear-panel drawing); its signal reported ([Music Technology, Feb 1988](https://www.muzines.co.uk/articles/alesis-mmt8-sequencer/2238)) |
 | IO4 | Tape in, tape out | in; out | jacks, size not stated | cassette data and tape sync; out is a pulse train of about 0.5 V | documented |
-| IO5 | Footswitch | in | jack, not stated | start/stop; from 1.10 its polarity is read at power-on, so it must be plugged in first and left alone while the unit starts | documented |
-| IO6 | Click out | out | jack, not stated | metronome | reported ([Music Technology, Feb 1988](https://www.muzines.co.uk/articles/alesis-mmt8-sequencer/2238)); the service manual has a metronome output section |
-| IO7 | Power | in | DC socket | 9 V DC from an external adapter; polarity not stated | reported ([Music Technology, Feb 1988](https://www.muzines.co.uk/articles/alesis-mmt8-sequencer/2238)); the reset circuit watches a raw +10 V rail (documented) |
+| IO5 | Footswitch (START/STOP on the rear panel) | in | jack, not stated | start/stop; from 1.10 its polarity is read at power-on, so it must be plugged in first and left alone while the unit starts | documented |
+| IO6 | Click out | out | jack, not stated | metronome | documented (the instruction manual's rear-panel drawing; the service manual has a metronome output section); also reported ([Music Technology, Feb 1988](https://www.muzines.co.uk/articles/alesis-mmt8-sequencer/2238)) |
+| IO7 | Power | in | socket, with an ON/OFF switch beside it | 9 V AC from an external adapter | documented (the instruction manual's rear-panel drawing marks it 9V AC); a 1988 review says DC, reported ([Music Technology, Feb 1988](https://www.muzines.co.uk/articles/alesis-mmt8-sequencer/2238)); the reset circuit watches a raw +10 V rail (documented) |
 
 ## Block diagrams
 
@@ -59,18 +59,19 @@ flowchart LR
 
 ### Logical: inside the 80C31, stock firmware
 
-The program is not read here; the boxes are the jobs the service manual gives the 8031 (inferred from its description).
+From our reading of the 1.11 image (code), with the jobs the service manual gives the 8031.
 
 ```mermaid
 flowchart LR
-  subgraph A["80C31 program, 1.11 (not read)"]
+  subgraph A["80C31 program, 1.11"]
     direction LR
-    rx["MIDI receive, filter, echo"]:::dig --> rec["recorder: parts of 8 tracks"]:::dig
-    rec --> play["player: parts and songs, 96 clocks a beat"]:::dig
-    clk["clock: internal, MIDI or tape sync"]:::dig -.-> play
+    isr["serial interrupt: in and out rings, 256 bytes each"]:::dig --> rx["parser: jump tables by status byte; dump receiver"]:::dig
+    rx --> rec["recorder: parts of 8 tracks"]:::dig
+    rec --> play["player: parts and songs, 96 ticks a beat"]:::dig
+    clk["tick counter: timer 0, tape sync interrupt, MIDI Clock"]:::dig -.-> play
     scan["key scan, LCD, LEDs"]:::dig -.-> rec
   end
-  play --> tx["MIDI out"]:::dig
+  play --> tx["out ring, serial interrupt, MIDI out"]:::dig
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
   classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
@@ -121,7 +122,7 @@ flowchart LR
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | 80C31 | CPU; MIDI on its serial port; tape and footswitch on port 3 | — | documented |
+| H1 | 80C31 | CPU; MIDI on its serial port; tape and footswitch on port 3 | — | documented; the serial port runs at 31250 baud from timer 1 (TMOD `21`, TH1 `FF`, SCON `70`, 12 MHz), code |
 | H2 | 27C256 EPROM (U12), part 2-19-0256 | program, V1.11 in the parts list | program `0000`–`7FFF` | documented; address reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp)) |
 | H3 | 2 × 32 KB SRAM (U9, U10) | user memory and variables; Sony 58256-PM parts drained the battery in a year, 58256-LP or Hitachi 62256ALP replace them | data `0000`–`FFFF` | documented; address reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp)) |
 | H4 | 74HC573 (U11) | latches the low address byte of the multiplexed bus | — | documented |
@@ -141,17 +142,33 @@ From the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/ales
 | ID | Space, range | Contents | Tag |
 |---|---|---|---|
 | A1 | program `0000`–`7FFF` | EPROM, not bit-swapped (unlike the HR-16's) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp)) |
-| A2 | data `0000`–`03FF` | system variables (inferred: below the dump's start) | inferred |
-| A3 | data `0400`–`05FF` | the dump's first `200` bytes: part pointers at `0400`, free-memory pointers, song pointers at `0502`, settings bytes not described | documented (dump offset + `0400`). [OpenMMT-8](https://github.com/uAdvanced/openmmt-8) keeps its own key-scan and dump state in `05CA`–`05FF`; that is its use, not the stock program's (reported) |
+| A2 | data `0000`–`03FF` | system variables (inferred: below the dump's start); in 1.11 `0000`–`00FF` is the MIDI out ring, `0100`–`01FF` the MIDI in ring, and `02FE`–`02FF` hold the signature `27 B5` that marks memory as set up | code; the rest inferred |
+| A3 | data `0400`–`05FF` | the dump's first `200` bytes: part pointers at `0400`, free-memory pointers, song pointers at `0502`, settings bytes not described; in 1.11 `05E0`–`05FF` holds the two screen lines | documented (dump offset + `0400`); the screen lines code. [OpenMMT-8](https://github.com/uAdvanced/openmmt-8) keeps its own key-scan and dump state in `05CA`–`05FF`; that is its use, not the stock program's (reported) |
 | A4 | data `0600`–`FEFF` | part and song records, packed in order | documented |
-| A11 | data `FF00` | LED control latch, written once at boot | reported ([audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)) |
-| A5 | data `FF02` | track LEDs 1–8, active low | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)); [OpenMMT-8](https://github.com/uAdvanced/openmmt-8) reads it as LED data for the bank `FF04` selects |
-| A6 | data `FF04` | PLAY, RECORD, PART, EDIT, SONG, ECHO, LOOP LEDs, active low | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)); [OpenMMT-8](https://github.com/uAdvanced/openmmt-8) reads it as a bank select for the LED data at `FF02` |
-| A7 | data `FF06` | key row select, active low | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)) |
-| A8 | data `FF08`, `FF09` | LCD command, data | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)) |
+| A11 | data `FF00` | LED control latch, written once at boot | reported ([audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)); 1.11 writes `01` there once, at reset (code) |
+| A5 | data `FF02` | track LEDs 1–8, active low; the self test lights them one at a time | code; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)); [OpenMMT-8](https://github.com/uAdvanced/openmmt-8) reads it as LED data for the bank `FF04` selects |
+| A6 | data `FF04` | PLAY, RECORD, PART, EDIT, SONG, ECHO, LOOP LEDs, active low; 1.11 reads the address back far more often than it writes it, so the RAM under the latch serves as its copy (inferred) | code; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)); [OpenMMT-8](https://github.com/uAdvanced/openmmt-8) reads it as a bank select for the LED data at `FF02` |
+| A7 | data `FF06` | key row select, active low: the reset scan writes `FE`, `FD`, `FB`, `F7`, `EF`, `DF` and reads port 1 after each | code; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)) |
+| A8 | data `FF08`, `FF09` | LCD command, data; the reset writes `38`, `06`, `0E`, `01` to `FF08` | code; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)) |
 | A9 | port 1 | key columns in | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp)) |
-| A10 | port 3 | tape in (bit 2), start/stop footswitch (bit 3), tape out (bit 4), click out (bit 5) in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp); the service manual puts tape out on P3.2 | reported; documented; the two disagree |
+| A10 | port 3 | tape in (bit 2), start/stop footswitch (bit 3), tape out (bit 4), click out (bit 5) in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp); the service manual puts tape out on P3.2 | reported; documented; the two disagree. The 1.11 tape test drives bit 4 and waits for external interrupt 0 (bit 2), as MAME has it (code) |
+| A12 | port 2 | the high address byte for `MOVX @R0` and `@R1`: the code sets it before each block of RAM work | code |
+| A13 | data `FF0A`, `FF0E`, `FF0F`, `FF1A`–`FF1C` | written and read back as variables: the reset sets `FF0E` to 0 and `FF0F` and `FF1A` to 1, and Start, Continue and Stop are acted on only when `FF0E` and `FF1A` both read 1 | code; what each holds not traced |
+
+## Interrupts and timers
+
+All rows: code (1.11).
+
+| ID | Source | Use |
+|---|---|---|
+| N1 | serial (`0023`) | MIDI: a received byte goes into the in ring (register bank 3); a sent byte is taken from the out ring (bank 2) |
+| N2 | timer 0 (`000B`) | internal tempo: reloaded from internal RAM `7E` and `7F`, then adds 1 to the tick counter at `7D` |
+| N3 | external interrupt 0 (`0003`) | tape sync in: adds 1 to the same tick counter |
+| N4 | MIDI Clock (`F8`, in the parser) | adds 4 to the tick counter, so 24 clocks make 96 ticks |
+| N5 | timer 1 (`001B`) | the baud clock, in auto-reload; its vector jumps to `76B2` |
+| N6 | external interrupt 1 (`0013`) | returns at once |
+| N7 | at start-up | IE `92` (serial and timer 0 on), IP `01`, TCON `51` (both timers running, interrupt 0 on an edge) |
 
 ## Sources
 
-The service manual's sections 2 to 8 and its parts list; the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp); [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)'s I/O table; [OpenMMT-8](https://github.com/uAdvanced/openmmt-8)'s hardware header. Full list in [sources.md](https://wiki.jamtronix.com/mmt-8/sources/index.md).
+Our reading of the 1.11 image; the instruction manual's panel drawing; the service manual's sections 2 to 8 and its parts list; the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp); [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)'s I/O table; [OpenMMT-8](https://github.com/uAdvanced/openmmt-8)'s hardware header. Full list in [sources.md](https://wiki.jamtronix.com/mmt-8/sources/index.md).

@@ -351,10 +351,10 @@
   "diag": {
    "ID": "S35",
    "State": "`diag`",
-   "You see": "factory self test: RAM, EPROM, LED test, MIDI in/out, tape I/O in turn",
+   "You see": "factory self test: MMT8 DIAGNOSTICS, then RAM, EPROM, LED TEST, MIDI IN/OUT TEST and TAPE IN/OUT TEST in turn, each with an OK or ERROR line; an error stays on screen",
    "Path": "power-on: LOOP+QUANT",
    "Set here": "",
-   "Tag": "reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#if-something-goes-wrong), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8))"
+   "Tag": "the screens and order code ([boot-and-firmware.md](boot-and-firmware.md#self-test)); the keys reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#if-something-goes-wrong), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8))"
   }
  },
  "moves": [
@@ -389,7 +389,18 @@
    "to": "diag",
    "when": "",
    "remote": "none",
-   "tag": "reported"
+   "tag": "reported; a two-key combination in the reset code (code)"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "diag"
+   ],
+   "do": "every test passes",
+   "to": "part",
+   "when": "memory initialised",
+   "remote": "none",
+   "tag": "code"
   },
   {
    "id": "M4",
@@ -749,8 +760,8 @@
   {
    "ID": "K5",
    "Where": "`diag`",
-   "What happens": "what the self test does to memory is not known",
-   "Tag": "reported"
+   "What happens": "the RAM test writes over all of memory; the unit then starts with memory initialised",
+   "Tag": "code"
   }
  ],
  "traps": []
