@@ -1,7 +1,7 @@
 # Eventide H3000 family: undocumented MIDI
 
-Everything the firmware accepts or sends that no Eventide document read here describes. No image was read for this
-folder and nothing was tried on a unit.
+Everything the firmware accepts or sends that no Eventide document read here describes. The SE 2.16 OS image was read
+without placing its pages; nothing was tried on a unit.
 
 ## Summary
 
@@ -12,7 +12,9 @@ upper part of the 6809's address space, where the OS EPROM sits by the memory ma
 [Tranilaudio/H3500_plugin](https://github.com/Tranilaudio/H3500_plugin). The simplest reading is that command `7C`
 calls a routine at the address given, with a checksum, and that the documented dumps are three such calls into the
 OS. If so, the same message with another address would run other code in the OS, which is a debugging surface and a
-hazard at once. All of this is inferred from the published bytes; nothing was read in the code or tried.
+hazard at once. All of this is inferred from the published bytes; the code read so far (below) finds the SysEx test but
+not yet the command handler, and nothing was tried. By the memory map, `0xFE42`–`0xFE46` would be file `0x7E42`–`0x7E46`
+in the OS EPROM (inferred), the place to look ([Q3](#Q3)).
 
 ## Messages
 
@@ -24,6 +26,17 @@ hazard at once. All of this is inferred from the published bytes; nothing was re
 
 That the dumps travel as ASCII hex is consistent with U1: the format carries every byte as two printable characters
 (inferred).
+
+## From the 2.16 code
+
+All rows: code (SE 2.16 OS EPROM, file offsets), unless a row says otherwise.
+
+| ID | What | Detail |
+|---|---|---|
+| C1 | SysEx test | compares a byte with `F0` (`0x0634`) and then with `1C` (`0x065E`), the documented Eventide leader; further `F0` and `1C` compares at `0x4B56`, `0x7710` and `0x77D8` |
+| C2 | Header it sends | `F0 1C` at `0x907D`, the start of the documented leader `F0 1C 60 dd 00` |
+| C3 | Dumps and bank select | screen text for sending presets, the current program and the map table, and for bank select by SysEx or by NRPN: the documented dumps (D2–D4) and bank select (P2); their command bytes in the code wait for the pages to be placed |
+| C4 | Remote panel | no screen read or key press over MIDI found; the handler is not yet read |
 
 ## How it was found
 

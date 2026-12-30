@@ -13,11 +13,13 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. Eventide never published an image.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | H3000-SE operating system 2.16 (SEROM1, a 27C512) | 65,536 bytes | `52f715a0747e218df2924c4dcf4150cf42c4861ca85b6c732fe31c5e52ad499e` | a dump shared by an owner; Eventide never published an image |
 
 ## Tools
 
-Text extraction and OCR of the scanned manuals; arithmetic on the published dump-request bytes.
+Text extraction and OCR of the scanned manuals; arithmetic on the published dump-request bytes; Ghidra (6809) for R1.
 
 ## Prior art
 

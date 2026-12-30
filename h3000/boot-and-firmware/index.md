@@ -26,6 +26,9 @@ All the code is in socketed EPROMs: one for the 6809's operating system (U53) an
 | E7 | any | 2.17 | the OS named by the two current third-party projects ([Tranilaudio/H3500_plugin](https://github.com/Tranilaudio/H3500_plugin), [true-hybrid-systems/hxxx-project](https://github.com/true-hybrid-systems/hxxx-project)) | reported |
 
 The service manual counts six OS versions over the S, B and SE models (documented). Eventide never published an image.
+The SE 2.16 OS EPROM was read here (an owner's dump, [R1](https://wiki.jamtronix.com/h3000/sources/index.md#R1)): its banner reads "COPYRIGHT 1987 EVENTIDE INC" (code). The
+top of the 64 KB file is blank `FF`; by the memory map ([A1](https://wiki.jamtronix.com/h3000/hardware/index.md#A1), [A8](https://wiki.jamtronix.com/h3000/hardware/index.md#A8)) the 6809's vectors would sit at file
+`0x7FF0`, the top of the fixed half, which this read did not check (inferred).
 
 ## Boot sequence
 
@@ -56,6 +59,21 @@ No other power-on key is documented or reported. The SELFTEST EPROM is the servi
 | U5 | The NVRAM (U55) holds the presets on a built-in battery of about ten years; a dump to a computer (D1 in [midi-documented.md](https://wiki.jamtronix.com/h3000/midi-documented/index.md#dumps)) is the backup | documented |
 | U6 | A custom OS would replace U53, and custom DSP code would sit in the effect EPROMs, loaded by the stock or a new OS (inferred); the boot PROMs need no change, since they only load what the 6809 sends | inferred |
 
+## Ghidra quick start
+
+For your own session on your own copy of the SE 2.16 OS EPROM ([R1](https://wiki.jamtronix.com/h3000/sources/index.md#R1)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/h3000/ghidra-labels.csv), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Its
+addresses are **file offsets in the EPROM, not 6809 addresses**: the OS is paged and its pages were not placed in this read.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the SEROM1 operating system 2.16, 65,536 bytes; hash in [sources.md](https://wiki.jamtronix.com/h3000/sources/index.md#R1). The base 1.53 BIGROM and SMALLROM were looked at beside it | code |
+| J2 | Language | `6809:BE:16:default`, built into Ghidra | code |
+| J3 | Memory blocks | load the file raw at address `0` so that the labels line up; this is not the run-time map. By the memory map ([A1](https://wiki.jamtronix.com/h3000/hardware/index.md#A1), [A8](https://wiki.jamtronix.com/h3000/hardware/index.md#A8)) file `0x0400`–`0x7FFF` runs fixed at `0x8400`–`0xFFFF`, and the rest is paged into `0x0000`–`0x3FFF` in 16 KB pages: a second pass can rebase on that | code (the raw load); inferred (the run-time placement) |
+| J4 | Entry points | not placed: no vectors at the file's top (blank `FF`); by J3 they would be at file `0x7FF0` | code; inferred (where) |
+| J5 | Where to start | the SysEx receive test at `0x0634` (`F0`) and `0x065E` (`1C`), further `F0` and `1C` compares at `0x4B56`, `0x7710` and `0x77D8`, the `F0 1C` header at `0x907D`, a table of code pointers at `0x7D6C` (`0xC720`–`0xC75C`, which by J3 is file `0x4720` on), and the screen text from `0x049B` to `0x9784` | code |
+| J6 | Traps | a raw load analyses without complaint but finds no cross-references, the sign that the pages aren't placed; runs of `FF` read as valid `STU $FFFF` instructions, so blank space can look like code | code |
+
 ## Open questions
 
 | ID | Question |
@@ -64,3 +82,5 @@ No other power-on key is documented or reported. The SELFTEST EPROM is the servi
 | Q2 | Whether the H3500's OS and EPROM layout match the H3000's, as the emulator suggests |
 | Q3 | Whether the OS checks the effect EPROMs (a checksum or a signature) before loading code from them |
 | Q4 | The format of an effect EPROM: how algorithms, DSP code and presets are laid out and found |
+| Q5 | How the factory menu ("Factory Functions; Service People only !") is reached, and whether any of its items erase memory |
+| Q6 | The run-time placement of the 2.16 OS: confirming J3's reading of the memory map against the vectors and the pointer tables, so that the SysEx handler can be read command by command |

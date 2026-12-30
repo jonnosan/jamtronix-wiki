@@ -21,7 +21,7 @@
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | the manual's two implementation charts, its SysEx recording and the 3.1 additions (MMC, MTC out, Sample Dump) | [midi-documented.md](https://wiki.jamtronix.com/mpc3000/midi-documented/index.md) |
-| S2 | Undocumented MIDI | a dispatcher in 3.12 on a byte with the values `G`, `J`, `L`, `M`, `t` beside the Akai SysEx path, what it does open; no screen read or key press over MIDI found | [midi-undocumented.md](https://wiki.jamtronix.com/mpc3000/midi-undocumented/index.md) |
+| S2 | Undocumented MIDI | a command-letter dispatcher in 3.12 (`G`, `J`, `L`, `M`, `t`), its input untraced and no path from MIDI found; no screen read or key press over MIDI found | [midi-undocumented.md](https://wiki.jamtronix.com/mpc3000/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | chips from the service manual; memory and I/O map, interrupts and DMA from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp) | [hardware.md](https://wiki.jamtronix.com/mpc3000/hardware/index.md) |
 | S4 | Boot and firmware update | EPROM sets and versions; power-on auto-load from the manual; the 3.12 reset path and a Ghidra quick start | [boot-and-firmware.md](https://wiki.jamtronix.com/mpc3000/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | the file types from the manual; `.SND` and others from [izzyreal/mpc2000xl_kaitai](https://github.com/izzyreal/mpc2000xl_kaitai); disk images from [christian-frei/mpc3000-extractor](https://github.com/christian-frei/mpc3000-extractor) | [file-formats.md](https://wiki.jamtronix.com/mpc3000/file-formats/index.md) |
