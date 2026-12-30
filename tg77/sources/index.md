@@ -13,11 +13,15 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | program 1.02 | 262,144 bytes | `f390e4cc006aa5f98a359ac89e6b345df2413a1dc3e6b34ec7b8b2d6dd23d418` | a dump shared by an owner; no MAME set to check it against |
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | Ghidra with [c4ashley/ghidra-h8-500](https://github.com/c4ashley/ghidra-h8-500) (`H8:BE:16:H8520Max`) | the 1.02 read |
 
 ## Prior art
 

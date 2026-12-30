@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha TG77: Boot and firmware", "url": "https://wiki.jamtronix.com/tg77/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Yamaha TG77: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha TG77: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/tg77/boot-and-firmware/"><meta property="og:description" content="Yamaha TG77: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/tg77.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha TG77: Boot and firmware", "url": "https://wiki.jamtronix.com/tg77/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Yamaha TG77: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha TG77: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/tg77/boot-and-firmware/"><meta property="og:description" content="Yamaha TG77: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/tg77.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">TG77 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/tg77/">TG77</a> › Boot and firmware · last changed 28 Dec 2026 (555ed00) · <a id="report" data-title="TG77 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tg77/boot-and-firmware.md">GitHub</a> · <a href="/tg77/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha TG77: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/tg77/boot-and-firmware/ (last changed 28 Dec 2026, 555ed00). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tg77/" >Overview</a><a href="/tg77/midi-documented/" >Documented MIDI</a><a href="/tg77/midi-undocumented/" >Undocumented MIDI</a><a href="/tg77/hardware/" >Hardware</a><a href="/tg77/boot-and-firmware/" class="on">Boot and firmware</a><a href="/tg77/file-formats/" >File formats</a><a href="/tg77/menu-map/" >Menu map</a><a href="/tg77/sources/" >Sources</a><a href="/tg77/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-tg77-boot-and-firmware">Yamaha TG77: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#pages">TG77 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/tg77/">TG77</a> › Boot and firmware · last changed 30 Dec 2026 (c44fc2c) · <a id="report" data-title="TG77 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tg77/boot-and-firmware.md">GitHub</a> · <a href="/tg77/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha TG77: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/tg77/boot-and-firmware/ (last changed 30 Dec 2026, c44fc2c). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tg77/" >Overview</a><a href="/tg77/midi-documented/" >Documented MIDI</a><a href="/tg77/midi-undocumented/" >Undocumented MIDI</a><a href="/tg77/hardware/" >Hardware</a><a href="/tg77/boot-and-firmware/" class="on">Boot and firmware</a><a href="/tg77/file-formats/" >File formats</a><a href="/tg77/menu-map/" >Menu map</a><a href="/tg77/sources/" >Sources</a><a href="/tg77/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-tg77-boot-and-firmware">Yamaha TG77: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -63,7 +63,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div>
-<p>Yamaha published no version list and no image for the TG77. A prototype SY77 reviewed in 1990 carried OS 1.00 and
+<p>This folder reads a 256 KB image of program version 1.02 (<a href="/tg77/sources/#R1">R1</a>), in the CPU's byte order as it stands (<span class="t t-code">code</span>). How it maps onto the chips listed above is open (Q4). Yamaha published no version list and no image for the TG77. A prototype SY77 reviewed in 1990 carried OS 1.00 and
 1.03 EPROMs (<span class="t t-reported">reported</span>: <a href="https://www.muzines.co.uk/articles/sy77-the-power-behind-the-buttons/5757">Sound On Sound, Feb 1990</a>).</p>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
@@ -90,6 +90,16 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>a unit with its program chips missing or a bad buffer lights only the backlight</td>
 <td><span class="t t-reported">reported</span> (<a href="https://yamahamusicians.com/forum/threads/how-to-fix-a-not-totally-dead-tg77.16042/">Yamaha Musicians thread</a>)</td>
 </tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>The image holds a ROM-checksum failure message ("Fatal error,internal ROM check sum error", "Can't continue.", at <code>0x3E62</code>) and a report screen "SUM(0:0000,0:7fff) = $<strong>" with "write $</strong> to 0:7fff if available."; the sum covers <code>0:0000</code>–<code>0:7FFF</code>, the size of the H8/532's on-chip ROM</td>
+<td><span class="t t-code">code</span> (screen text); the on-chip ROM link <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>The image's first 32 bytes are fill (a counting pattern), so its reset slot holds no address; the first real vectors are at <code>0x20</code> (to <code>0x3B18</code>) and <code>0x38</code> (to <code>0x0E77</code>). The start-up code is likely in the CPU's on-chip ROM, which the CPU part (HD6475328, the one-time-programmable H8/532) has (<a href="/tg77/hardware/#H1">H1</a>)</td>
+<td><span class="t t-code">code</span> (vectors); start-up place <span class="t t-inferred">inferred</span></td>
+</tr>
 </tbody>
 </table></div>
 <h3 id="power-on-keys">Power-on keys</h3>
@@ -111,9 +121,16 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>not stated</td>
 <td><span class="t t-reported">reported</span> (<a href="https://yamahamusicians.com/forum/threads/sy77-reset-question.8001/">Yamaha Musicians thread</a>)</td>
 </tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>a key sequence, matched at <code>0x4B41</code> against 8-byte entries in a table at <code>0x4BDC</code>; which keys, and whether only at power-on, not decoded</td>
+<td>the "Debug mode HELP" menu (string at <code>0x4CEC</code>): LRD0 (load pre2), LRD1 kill cntrl, LRD2 (init ram$..), LRD3 xmit kas out, LRD4 xmit screen, LRD5 kill ad_scan, LRD6 xmit seq out, LRD7 designers, LRD8 show title, LRD9 bye bye, M9Ex3 load pre2</td>
+<td>LRD2 "init ram" by its name (<span class="t t-inferred">inferred</span>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
 </tbody>
 </table></div>
-<p>No TG77 test mode is documented in the owner's manual.</p>
+<p>No TG77 test mode is documented in the owner's manual, and no outside source mentions the debug menu (K2).</p>
 <h2 id="firmware-update">Firmware update</h2>
 <div class="tw"><table>
 <thead>
@@ -152,11 +169,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>The TG77's program versions, how to show the version, and the last one issued</td>
+<td>The TG77's program versions, how to show the version, and the last one issued; the 1.02 image holds no version text (it is formatted at run time)</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>The TG77's test-mode keys and what its tests erase</td>
+<td>The TG77's test-mode keys and what its tests erase; the keys behind the debug menu's table at <code>0x4BDC</code> (K2), and where "xmit screen", "xmit kas out" and "xmit seq out" send: MIDI Out or another port</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
@@ -164,11 +181,54 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 <tr>
 <td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
-<td>How the program is split across the EPROMs, and which board uses the mask ROM</td>
+<td>How the program is split across the EPROMs, and which board uses the mask ROM; how the 256 KB image maps onto them, and the real start-up path (B5)</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">TG77 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tg77/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tg77/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tg77/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tg77/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tg77/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tg77/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tg77/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tg77/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 15cfd24 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>All rows: code (our reading of the 1.02 image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Row</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>The 1.02 program image (<a href="/tg77/sources/#R1">R1</a>), 262,144 bytes, used as it is: do not byte-swap it (its strings read cleanly; swapped, they don't)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>H8:BE:16:H8520Max</code> (maximum mode, big-endian) from <a href="https://github.com/c4ashley/ghidra-h8-500">c4ashley/ghidra-h8-500</a>, compiler <code>default</code>. A Ghidra upgrade can remove an added module: reinstall it then</td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>One block: file offset 0 at address 0, length <code>0x40000</code>. Far references through code pages 8 and D land in the same image, masked with <code>0x3FFFF</code> (<span class="t t-inferred">inferred</span>). The on-chip registers, RAM and the sound chips' ports are not in the file, and their pages are not pinned, so no labels are given for them</td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>Four-byte vectors from <code>0x20</code>: address error, trace and NMI go to <code>0x3B18</code>, <code>0x38</code> and <code>0x3C</code> to <code>0x0E77</code> and <code>0x0E76</code>; the slots below <code>0x20</code> are fill, not addresses (B5)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the receive parser <code>0x17396</code>; the debug-menu key matcher <code>0x4B41</code> and its table <code>0x4BDC</code>; the debug menu text <code>0x4CEC</code>; the checksum messages <code>0x3E62</code> and <code>0x3E94</code>; the MIDI setup text (Device Number <code>0x3059A</code>, Bulk Protect <code>0x305AD</code>); the received-dump messages <code>0x33F58</code>. The full list is <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tg77/ghidra-labels.csv">ghidra-labels.csv</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>the reset slot is fill, not an address; the image is not byte-swapped (unlike the QSR's dump); the H8/500 decompiler is noisy, so re-read each routine from its own start; ROM bytes fill <code>0xA800</code> and <code>0xFE80</code> in a flat load, so the sound-chip and on-chip addresses the code uses (around <code>0xA802</code>–<code>0xA817</code> and <code>0xFF70</code>–<code>0xFF7F</code>) are in other pages, not yet placed</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">TG77 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tg77/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tg77/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tg77/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tg77/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tg77/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tg77/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tg77/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tg77/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from cf10ba0 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

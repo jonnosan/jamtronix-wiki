@@ -87,6 +87,7 @@ stateDiagram-v2
 |---|---|---|---|
 | K1 | `utility-card` | load from card replaces internal memory; format card erases a card | documented |
 | K2 | `utility-demo` | loading the demo data replaces the voices and multis in use (inferred from the manual's prompt) | inferred |
+| K3 | the hidden debug menu (keys not decoded) | its LRD2 item is "init ram", which by its name clears memory | code (the text); inferred (the effect) |
 
 ## Remote navigation
 

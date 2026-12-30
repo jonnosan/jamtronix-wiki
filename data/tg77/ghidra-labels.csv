@@ -1,0 +1,44 @@
+address,name,kind,note
+0x000000,vectors_reset_block,data,"max-mode 4-byte vectors; 0x00-0x1F is a 00..0F counting pattern, not real"
+0x000020,vec_addrerr_trace_nmi,data,addr-err/trace/nmi vectors = CP8:0x3b18 common handler (file 0x3b18)
+0x000080,vec_irq_internal,data,IRQ/internal-interrupt vectors (CP0/CP8/CPd targets) from 0x80 up
+0x003b18,irq_common_handler,function,addr-err/trace/nmi handler (vec target CP8:0x3b18 -> file 0x3b18)
+0x00fc00,irq_stub_fc00,function,"small interrupt stub (vec CP8:0xfc00); zeroes stack frame, sets flag"
+0x017396,midi_in_parser,function,"MIDI/serial RX parser: reads SCI regs 0xFF75-0xFF7F, status>=0xF0 tests"
+0x001681,midi_byte_dispatch,function,called by parser per received byte
+0x000e77,main_big_routine,function,largest routine (1810 B); main foreground/dispatch (role not fully traced)
+0x000c6c,routine_c6c,function,large routine (825 B); role open
+0x000d49,routine_d49,function,large routine (758 B); called from MIDI parser path
+0x008381,routine_8381,function,large routine (269 B); role open
+0x00c619,routine_c619,function,large routine (210 B); role open
+0x007e95,reg_init_partial,function,writes external ports 0xa806/a807/9006/9007 (decompiler-noisy)
+0x0082f9,wave_chip_xfer,function,"streams addr+data to sound/wave chip ports 0xa815-0xa817, reads 0xa802/3"
+0x004b41,debug_keycombo_matcher,function,matches panel key seq buf @0x2fbe vs combo table CP8:0x4bdc -> debug action
+0x004bdc,debug_keycombo_table,data,CP8:0x4bdc (file 0x4bdc); 8-byte entries = secret key combos (LRD0.. M9Ex3)
+0x003de2,ptr_rom_cksum_fatal,data,"16-bit ptr to 'Fatal error,internal ROM check sum error' (page-0)"
+0x003e56,str_rom_cksum_fatal,data,"'Fatal error,internal ROM check sum error' / 'Can't continue.'"
+0x003e8f,str_cksum_report,data,"'SUM(0:0000,0:7fff)=$**' self-test report; check byte stored at 0x7fff"
+0x004cb3,ptr_debug_menu,data,16-bit ptr to debug-mode HELP menu string (page-0 ref)
+0x004ce0,str_debug_menu_help,data,"'Debug mode HELP' menu: LRD0-9 incl LRD4 'xmit screen', LRD6 'xmit seq out'"
+0x004fd0,str_create_your_sound,data,'Create YOUR sound !  ...I'm ready' debug/opening prompt
+0x036baf,str_opening_screen,data,'opening screen' label
+0x00ccd6,str_tg77,data,'TG77  ' product string
+0x036f3c,str_copyright,data,'1990 YAMAHA CORPORATION'
+0x03da08,str_presented_by,data,'Presented by YAMAHA LM SY Design'
+0x021c1f,tbl_designers,data,credit text by role (LRD7); names not given here
+0x03700b,str_tg77_designers,data,'TG77 designers' and 'All SY77 designers' credit text (LRD7)
+0x021ec6,tbl_sy77_designers,data,'SY77 Desiners (part1-4)' credit blocks (shared SY77/TG77 firmware)
+0x002bce,tbl_voicetype_names,data,AWM wave/voice element name table (Piano Trumpet.. BD/SD/HH drums)
+0x02d800,tbl_voice_names_preset,data,preset voice-name table (Piano2 Rhodes.. drum kit names)
+0x03052d,str_midi_bulk_menu,data,MIDI Utility '03:Bulk Dump'; Voice Rx Ch / Device Number / Bulk Protect
+0x030574,str_voice_rx_ch,data,'Voice Receive Ch =' MIDI setup item
+0x03059a,str_device_number,data,'Device Number =' (SysEx device-id gate)
+0x0305ad,str_bulk_protect,data,'Bulk Protect =' (blocks incoming bulk when on)
+0x03051b,str_program_change,data,'02:Program Change' / 'Program Change =' MIDI setup
+0x033f58,tbl_midi_received_msgs,data,'MIDI received ! - 1 Voice/1 Multi/Pan table/Micro tuning/System setup/Seq'
+0x034609,str_param_change_in,data,'parameter change from MIDI IN.' (remote parameter edit)
+0x033a0f,tbl_midi_errors,data,MIDI err strings: buffer full/data/checksum/off/device mismatch/bulk protected
+0x030771,str_bulk_dump_voice,data,'Dir BULK DUMP 1 VOICE' / 'BULK DUMP 1 MULTI' transmit items
+0x032532,str_card_utility,data,Card Utility: 01 Save/02 Load/03 Format; data card + wave card + battery
+0x030fb0,tbl_bank_names,data,"bank list: INTERNAL/CARD/PRESET1/PRESET2, 1-16 (voice/multi banks)"
+0x0302e4,str_demo_not_done,data,"'Go ** Sorry, not completed !!  by YAMAHA **' (unfinished feature)"

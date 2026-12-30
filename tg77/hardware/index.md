@@ -116,7 +116,15 @@ None known.
 
 ## Memory map
 
-Not known. No schematic or program was read, and no emulator maps the board.
+From the 1.02 code; no schematic was read.
+
+| ID | Range | Contents | Tag |
+|---|---|---|---|
+| M1 | `0x00000`–`0x3FFFF` | the 256 KB program image, loaded flat at 0: code mostly below `0x18000`, text and tables above | code |
+| M2 | code pages 8 and D | far references that land back in the same image when masked with `0x3FFFF`, so they are mirrors | inferred |
+| M3 | around `0xA802`–`0xA817` | the sound chips' address and data ports, by the code that streams to them (`0x82F9`); the page is not pinned, since ROM bytes fill `0xA800` in the flat load | code (accesses); page open |
+| M4 | around `0xFF70`–`0xFF7F` | the on-chip serial port used for MIDI, read by the parser `0x17396`; on-chip registers and RAM take the top of page 0 (the image is `FF`-filled from `0xFF80`) | code; inferred (page) |
+| M5 | around `0x50000`–`0x54000` | battery-backed work and patch RAM, by the code's references | inferred |
 
 ## Sources
 
