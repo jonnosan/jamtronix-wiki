@@ -12,11 +12,17 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | OS 2.6 (Turbo), EPROM A, at `0x0000`; reports Vers 2.6 1/20/87 | 16,384 bytes | `b4d41b30b9031192f4809b44c4c0d3298876800a31a1dfeb01492c8ce5c7ac47` | an owner's dump, shared publicly |
+| R2 | OS 2.6 (Turbo), EPROM B, at `0x4000` | 8,192 bytes | `ba78256303dca5901def08fce52453589fbea7785c6d9ab937040c544535d4e1` | as R1 |
+| R3 | E-mu's debug EPROM, 27C256; reports Diagnostic 1.8 | 32,768 bytes | `443275fe4ca48553b4d2e71a1af53dd25f1535c61e7769a67ba67cd6dd809d18` | as R1 |
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://ghidra-sre.org/), Z80 | disassembly of R1 and R2 together, and of R3 |
 
 ## Prior art
 
@@ -32,3 +38,4 @@ None.
 | A8 | [Sound On Sound, Sep 2002: 30 years of E-mu](https://www.soundonsound.com/music-business/30-years-emu) | company history and dates |
 | A9 | [Lemus em-drums-12](https://github.com/lemus-dev/lemus/tree/main/machines/sp12) | an emulator plug-in (AGPL-3.0) of the SP-12 Turbo that runs its operating system 2.6 on a Z-80 (MAME's core), with the board modelled from the service manual's 21 schematic sheets (reported) |
 | A10 | [SP-12 Turbo Tool](https://github.com/UliAtroma/sp12-tool) | browser editor for .SP12 sound and .SQ12 sequence files; acts as the SP-12's MIDI disk drive (functions 3 1 saves sequences, 3 2 sounds, 3 3 loads sequences, 3 5 loads sounds) |
+| A11 | [Lytrix/EMU-SP1200](https://github.com/Lytrix/EMU-SP1200) | SP-1200 schematics and parts list |

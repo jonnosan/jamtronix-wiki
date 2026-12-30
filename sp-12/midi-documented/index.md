@@ -49,9 +49,18 @@ All rows: documented (the owner's manual), unless a row says otherwise.
 | T14 | C#2 | Claps 1 | | |
 | T15 | D2 | Tom 3 | | |
 
-The manual gives these as Emulator II keyboard notes (documented); its C1 is MIDI note 36 if it matches the SP-1200's
-range of 36 to 67 (inferred). The map follows locations, so a swapped sound plays from the location's note (documented).
+The manual gives these as Emulator II keyboard notes (documented); its C1 is MIDI note 36, as the SP-1200's range of 36 to
+67 suggests (inferred) and OS 2.6 bears out ([W1](#W1), code). The map follows locations, so a swapped sound plays from the location's note (documented).
 
 ## Where the unit differs from the documents
 
-Nothing was tried on a unit. Later software versions are reported to add MIDI functions (see [midi-undocumented.md](https://wiki.jamtronix.com/sp-12/midi-undocumented/index.md)).
+Nothing was tried on a unit. How OS 2.6 handles the documented messages, from its MIDI parser at `0x173E` (code):
+
+| ID | Message | What 2.6 does | Tag |
+|---|---|---|---|
+| W1 | Note on, off | notes `0x24`–`0x43` (36–67) play the 32 sound locations through a table at `0x18A1`; notes below 36 are ignored. This bears out C1 = note 36 in the manual's map | code |
+| W2 | Pitch keys | notes `0x44`–`0x53` (68–83, G#3 to B4 with C1 = 36) take the pitch-keys path, only while pitch keys are on (a flag set from SET-UP 22) | code |
+| W3 | Channel and mode | omni ignores the channel; otherwise the message's channel must match the basic channel. CC `7B`–`7D` (all notes off, omni off, omni on) are handled; other controllers are ignored | code |
+| W4 | Song Select | not in the owner's manual 2.3; see [U3](https://wiki.jamtronix.com/sp-12/midi-undocumented/index.md#U3) | code |
+
+Later software versions are reported to add MIDI functions (see [midi-undocumented.md](https://wiki.jamtronix.com/sp-12/midi-undocumented/index.md)).

@@ -1,0 +1,42 @@
+address,name,kind,note
+0x0000,reset,function,LD A 0x78 then OUT (0x88) A then JP 0x0ECE
+0x0040,int_vectors,table,IM 2 vectors: SIO 0x0040-0x004F then CTC 0x0050-0x0057 (I = 0x00)
+0x0ECE,main_init,function,stack 0x6200; clears RAM; IM 2; SIO and CTC set-up and vectors
+0x0EBD,sio_a_setup,table,SIO channel A set-up bytes sent to port 0x51
+0x0EC6,sio_b_setup,table,SIO channel B set-up bytes sent to port 0x53
+0x15F7,note_voice,function,called per MIDI note-on with the mapped voice number
+0x1632,midi_mode_msg,function,channel-mode messages CC 0x7B-0x7D
+0x163C,sio_a_tx_int,function,SIO channel A transmit interrupt (vector 0x0048); MIDI out
+0x16FD,sio_a_rx_int,function,SIO channel A receive interrupt (vector 0x004C); reads MIDI from port 0x50
+0x1721,midi_get_byte,function,fetches the next MIDI data byte for the parser
+0x173E,midi_parser,function,MIDI status state machine: notes and CC and Song Select and SysEx
+0x18A1,note_map,table,MIDI note minus 0x24 to sound location for notes 0x24-0x43
+0x28CD,ctc0_int,function,CTC channel 0 interrupt (vector 0x0050)
+0x2CF0,ctc3_int,function,CTC channel 3 interrupt (vector 0x0056)
+0x2D0A,ctc1_int,function,CTC channel 1 interrupt (vector 0x0052)
+0x2D38,ctc2_int,function,CTC channel 2 interrupt (vector 0x0054)
+0x3AED,sio_b_rx_int,function,SIO channel B receive interrupt (vector 0x0044); SMPTE sync cassette side
+0x3C0F,sio_b_special_int,function,SIO channel B special receive interrupt (vector 0x0046)
+0x4B7A,sio_b_tx_int,function,SIO channel B transmit interrupt (vector 0x0040)
+0x6200,stack_top,ram,initial stack pointer; RAM from here up to 0x652C is cleared at boot
+0x649F,ram_649f,ram,set to 0x18 at boot (0x0F42); use not traced
+0x646B,song_number,ram,song number set by MIDI Song Select (below 100)
+0x64A9,midi_status,ram,current MIDI running status
+0x64CC,voice_bitmap,ram,drum-voice bitmap set from MIDI notes
+0x65EC,midi_mode_flags,ram,MIDI flags: bit 1 omni; bit 2 pitch keys on
+0x65ED,basic_channel,ram,MIDI basic channel
+io::0x40,panel_0,io,front panel: buttons and lamps
+io::0x41,panel_1,io,front panel: buttons and lamps
+io::0x48,ctc_ch0,io,Z80 CTC channel 0; boot writes the CTC vector 0x50 here
+io::0x49,ctc_ch1,io,Z80 CTC channel 1
+io::0x4A,ctc_ch2,io,Z80 CTC channel 2
+io::0x4B,ctc_ch3,io,Z80 CTC channel 3
+io::0x50,sio_a_data,io,Z80 SIO channel A data: MIDI
+io::0x51,sio_a_ctrl,io,Z80 SIO channel A control
+io::0x52,sio_b_data,io,Z80 SIO channel B data: SMPTE sync and cassette
+io::0x53,sio_b_ctrl,io,Z80 SIO channel B control; boot writes the SIO vector 0x40 here
+io::0x58,in_58,io,read; not identified
+io::0x88,control_latch,io,control latch; reset writes 0x78
+io::0x94,snd_mem_ctrl,io,sample-memory control (voice play and record)
+io::0x98,snd_addr_lo,io,sample-memory address low
+io::0x9C,snd_addr_hi,io,sample-memory address high

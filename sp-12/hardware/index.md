@@ -112,10 +112,10 @@ None known. Replacement sound ROMs exist (reported: [R-Massive](https://zine.r-m
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | Z80A (IC107) | CPU | — | documented |
-| H2 | EPROMs; IC114 holds the code the debug EPROM replaces | program | not stated | documented |
+| H2 | EPROMs; IC114 holds the code the debug EPROM replaces | program | 16 KB at `0x0000`, 8 KB at `0x4000` (2.6) | documented; addresses code |
 | H3 | 74HCT138 | CPU memory decode | — | documented |
-| H4 | Z80 CTC | 1.2 ms panel scan, sequencer, SMPTE and sync timing | I/O port | documented |
-| H5 | Z80 SIO | channel A MIDI; channel B SMPTE, sync and cassette | I/O port | documented |
+| H4 | Z80 CTC | 1.2 ms panel scan, sequencer, SMPTE and sync timing | I/O `0x48`–`0x4B` | documented; address code |
+| H5 | Z80 SIO | channel A MIDI; channel B SMPTE, sync and cassette | I/O `0x50`–`0x53` | documented; address code |
 | H6 | 8-input ADC | sliders and dynamic buttons | two I/O ports | documented |
 | H7 | 6 × 23256 mask ROMs (MS1 IC09, MS2 IC27, MS3 IC10, MS4 IC28, LS12 IC58, LS34 IC59) | factory sounds | not on the CPU's bus | reported ([R-Massive](https://zine.r-massive.com/?p=5771)) |
 | H8 | 8K × 8 CMOS static RAMs | user sounds, battery-backed by a lithium cell | — | documented |
@@ -124,8 +124,29 @@ None known. Replacement sound ROMs exist (reported: [R-Massive](https://zine.r-m
 
 ## Memory map
 
-Not given in the service manual's text. The panel, CTC, SIO, ADC and microcontroller are Z80 I/O ports (documented).
+The service manual's text gives no addresses; the panel, CTC, SIO, ADC and microcontroller are Z80 I/O ports
+(documented). The addresses below are from OS 2.6 (code).
+
+| ID | Range | What | Tag |
+|---|---|---|---|
+| A1 | `0x0000`–`0x3FFF` | program EPROM A, 16 KB; the interrupt vectors at `0x0040` | code |
+| A2 | `0x4000`–`0x5FFF` | program EPROM B, 8 KB | code |
+| A3 | `0x6200`–`0x65FF` | work RAM in use: the stack starts at `0x6200`, MIDI state and voice tables at `0x64xx`–`0x65xx` | code |
+| A4 | not traced | where RAM begins, the battery-backed memory and the sound memory as the Z80 reaches it | — |
+
+### I/O ports
+
+| ID | Port | What | Tag |
+|---|---|---|---|
+| Z1 | `0x40`–`0x41` | front panel: buttons and lamps; the debug EPROM's button and lamp tests use it | code |
+| Z2 | `0x48`–`0x4B` | Z80 CTC, channels 0–3; the boot code writes the CTC's vector base here | code |
+| Z3 | `0x50`–`0x53` | Z80 SIO: `0x50` channel A data (MIDI, read by the receive interrupt), `0x51` A control, `0x52` B data, `0x53` B control (the boot code writes the SIO's vector base here) | code; `0x52` inferred from the layout |
+| Z4 | `0x58` | read; not identified | code |
+| Z5 | `0x88` | control latch; reset writes `0x78` | code |
+| Z6 | `0x8C` | written; not identified | code |
+| Z7 | `0x94`, `0x98`, `0x9C` | sample-memory control, address low, address high (voice play and record) | code |
+| Z8 | `0xA0`–`0xA2`, `0xC0` | other outputs (DAC or voice), not identified | code |
 
 ## Sources
 
-E-mu's SP-12 service manual 1.1 (1985) and owner's manual 2.3 (1985); [R-Massive](https://zine.r-massive.com/?p=5771) for the sound ROMs. Full list in [sources.md](https://wiki.jamtronix.com/sp-12/sources/index.md).
+E-mu's SP-12 service manual 1.1 (1985) and owner's manual 2.3 (1985); a read of OS 2.6 for the addresses; schematics and parts lists for the SP-1200 in [Lytrix/EMU-SP1200](https://github.com/Lytrix/EMU-SP1200); [R-Massive](https://zine.r-massive.com/?p=5771) for the sound ROMs. Full list in [sources.md](https://wiki.jamtronix.com/sp-12/sources/index.md).

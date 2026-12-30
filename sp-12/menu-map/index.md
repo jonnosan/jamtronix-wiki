@@ -16,6 +16,7 @@ Nothing was watched on a unit.
 | C5 | SEGMENT/SONG and the programming buttons | segment and song editing | none | documented |
 | C6 | Keypad, ENTER, YES, NO, ← →, TEMPO | values and answers | none | documented |
 | C7 | Display | 2 lines of 16 characters, backlit | none | documented |
+| C8 | Knobs: GAIN (Sample), MIX VOLUME, METRONOME VOLUME | sample input gain; the mix out's level; the click's level | none | reported (names: [Reverb listing 106024276](https://reverb.com/item/106024276-e-mu-systems-sp-12-turbo-1985-1987), photo 1); the mix level documented ([IO1](https://wiki.jamtronix.com/sp-12/hardware/index.md#IO1)) |
 
 ## Overview
 
@@ -42,7 +43,7 @@ stateDiagram-v2
 | S6 | `io.operation` | the operation chosen, 0 to 9 ([file-formats.md](https://wiki.jamtronix.com/sp-12/file-formats/index.md#cassette-and-disk-operations)) | CASSETTE/DISK, 2 | | documented |
 | S7 | `sync.menu` | 1 internal, 2 MIDI, 3 SMPTE, 4 click | SYNC | clock source | documented |
 | S8 | `sample.vu` | a VU meter; gain, assign, threshold, length, arm, force | SAMPLE | | documented |
-| S9 | `debug.menu` | Diagnostic 1.6, asking for a test number | power-on: debug EPROM in IC114 | | documented |
+| S9 | `debug.menu` | Diagnostic 1.6, asking for a test number (an image read shows Diagnostic 1.8 and Enter Test #) | power-on: debug EPROM in IC114 | | documented; the 1.8 texts code |
 | S10 | `debug.test` | the test chosen, 01 to 17 ([boot-and-firmware.md](https://wiki.jamtronix.com/sp-12/boot-and-firmware/index.md#the-debug-eprom)) | power-on: debug EPROM in IC114, two digits | | documented |
 
 ## Moves
