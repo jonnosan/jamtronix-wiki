@@ -64,7 +64,8 @@ static RAM, reporting the address and the data written and read on a failure, be
 fitted with it the monitor *is* the firmware. It drives the rear serial port as a plain terminal — transmit
 `OUT 0x04`, receive `IN 0x00`, status `IN 0x01`, software XON/XOFF, CR turned into CR+LF — the same main-board UART
 the stock boot initialises, **not** a MIDI channel. A command loop at `0x0309` walks a table downward from `0x037A`
-(`0xFF`-terminated), decoding each one- or two-letter token to a `hi<<8 | lo` handler; an unknown token prints `?`.
+(`0xFF`-terminated). Each entry holds a one- or two-letter token, a `hi<<8 | lo` handler and a pointer to the
+command's help text: 6 bytes for a two-letter token, 5 for one letter. An unknown token prints `?`.
 All fourteen handlers resolve inside the ROM (below `0x2000`) and line up with the help text one for one:
 
 | ID | Token | Command | Handler | Body | Tag |
@@ -85,12 +86,19 @@ All fourteen handlers resolve inside the ROM (below `0x2000`) and line up with t
 loader and the same terminal-UART initialisation, and **no** monitor code and no dispatch table at all. A stock
 Emulator II therefore never enters IP341: reaching the monitor means swapping the EPROM in the boot socket (code).
 
-**A second, dormant monitor in the scanner ROM.** The scanner ROM (both 2.1 and 3.1) carries its own IP341-style
-debug monitor off the normal boot path: a register-saving fault handler at `0x020C` and a Display-style command
-handler at `0x0103` that parses the command line through a pointer held in RAM at `0x8300` (`M` memory, `P` page,
-else a register dump, in the IP341's register format). The boot code jumps over it at `0x008F`. How a command line
-would reach it from outside is not pinned down, so whether this monitor can be reached on a running unit is
-unconfirmed (code; reachability inferred).
+**A second, dormant monitor in the scanner ROM.** The scanner ROM (both 2.1 and 3.1, the same code in each)
+carries its own IP341-style debug monitor off the normal boot path; the boot code jumps over it at `0x008F` (code).
+
+| ID | Part | Detail | Tag |
+|---|---|---|---|
+| SM1 | Entry | `RST 38` (`0x0038`) and NMI (`0x0066`) both jump to the register-saving fault handler `0x020C`, which ends at `0x0244` with a jump into the command loop | code |
+| SM2 | Command loop | `0x0092`: prints the prompt `>`, reads a line into a RAM buffer, then walks the command table down from `0x00E2` (`0xFF`-terminated); an unknown token prints `?` | code |
+| SM3 | Commands | nine, in table order: `O`, `I`, `CA`, `CP`, `D`, `F`, `M`, `RE`, `S` (the IP341's tokens without Put, Get, Test, Exercise and Help); each entry is the token and its handler, with no help-text pointer | code |
+| SM4 | Display | `0x0103` is the `D` handler: `M` memory, `P` page, else a register dump in the IP341's register format | code |
+| SM5 | Command line | RAM `0x8300` holds a pointer into the command line being parsed | code |
+| SM6 | Serial line | bit-banged on scanner I/O port `0xDE`: receive on bit 4 (routine `0x0367`), transmit on bit 7 (routine `0x038B`); each received character is echoed | code |
+| SM7 | Port `0xDE` | by the mirror masks in [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp), `0xDE` decodes to the scanner's Z80 PIO (`0x50`–`0x53`) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)); code (the port number) |
+| SM8 | Reachability | nothing on the normal boot path enters the monitor; whether the two PIO bits reach a connector, and so whether the monitor can be used on a running unit, is unconfirmed | inferred |
 
 ## Firmware update
 
@@ -116,9 +124,9 @@ addresses, so each has its own labels file: [ghidra-labels-diag.csv](https://git
 |---|---|---|---|
 | J1 | Image | the IP341 debug ROM, 8,192 bytes, SHA-256 `6632df9a4be2a0cc84a804eede03d3a2c158357dedee67eb3eef6cf2c97f2d1e`; the scanner ROM, 8,192 bytes, 2.1 `250d16517b93cc4294d195e006e8d3c63082e29df70f9698946f98df516e35d3` or 3.1 `478cf8e0956aadf27c51c58a26f24926d4e6f2658a991877dd3d0f3aa98a6227` (the labels fit both); MAME's SHA-1s check a copy | code |
 | J2 | Language | `z80:LE:16:default`, Ghidra's own, raw binary, base 0 | code |
-| J3 | Memory blocks | debug ROM: ROM `0x0000`–`0x1FFF`, the main board's RAM above it, the terminal UART on I/O ports `0x00`, `0x01` (receive, status) and `0x04` (transmit). Scanner: ROM `0x0000`–`0x1FFF` and RAM `0x8000`–`0x87FF` ([A5, A6](https://wiki.jamtronix.com/emulator-ii/hardware/index.md#memory-map)) | code; reported (scanner map: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
-| J4 | Entry points | both at reset `0x0000`. The debug ROM takes the main boot ROM's socket, so with it fitted the monitor is the whole firmware. The scanner's boot jumps over its monitor at `0x008F`; the monitor's own entry is the fault handler `0x020C` | code |
-| J5 | Where to start | debug ROM: the command loop `0x0309` and its table, walked down from `0x037A`, and the handlers X1–X11 above, from Set `0x0B55` to Exercise `0x104F`. Scanner: the fault handler `0x020C` and the Display handler `0x0103` | code |
+| J3 | Memory blocks | debug ROM: ROM `0x0000`–`0x1FFF`, the main board's RAM above it, the terminal UART on I/O ports `0x00`, `0x01` (receive, status) and `0x04` (transmit). Scanner: ROM `0x0000`–`0x1FFF` and RAM `0x8000`–`0x87FF` ([A5, A6](https://wiki.jamtronix.com/emulator-ii/hardware/index.md#memory-map)); the monitor's serial line on I/O port `0xDE` | code; reported (scanner map: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
+| J4 | Entry points | both at reset `0x0000`. The debug ROM takes the main boot ROM's socket, so with it fitted the monitor is the whole firmware. The scanner's boot jumps over its monitor at `0x008F`; the monitor's own entry is the fault handler `0x020C`, reached by `RST 38` or NMI | code |
+| J5 | Where to start | debug ROM: the command loop `0x0309` and its table, walked down from `0x037A`, and the handlers X1–X11 above, from Set `0x0B55` to Exercise `0x104F`. Scanner: the fault handler `0x020C`, the command loop `0x0092` and its table, walked down from `0x00E2`, the Display handler `0x0103`, and the serial routines `0x0367` (in) and `0x038B` (out) on port `0xDE` | code |
 | J6 | Traps | nothing in the stock boot ROMs enters the debug monitor: it is reached only by swapping the chip, and the stock main boot ROMs carry only a floppy loader and error texts, with no labels file here; [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp) models the stock board. The Test and Exercise commands overwrite memory and disk. No image here holds MIDI code: that is in the disk-loaded OS | code |
 
 ## Open questions
@@ -127,4 +135,4 @@ addresses, so each has its own labels file: [ghidra-labels-diag.csv](https://git
 |---|---|
 | Q2 | What each operating system version added between 2.3 and 3.1 |
 | Q3 | Which boot ROM a given OS or option (hard disk, CD-ROM) needs |
-| Q4 | Whether the scanner ROM's dormant monitor can be reached from outside, and over which line |
+| Q4 | Whether the scanner ROM's dormant monitor can be reached from outside: its line is bit-banged serial on scanner port `0xDE`, bits 4 (in) and 7 (out), but whether those PIO bits reach a connector is unconfirmed ([SM6–SM8](#e-mus-debug-rom)) |
