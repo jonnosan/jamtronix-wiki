@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C23 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drum-station/panel.json) | Panel positions re-measured from a photo of a unit |
 | C22 | 30 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/drum-station/menu-map/index.md#panel), [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drum-station/panel.json) | Front panel drawing from our web panel's layout |
 | C21 | 30 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/drum-station/file-formats/index.md), [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md) | Tag line on single-source tables |
 | C20 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/drum-station/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/drum-station/boot-and-firmware/index.md) | Version display not seen on one unit |

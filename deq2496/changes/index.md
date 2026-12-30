@@ -4,6 +4,8 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C16 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/deq2496/panel.json) | Panel positions re-measured from a photo of a unit |
+| C15 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/deq2496/panel.json) | Front panel drawing, to scale from the quick start guide |
 | C14 | 30 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/deq2496/midi-undocumented/index.md) | Tag lines and sources for every table row |
 | C13 | 30 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/deq2496/midi-documented/index.md#D9) | Flash-transfer row matches the SysEx document |
 | C12 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md#the-boot-loader) | Boot loader read; application checksum; recovery tried on a unit |
