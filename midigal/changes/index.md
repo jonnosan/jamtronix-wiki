@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 31 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/midigal/panel.json) | MidiGAL board drawn from the designer's build photo |
 | C8 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/midigal/hardware/index.md) | Tag line on single-source tables |
 | C7 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/midigal/sources/index.md) | More related projects credited |
 | C6 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/midigal/index.md) | Release year |

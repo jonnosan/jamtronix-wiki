@@ -4,7 +4,11 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
-| C10 | 31 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/virus/panel.json) | Virus b desktop front panel drawn from a listing photo |
+| C14 | 31 Dec 2026 | [panel-c.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/virus/panel-c.json) | Virus C desktop drawn from a listing photo |
+| C13 | 31 Dec 2026 | [panel-rack.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/virus/panel-rack.json) | Virus Rack front panel drawn from listing photos |
+| C12 | 31 Dec 2026 | [panel-a.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/virus/panel-a.json) | Virus A desktop drawn from listing photos |
+| C11 | 31 Dec 2026 | [panel-b.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/virus/panel-b.json) | b drawing renamed from panel.json; more models now drawn |
+| C10 | 31 Dec 2026 | [panel-b.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/virus/panel-b.json) | Virus b desktop front panel drawn from a listing photo |
 | C9 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/virus/hardware/index.md) | Tag line on single-source tables |
 | C8 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/virus/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/virus/boot-and-firmware/index.md#F3), [sources.md](https://wiki.jamtronix.com/virus/sources/index.md) | Bank map, DSP read, C 5.5, dump source |
 | C7 | 29 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/virus/hardware/index.md) | Classic and TI DSP engines compared |

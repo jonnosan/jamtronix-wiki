@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 31 Dec 2026 | [panel-s700.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/x7000/panel-s700.json) | S700 front panel drawn from listing photos |
 | C9 | 31 Dec 2026 | [panel-x7000.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/x7000/panel-x7000.json) | X7000 top panel drawn from a listing photo |
 | C8 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/x7000/hardware/index.md) | Sources and tags for the remaining rows |
 | C7 | 30 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/x7000/midi-undocumented/index.md#U1), [README.md](https://wiki.jamtronix.com/x7000/index.md) | Handler build named; pre-standard dump wording |
