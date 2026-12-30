@@ -2,10 +2,10 @@
 
 ## Summary
 
-The RZ-1 answers a SysEx dump protocol that Casio's owner's manual does not mention. [R-Massive](https://zine.r-massive.com/casio-rz-1-midi-sysex/)
+The RZ-1 answers a SysEx dump protocol whose messages Casio's owner's manual does not give (its MIDI chart only marks SysEx as sent and recognised: [N5](https://wiki.jamtronix.com/rz-1/midi-documented/index.md#N5)). [R-Massive](https://zine.r-massive.com/casio-rz-1-midi-sysex/)
 worked it out and tested it: a computer can save and restore the four user samples and all rhythm data (patterns and
 songs) without a tape. Whether Casio's service manual describes it is not known; the author says it is not from Casio's
-documents.
+documents. Our read of the program confirms the SysEx path and Casio's ID `44`, and finds no remote panel (code, [X1–X5](#found-in-the-program)).
 
 ## Messages
 
@@ -42,10 +42,22 @@ with it (reported). A sample dump is 33,030 bytes, a rhythm dump 15,486 (reporte
 | P3 | Loading samples overwrites all four sample pads | reported |
 | P4 | The header `F0 44 … 7n` and the `7n 31` handshake follow the pattern of Casio's CZ synthesizers, with `01` for `00` | inferred from [R-Massive's comparison with the CZ](https://zine.r-massive.com/casio-rz-1-midi-sysex/) |
 
+### Found in the program
+
+From our off-line read of the internal ROM and program ROM ([boot-and-firmware.md](https://wiki.jamtronix.com/rz-1/boot-and-firmware/index.md#ghidra-quick-start)).
+
+| ID | Finding | Tag |
+|---|---|---|
+| X1 | the MIDI input routine at `6E03` frames SysEx from `F0` to `F7`, beside the real-time messages | code |
+| X2 | the byte run `44 01 00` (Casio's ID and the reported header's next two bytes) appears in the program at `5211` and `70DF`; the routines that send the dump were not traced, so U1–U8 were not checked against the code | code |
+| X3 | the program holds display texts for MIDI send and receive, `MIDI DATA FULL`, `MIDI DATA ERROR!` and a `MIDI=**/MT=**` choice between MIDI and tape; none is among the owner's manual's screens, and which state shows them was not traced | code |
+| X4 | no message reads the display or presses a key: the display is only written, and the MIDI surface is the channel settings, real-time messages and the SysEx dump | code |
+| X5 | the dump's header follows Casio's pattern, `F0 44`, a model pair, then `7n`, as the FZ-10M's documented `F0 44 02 00 7n` does ([FZ-10M](https://wiki.jamtronix.com/fz-10m/midi-documented/index.md#V1)) | inferred |
+
 ## How it was found
 
 By [R-Massive](https://zine.r-massive.com/casio-rz-1-midi-sysex/), from the unit's behaviour; R-Massive also offers a dump
-utility and a WAV converter on that page. Nothing was read or tried here.
+utility and a WAV converter on that page. Here the program was read off line (X1–X5); nothing was tried on a unit.
 
 ## Open questions
 
@@ -54,3 +66,5 @@ utility and a WAV converter on that page. Nothing was read or tried here.
 | Q1 | Whether Casio's service manual documents these messages |
 | Q2 | Whether the RZ-1 accepts any other operation codes than `10`, `14`, `20`, `24` |
 | Q3 | Whether the dump works on channels other than 1 |
+| Q4 | Which routines build and send the dump; the `44 01 00` runs at `5211` and `70DF` are where to look |
+| Q5 | Which panel state shows the MIDI send and receive texts, and whether a key starts a dump |

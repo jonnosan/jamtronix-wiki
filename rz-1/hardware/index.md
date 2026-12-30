@@ -2,7 +2,8 @@
 
 Connectors from Casio's owner's manual ([typeset copy](https://manuals.fdiskc.com/flat/Casio%20RZ-1%20owners%20Manualpdf.pdf));
 chips and addresses from the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp), which runs the
-real program with sound, and from [R-Massive](https://zine.r-massive.com/casio-rz-1-firmware-hacking/)'s write-ups. Casio's service
+real program with sound, and from [R-Massive](https://zine.r-massive.com/casio-rz-1-firmware-hacking/)'s write-ups; the ROM placement and the MIDI
+and SysEx routines were checked in our read of the program (code). Casio's service
 manual ([ManualsLib](https://www.manualslib.com/manual/984885/Casio-Rz-1.html)) was not read.
 
 ## I/O
@@ -102,7 +103,7 @@ twelve built-in sounds ([R-Massive](https://zine.r-massive.com/casio-rz-1-pcm-so
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | CPU | NEC µPD7811G-120, 12 MHz, its 4 KB ROM in use (mode pins set for 7811) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp); [R-Massive](https://zine.r-massive.com/casio-rz-1-firmware-hacking/)) |
+| P1 | CPU | NEC µPD7811G-120, 12 MHz, its 4 KB ROM in use (mode pins set for 7811); the reset vector and start-up are in that ROM (code) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp); [R-Massive](https://zine.r-massive.com/casio-rz-1-firmware-hacking/)) |
 | P2 | Program memory | 4 KB inside the CPU, and a 16 KB mask ROM | reported |
 | P3 | RAM | 8 KB data RAM and 2 × 8 KB sample RAM (µPD4364C), battery backed | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp)) |
 | P4 | Sound ROM | 2 × 32 KB (HN613256P), about 1.49 s each | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp); [R-Massive](https://zine.r-massive.com/casio-rz-1-pcm-sound-rom-hacking/)) |
@@ -130,9 +131,9 @@ From the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/casi
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
-| A1 | `0000`–`0FFF` | the CPU's internal ROM | reported |
+| A1 | `0000`–`0FFF` | the CPU's internal ROM: reset, start-up at `00C0`, the vector table | reported; contents code |
 | A2 | `2000`–`3FFF` | data RAM (battery) | reported |
-| A3 | `4000`–`7FFF` | program mask ROM | reported |
+| A3 | `4000`–`7FFF` | program mask ROM: the application, the MIDI input routine (`6E03`) and the screen texts at `7C14` | reported; placement and contents code |
 | A4 | `8000`–`8FFF` | µPD934G C registers, by address bits 8 and up | reported |
 | A5 | `9000`–`9FFF` | keypad read; µPD934G B registers on write | reported |
 | A6 | `A000`–`BFFF`, `C000`–`DFFF` | sample RAM 1 and 2 | reported |

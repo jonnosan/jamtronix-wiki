@@ -3,7 +3,8 @@
 For Casio's only known program, from the owner's manual ([typeset copy](https://manuals.fdiskc.com/flat/Casio%20RZ-1%20owners%20Manualpdf.pdf));
 button names as printed and as listed by the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp), which
 also gives the power-on RAM test. Complete at the level of the seven modes; editing inside pattern record and song edit is
-summarised. Nothing was watched on a unit.
+summarised. The panel drawing above the table follows the manual's control-panel figure (page 6). Nothing was watched on a
+unit; the test screens' texts come from our read of the program (code).
 
 ## Panel
 
@@ -53,7 +54,7 @@ stateDiagram-v2
 | S10 | `mt.run` | "MT LOAD RUN!" then "MT LOAD OK!" or "MT LOAD ERROR" (and the same for save) | MT LOAD, YES | | documented |
 | S11 | `midi.channel` | "CH=01 NOTE=ENA" | MIDI CH | channel 01–16; NOTE ENA or DIS | documented |
 | S12 | `midi.clock` | "CLOCK=INT" | MIDI CLOCK | INT or EXT | documented |
-| S13 | `ramtest` | a RAM test | power-on: EDIT/RECORD+DELETE+INSERT/AUTO-COMPENSATE+CHAIN/BEAT | | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp)) |
+| S13 | `ramtest` | a RAM test; the program's test screens are `PUSH  KEY 01` and `RAM 1** 2** 3**` | power-on: EDIT/RECORD+DELETE+INSERT/AUTO-COMPENSATE+CHAIN/BEAT | | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp)); screens code |
 
 ## Moves
 
@@ -98,12 +99,12 @@ stateDiagram-v2
 ## Remote navigation
 
 No. MIDI plays the sounds, runs the sequencer and selects songs, and the reported SysEx moves memory, but nothing presses a
-key or reads the display.
+key or reads the display (code: [X4](https://wiki.jamtronix.com/rz-1/midi-undocumented/index.md#X4)).
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | What the RAM test shows and how it ends |
+| Q1 | How the RAM test moves between its key and RAM screens, and how it ends |
 | Q2 | How verify is chosen in MT mode |
 | Q3 | Whether the owner's manual's chain, copy and insert prompts have pages of their own |
