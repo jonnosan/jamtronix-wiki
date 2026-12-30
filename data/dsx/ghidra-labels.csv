@@ -2,11 +2,10 @@ address,name,kind,note
 0x0000,reset,function,Z80 reset: JP 0x022C (3.04 image)
 0x0066,nmi_bus_takeover,function,NMI from the synth's interrupt line: BUSRQ then read or write synth RAM
 0x022c,boot,function,power-on delay loop; runs on into boot_main
-0x0232,boot_main,function,start-up; writes 0x20 to the bus control latch at 0x4400
-0x4010,synth_voice_notes,ram,synth RAM over the bus: a note for each voice 0x4010-0x4017
-0x402e,synth_program,ram,synth RAM over the bus: current program number
-0x40aa,synth_comflg,ram,synth RAM over the bus: computer-interface flag (COMFLG)
-0x40e0,synth_panel_bits,ram,synth RAM over the bus: OB-Xa panel bits 0x40E0-0x40EF
-0x4400,bus_ctrl_latch,io,computer-interface control latch; boot writes 0x20
-0x6000,ram_code,ram,calls into 0x6000-0x60E6 outside the EPROMs; taken as code copied at boot
-0x8000,work_ram,ram,DSX RAM base: work and sequence memory from 0x8000
+0x0232,boot_main,function,start-up; writes 0x20 to the control latch at 0x4400
+0x4010,synth_voice_notes,ram,synth RAM via Z80 I/O space: a note for each voice 0x4010-0x4017
+0x402e,synth_program,ram,synth RAM via Z80 I/O space: current program number
+0x40aa,synth_comflg,ram,synth RAM via Z80 I/O space: computer-interface flag (COMFLG)
+0x40e0,synth_panel_bits,ram,synth RAM via Z80 I/O space: OB-Xa panel bits 0x40E0-0x40EF (read)
+0x4400,ctrl_latch,io,control latch: cassette out; BUSRQ; arm; clock enable; boot writes 0x20
+0x8000,work_ram,ram,DSX RAM 0x8000-0xF7FF: work and sequence memory; the only RAM

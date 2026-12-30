@@ -16,13 +16,13 @@ page images where a value mattered. A few ECO numbers and EPROM labels are not l
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | 3.04, the three program EPROMs joined (`-0`, `-1`, `-2`) | 12,288 bytes | `1b9dc44cd3dc0c7db54f1aa27d39bc92c7e7abb869f35f5c725d4748bd186c16` | a third-party dump shared publicly; one source only, no MAME driver or second dump to check it against |
+| R1 | 3.04, the three program EPROMs joined in label order (`-0`, `-1`, `-2`), for identification; not a memory image (the board puts `-2` at `6000`) | 12,288 bytes | `1b9dc44cd3dc0c7db54f1aa27d39bc92c7e7abb869f35f5c725d4748bd186c16` | a third-party dump shared publicly; one source only, no MAME driver or second dump to check it against |
 | R2 | 3.04, EPROM `-0` (U76) | 4,096 bytes | `7554029f3b1ef3f4cf5fb6e77d0d559732d25b534afd53a22c7415a0b6017aba` | as R1 |
 | R3 | 3.04, EPROM `-1` (U63) | 4,096 bytes | `ab3196916641aa7782ea03248f6507dce9a56e9595d8ecdb15aa36c820bbf861` | as R1 |
 | R4 | 3.04, EPROM `-2` (U75) | 4,096 bytes | `dfda5a1fdfc99ec293bd05d928b68cab398dcaed33381b1ca772107b40d25d31` | as R1 |
 | R5 | debug EPROM | 4,096 bytes | `cf20b1e5a784d3538f7776ba9220d87bbb9dd4fb94dd65feec5673bd3d3a82d3` | as R1; dumped, not yet disassembled |
 
-The version is taken from the dump's labels and agrees with the last documented release (ECO 217). No image is linked.
+The image carries no version string; the version is taken from the EPROM labels and agrees with the last documented release (ECO 217). No image is linked.
 
 ## Tools
 

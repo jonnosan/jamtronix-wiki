@@ -120,10 +120,10 @@ None known. Hardware add-ons are on the synth side: [Encore Electronics' OB8-MK]
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | Z80 (U65) | CPU | — | documented |
-| H2 | 2732 EPROMs U76, U63, U75 | program, labelled `-0`, `-1`, `-2` in that order | `0000`–`2FFF`, 4 KB each in that order | documented; addresses code (3.04 runs as one image in that order) |
+| H2 | 2732 EPROMs U76, U63, U75 | program, labelled `-0`, `-1`, `-2` in that order | U76 `0000`–`0FFF`, U63 `1000`–`1FFF`, U75 `6000`–`6FFF` | documented; addresses code, and documented by the decode ([A1](#A1)) |
 | H3 | 6116 RAM U55–U58, U68–U71 | basic memory, RAM0–RAM7 | `8000`–`BFFF`, 2 KB each | documented; addresses inferred from the decoder |
 | H4 | 6116 RAM U59–U62, U72–U74 | memory expansion, RAM8–RAM14 | `C000`–`F7FF` | documented; addresses inferred |
-| H5 | 74LS139 U50, 74LS42 U49 and U34 | program and I/O decoding below `8000`: converter, gate, timer, interface, NMI, cassette, LED, display and metronome strobes | not settled | documented |
+| H5 | 74LS139 U50, 74LS42 U49 and U34 | program and I/O decoding below `8000`: EPROM selects; converter, gate, timer, interface, NMI, cassette, LED, display and metronome strobes | `0000`–`7FFF` ([A1](#A1)) | documented |
 | H6 | 74C42 U45, U46 | RAM decoders on A11–A13, enabled by A15, A14 and the power-up signal | — | documented |
 | H7 | 74LS244 U35, U36; 74LS245 U37; 74LS244 U38 | the synth's address and data buses and its strobes; U38 also reads the cassette and sync lines | — | documented |
 | H8 | 40103 U47 | real-time clock divider | — | documented |
@@ -133,25 +133,29 @@ None known. Hardware add-ons are on the synth side: [Encore Electronics' OB8-MK]
 
 ## Memory map
 
-From the processor-board schematic (inferred) and the 3.04 code; the service manual gives no addresses for the DSX itself, only for the synth's RAM.
+From the processor-board schematics and the 3.04 code; the service manual gives no addresses for the DSX itself, only for the synth's RAM. The addresses below are our reading of the decode drawn on [schematic sheet 1](https://www.electrongate.com/obfiles/dsx_sch1.png).
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
-| A1 | `0000`–`7FFF` | program EPROMs and memory-mapped I/O, split by a 74LS139 on A13–A14 and two 74LS42s on A10–A12 | inferred |
-| A1a | `0000`–`2FFF` | the program, EPROMs `-0`, `-1`, `-2` | code |
-| A1b | `4400` | computer-interface control latch; start-up writes `20` to it | code; the bit meanings not read |
-| A1c | `6000`–`60E6` | called by the program as code; the read takes it for code copied there at boot, though the schematic shows no DSX RAM here ([Q6](https://wiki.jamtronix.com/dsx/boot-and-firmware/index.md#Q6)) | code; the conflict inferred |
+| A1 | `0000`–`7FFF` | EPROMs and memory-mapped I/O: the 74LS139 U50 decodes A13–A14 on memory cycles with A15 low (not refresh) into four 8 KB blocks; the first block enables U50's other half, which splits it on A12 | documented |
+| A1a | `0000`–`0FFF` | EPROM `-0` (U76) | code; documented by the decode |
+| A1b | `1000`–`1FFF` | EPROM `-1` (U63) | code; documented by the decode |
+| A1c | `6000`–`6FFF` | EPROM `-2` (U75), selected by U50's fourth output (hand-marked on the schematic, ECO 202); as a 2732 sees only A0–A11, it should repeat at `7000`–`7FFF` | code; documented by the decode; the repeat inferred |
+| A1d | `2000`–`3FFF` | strobes from the 74LS42 U49 on A10–A12, every `400`: `2000` converter latch 1, `2400` converter latch 2, `2800` gate latch, `2C00` timer load, `3000` the line marked IOR, `3400` interrupt reset, `3800` read vector (HRV, hand-added), `3C00` NMI flip-flop | documented; the addresses inferred from the decode |
+| A1e | `4000`–`5FFF` | strobes from the 74LS42 U34, every `400`: `4000` cassette in, `4400` cassette out, `4800`–`5400` LED latches 0–3, `5800` display, `5C00` metronome | documented; the addresses inferred from the decode |
+| A1f | `4400` | the strobe marked cassette out clocks a six-bit latch (74C174 U52) holding cassette data out, the synth's bus request (BUSRQ), the cassette-input arm line and the clock enable; start-up writes `20` to it | the latch documented ([schematic sheet 2](https://www.electrongate.com/obfiles/dsx_sch2.png)); the write code; which bit is which inferred from pin numbers |
 | A2 | `8000`–`BFFF` | RAM0–RAM7, the basic memory, battery backed; the program's working variables are here too (from `8000`) | inferred; the variables code |
 | A3 | `C000`–`F7FF` | RAM8–RAM14, the memory expansion | inferred |
 | A4 | synth `4001`–`4009` | the synth's held-keys buffer, read by the DSX | documented |
 | A5 | synth `4010`–`4017` | the note for each of the synth's eight voices: bits 0–5 the note, bit 6 hold, bit 7 gate; written by the DSX | documented |
 | A6 | synth `402E` | the synth's current program, changed by the DSX | documented |
 | A7 | synth `40AA` | the synth's computer-interface flag | documented |
-| A8 | synth `40E0`–`40EF` | the OB-Xa's (not the OB-X's or OB-SX's) panel switch and key bits | documented |
+| A8 | synth `40E0`–`40EF` | the OB-Xa's (not the OB-X's or OB-SX's) panel switch and key bits; read by the DSX | documented |
+| A9 | Z80 I/O space | the synth's memory: the DSX's IORQ drives the synth's memory request through U38, with all sixteen address lines buffered to the synth (U35, U36) and the data transceiver U37 enabled by IORQ or the vector read; so `IN` and `OUT` reach synth RAM, the port number on A0–A7 and the upper byte (from A or B) on A8–A15 | documented ([schematic sheet 1](https://www.electrongate.com/obfiles/dsx_sch1.png)); the upper-byte use is standard Z80 behaviour |
 
-The 3.04 code addresses the synth locations A5 to A8 at those same addresses while it holds the bus (code). The schematic carries hand corrections around the third EPROM's select (ECO 202); the code runs as one 12 KB block, which settles the program's place for 3.04 (code).
+The 3.04 code addresses the synth locations A5 to A8 at those same addresses while it holds the bus (code). The schematic carries hand corrections around the third EPROM's select (ECO 202); the code bears out the third EPROM at `6000`: the routines it calls fall in `0xxx`, `1xxx` and `6xxx`, none in `2xxx` (code).
 
-The read also finds `IN` and `OUT` instructions on a handful of port numbers (`09`, `10`, `2A`, `2E`, `AA`, `C6`, `CC`, `E8`, `ED`, `EE`), which it takes for the cassette, clock and display latches (code). Our reading of the schematic puts the I/O strobes on memory addresses below `8000` ([A1](#A1), inferred), and some of these numbers may be data read as code, so which, if any, are real ports is open.
+The NMI handler at `0x0066` does `IN` and `OUT` on ports `09`, `10`, `2A`, `2E`, `AA`, `C6`, `CC`, `E8`, `ED` and `EE`, exchanging bytes with work RAM at `80xx` and `81xx` (code). These are genuine I/O cycles, and by [A9](#A9) each lands in the synth's memory. Several low bytes match documented synth locations (`4009` held keys, `4010` voice notes, `402E` program, `40AA` interface flag, `40E8`–`40EE` OB-Xa panel bits) if the upper byte is `40` (inferred); the upper bytes were not traced, and the roles of `2A`, `C6` and `CC` are open.
 
 ## Sources
 
