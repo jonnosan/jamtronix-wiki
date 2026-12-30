@@ -77,6 +77,25 @@ here is from its code unless marked.
 | L10 | Leaving | only by switching off. It doesn't start the application after an update | code |
 | L11 | The text key of F6 | not stored as text: it is the XOR of two 56-byte strings in the boot loader | code |
 
+## An unofficial firmware: deqonstruct0r
+
+[deqonstruct0r](https://deqonstruct0r.jamtronix.com) ([source](https://github.com/jonnosan/deqonstruct0r)), by the author of these pages, is a web page for the V2 hardware. It shows
+the screen and meters of a unit with Behringer's 2.5, and puts an addition to that firmware on, 2.5-M8. That is a **patch for the owner's own copy of Behringer's file,
+never an image**: the page makes the firmware in the browser and sends it with `34`.
+
+| ID | What | Tag |
+|---|---|---|
+| D1 | meters for mastering: loudness (LUFS), true peak, correlation, average spectrum, on the page and on METER page 4 | measured 29 Dec 2026 (loudness, true peak); code (the others) |
+| D2 | a true-peak limiter and a filter that keeps the bass from the compressor's detector (METER page 5), new code for DSP B and DSP A | measured 30 Dec 2026 |
+| D3 | the equalizers on middle and sides in place of left and right (METER page 6) | measured 30 Dec 2026 |
+| D4 | it answers SysEx that reads memory, writes RAM, calls routines, presses keys and turns wheels ([messages](https://github.com/jonnosan/deqonstruct0r/blob/main/firmware/monitor.S)); the stock firmware has nothing like it | measured 31 Dec 2026 |
+| D5 | it can start the unit again by SysEx; with Behringer's 2.5 an update needs the power switch | measured 31 Dec 2026 |
+| D6 | its `34` refuses the blocks of the boot loader ([U6](#U6)) | code |
+| D7 | from 2.5 to 2.5-M8 in six minutes, and back to 2.5 in 33 seconds, over MIDI; the presets and the boot loader were the same afterwards | measured 31 Dec 2026 |
+| D8 | with everything new switched off, as at first, the sound path is Behringer's; the page has a demo unit that needs no hardware | code |
+
+Tried on one unit, from a Mac.
+
 ## Ghidra quick start
 
 For your own session on your own copy of the 2.5 update ([B1](https://wiki.jamtronix.com/deq2496/sources/index.md#B1)). The labels are in
