@@ -129,12 +129,34 @@ None known for E-mu's units. For the reissue, [mod_pr4x1s](https://sp1200.pr4x1s
 | H10 | 2 × SSM2044 | dynamic filters on channels 1 and 2 | — | documented |
 | H11 | LM311, one-shot IC94, flip-flop IC95 | SMPTE bi-phase decoding | — | documented |
 | H12 | microcontroller | discrete: register file RAM, adders, microcode PROM | — | documented |
+| R5 | Reissue: Z80 SIO | channel A: MIDI | I/O `0x50` data, `0x51` control; channel B set up at `0x53` | code (1.04); channel B's port inferred from the layout |
+| R6 | Reissue: Z80 CTC | timing | I/O `0x48`–`0x4B` | code (1.04) |
+| R7 | Reissue: display | two-line character LCD with an HD44780-style command set: line 1 at `0x80`, line 2 at `0xC0`, a busy flag in bit 7 | I/O `0xA0` command, `0xA1` data, `0xA2` busy flag | code (1.04); the controller type inferred |
 
 ## Memory map
 
 Not given in the service manual beyond the RAM test's range: the CPU RAM test covers `0x2000`–`0xFFFF` (documented),
 so the boot EPROM very probably sits at `0x0000`–`0x1FFF` and RAM above it (inferred). LEDs, display, buttons, ADC,
 CTC, SIO and the microcontroller's latches are Z80 I/O ports (documented); their numbers are not given in the text read.
+
+### Reissue 1.04 (code)
+
+From the Rossum reissue's 1.04 image ([R1](https://wiki.jamtronix.com/sp-1200/sources/index.md#firmware-builds-read)). Rossum states the reissue keeps the original
+Z-80 and memory map (documented: [Rossum, SP-1200 documentation](https://www.rossum-electro.com/pages/documentation)), so
+these ports very probably match E-mu's units (inferred); none was checked against an E-mu OS.
+
+| ID | Address | What | Tag |
+|---|---|---|---|
+| Z1 | `0x0000`–`0x614F` | the 1.04 image, code with text between; its last 16 bytes are a trailer ([R7](https://wiki.jamtronix.com/sp-1200/boot-and-firmware/index.md#R7)) | code |
+| Z2 | `0x6140`–`0x691F` | work RAM the start-up code fills and clears; the interrupt vectors at `0x6150`; a MIDI out queue at `0x6700` | code |
+| Z3 | I/O `0x40`, `0x41` | read and written often; on the SP-12 these are the panel's buttons and lamps | code; role inferred |
+| Z4 | I/O `0x48`–`0x4B` | Z80 CTC; the start-up code writes its vector base to `0x48` | code |
+| Z5 | I/O `0x50`–`0x53` | Z80 SIO: `0x50` channel A data (MIDI), `0x51` channel A control, `0x53` channel B control | code |
+| Z6 | I/O `0x58`, `0x60`–`0x63` | read (`0x58`, `0x62`, `0x63`) and written (`0x60`, `0x61`); roles not traced | code |
+| Z7 | I/O `0x88`, `0x8C`, `0x90` | written only; on the SP-12 `0x88` is a control latch | code; role inferred |
+| Z8 | I/O `0x94`, `0x98`, `0x9C` | written only, often as an address pair (`RST 08` writes HL to `0x98` and `0x9C`); on the SP-12 they set the sample memory's control and address | code; role inferred |
+| Z9 | I/O `0xA0`–`0xA2` | the display ([R7](#R7)) | code |
+| Z10 | I/O `0xC0` | read and written; role not traced | code |
 
 ## Sources
 

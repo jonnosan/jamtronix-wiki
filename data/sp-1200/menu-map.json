@@ -254,6 +254,38 @@
    "Path": "power-on: SYNC",
    "Set here": "",
    "Tag": "documented ([Rossum](https://www.rossum-electro.com/pages/documentation))"
+  },
+  "special.lcd": {
+   "ID": "S26",
+   "State": "`special.lcd`",
+   "You see": "R: LCD Control, with the backlight colour and a brightness in per cent",
+   "Path": "SET-UP, 23, 26",
+   "Set here": "backlight colour, brightness",
+   "Tag": "code (1.04); documented that 26 sets the backlight ([Rossum](https://www.rossum-electro.com/pages/documentation))"
+  },
+  "special.folder": {
+   "ID": "S27",
+   "State": "`special.folder`",
+   "You see": "R: Create Folder, asking whether to make a subfolder, the name set with slider 1 and the arrows",
+   "Path": "SET-UP, 23, 27",
+   "Set here": "",
+   "Tag": "code (1.04)"
+  },
+  "special.update": {
+   "ID": "S28",
+   "State": "`special.update`",
+   "You see": "R: Update Software, asking for a card with the new software and ENTER, then a power cycle",
+   "Path": "SET-UP, 23, 28",
+   "Set here": "",
+   "Tag": "code (1.04); documented ([Rossum](https://www.rossum-electro.com/pages/documentation))"
+  },
+  "special.legacy": {
+   "ID": "S29",
+   "State": "`special.legacy`",
+   "You see": "R: Receive Legacy Bank, waiting for a transfer over MIDI; ENTER cancels",
+   "Path": "SET-UP, 23, 29",
+   "Set here": "",
+   "Tag": "code (1.04)"
   }
  },
  "moves": [
@@ -583,10 +615,54 @@
     "special.catalog"
    ],
    "do": "28",
-   "to": "same",
-   "when": "R: Update Software from the memory card; 26 sets the backlight",
+   "to": "special.update",
+   "when": "R: Update Software from the memory card",
    "remote": "none",
    "tag": "documented ([Rossum](https://www.rossum-electro.com/pages/documentation))"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "special.catalog"
+   ],
+   "do": "26",
+   "to": "special.lcd",
+   "when": "R",
+   "remote": "none",
+   "tag": "code (1.04); documented ([Rossum](https://www.rossum-electro.com/pages/documentation))"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "special.catalog"
+   ],
+   "do": "27",
+   "to": "special.folder",
+   "when": "R",
+   "remote": "none",
+   "tag": "code (1.04)"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "special.catalog"
+   ],
+   "do": "29",
+   "to": "special.legacy",
+   "when": "R",
+   "remote": "none",
+   "tag": "code (1.04)"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "special.legacy"
+   ],
+   "do": "ENTER",
+   "to": "special.catalog",
+   "when": "R: cancels the wait; where it returns is not traced",
+   "remote": "none",
+   "tag": "code (1.04); the return state inferred"
   }
  ],
  "take_care": [
@@ -619,6 +695,18 @@
    "Where": "`reissue.eeprom`",
    "What happens": "updates the EEPROM; Rossum advises against doing it needlessly",
    "Tag": "documented ([Rossum](https://www.rossum-electro.com/pages/documentation))"
+  },
+  {
+   "ID": "K6",
+   "Where": "`special.update`",
+   "What happens": "R: replaces the reissue's firmware with the file on the card",
+   "Tag": "documented ([Rossum](https://www.rossum-electro.com/pages/documentation))"
+  },
+  {
+   "ID": "K7",
+   "Where": "`special.legacy`",
+   "What happens": "R: a received bank very probably replaces the sounds and sequences in memory",
+   "Tag": "inferred"
   }
  ],
  "traps": []

@@ -1,0 +1,42 @@
+address,name,kind,note
+0x0000,reset,function,four NOPs then JP 0x0079
+0x0008,rst_08,function,RST 08 one-byte call; writes HL to ports 0x98 and 0x9C
+0x0020,rst_20_print,function,RST 20 one-byte call; jumps to lcd_print_text with text in DE
+0x0028,rst_28,function,RST 28 one-byte call; adds A to HL
+0x002F,sio_a_setup,table,9 SIO set-up bytes sent to port 0x51 by boot
+0x003C,version_text,data,Main FW Rev 1.04 text ending 0xFE
+0x004D,ram_init_data,table,24 bytes boot copies to RAM 0x6140
+0x0068,sio_b_setup,table,8 SIO set-up bytes sent to port 0x53 by boot
+0x0079,boot,function,RAM init; IM 2 vectors at 0x6150; CTC and SIO set-up
+0x07E9,lcd_print_text,function,prints text at DE up to 0xFE; some low byte values are commands
+0x0814,lcd_command,function,waits on busy flag at 0xA2 then writes A to 0xA0
+0x0862,lcd_data,function,waits on busy flag at 0xA2 then writes A to 0xA1
+0x2FDD,text_midi_params,data,Midi Parameters page texts
+0x3910,text_special_list,data,start of Special function texts 11 to 29
+0x3AE4,text_lamp_test,data,Lamp Test text; the routine using it is not traced
+0x4306,text_update_software,data,28 UpdateSftware text; card update prompts just before
+0x445D,text_lcd_control,data,26 LCD Control text with LCD Color and Brightness
+0x4491,text_legacy_bank,data,29 RcvLegacyBank text and its transfer prompts
+0x465A,midi_song_position_out,function,sends F2 and two data bytes through midi_out
+0x4695,midi_out,function,MIDI byte out; direct if SIO idle else queued at 0x6700
+0x4B8C,sds_send_packet,function,Sample Dump data packet F0 7E 00 02 nn; 60 words; XOR sum
+0x4CAD,sds_send_cancel,function,sends F0 7E cc 7D pp F7
+0x4CB1,sds_send_ack,function,sends F0 7E cc 7F pp F7
+0x4CB5,sds_send_handshake,function,sends F0 7E cc B pp F7; channel from RAM 0x691D
+0x4C70,sio_tx_polled,function,waits RR0 bit 2 on port 0x51 then writes A to 0x50
+0x4C7B,sio_rx_polled,function,waits RR0 bit 0 on port 0x51 and reads 0x50; 0xFF on time-out
+0x4C96,sds_rx_byte,function,reads a byte and folds it into the XOR checksum at 0x49B2
+0x6140,file_trailer,data,16-byte trailer starting SPZ0; overwritten at boot
+0x6150,int_vectors,ram,IM 2 vector table built in RAM (I = 0x61)
+0x6600,ram_cleared,ram,boot clears 0x6600 to 0x691F
+0x6700,midi_out_queue,ram,MIDI out queue pointers used by midi_out
+io::0x48,io_ctc,io,Z80 CTC channel 0; boot writes vector base 0x50
+io::0x50,io_sio_a_data,io,Z80 SIO channel A data = MIDI
+io::0x51,io_sio_a_ctrl,io,Z80 SIO channel A control and status
+io::0x53,io_sio_b_ctrl,io,Z80 SIO channel B control (inferred from layout)
+io::0x94,io_snd_ctrl,io,sample memory control as on the SP-12 (inferred)
+io::0x98,io_snd_addr_lo,io,sample memory address low as on the SP-12 (inferred)
+io::0x9C,io_snd_addr_hi,io,sample memory address high as on the SP-12 (inferred)
+io::0xA0,io_lcd_cmd,io,LCD command write
+io::0xA1,io_lcd_data,io,LCD data write
+io::0xA2,io_lcd_status,io,LCD busy flag read (bit 7)

@@ -52,3 +52,15 @@ The base channel `cc` is ignored on receipt (documented). An empty sound slot is
 Nothing was tried on a unit. The manual's chart is a table of crosses; the rows above follow the message pages,
 which are more detailed. A dump received into a slot is cut or padded with silence to the slot's existing length
 (documented), so to load a longer sound the slot must first hold one at least as long (inferred).
+
+### The reissue's 1.04 (code)
+
+Nothing was tried on a reissue either; these rows are from Rossum's 1.04 image ([R1](https://wiki.jamtronix.com/sp-1200/sources/index.md#firmware-builds-read)).
+
+| ID | Item | What the code does | Tag |
+|---|---|---|---|
+| W1 | Sound dump | Special 23 and 24 run the Sample Dump Standard of S1–S4: data packets `F0 7E 00 02 nn`, 60 words of data and an XOR checksum, sender at `0x4B8C`; ACK `7F` and cancel `7D` replies, sender at `0x4CB5` | code |
+| W2 | Channel byte | data packets go out with `00` in the channel position; the handshake replies use a channel held in RAM (`0x691D`) | code |
+| W3 | Transport | the dump reads and writes the SIO directly, polling it (`0x4C70`, `0x4C7B`; a receive gives up after a time-out); other output, such as Song Position (`F2`, `0x465A`), goes through a queue at `0x6700` (`0x4695`) | code |
+| W4 | Other SysEx | the SysEx senders traced are the Sample Dump Standard's; the code was not searched for others, and the receive side of Special 29 ([X2](https://wiki.jamtronix.com/sp-1200/midi-undocumented/index.md#X2)) is not traced | code |
+

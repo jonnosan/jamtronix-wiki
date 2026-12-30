@@ -2,7 +2,8 @@
 
 For E-mu's 1987 software, from the [owner's manual](https://archive.org/details/synthmanual-emu-sp-1200-owners-manual)
 and, for the power-on diagnostics, the [service manual](https://archive.org/details/emu-sp-1200-service-manual-1987_202010);
-rows marked R are the Rossum reissue's additions, from its [documentation page](https://www.rossum-electro.com/pages/documentation).
+rows marked R are the Rossum reissue's additions, from its [documentation page](https://www.rossum-electro.com/pages/documentation)
+and, for the Special functions 26 to 29, from the texts in the reissue's firmware 1.04 ([R1](https://wiki.jamtronix.com/sp-1200/sources/index.md#firmware-builds-read), code).
 Complete at the level of modules, functions, Special functions and the two boot-EPROM modes; the programming module's
 step and song editing is not mapped. Nothing was watched on a unit.
 
@@ -64,6 +65,10 @@ stateDiagram-v2
 | S23 | `importer.source` | 1 cassette, 2 MidiDisk | power-on: DISK | | documented |
 | S24 | `importer.menu` | 1 sequences, 2 sounds, 3 make disk | power-on: DISK, 1 | | documented |
 | S25 | `reissue.eeprom` | R: the EEPROM update prompts | power-on: SYNC | | documented ([Rossum](https://www.rossum-electro.com/pages/documentation)) |
+| S26 | `special.lcd` | R: LCD Control, with the backlight colour and a brightness in per cent | SET-UP, 23, 26 | backlight colour, brightness | code (1.04); documented that 26 sets the backlight ([Rossum](https://www.rossum-electro.com/pages/documentation)) |
+| S27 | `special.folder` | R: Create Folder, asking whether to make a subfolder, the name set with slider 1 and the arrows | SET-UP, 23, 27 | | code (1.04) |
+| S28 | `special.update` | R: Update Software, asking for a card with the new software and ENTER, then a power cycle | SET-UP, 23, 28 | | code (1.04); documented ([Rossum](https://www.rossum-electro.com/pages/documentation)) |
+| S29 | `special.legacy` | R: Receive Legacy Bank, waiting for a transfer over MIDI; ENTER cancels | SET-UP, 23, 29 | | code (1.04) |
 
 ## Moves
 
@@ -98,7 +103,11 @@ stateDiagram-v2
 | M27 | `sample.vu` | SAMPLE | `perform` | | none | documented |
 | M28 | `off` | power-on: TUNE/MIX/MULTI | `perform` | R: filter envelopes off; firmware 1.02 on | none | documented ([Rossum](https://www.rossum-electro.com/pages/documentation)) |
 | M29 | `off` | power-on: SYNC | `reissue.eeprom` | R only | none | documented ([Rossum](https://www.rossum-electro.com/pages/documentation)) |
-| M30 | `special.catalog` | 28 | same | R: Update Software from the memory card; 26 sets the backlight | none | documented ([Rossum](https://www.rossum-electro.com/pages/documentation)) |
+| M30 | `special.catalog` | 28 | `special.update` | R: Update Software from the memory card | none | documented ([Rossum](https://www.rossum-electro.com/pages/documentation)) |
+| M31 | `special.catalog` | 26 | `special.lcd` | R | none | code (1.04); documented ([Rossum](https://www.rossum-electro.com/pages/documentation)) |
+| M32 | `special.catalog` | 27 | `special.folder` | R | none | code (1.04) |
+| M33 | `special.catalog` | 29 | `special.legacy` | R | none | code (1.04) |
+| M34 | `special.legacy` | ENTER | `special.catalog` | R: cancels the wait; where it returns is not traced | none | code (1.04); the return state inferred |
 
 ## Tasks
 
@@ -120,11 +129,14 @@ stateDiagram-v2
 | K3 | M18 | 12, 15 and 16 clear memory; 17 and 25 change sounds in place; 24 replaces a sound | documented |
 | K4 | `disk.format` | YES formats the disk in the drive | documented |
 | K5 | `reissue.eeprom` | updates the EEPROM; Rossum advises against doing it needlessly | documented ([Rossum](https://www.rossum-electro.com/pages/documentation)) |
+| K6 | `special.update` | R: replaces the reissue's firmware with the file on the card | documented ([Rossum](https://www.rossum-electro.com/pages/documentation)) |
+| K7 | `special.legacy` | R: a received bank very probably replaces the sounds and sequences in memory | inferred |
 
 ## Remote navigation
 
 No. MIDI plays sounds, selects songs and runs the sequencer; no message presses a key or reads the display, and the
-diagnostics and importer need hands on the panel at power-on.
+diagnostics and importer need hands on the panel at power-on. In the reissue's 1.04 the display is only written, apart from its busy flag, and no message
+that reads it or presses a key was found (code).
 
 ## Open questions
 
@@ -132,4 +144,4 @@ diagnostics and importer need hands on the panel at power-on.
 |---|---|
 | Q1 | What SET-UP 21 is in the SP-1200 (on the SP-12 it sets the first song step) |
 | Q2 | Where test 12 returns to (M6) |
-| Q3 | The reissue's other new Special functions and memory-card pages |
+| Q3 | The reissue's memory-card pages (load, save, catalog, rename, delete), whose texts are in 1.04 but not yet mapped |
