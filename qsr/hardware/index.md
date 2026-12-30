@@ -105,8 +105,8 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | Hitachi HD6415108 (H8/510) | CPU, with two serial units (MIDI, host serial port), timers, A/D | on-chip I/O `00FE80`–`00FF1F` | reported |
-| H2 | EPROM, 512 KB | program; dumps are 16-bit word-swapped | `000000`–`07FFFF`, mirrored at `080000` | reported |
+| H1 | Hitachi HD6415108 (H8/510) | CPU, with two serial units (MIDI, host serial port), timers, A/D | on-chip I/O `00FE80`–`00FF1F` | reported; code (the QSR's 1.02 sets both serial units to 31.25 kbaud at `00FEC8` and `00FED0`, in maximum mode) |
+| H2 | EPROM, 512 KB | program; dumps are 16-bit word-swapped | `000000`–`07FFFF`, mirrored at `080000` | reported; code (the QSR 1.02 dump is swapped: [J1](https://wiki.jamtronix.com/qsr/boot-and-firmware/index.md#J1)) |
 | H3 | SRAM, 128 KB | user bank, edit buffers, OS state | `100000`–`11FFFF` | reported |
 | H4 | Alesis SG ASIC | 64-voice sound generator and sound-ROM reader | `00FFA0`–`00FFAF` | reported |
 | H5 | Alesis FX ASIC | effects, 128-step microcode per sample, 256 K words of delay | `00FFB0`–`00FFBF` | reported |

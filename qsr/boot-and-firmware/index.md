@@ -8,13 +8,16 @@
 | V2 | Sound ROM, 16 MB | mask ROMs on the SG chip's bus | one | documented (size) |
 | V3 | Effects microcode | in the program; uploaded to the FX chip for each configuration | — | reported ([alanmarcero/OpenAM-QS61](https://github.com/alanmarcero/OpenAM-QS61)) |
 
-Alesis published no image and no version list for the QSR.
+| V4 | QSR program 1.02, read here | 524,288 bytes, "QSR  V1.02      April 22, 1997" at `0x9ECA` after the byte swap; SHA-256s in [sources.md](https://wiki.jamtronix.com/qsr/sources/index.md#firmware-builds-read) | 1.02 | code |
+
+Alesis published no image and no version list for the QSR. The dump has each 16-bit word's two bytes the wrong way
+round for the big-endian H8/510; swapping every byte pair gives the image the CPU sees (code; [J1](#J1)).
 
 ## Boot sequence
 
 | ID | Step | Tag |
 |---|---|---|
-| B1 | the H8/510 starts at the vector in `000000`; on the QS6.1 1.01 that is `0001F4` | reported ([alanmarcero/OpenAM-QS61](https://github.com/alanmarcero/OpenAM-QS61/blob/main/docs/HARDWARE.md)) |
+| B1 | the H8/510 starts at the vector in `000000`: `0001F4` in the QSR's 1.02, as on the QS6.1 1.01; the start-up code sets the on-chip ports, both serial units (MIDI at 31.25 kbaud), the timers and the bus controller | code; reported ([alanmarcero/OpenAM-QS61](https://github.com/alanmarcero/OpenAM-QS61/blob/main/docs/HARDWARE.md)) |
 | B2 | the last program or mix comes back | documented |
 
 ### Power-on keys
@@ -25,15 +28,29 @@ Alesis published no image and no version list for the QSR.
 | K2 | both CURSOR keys pressed together while running (not at power-on) | shows the software version for a moment | no | documented |
 | K3 | MIX held, then BANK SELECT UP | the demo songs | no | documented |
 
-No service test mode is documented for the QSR.
+| K4 | **MIDI CH ← and →** held | the self-test menu: Cursor ← or → picks a test, STORE runs it, either Cursor key leaves it. Tests 0–9: EPROM, SRAM, MIDI I/O (a cable from MIDI OUT to IN), PC I/O (pins 3 and 5 of the serial port joined), F/X DRAM, sound ROM, switches, encoder and LEDs, display, audio. The 1.02 menu text is at `0x1A5AA`, its result labels at `0x1AE7F` | the SRAM and F/X DRAM tests write their memory (inferred) | documented ([QS service manual](https://github.com/jzemeocala/Alesis-Archive-Project/blob/HEAD/Alesis%20QS%20Service%20Manual.pdf) 3.13); code |
+
+The service manual gives this as the QSR's own self test (there is no automated run on the QSR); whether the keys must
+be held at power-on, as on the keyboards, it doesn't say.
 
 ## Firmware update
 
 | ID | Step | Tag |
 |---|---|---|
-| U1 | The program is in an EPROM and no loader is documented, so an update is a new chip | inferred |
+| U1 | The program is in an EPROM and no loader is documented or found in the 1.02 code (no SysEx opcode or card routine that writes it), so an update is a new chip | code; inferred (the new chip) |
 | U2 | Save the user bank to a card or by MIDI first | documented |
 | U3 | The serial port and the Flash-card SysEx write cards, not the program | documented (Sound Bridge); reported ([jbryan/claude-qsr-control](https://github.com/jbryan/claude-qsr-control)) |
+
+## Ghidra quick start
+
+| ID | Row | Detail |
+|---|---|---|
+| J1 | Image | QSR 1.02, 524,288 bytes (SHA-256 in [sources.md](https://wiki.jamtronix.com/qsr/sources/index.md#firmware-builds-read)). **Swap the bytes of every 16-bit word first** (in Python: `bytes(b for i in range(0, len(d), 2) for b in (d[i+1], d[i]))`), then import the swapped file; the dump as it is reads text in pairs ("iPna" for "Piano") and disassembles to nothing (code) |
+| J2 | Language | `H8:BE:16:H8520Max` from the H8/500 module [c4ashley/ghidra-h8-500](https://github.com/c4ashley/ghidra-h8-500) (installed into Ghidra's Processors folder; not built in), compiler `default` (code) |
+| J3 | Memory blocks | one block, file offset 0 at `000000`, length `0x80000`; the H8/510 runs in maximum mode with 24-bit linear addresses and no bank register (code). Add RAM `100000`–`11FFFF` and the on-chip registers `00FE80`–`00FFFF` as uninitialised blocks before importing the labels |
+| J4 | Entry points | reset `0001F4` from the 4-byte vector at `000000`; the vector table runs to `0000F3`, unused entries pointing at `007F24`; handlers at `007C0C`, `000E32`, `000E43`, `000E98`, `000F0E`, `000F1F`, `000F6D` and `009EF0` (code) |
+| J5 | Where to start | the SysEx dump header template `0xE35E`, the Flash ACK and NACK templates `0xEB59` and `0xEB60`, the opcode-`17` template `0xE7DE`, the identity-reply prefix `0xE473`, the serial units at `00FEC8` and `00FED0`, the self-test text `0x1A5AA` (code); the full list is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qsr/ghidra-labels.csv) |
+| J6 | Traps | the byte swap above: reset is `0001F4`, while `0xF401` in the unswapped dump is part of a text table. The H8/500 decompiler is unreliable here (the handler at `009EF0` doesn't decode): read each function from its own start in the listing (code) |
 
 ## Open questions
 
@@ -41,4 +58,5 @@ No service test mode is documented for the QSR.
 |---|---|
 | Q1 | The QSR's builds and the last one; whether a 2.00 build exists for the rack |
 | Q2 | Whether the QSR's EPROM is socketed, and its part number |
-| Q3 | Whether the QSR has a hidden test mode like other Alesis units |
+| Q3 | Whether the K4 keys are read at power-on or at any time, and where the 1.02 code tests them |
+| Q4 | Whether the code's accesses to `09xxxx` (about 140) read the EPROM mirror (A2) or are RAM, as one reading of the code has it |

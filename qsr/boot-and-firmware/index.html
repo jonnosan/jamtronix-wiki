@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis QSR: Boot and firmware", "url": "https://wiki.jamtronix.com/qsr/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Alesis QSR: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Alesis QSR: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/qsr/boot-and-firmware/"><meta property="og:description" content="Alesis QSR: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/qsr.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis QSR: Boot and firmware", "url": "https://wiki.jamtronix.com/qsr/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Alesis QSR: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Alesis QSR: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/qsr/boot-and-firmware/"><meta property="og:description" content="Alesis QSR: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/qsr.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">QSR pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/qsr/">QSR</a> › Boot and firmware · last changed 28 Dec 2026 (555ed00) · <a id="report" data-title="QSR Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qsr/boot-and-firmware.md">GitHub</a> · <a href="/qsr/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Alesis QSR: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/qsr/boot-and-firmware/ (last changed 28 Dec 2026, 555ed00). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/qsr/" >Overview</a><a href="/qsr/midi-documented/" >Documented MIDI</a><a href="/qsr/midi-undocumented/" >Undocumented MIDI</a><a href="/qsr/hardware/" >Hardware</a><a href="/qsr/boot-and-firmware/" class="on">Boot and firmware</a><a href="/qsr/file-formats/" >File formats</a><a href="/qsr/menu-map/" >Menu map</a><a href="/qsr/sources/" >Sources</a><a href="/qsr/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="alesis-qsr-boot-and-firmware">Alesis QSR: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">QSR pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/qsr/">QSR</a> › Boot and firmware · last changed 30 Dec 2026 (ccecbc7) · <a id="report" data-title="QSR Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qsr/boot-and-firmware.md">GitHub</a> · <a href="/qsr/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Alesis QSR: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/qsr/boot-and-firmware/ (last changed 30 Dec 2026, ccecbc7). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/qsr/" >Overview</a><a href="/qsr/midi-documented/" >Documented MIDI</a><a href="/qsr/midi-undocumented/" >Undocumented MIDI</a><a href="/qsr/hardware/" >Hardware</a><a href="/qsr/boot-and-firmware/" class="on">Boot and firmware</a><a href="/qsr/file-formats/" >File formats</a><a href="/qsr/menu-map/" >Menu map</a><a href="/qsr/sources/" >Sources</a><a href="/qsr/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="alesis-qsr-boot-and-firmware">Alesis QSR: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -70,7 +70,9 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div>
-<p>Alesis published no image and no version list for the QSR.</p>
+<p>| V4 | QSR program 1.02, read here | 524,288 bytes, "QSR  V1.02      April 22, 1997" at <code>0x9ECA</code> after the byte swap; SHA-256s in <a href="/qsr/sources/#firmware-builds-read">Sources</a> | 1.02 | code |</p>
+<p>Alesis published no image and no version list for the QSR. The dump has each 16-bit word's two bytes the wrong way
+round for the big-endian H8/510; swapping every byte pair gives the image the CPU sees (<span class="t t-code">code</span>; <a href="#J1">J1</a>).</p>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -83,8 +85,8 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tbody>
 <tr>
 <td><a class="rid" id="B1" href="#B1">B1</a></td>
-<td>the H8/510 starts at the vector in <code>000000</code>; on the QS6.1 1.01 that is <code>0001F4</code></td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/alanmarcero/OpenAM-QS61/blob/main/docs/HARDWARE.md">alanmarcero/OpenAM-QS61</a>)</td>
+<td>the H8/510 starts at the vector in <code>000000</code>: <code>0001F4</code> in the QSR's 1.02, as on the QS6.1 1.01; the start-up code sets the on-chip ports, both serial units (MIDI at 31.25 kbaud), the timers and the bus controller</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/alanmarcero/OpenAM-QS61/blob/main/docs/HARDWARE.md">alanmarcero/OpenAM-QS61</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="B2" href="#B2">B2</a></td>
@@ -128,7 +130,9 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div>
-<p>No service test mode is documented for the QSR.</p>
+<p>| K4 | <strong>MIDI CH ← and →</strong> held | the self-test menu: Cursor ← or → picks a test, STORE runs it, either Cursor key leaves it. Tests 0–9: EPROM, SRAM, MIDI I/O (a cable from MIDI OUT to IN), PC I/O (pins 3 and 5 of the serial port joined), F/X DRAM, sound ROM, switches, encoder and LEDs, display, audio. The 1.02 menu text is at <code>0x1A5AA</code>, its result labels at <code>0x1AE7F</code> | the SRAM and F/X DRAM tests write their memory (inferred) | documented (<a href="https://github.com/jzemeocala/Alesis-Archive-Project/blob/HEAD/Alesis%20QS%20Service%20Manual.pdf">QS service manual</a> 3.13); code |</p>
+<p>The service manual gives this as the QSR's own self test (there is no automated run on the QSR); whether the keys must
+be held at power-on, as on the keyboards, it doesn't say.</p>
 <h2 id="firmware-update">Firmware update</h2>
 <div class="tw"><table>
 <thead>
@@ -141,8 +145,8 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tbody>
 <tr>
 <td><a class="rid" id="U1" href="#U1">U1</a></td>
-<td>The program is in an EPROM and no loader is documented, so an update is a new chip</td>
-<td><span class="t t-inferred">inferred</span></td>
+<td>The program is in an EPROM and no loader is documented or found in the 1.02 code (no SysEx opcode or card routine that writes it), so an update is a new chip</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the new chip)</td>
 </tr>
 <tr>
 <td><a class="rid" id="U2" href="#U2">U2</a></td>
@@ -153,6 +157,48 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td><a class="rid" id="U3" href="#U3">U3</a></td>
 <td>The serial port and the Flash-card SysEx write cards, not the program</td>
 <td><span class="t t-documented">documented</span> (Sound Bridge); <span class="t t-reported">reported</span> (<a href="https://github.com/jbryan/claude-qsr-control">jbryan/claude-qsr-control</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Row</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>QSR 1.02, 524,288 bytes (SHA-256 in <a href="/qsr/sources/#firmware-builds-read">Sources</a>). <strong>Swap the bytes of every 16-bit word first</strong> (in Python: <code>bytes(b for i in range(0, len(d), 2) for b in (d[i+1], d[i]))</code>), then import the swapped file; the dump as it is reads text in pairs ("iPna" for "Piano") and disassembles to nothing (<span class="t t-code">code</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>H8:BE:16:H8520Max</code> from the H8/500 module <a href="https://github.com/c4ashley/ghidra-h8-500">c4ashley/ghidra-h8-500</a> (installed into Ghidra's Processors folder; not built in), compiler <code>default</code> (<span class="t t-code">code</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>one block, file offset 0 at <code>000000</code>, length <code>0x80000</code>; the H8/510 runs in maximum mode with 24-bit linear addresses and no bank register (<span class="t t-code">code</span>). Add RAM <code>100000</code>–<code>11FFFF</code> and the on-chip registers <code>00FE80</code>–<code>00FFFF</code> as uninitialised blocks before importing the labels</td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>reset <code>0001F4</code> from the 4-byte vector at <code>000000</code>; the vector table runs to <code>0000F3</code>, unused entries pointing at <code>007F24</code>; handlers at <code>007C0C</code>, <code>000E32</code>, <code>000E43</code>, <code>000E98</code>, <code>000F0E</code>, <code>000F1F</code>, <code>000F6D</code> and <code>009EF0</code> (<span class="t t-code">code</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the SysEx dump header template <code>0xE35E</code>, the Flash ACK and NACK templates <code>0xEB59</code> and <code>0xEB60</code>, the opcode-<code>17</code> template <code>0xE7DE</code>, the identity-reply prefix <code>0xE473</code>, the serial units at <code>00FEC8</code> and <code>00FED0</code>, the self-test text <code>0x1A5AA</code> (<span class="t t-code">code</span>); the full list is <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qsr/ghidra-labels.csv">ghidra-labels.csv</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>the byte swap above: reset is <code>0001F4</code>, while <code>0xF401</code> in the unswapped dump is part of a text table. The H8/500 decompiler is unreliable here (the handler at <code>009EF0</code> doesn't decode): read each function from its own start in the listing (<span class="t t-code">code</span>)</td>
 </tr>
 </tbody>
 </table></div>
@@ -175,11 +221,15 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
-<td>Whether the QSR has a hidden test mode like other Alesis units</td>
+<td>Whether the K4 keys are read at power-on or at any time, and where the 1.02 code tests them</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Whether the code's accesses to <code>09xxxx</code> (about 140) read the EPROM mirror (A2) or are RAM, as one reading of the code has it</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">QSR pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/qsr/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/qsr/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/qsr/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/qsr/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/qsr/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/qsr/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/qsr/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/qsr/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from fb2bd58 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">QSR pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/qsr/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/qsr/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/qsr/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/qsr/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/qsr/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/qsr/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/qsr/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/qsr/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 67d6a02 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
