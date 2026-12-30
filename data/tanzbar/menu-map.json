@@ -1,0 +1,792 @@
+{
+ "device": "tanzbar",
+ "home": [
+  "trig"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Rec/ManTrg",
+   "What it does": "with no key, switches Manual Trigger and Play mode; held with an instrument key, Record mode on that track",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Acc/Bnd",
+   "What it does": "accent level (off, green, red); with Shift, the bend function",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Sound",
+   "What it does": "the hidden parameter in Record mode; with an instrument key, the instrument for Knob Record; notes on the CV tracks",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Roll/Flam",
+   "What it does": "rolls in Play mode (held: the roll rate on steps 1–4); flams in Record mode",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "Chain",
+   "What it does": "the Fill function: held with step keys, a chain of up to 16 patterns; pressed, chain on or off",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "A/B",
+   "What it does": "plays the B half of a pattern; in Record mode copies A to B",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "Pattern (Bank)",
+   "What it does": "opens pattern selection; with Shift, the bank (1 green, 2 red, 3 orange)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Step/instrument keys 1–16",
+   "What it does": "instruments, tracks, steps, patterns; with Shift the function printed below each (Step Length, Scale, AB On/Off, St Patt, Clr Patt, Set A, Set B, Set C, Dump, Roll Rec, Knob Rec, Meas, Sync, Gate, Man/Step, Setup); notes C to c for the CV tracks",
+   "Remote": "drum notes on channel 3",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Play",
+   "What it does": "starts and stops the sequencer, also when it follows MIDI clock",
+   "Remote": "MIDI start and stop, at In 2",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "Shuffle",
+   "What it does": "opens the shuffle page (16 amounts on the step keys)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "Select",
+   "What it does": "confirms a function; in Play mode, reloads the pattern's stored sound settings; held with steps, selects them for editing",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "Shift",
+   "What it does": "the second functions; cancels a function",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "Data (Tempo)",
+   "What it does": "the extra parameter of the chosen instrument; with Shift, the tempo",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "Sound knobs",
+   "What it does": "each instrument's parameters, stored per step in Step and Jam modes",
+   "Remote": "CCs on channel 10",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "Level knobs and Master",
+   "What it does": "each instrument's level and the master level; not stored",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C16",
+   "Control": "CV1–CV3, Gate 1–2, Start, Sync",
+   "What it does": "the CV/gate and sync sockets on the top panel",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C17",
+   "Control": "Power, MIDI and audio sockets",
+   "What it does": "the rear panel",
+   "Remote": "—",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "trig": {
+   "ID": "S1",
+   "State": "`trig`",
+   "You see": "Rec/ManTrg green; step keys play the sounds",
+   "Path": "(home)",
+   "Set here": "knobs, levels",
+   "Tag": "documented"
+  },
+  "play": {
+   "ID": "S2",
+   "State": "`play`",
+   "You see": "Rec/ManTrg off; a running pattern; step keys mute tracks",
+   "Path": "Rec/ManTrg",
+   "Set here": "mutes, accent for rolls, rolls, fill, A/B, shuffle",
+   "Tag": "documented"
+  },
+  "pattern": {
+   "ID": "S3",
+   "State": "`pattern`",
+   "You see": "Pattern light on; used patterns red, the current one orange",
+   "Path": "Rec/ManTrg, Pattern",
+   "Set here": "the pattern (step key), set (Shift + Set A–C), bank (Shift + Bank)",
+   "Tag": "documented"
+  },
+  "rec": {
+   "ID": "S4",
+   "State": "`rec`",
+   "You see": "Rec/ManTrg red; the track's key green, its steps red",
+   "Path": "Rec/ManTrg+BD1",
+   "Set here": "steps, accents, bend, flam, per-step sounds, track length, shuffle",
+   "Tag": "documented"
+  },
+  "shuffle": {
+   "ID": "S5",
+   "State": "`shuffle`",
+   "You see": "all step lights flash",
+   "Path": "Rec/ManTrg, Shuffle",
+   "Set here": "shuffle amount 1–16",
+   "Tag": "documented"
+  },
+  "fn.steplength": {
+   "ID": "S6",
+   "State": "`fn.steplength`",
+   "You see": "step lights flash green",
+   "Path": "Rec/ManTrg+BD1, Shift+Step Length",
+   "Set here": "the track's length 1–16",
+   "Tag": "documented"
+  },
+  "fn.scale": {
+   "ID": "S7",
+   "State": "`fn.scale`",
+   "You see": "step lights 1–4 flash green",
+   "Path": "Rec/ManTrg, Shift+Scale",
+   "Set here": "32nds, 16th triplets, 16ths, 8th triplets",
+   "Tag": "documented"
+  },
+  "fn.store": {
+   "ID": "S8",
+   "State": "`fn.store`",
+   "You see": "the current pattern flashes green, used locations red",
+   "Path": "Rec/ManTrg, Shift+St Patt",
+   "Set here": "the location to store to",
+   "Tag": "documented"
+  },
+  "fn.rollrec": {
+   "ID": "S9",
+   "State": "`fn.rollrec`",
+   "You see": "step 10 green (off) or red (on)",
+   "Path": "Rec/ManTrg, Shift+Roll Rec",
+   "Set here": "Roll Record",
+   "Tag": "documented"
+  },
+  "fn.knobrec": {
+   "ID": "S10",
+   "State": "`fn.knobrec`",
+   "You see": "Select flashes",
+   "Path": "Rec/ManTrg, Shift+Knob Rec",
+   "Set here": "Knob Record on",
+   "Tag": "documented"
+  },
+  "fn.meas": {
+   "ID": "S11",
+   "State": "`fn.meas`",
+   "You see": "step lights flash green",
+   "Path": "Rec/ManTrg, Shift+Meas",
+   "Set here": "the pattern's step count 1–16",
+   "Tag": "documented"
+  },
+  "fn.sync": {
+   "ID": "S12",
+   "State": "`fn.sync`",
+   "You see": "step 13 green (outputs) or red (inputs)",
+   "Path": "Rec/ManTrg, Shift+Sync",
+   "Set here": "Start and Sync as inputs or outputs",
+   "Tag": "documented"
+  },
+  "fn.gate": {
+   "ID": "S13",
+   "State": "`fn.gate`",
+   "You see": "steps 1 and 2 flash green",
+   "Path": "Rec/ManTrg, Shift+Gate",
+   "Set here": "invert gate 1 or 2 (red = inverted)",
+   "Tag": "documented"
+  },
+  "fn.recmode": {
+   "ID": "S14",
+   "State": "`fn.recmode`",
+   "You see": "step 15 green, red or orange",
+   "Path": "Rec/ManTrg, Shift+Man/Step",
+   "Set here": "Manual, Step or Jam record mode",
+   "Tag": "documented"
+  },
+  "setup.menu": {
+   "ID": "S15",
+   "State": "`setup.menu`",
+   "You see": "step lights 1–10 flash",
+   "Path": "Shift+Setup",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "setup.learn": {
+   "ID": "S16",
+   "State": "`setup.learn`",
+   "You see": "an instrument light flashes, waiting for a note",
+   "Path": "Shift+Setup, 1",
+   "Set here": "drum notes and channel",
+   "Tag": "documented"
+  },
+  "setup.tune": {
+   "ID": "S17",
+   "State": "`setup.tune`",
+   "You see": "the synth plays a steady 440 Hz",
+   "Path": "Shift+Setup, 2",
+   "Set here": "synth tuning (Data)",
+   "Tag": "documented"
+  },
+  "setup.lead": {
+   "ID": "S18",
+   "State": "`setup.lead`",
+   "You see": "step 3 lit",
+   "Path": "Shift+Setup, 3",
+   "Set here": "lead synth on or off",
+   "Tag": "documented"
+  },
+  "setup.bass": {
+   "ID": "S19",
+   "State": "`setup.bass`",
+   "You see": "step 4 lit",
+   "Path": "Shift+Setup, 4",
+   "Set here": "bass synth on or off",
+   "Tag": "documented"
+  },
+  "setup.divider": {
+   "ID": "S20",
+   "State": "`setup.divider`",
+   "You see": "step 5 green (off) or red (on)",
+   "Path": "Shift+Setup, 5",
+   "Set here": "clock divider",
+   "Tag": "documented"
+  },
+  "setup.mutegroup": {
+   "ID": "S21",
+   "State": "`setup.mutegroup`",
+   "You see": "step 6 off, red or green",
+   "Path": "Shift+Setup, 6",
+   "Set here": "BD1 mutes BD2, or BD2 mutes BD1",
+   "Tag": "documented"
+  },
+  "setup.clearbank": {
+   "ID": "S22",
+   "State": "`setup.clearbank`",
+   "You see": "step 7 flashing",
+   "Path": "Shift+Setup, 7",
+   "Set here": "clear the current bank",
+   "Tag": "documented"
+  },
+  "setup.notesend": {
+   "ID": "S23",
+   "State": "`setup.notesend`",
+   "You see": "step 8 green (on) or red (off)",
+   "Path": "Shift+Setup, 8",
+   "Set here": "MIDI note send",
+   "Tag": "documented"
+  },
+  "setup.startstop": {
+   "ID": "S24",
+   "State": "`setup.startstop`",
+   "You see": "step 9 red (pulse) or green (level)",
+   "Path": "Shift+Setup, 9",
+   "Set here": "start/stop type",
+   "Tag": "documented"
+  },
+  "setup.reset": {
+   "ID": "S25",
+   "State": "`setup.reset`",
+   "You see": "step 10 flashes green",
+   "Path": "Shift+Setup, 10",
+   "Set here": "factory reset of the settings",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "trig",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "trig"
+   ],
+   "do": "Rec/ManTrg",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "play"
+   ],
+   "do": "Rec/ManTrg",
+   "to": "trig",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "trig",
+    "play"
+   ],
+   "do": "Rec/ManTrg+BD1",
+   "to": "rec",
+   "when": "any instrument key picks its track",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "rec"
+   ],
+   "do": "Rec/ManTrg",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "play",
+    "trig"
+   ],
+   "do": "Pattern",
+   "to": "pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "pattern"
+   ],
+   "do": "1",
+   "to": "play",
+   "when": "any step key loads that pattern (at the next bar when running)",
+   "remote": "none",
+   "tag": "documented; end state inferred"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "play",
+    "rec"
+   ],
+   "do": "Shuffle",
+   "to": "shuffle",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "shuffle"
+   ],
+   "do": "Shuffle",
+   "to": "back",
+   "when": "after a step key picks the amount",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "rec"
+   ],
+   "do": "Shift+Step Length",
+   "to": "fn.steplength",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "play"
+   ],
+   "do": "Shift+Scale",
+   "to": "fn.scale",
+   "when": "Play mode only (global)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "play",
+    "rec"
+   ],
+   "do": "Shift+St Patt",
+   "to": "fn.store",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "play"
+   ],
+   "do": "Shift+Roll Rec",
+   "to": "fn.rollrec",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "play"
+   ],
+   "do": "Shift+Knob Rec",
+   "to": "fn.knobrec",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "play"
+   ],
+   "do": "Shift+Meas",
+   "to": "fn.meas",
+   "when": "after the scale",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "play",
+    "trig"
+   ],
+   "do": "Shift+Sync",
+   "to": "fn.sync",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; From inferred"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "play",
+    "trig"
+   ],
+   "do": "Shift+Gate",
+   "to": "fn.gate",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; From inferred"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "play",
+    "trig"
+   ],
+   "do": "Shift+Man/Step",
+   "to": "fn.recmode",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; From inferred"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "fn.*"
+   ],
+   "do": "Select",
+   "to": "back",
+   "when": "confirms",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "fn.store"
+   ],
+   "do": "Shift",
+   "to": "back",
+   "when": "aborts the store",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "trig",
+    "play"
+   ],
+   "do": "Shift+Setup",
+   "to": "setup.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "1",
+   "to": "setup.learn",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "2",
+   "to": "setup.tune",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "3",
+   "to": "setup.lead",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "4",
+   "to": "setup.bass",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "5",
+   "to": "setup.divider",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "6",
+   "to": "setup.mutegroup",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "7",
+   "to": "setup.clearbank",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "8",
+   "to": "setup.notesend",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "9",
+   "to": "setup.startstop",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "10",
+   "to": "setup.reset",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "setup.*"
+   ],
+   "do": "Select",
+   "to": "back",
+   "when": "stores the value and closes the menu",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "setup.*"
+   ],
+   "do": "Shift",
+   "to": "back",
+   "when": "cancels",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "setup.clearbank"
+   ],
+   "do": "7",
+   "to": "trig",
+   "when": "the second press clears the bank",
+   "remote": "none",
+   "tag": "documented; end state inferred"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "setup.learn"
+   ],
+   "do": "wait",
+   "to": "setup.learn",
+   "when": "each note received moves on to the next instrument; Select stores at the end",
+   "remote": "drum notes",
+   "tag": "documented"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "play",
+    "rec"
+   ],
+   "do": "Shift+Clr Patt",
+   "to": "same",
+   "when": "clears the current pattern",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "play"
+   ],
+   "do": "Shift+Dump",
+   "to": "same",
+   "when": "sends the current bank",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "play",
+    "pattern"
+   ],
+   "do": "Shift+Set A",
+   "to": "same",
+   "when": "Set A; Set B and Set C likewise",
+   "remote": "CC 0",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`setup.clearbank`, M34",
+   "What happens": "the current bank's 16 patterns are erased; no undo",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`setup.reset`",
+   "What happens": "the global settings return to the factory values",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "M36",
+   "What happens": "the current pattern is erased; no undo",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`fn.store`",
+   "What happens": "overwrites the chosen location; no undo",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "any received bank dump",
+   "What happens": "replaces the current bank at once",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

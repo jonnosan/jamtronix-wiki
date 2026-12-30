@@ -1,0 +1,550 @@
+{
+ "device": "tanzmaus",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Snd (Play)",
+   "What it does": "held with a step key: the hidden sound parameter (attack transient, sample, LFO speed and wave); with Shift, start and stop",
+   "Remote": "MIDI start, stop",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Select",
+   "What it does": "reloads the pattern's sounds; with Shift, stores the knobs' sounds in the pattern; held with steps, selects them for editing; locks edited steps; confirms MIDI learn",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Rec (Real)",
+   "What it does": "Play mode, Manual Trigger; held with a step key, Step Record on that track; with Shift, Realtime Record",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Patt (Bnk)",
+   "What it does": "held with a step key: loads that pattern; with Shift, the bank",
+   "Remote": "program change 0–63 (inferred)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "A/B (Chain)",
+   "What it does": "plays part A or B (manual A/B mode); held with step keys, a chain of up to 16 patterns; with Shift, chain on or off",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Shift",
+   "What it does": "the functions printed under the step keys; closes a function",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "Step keys 1–16",
+   "What it does": "tracks BD, BD LFO, SD, RS, CP, CP LFO, TT, TT LFO, SP1, SP1 ALT, SP1 LFO, SP2, SP2 ALT, SP2 LFO; steps; values; with Shift: Shuffle, Last Step, Scale, A/B Toggle, Store Pattern, Clear Pattern, Copy A, Copy B, Dump Patt Bnk, Flam, Manual/Step Mode, Accent 1–4, Setup",
+   "Remote": "notes play the learned instruments",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Sound knobs",
+   "What it does": "19: BD six, SD three, CP two, TT four, SP1 and SP2 two each",
+   "Remote": "CCs on the instrument's channel",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Tempo",
+   "What it does": "about 30–180 BPM",
+   "Remote": "MIDI clock",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "Data",
+   "What it does": "each instrument's extra parameter, or an LFO's amount",
+   "Remote": "CC",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "Level knobs and Master Level",
+   "What it does": "one per instrument; not stored",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "Power, MIDI and audio sockets",
+   "What it does": "the rear panel",
+   "Remote": "—",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "both Rec lights off; step lights show mutes (dimmed when muted)",
+   "Path": "(home)",
+   "Set here": "patterns, mutes, sounds, tempo",
+   "Tag": "documented; home inferred"
+  },
+  "trig": {
+   "ID": "S2",
+   "State": "`trig`",
+   "You see": "left Rec light on",
+   "Path": "Rec",
+   "Set here": "sounds; step keys play the instruments",
+   "Tag": "documented"
+  },
+  "rec.step": {
+   "ID": "S3",
+   "State": "`rec.step`",
+   "You see": "right Rec light on; the track's steps lit",
+   "Path": "Rec+BD",
+   "Set here": "steps, accents, flams, per-step sounds, the hidden parameter, LFOs",
+   "Tag": "documented"
+  },
+  "rec.real": {
+   "ID": "S4",
+   "State": "`rec.real`",
+   "You see": "(Realtime Record armed; starts at the next step 1)",
+   "Path": "Rec+BD, Shift+Rec",
+   "Set here": "knob movements over one pattern loop",
+   "Tag": "documented"
+  },
+  "shift.shuffle": {
+   "ID": "S5",
+   "State": "`shift.shuffle`",
+   "You see": "Shift flashing; the step of the current shuffle lit",
+   "Path": "Shift+Shuffle",
+   "Set here": "shuffle, 1–16",
+   "Tag": "documented"
+  },
+  "shift.laststep": {
+   "ID": "S6",
+   "State": "`shift.laststep`",
+   "You see": "Shift flashing; the current last step lit",
+   "Path": "Shift+Last Step",
+   "Set here": "pattern (or, in Record mode, track) length 1–16",
+   "Tag": "documented"
+  },
+  "shift.scale": {
+   "ID": "S7",
+   "State": "`shift.scale`",
+   "You see": "Shift flashing; one of steps 1–5 lit",
+   "Path": "Shift+Scale",
+   "Set here": "32nds, 16th triplets, 16ths, 8th triplets, 8ths; only when stopped in Play mode",
+   "Tag": "documented"
+  },
+  "shift.store": {
+   "ID": "S8",
+   "State": "`shift.store`",
+   "You see": "all step lights flashing",
+   "Path": "Shift+Store Pattern",
+   "Set here": "the location, a step key",
+   "Tag": "documented"
+  },
+  "shift.flam": {
+   "ID": "S9",
+   "State": "`shift.flam`",
+   "You see": "Shift and all steps flashing",
+   "Path": "Rec+BD, Shift+Flam",
+   "Set here": "one of 16 flam patterns for the selected steps",
+   "Tag": "documented"
+  },
+  "setup.menu": {
+   "ID": "S10",
+   "State": "`setup.menu`",
+   "You see": "Shift flashing; steps 1–8 show the settings",
+   "Path": "Shift+Setup",
+   "Set here": "switches 2–8 toggle on their step",
+   "Tag": "documented"
+  },
+  "setup.learn": {
+   "ID": "S11",
+   "State": "`setup.learn`",
+   "You see": "the instruments' lights in turn, waiting for a note",
+   "Path": "Shift+Setup, 1",
+   "Set here": "a note and channel per instrument",
+   "Tag": "documented"
+  },
+  "setup.version": {
+   "ID": "S12",
+   "State": "`setup.version`",
+   "You see": "two step lights: the version",
+   "Path": "Shift+Setup, 16",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "play"
+   ],
+   "do": "Rec",
+   "to": "trig",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "trig"
+   ],
+   "do": "Rec",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "play",
+    "trig"
+   ],
+   "do": "Rec+BD",
+   "to": "rec.step",
+   "when": "any track key picks its track",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "rec.step",
+    "rec.real"
+   ],
+   "do": "Rec",
+   "to": "play",
+   "when": "lights off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "rec.step"
+   ],
+   "do": "Shift+Rec",
+   "to": "rec.real",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "rec.real"
+   ],
+   "do": "wait",
+   "to": "rec.step",
+   "when": "after one pattern loop",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "play",
+    "rec.step"
+   ],
+   "do": "Shift+Shuffle",
+   "to": "shift.shuffle",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "play",
+    "rec.step"
+   ],
+   "do": "Shift+Last Step",
+   "to": "shift.laststep",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "play"
+   ],
+   "do": "Shift+Scale",
+   "to": "shift.scale",
+   "when": "stopped",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "play",
+    "rec.step"
+   ],
+   "do": "Shift+Store Pattern",
+   "to": "shift.store",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "rec.step"
+   ],
+   "do": "Shift+Flam",
+   "to": "shift.flam",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "shift.*"
+   ],
+   "do": "Shift",
+   "to": "back",
+   "when": "closes; in `shift.store` it aborts",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "shift.store"
+   ],
+   "do": "1",
+   "to": "back",
+   "when": "any step key stores to that location",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "play",
+    "trig",
+    "rec.step"
+   ],
+   "do": "Shift+Setup",
+   "to": "setup.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "1",
+   "to": "setup.learn",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "16",
+   "to": "setup.version",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "2",
+   "to": "same",
+   "when": "steps 2–8 each toggle their switch",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "setup.*"
+   ],
+   "do": "Shift",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "setup.learn"
+   ],
+   "do": "Select",
+   "to": "back",
+   "when": "when every instrument has a note; the Select light flashes",
+   "remote": "notes",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "play",
+    "rec.step"
+   ],
+   "do": "Shift+A/B Toggle",
+   "to": "same",
+   "when": "auto or manual A/B",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "play",
+    "rec.step"
+   ],
+   "do": "Shift+Clear Pattern",
+   "to": "same",
+   "when": "the part shown; twice, the whole pattern",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "play",
+    "rec.step"
+   ],
+   "do": "Shift+Copy A",
+   "to": "same",
+   "when": "copies part A to B (Copy B the other way)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "play"
+   ],
+   "do": "Shift+Dump Patt Bnk",
+   "to": "same",
+   "when": "stopped: sends the current bank",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "play"
+   ],
+   "do": "Shift+Manual/Step Mode",
+   "to": "same",
+   "when": "toggles Manual and Step mode",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "rec.step"
+   ],
+   "do": "Shift+Accent 1",
+   "to": "same",
+   "when": "the accent for selected steps (Accent 2–4 likewise)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "play"
+   ],
+   "do": "Patt/Bnk+1",
+   "to": "same",
+   "when": "loads pattern 1 of the bank (any step key)",
+   "remote": "program change (inferred)",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "play"
+   ],
+   "do": "Shift+Patt/Bnk",
+   "to": "same",
+   "when": "the next bank",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "play",
+    "trig",
+    "rec.step"
+   ],
+   "do": "Shift+Play",
+   "to": "same",
+   "when": "starts or stops the sequencer",
+   "remote": "MIDI start, stop",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`shift.store`, M14",
+   "What happens": "overwrites that location; no undo",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M22",
+   "What happens": "erases part or all of the pattern; no undo",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "a received bank dump in `play`",
+   "What happens": "replaces the selected bank; no undo",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "Shift + Select",
+   "What happens": "overwrites the sounds stored in the pattern",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

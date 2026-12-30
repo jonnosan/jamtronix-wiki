@@ -1,0 +1,834 @@
+{
+ "device": "tanzbar-2",
+ "home": [
+  "trig"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "MAN TRG/RECORD",
+   "What it does": "switches Manual-Trigger and Record mode; held with an instrument key, Record mode on that track",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "KNOB RECORD",
+   "What it does": "records knob movements for a pattern loop (Step Mode, Record mode)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "ACCENT",
+   "What it does": "steps through four accent levels (light off, green, red, both)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "ROLL/FLAM",
+   "What it does": "held with a white key: the flam (or roll) setting",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "LFO",
+   "What it does": "turns on a track's LFO; with SHIFT, Mute LFO",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "MUTE",
+   "What it does": "mute mode: instrument keys mute tracks",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "CHAIN (GLIDE)",
+   "What it does": "with a black key, programs a chain; with SHIFT, glide for the synth",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "White keys 1–16",
+   "What it does": "instruments (SYNTH, KICK 1, KICK 2, MIDI 1, TOM 1–3, MIDI 2, VOICE 1–3, CLAP, RIMSHOT, RIDE, CRASH 1, CRASH 2), steps, notes; with SHIFT the function printed below (SHUFFLE, LAST STEP, SCALE, COPY, PASTE, STORE, CLEAR, DUMP, MAN/STEP, REAL REC, MIDI LEARN, MIDI CLOCK, MIDI NOTES, MIDI CC, MIDI THRU, MISC)",
+   "Remote": "notes play the instruments",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Black keys 0–9",
+   "What it does": "pattern and chain numbers; the alternate instruments (SN 1, SN 2, CO 1–3, CLHH, OHH, PERC 1–3); sharps when the keys play notes",
+   "Remote": "notes",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "PATTERN SHIFT",
+   "What it does": "held with black keys: pattern selection; with a white key: its second function",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "INSTRUMENT/SEL",
+   "What it does": "selects an instrument while running; confirms a function; held with a step, edits it",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "SAMPLE",
+   "What it does": "held with a white key: picks one of 16 samples for a sample instrument",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "BAR A, B, C, D",
+   "What it does": "the bar to edit; two held together set the order they play in",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "PLAY",
+   "What it does": "starts and stops; its light red for the internal clock, green for an external one",
+   "Remote": "MIDI start, stop",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "TEMPO",
+   "What it does": "held with DATA1: the tempo in BPM",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C16",
+   "Control": "DATA1, DATA2",
+   "What it does": "encoders: the two values on the display; pressed at power-on, the update loader by the German edition",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C17",
+   "Control": "DATA3, DATA4",
+   "What it does": "keys: further parameters (an LFO's wave and target, octave, on/off choices); held at power-on, the update loader by the English edition",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C18",
+   "Control": "Sound knobs",
+   "What it does": "the analogue and sample sections' parameters",
+   "Remote": "CCs (the chart)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C19",
+   "Control": "Level faders",
+   "What it does": "a fader per voice group and MASTER",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C20",
+   "Control": "Display",
+   "What it does": "the page and its values",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C21",
+   "Control": "Power, USB, MIDI and audio sockets",
+   "What it does": "the rear panel",
+   "Remote": "—",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "trig": {
+   "ID": "S1",
+   "State": "`trig`",
+   "You see": "MAN TRG/RECORD green; white keys play the instruments",
+   "Path": "(home)",
+   "Set here": "the instrument's two values on DATA1 and DATA2",
+   "Tag": "documented; home inferred"
+  },
+  "rec": {
+   "ID": "S2",
+   "State": "`rec`",
+   "You see": "MAN TRG/RECORD red; the instrument and two values on the display; new steps flash red",
+   "Path": "MAN TRG/RECORD+KICK 1",
+   "Set here": "steps, accents, flams, samples, per-step values (Step Mode)",
+   "Tag": "documented"
+  },
+  "pattern": {
+   "ID": "S3",
+   "State": "`pattern`",
+   "You see": "LOAD PATTERN",
+   "Path": "PATTERN SHIFT+0",
+   "Set here": "the pattern, two digits on the black keys, or DATA1; empty ones can't be chosen",
+   "Tag": "documented"
+  },
+  "chain": {
+   "ID": "S4",
+   "State": "`chain`",
+   "You see": "No. and Pattern",
+   "Path": "CHAIN+0",
+   "Set here": "a chain of patterns",
+   "Tag": "documented"
+  },
+  "mute": {
+   "ID": "S5",
+   "State": "`mute`",
+   "You see": "MUTE light red",
+   "Path": "MUTE",
+   "Set here": "mutes, by instrument key",
+   "Tag": "documented"
+  },
+  "mutelfo": {
+   "ID": "S6",
+   "State": "`mutelfo`",
+   "You see": "the LFO light green",
+   "Path": "SHIFT+LFO",
+   "Set here": "LFO mutes, by instrument key",
+   "Tag": "documented"
+  },
+  "shift.shuffle": {
+   "ID": "S7",
+   "State": "`shift.shuffle`",
+   "You see": "the function's name",
+   "Path": "SHIFT+SYNTH",
+   "Set here": "shuffle, on white keys 1–16",
+   "Tag": "documented"
+  },
+  "shift.laststep": {
+   "ID": "S8",
+   "State": "`shift.laststep`",
+   "You see": "",
+   "Path": "SHIFT+KICK 1",
+   "Set here": "steps per bar (all tracks in Manual-Trigger, per track in Record mode)",
+   "Tag": "documented"
+  },
+  "shift.scale": {
+   "ID": "S9",
+   "State": "`shift.scale`",
+   "You see": "",
+   "Path": "SHIFT+KICK 2",
+   "Set here": "32nds, 16th triplets, 16ths, 8th triplets, 8ths (keys 1–5)",
+   "Tag": "documented"
+  },
+  "shift.copy": {
+   "ID": "S10",
+   "State": "`shift.copy`",
+   "You see": "which bar to copy",
+   "Path": "SHIFT+MIDI 1",
+   "Set here": "the bar (A–D)",
+   "Tag": "documented"
+  },
+  "shift.paste": {
+   "ID": "S11",
+   "State": "`shift.paste`",
+   "You see": "",
+   "Path": "SHIFT+TOM 1",
+   "Set here": "the bar to paste to",
+   "Tag": "documented"
+  },
+  "shift.store": {
+   "ID": "S12",
+   "State": "`shift.store`",
+   "You see": "",
+   "Path": "SHIFT+TOM 2",
+   "Set here": "the location, on the black keys",
+   "Tag": "documented"
+  },
+  "shift.clear": {
+   "ID": "S13",
+   "State": "`shift.clear`",
+   "You see": "",
+   "Path": "SHIFT+TOM 3",
+   "Set here": "the bar to clear",
+   "Tag": "documented"
+  },
+  "shift.dump": {
+   "ID": "S14",
+   "State": "`shift.dump`",
+   "You see": "",
+   "Path": "SHIFT+MIDI 2",
+   "Set here": "USB or MIDI, on DATA3",
+   "Tag": "documented"
+  },
+  "shift.manstep": {
+   "ID": "S15",
+   "State": "`shift.manstep`",
+   "You see": "",
+   "Path": "SHIFT+VOICE 1",
+   "Set here": "Manual or Step Mode, on DATA3",
+   "Tag": "documented"
+  },
+  "shift.realrec": {
+   "ID": "S16",
+   "State": "`shift.realrec`",
+   "You see": "Real Time Note",
+   "Path": "SHIFT+VOICE 2",
+   "Set here": "Yes or No, on DATA3",
+   "Tag": "documented"
+  },
+  "shift.learn": {
+   "ID": "S17",
+   "State": "`shift.learn`",
+   "You see": "",
+   "Path": "SHIFT+VOICE 3",
+   "Set here": "a note and channel per instrument, from incoming notes; leaves by itself when all are learned",
+   "Tag": "documented"
+  },
+  "shift.clock": {
+   "ID": "S18",
+   "State": "`shift.clock`",
+   "You see": "",
+   "Path": "SHIFT+CLAP",
+   "Set here": "clock send and receive",
+   "Tag": "documented"
+  },
+  "shift.notes": {
+   "ID": "S19",
+   "State": "`shift.notes`",
+   "You see": "",
+   "Path": "SHIFT+RIMSHOT",
+   "Set here": "note send, on DATA3",
+   "Tag": "documented"
+  },
+  "shift.cc": {
+   "ID": "S20",
+   "State": "`shift.cc`",
+   "You see": "",
+   "Path": "SHIFT+RIDE",
+   "Set here": "CC send (DATA3) and receive (DATA4)",
+   "Tag": "documented"
+  },
+  "shift.thru": {
+   "ID": "S21",
+   "State": "`shift.thru`",
+   "You see": "",
+   "Path": "SHIFT+CRASH 1",
+   "Set here": "MIDI Thru",
+   "Tag": "documented"
+  },
+  "misc.menu": {
+   "ID": "S22",
+   "State": "`misc.menu`",
+   "You see": "",
+   "Path": "SHIFT+CRASH 2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "misc.contrast": {
+   "ID": "S23",
+   "State": "`misc.contrast`",
+   "You see": "",
+   "Path": "SHIFT+CRASH 2, SYNTH",
+   "Set here": "LCD contrast, on DATA1",
+   "Tag": "documented"
+  },
+  "misc.track1": {
+   "ID": "S24",
+   "State": "`misc.track1`",
+   "You see": "",
+   "Path": "SHIFT+CRASH 2, KICK 1",
+   "Set here": "MIDI track 1's two CC numbers (DATA1, DATA2) and channel (DATA3)",
+   "Tag": "documented"
+  },
+  "misc.track2": {
+   "ID": "S25",
+   "State": "`misc.track2`",
+   "You see": "",
+   "Path": "SHIFT+CRASH 2, KICK 2",
+   "Set here": "the same for MIDI track 2",
+   "Tag": "documented"
+  },
+  "loader": {
+   "ID": "S26",
+   "State": "`loader`",
+   "You see": "the display says the unit can be updated; then the step lights fill red; then done",
+   "Path": "power-on: DATA3+DATA4",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "trig",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: DATA3+DATA4",
+   "to": "loader",
+   "when": "by the English edition",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: DATA1+DATA2",
+   "to": "loader",
+   "when": "by the German edition: the encoders pressed",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "trig"
+   ],
+   "do": "MAN TRG/RECORD+KICK 1",
+   "to": "rec",
+   "when": "any instrument key picks its track",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "rec"
+   ],
+   "do": "MAN TRG/RECORD",
+   "to": "trig",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "PATTERN SHIFT+0",
+   "to": "pattern",
+   "when": "the first digit; the second follows",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "pattern"
+   ],
+   "do": "1",
+   "to": "trig",
+   "when": "the second digit loads the pattern",
+   "remote": "none",
+   "tag": "documented; end state inferred"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "CHAIN+0",
+   "to": "chain",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "chain"
+   ],
+   "do": "INSTRUMENT/SEL",
+   "to": "back",
+   "when": "confirms",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "MUTE",
+   "to": "mute",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "mute"
+   ],
+   "do": "MUTE",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+LFO",
+   "to": "mutelfo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "mutelfo"
+   ],
+   "do": "LFO",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+SYNTH",
+   "to": "shift.shuffle",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+KICK 1",
+   "to": "shift.laststep",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+KICK 2",
+   "to": "shift.scale",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+MIDI 1",
+   "to": "shift.copy",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+TOM 1",
+   "to": "shift.paste",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+TOM 2",
+   "to": "shift.store",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+TOM 3",
+   "to": "shift.clear",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+MIDI 2",
+   "to": "shift.dump",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+VOICE 1",
+   "to": "shift.manstep",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+VOICE 2",
+   "to": "shift.realrec",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+VOICE 3",
+   "to": "shift.learn",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+CLAP",
+   "to": "shift.clock",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+RIMSHOT",
+   "to": "shift.notes",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+RIDE",
+   "to": "shift.cc",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+CRASH 1",
+   "to": "shift.thru",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "trig",
+    "rec"
+   ],
+   "do": "SHIFT+CRASH 2",
+   "to": "misc.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "misc.menu"
+   ],
+   "do": "SYNTH",
+   "to": "misc.contrast",
+   "when": "key 1",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "misc.menu"
+   ],
+   "do": "KICK 1",
+   "to": "misc.track1",
+   "when": "key 2",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "misc.menu"
+   ],
+   "do": "KICK 2",
+   "to": "misc.track2",
+   "when": "key 3",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "shift.*",
+    "misc.*"
+   ],
+   "do": "INSTRUMENT/SEL",
+   "to": "back",
+   "when": "confirms and closes",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "shift.clock",
+    "shift.notes"
+   ],
+   "do": "SHIFT+INSTRUMENT/SEL",
+   "to": "back",
+   "when": "confirms for this session only",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "shift.dump"
+   ],
+   "do": "INSTRUMENT/SEL",
+   "to": "same",
+   "when": "starts the dump",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "shift.learn"
+   ],
+   "do": "wait",
+   "to": "trig",
+   "when": "after a note for every instrument",
+   "remote": "notes",
+   "tag": "documented; end state inferred"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "loader"
+   ],
+   "do": "wait",
+   "to": "loader",
+   "when": "the Bootloader tool sends the `.syx`; the display then says done",
+   "remote": "the OS `.syx`",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "loader"
+   ],
+   "do": "power-off",
+   "to": "off",
+   "when": "after done; the new version shows at the next start",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`loader`",
+   "What happens": "the OS is rewritten; one owner was left stuck in the loader after using a generic SysEx tool ([Gearspace](https://gearspace.com/threads/tanzbar-2.1214164/page-14))",
+   "Tag": "documented; the report reported"
+  },
+  {
+   "ID": "K2",
+   "Where": "`shift.store`",
+   "What happens": "overwrites the chosen location",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`shift.clear`",
+   "What happens": "clears the chosen bar",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "a sample transfer",
+   "What happens": "replaces a sample slot; a full sample memory is not signalled",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}
