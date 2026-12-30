@@ -11,7 +11,7 @@ Complete at the level of the edit buttons' menu tabs and the Utility tabs; the P
 |---|---|---|---|---|
 | C1 | Data wheel | presets on the preset screen; values elsewhere | program change picks a preset | documented |
 | C2 | Tab arrows (left, right) | the previous or next menu tab, or preset | none | documented |
-| C3 | Soft knobs 1–3 | turn: the value shown above; push: a sub-menu or a choice such as EXECUTE | none | documented |
+| C3 | Soft knobs 1–4 | turn: the value shown above; push: a sub-menu or a choice such as EXECUTE | none | documented; reported (four knobs: photos in [Reverb listing 104074399](https://reverb.com/item/104074399)) |
 | C4 | VOCALS, EFFECTS, COMP/EQ, MIX, STEP | edit buttons: each opens its own menu tabs | none | documented |
 | C5 | SHIFT, SCALE, MANUAL, CHORDS, EFFECTS (browser) | show only presets of one harmony type | none | documented |
 | C6 | BYPASS, HARMONY | bypass everything; harmonies on or off | footswitch functions | documented |

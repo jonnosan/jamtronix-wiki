@@ -14,7 +14,7 @@ a route.
 
 | ID | Control | What it does | Remote | Tag |
 |---|---|---|---|---|
-| C1 | power (9 V DC jack) | on and off; no switch documented | none | documented |
+| C1 | power: 9 V DC jack, and a slide switch printed "Power on/off" on the board's back edge | on and off | none | documented (the switch: [MidiSizer's build photo](https://midisizer.com/midigal/building-midigal/) of the v1.0a board) |
 | C2 | encoder (turn) | scroll the current list; in brackets, change the value | none | documented |
 | C3 | encoder (click) | put brackets round a value to edit it, click again to keep it (stored at once); in the app list, launch the app shown | none | documented |
 | C4 | encoder (held about 2 s) | open the app list | none | documented |

@@ -117,7 +117,7 @@ None known.
 | P4 | DSPs | an ADSP-2181 at U28, IVL's voice DSP, running the `vmx306` engine from its own EPROM; a Motorola DSP56362 (DSP56300 family) on the VoiceCraft card, with its own flash | documented (the 2181, by the self test); code (both programs); reported (U28) |
 | P5 | Logic | a Xilinx FPGA, part not stated | documented (an FPGA, self test); reported (Xilinx, TC's upgrade troubleshooting service document) |
 | P6 | Sample rates | 44.1 kHz on the main unit; 44.1 or 48 kHz on the card's digital I/O | documented |
-| P7 | Display | an LCD with three soft knobs below it, a three-digit seven-segment preset display, input meter | documented |
+| P7 | Display | an LCD with four soft knobs below it, a three-digit seven-segment preset display, input meter | documented; reported (four knobs: listing photos, [C3](https://wiki.jamtronix.com/voiceprism-plus/menu-map/index.md#C3)) |
 
 ## Chips
 
