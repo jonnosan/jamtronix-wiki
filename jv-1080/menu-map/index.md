@@ -4,7 +4,8 @@ Both units' front panels, from their owner's manuals ([JV-880](https://static.ro
 [JV-1080](https://static.roland.com/assets/media/pdf/JV-1080_OM.pdf)), and the test modes from Roland's service notes.
 States of the JV-880 are in the groups `jv880` and `jv880-utility`, those of the JV-1080 in `jv1080`,
 `jv1080-system` and `jv1080-utility`. Complete at the level of modes, edit sections and Utility functions; parameter
-pages are listed, not mapped one by one. **Nothing was watched on a unit and no firmware was read.**
+pages are listed, not mapped one by one. **Nothing was watched on a unit.** The JV-1080's 1.02 program was read for its
+test mode ([K2](https://wiki.jamtronix.com/jv-1080/boot-and-firmware/index.md#K2)); the moves here are from the documents.
 
 ## Panel
 
@@ -16,12 +17,14 @@ pages are listed, not mapped one by one. **Nothing was watched on a unit and no 
 | C4 | JV-880: DATA dial | change the value; pressed twice quickly, undo | none | documented |
 | C5 | JV-880: TONE SELECT/PARAM SHIFT; TONE SWITCH 1–4 | pick a tone to edit, or switch tones on and off; in performance play 1–3 are MUTE, MONITOR, INFO; in Utility 3 is COMPARE and 4 is ENTER | none | documented |
 | C6 | JV-1080: PATCH, PERFORM (SHIFT + PERFORM: GM), RHYTHM | play modes | none | documented |
-| C7 | JV-1080: EDIT, SYSTEM, UTILITY | edit, system settings, utility | none | documented |
+| C7 | JV-1080: SYSTEM, UTILITY | system settings; write, copy, bulk dump and the other utilities | none | documented |
 | C8 | JV-1080: FUNCTION SELECT (under the display), PAGE ▲ ▼, CURSOR ◄ ► | pick a section or command, page through, move the cursor | none | documented |
 | C9 | JV-1080: VALUE knob, INC, DEC | change the value; the knob pressed plays a preview, pressed twice quickly undoes | none | documented |
 | C10 | JV-1080: SHIFT, ENTER, EXIT | second functions; confirm; leave a screen | none | documented |
 | C11 | JV-1080: USER/CARD, PRESET, EXP, A–D, number buttons | choose a group, bank and number; pick a part or tone | program change and bank select | documented |
 | C12 | JV-1080: EFFECT ON/OFF, PREVIEW | the effect switches; a test note | none | documented |
+| C13 | JV-1080: PARAMETER, PALETTE, 1-8/9-16 | PARAMETER lit: FUNCTION SELECT picks a parameter group to edit (the way into the edit pages); PALETTE: one parameter for several tones or parts; 1-8/9-16: the part group | none | documented |
+| C14 | JV-1080: VOLUME knob | the level of MIX OUT and PHONES | none | documented |
 
 ## Overview
 
@@ -38,7 +41,7 @@ stateDiagram-v2
     jv1080_patch --> jv1080_perform: PERFORM
     jv1080_patch --> jv1080_gm: SHIFT+PERFORM
     jv1080_patch --> jv1080_rhythm: RHYTHM
-    jv1080_patch --> jv1080_patch_edit: EDIT
+    jv1080_patch --> jv1080_patch_edit: PARAMETER
     jv1080_patch --> jv1080_system: SYSTEM
     jv1080_patch --> jv1080_utility: UTILITY
     jv1080_patch --> jv1080_rom_play: SHIFT+ENTER
@@ -79,9 +82,9 @@ inferred.
 | S18 | `jv1080.perform` | the performance and part | PERFORM | choose a performance | documented |
 | S19 | `jv1080.gm` | GM mode | SHIFT+PERFORM | a General MIDI module | documented |
 | S20 | `jv1080.rhythm` | the rhythm set | RHYTHM | choose a rhythm set | documented |
-| S21 | `jv1080.patch-edit` | the patch sections: COMMON, WAVE, LFO, PITCH, TVF, TVA and the control and effect pages, by FUNCTION SELECT | EDIT | every patch parameter | documented |
-| S22 | `jv1080.perform-edit` | the performance sections: COMMON, EFFECTS, MIDI, PART, PITCH, PAN, LEVEL | PERFORM, EDIT | every performance parameter | documented |
-| S23 | `jv1080.rhythm-edit` | the rhythm sections: COMMON, EFFECTS, CONTROL, WAVE, PITCH, TVF, TVA | RHYTHM, EDIT | every rhythm parameter | documented |
+| S21 | `jv1080.patch-edit` | the patch sections: COMMON, WAVE, LFO, PITCH, TVF, TVA and the control and effect pages, by FUNCTION SELECT | PARAMETER | every patch parameter | documented |
+| S22 | `jv1080.perform-edit` | the performance sections: COMMON, EFFECTS, MIDI, PART, PITCH, PAN, LEVEL | PERFORM, PARAMETER | every performance parameter | documented |
+| S23 | `jv1080.rhythm-edit` | the rhythm sections: COMMON, EFFECTS, CONTROL, WAVE, PITCH, TVF, TVA | RHYTHM, PARAMETER | every rhythm parameter | documented |
 | S24 | `jv1080-system.setup` | SETUP: display, power-up mode, outputs | SYSTEM | | documented |
 | S25 | `jv1080-system.midi` | MIDI: unit number, channels, receive switches | SYSTEM, PAGE ▼ | | documented; the page key inferred |
 | S26 | `jv1080-system.tune` | TUNE: master tune, scale tune | SYSTEM, PAGE ▼ x2 | | documented; the page key inferred |
@@ -123,9 +126,9 @@ manual's, and stepping them with PAGE is inferred.
 | M17 | `jv1080.perform`, `jv1080.rhythm`, `jv1080.gm` | PATCH | `jv1080.patch` | | none | documented |
 | M18 | `jv1080.patch`, `jv1080.perform`, `jv1080.rhythm` | SHIFT+PERFORM | `jv1080.gm` | | none | documented |
 | M19 | `jv1080.patch`, `jv1080.perform`, `jv1080.gm` | RHYTHM | `jv1080.rhythm` | | none | documented |
-| M20 | `jv1080.patch` | EDIT | `jv1080.patch-edit` | | none | documented |
-| M21 | `jv1080.perform` | EDIT | `jv1080.perform-edit` | | none | documented |
-| M22 | `jv1080.rhythm` | EDIT | `jv1080.rhythm-edit` | | none | documented |
+| M20 | `jv1080.patch` | PARAMETER | `jv1080.patch-edit` | | none | documented |
+| M21 | `jv1080.perform` | PARAMETER | `jv1080.perform-edit` | | none | documented |
+| M22 | `jv1080.rhythm` | PARAMETER | `jv1080.rhythm-edit` | | none | documented |
 | M23 | `jv1080.patch-edit` | EXIT | `jv1080.patch` | | none | documented |
 | M24 | `jv1080.perform-edit` | EXIT | `jv1080.perform` | | none | documented |
 | M25 | `jv1080.rhythm-edit` | EXIT | `jv1080.rhythm` | | none | documented |

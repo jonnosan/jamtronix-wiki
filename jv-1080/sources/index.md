@@ -13,13 +13,20 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jv80.cpp) lists the JV-880's internal
-ROM, program ROMs 1.00 and 1.01 and its wave ROMs with CRC and SHA-1; [88emuPlayer](https://github.com/dsp56300/gearmulator/blob/main/doc/readme/88emuPlayer.md)
-lists the JV-1080's by size and MD5 in its device selector. Roland never published an image of either.
+| ID | Build | Part | Size | SHA-256 | Origin |
+|---|---|---|---|---|---|
+| W1 | JV-1080 1.02 (NU-10B, 1994/09/12) | program ROM | 1,048,576 bytes | `6101e1fd4c662419d0ee06dc160f72e60ced84d7294481a104be64c993254f56` | a dump shared by an owner |
+
+The CPU's internal ROM and the wave ROMs were not read. The JV-880's 1.01 builds are listed in
+[its own folder](https://wiki.jamtronix.com/jv-880/sources/index.md). [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jv80.cpp)
+lists the JV-880's internal ROM, program ROMs 1.00 and 1.01 and its wave ROMs with CRC and SHA-1;
+[88emuPlayer](https://github.com/dsp56300/gearmulator/blob/main/doc/readme/88emuPlayer.md) lists the JV-1080's by size and
+MD5 in its device selector. Roland never published an image of either.
 
 ## Tools
 
-Text extraction and OCR of the scanned documents; nothing else.
+Text extraction and OCR of the scanned documents; Ghidra with its built-in SuperH (`SuperH:BE:32:SH-1`) for the JV-1080's
+program ROM ([J1](https://wiki.jamtronix.com/jv-1080/boot-and-firmware/index.md#J1)–[J6](https://wiki.jamtronix.com/jv-1080/boot-and-firmware/index.md#J6)).
 
 ## Prior art
 

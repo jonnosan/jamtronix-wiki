@@ -3,7 +3,7 @@
 | ID | Item | Value |
 |---|---|---|
 | I1 | Maker | Roland |
-| I2 | Model(s) covered | the JV-880 multitimbral synthesizer module (1U rack), the JV-80 keyboard's sound engine. Its larger sibling has its own folder, [jv-1080](https://wiki.jamtronix.com/jv-1080/index.md), which also covers the JV-880 from the documents |
+| I2 | Model(s) covered | the JV-880 multitimbral synthesizer module (1U rack), the JV-80 keyboard's sound engine. Its larger sibling has its own folder, [jv-1080](https://wiki.jamtronix.com/jv-1080/index.md), which also covers the JV-880 from the documents and has a read of the JV-1080's 1.02 program, on a different CPU (SH-1) |
 | I3 | Firmware studied | **1.01** (92/12/14 in its test-mode banner): the CPU's internal 32 KB ROM (IC16) and the 256 KB program ROM (IC17), both read; addresses in this folder are CPU addresses for that build, with the two ROMs loaded together as in [J1](https://wiki.jamtronix.com/jv-880/boot-and-firmware/index.md#J1) |
 | I4 | Units examined | none; nothing was sent to a unit |
 | I5 | Findings as of | 30 Dec 2026 |

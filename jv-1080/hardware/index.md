@@ -5,7 +5,8 @@ Archive ([JV-880](https://archive.org/details/Roland_JV-880_Service_Notes_1992),
 [JV-1080](https://archive.org/details/Roland_JV-1080_Service_Notes_1994)): parts lists, block diagrams and test
 procedures. The JV-880's memory map is [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jv80.cpp)'s;
 the JV-1080's chip roles and ROM sizes are also given by
-[88emuPlayer](https://github.com/dsp56300/gearmulator/blob/main/doc/readme/88emuPlayer.md). Nothing was measured.
+[88emuPlayer](https://github.com/dsp56300/gearmulator/blob/main/doc/readme/88emuPlayer.md); the JV-1080's addresses come from a read of
+its 1.02 program ROM. Nothing was measured.
 
 ## I/O
 
@@ -150,11 +151,11 @@ None known.
 | H8 | LC36256 (IC18), JV-880 | battery RAM, 32 KB | `0xC0000` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jv80.cpp)) |
 | H9 | PCM69AP (IC3), uPD6376 (IC8), JV-880 | DACs, main and sub | — | documented |
 | J1 | HD6437034C12F or HD6477034F20 (IC15), JV-1080 | CPU, SH-1, 64 KB internal ROM (mask or OTP) | — | documented |
-| J2 | LH53880S (IC20, 42-pin socket) or 2 × TMS27C040 (IC16, IC19, 32-pin sockets), JV-1080 | program, 8 Mbit | — | documented |
+| J2 | LH53880S (IC20, 42-pin socket) or 2 × TMS27C040 (IC16, IC19, 32-pin sockets), JV-1080 | program, 8 Mbit | `0x0A000000`–`0x0A0FFFFF` | documented; address code |
 | J3 | MBCS30109B, XP, JV-1080 | sound generator and effects DSP, with a 24.576 MHz oscillator | — | documented |
 | J4 | 4 × uPD23C16000 (IC29–IC26), JV-1080 | wave ROMs A–D, 2 MB each | the XP's bus | documented |
 | J5 | M60205-0601FP gate array (IC1), JV-1080 | control, panel, LCD | — | documented |
-| J6 | HM62864 SRAM (IC17), JV-1080 | static RAM, battery-backed by inference | — | documented (part); inferred (backup) |
+| J6 | HM62864 SRAM (IC17), JV-1080 | static RAM, battery-backed by inference | from `0x09000000` (inferred: the code keeps settings and the test-mode flag there) | documented (part); inferred (backup, address) |
 | J7 | TC511664 DRAM (IC18), 2 × M5M44256 DRAM, JV-1080 | working and effects memory, 1 Mbit each; which serves which not stated | — | documented (parts) |
 | J8 | 3 × uPD63200, JV-1080 | DACs, one per output pair | — | documented |
 
@@ -174,9 +175,20 @@ driver, marked not working and without sound); not checked against a schematic. 
 | A6 | `0xC0000`–`0xD7FFF` | battery RAM | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jv80.cpp)) |
 | A7 | `0xE0000`–`0xF7FFF` | the DATA card; reads `FF` when empty | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jv80.cpp)) |
 
-No memory map of the JV-1080 has been published; its program's sizes (64 KB internal, 1 MB external, 8 MB of waves) are
-in [88emuPlayer](https://github.com/dsp56300/gearmulator/blob/main/doc/readme/88emuPlayer.md)'s ROM table (reported),
-and its CPU core and bus model in the [gearmulator source](https://github.com/dsp56300/gearmulator/tree/main/source/cpu/sh2).
+JV-1080, from the 1.02 program ROM (code), partial: only what the code reaches is listed. The SH-1's own areas are
+Hitachi's (documented). The program's sizes (64 KB internal, 1 MB external, 8 MB of waves) are also in
+[88emuPlayer](https://github.com/dsp56300/gearmulator/blob/main/doc/readme/88emuPlayer.md)'s ROM table (reported), and its
+CPU core and bus model in the [gearmulator source](https://github.com/dsp56300/gearmulator/tree/main/source/cpu/sh2).
+
+| ID | Range | Contents | Tag |
+|---|---|---|---|
+| A8 | `0x00000000`–`0x0000FFFF` | the CPU's internal ROM, 64 KB; not in the dump | documented (SH7034, size); code (absent from the image) |
+| A9 | `0x05FFFE00`–`0x05FFFFFF` | the SH7034's on-chip registers; the serial ports at `0x05FFFEC0` (SCI0) and `0x05FFFEC8` (SCI1) | documented (Hitachi); code (used) |
+| A10 | from `0x09000000` | battery RAM: settings and the test-mode flag at `0x0901ED5C`; its size not pinned | code; battery inferred |
+| A11 | `0x0A000000`–`0x0A0FFFFF` | the 1 MB program ROM, starting with the vector-like table | code |
+| A12 | `0x0FFFF000`–`0x0FFFFFFF` | the CPU's internal RAM, 4 KB; some interrupt entries point here | documented (SH7034); code (entries) |
+
+Where the XP chip, the gate array and the DRAM sit was not traced.
 
 ## Sources
 
