@@ -1,6 +1,6 @@
 # Elektron Octatrack: hardware
 
-The chip facts are other people's, from an MKII; we have not opened a unit or read an image.
+The chip and memory facts are other people's, from an MKII, chiefly [mxldyn/octamax](https://github.com/mxldyn/octamax); we have not opened a unit or read an image, and none of them is our finding.
 
 ## I/O
 
@@ -58,7 +58,7 @@ flowchart LR
 
 ### Logical: inside the audio engine, stock firmware
 
-One of the eight audio tracks, as Elektron's manual describes it. How the work is split between the ColdFire and the DSP has not been read.
+One of the eight audio tracks, as Elektron's manual describes it. How the work is split between the ColdFire and the DSP is reported by [mxldyn/octamax](https://github.com/mxldyn/octamax): the ColdFire runs the sequencer and builds a parameter frame for each block, the DSP does the signal work ([BD7](#BD7)).
 
 ```mermaid
 flowchart LR
@@ -100,36 +100,40 @@ flowchart LR
 | BD4 | Effects | two slots per track: filters, EQs, modulation, compressor, lo-fi; the second also delay and reverbs | digital | documented |
 | BD5 | Filter | a multimode filter is one of the effects | digital | documented |
 | BD6 | Mixing | track level after the effects; track 8 can be a master track | digital | documented |
-| BD7 | Chip split | ColdFire runs the system, the DSP the audio | digital | inferred |
+| BD7 | Chip split | ColdFire: kernel, sequencer, voice commands and a parameter frame per block in a ping-pong buffer in shared RAM; DSP: playback, time-stretch, filters, effects | digital | reported ([mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md)) |
 | BD8 | Added blocks | FM machine, bus effects, master stage and others | digital, chip not traced | reported |
 
 ## Specifications
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| H1 | Main CPU | Freescale ColdFire, likely MCF5445x, big-endian | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
-| H2 | Audio DSP | Motorola DSP56xxx (56300 family); its program is uploaded by the boot loader | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
+| H1 | Main CPU | Freescale ColdFire, 32-bit, big-endian, about 266 MHz, likely an MCF5445x: the firmware drives the on-chip ATA controller that family has | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax), which marks the part as an inference; [markandrus/octemu](https://github.com/markandrus/octemu) emulates an MCF54455, [sambanks/octabam](https://github.com/sambanks/octabam)'s emulator an MCF54454, and [70b185/Aggregat](https://github.com/70b185/Aggregat/blob/master/hardware/devices/octatrack.md) reads MCF54454VR266 or MCF5445AVR266 from board photos, at 264 MHz) |
+| H2 | Audio DSP | Freescale DSP56xxx (56300 family): the ColdFire loads its program in 24-bit words; [sambanks/octabam CHIP.md](https://github.com/sambanks/octabam/blob/main/docs/firmware/CHIP.md) names it one dual-core DSP56721 | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax), [sambanks/octabam CHIP.md](https://github.com/sambanks/octabam/blob/main/docs/firmware/CHIP.md)) |
 | H3 | Converters | 44.1 kHz, 24-bit | documented |
 | H4 | Audio I/O | main and cue outs (balanced 1/4"), headphones, inputs A/B and C/D | documented |
 | H5 | Sample RAM | 85.5 MB per project for Flex samples and recorder buffers | documented |
 | H6 | Storage | Compact Flash (UDMA, FAT16/32, up to 64 GB); battery-backed RAM for patterns and parts | documented |
 | H7 | Display | 128 × 64 pixels | reported ([nordseele/octadraw](https://github.com/nordseele/octadraw)) |
+| H8 | Storage bus | Compact Flash through the ColdFire's on-chip ATA controller, by PIO | reported ([mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md)) |
 
 ## Chips
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| P1 | ColdFire | main CPU; MBAR (on-chip peripherals) at `0xFC000000` | `0xFC000000` | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
-| P2 | DSP56xxx | audio DSP; shared RAM at `0x80000000`, its registers at `0x20000000` | `0x80000000`, `0x20000000` | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
+| P1 | ColdFire | main CPU; on-chip peripherals (MBAR) at `0xFC000000`: ATA host `0xFC0451xx`, interrupt controller `0xFC04C010`, PIT `0xFC080000`; FlexBus chip-selects for the ATA, the DSP and RAM | `0xFC000000` | reported ([mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md)) |
+| P2 | DSP56xxx | audio DSP; registers at `0x20000000` (control `00`, command and status `04`, ready `08`, 24-bit data `14`, `18`, `1c`); parameter frames in shared RAM at `0x80000000` | `0x20000000`, `0x80000000` | reported ([mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md)) |
 
 ## Memory map
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
-| R1 | `0x40000400` | main OS load address (1,112,560 bytes in 1.40C) | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
-| R2 | `0x80000000` | DSP shared RAM | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
-| R3 | `0x20000000` | DSP registers | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
-| R4 | `0xFC000000` | ColdFire MBAR | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
+| R1 | `0x40000000` | SDRAM, code: the main OS loads at `0x40000400` (1,112,560 bytes in 1.40C) | reported ([mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md)) |
+| R2 | `0x80000000` | fast shared RAM: voice state, kernel task blocks, the DSP's ping-pong parameter frames (`0x800000e0`) | reported ([mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md)) |
+| R3 | `0x20000000` | DSP registers ([P2](#P2)) | reported ([mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md)) |
+| R4 | `0xFC000000` | ColdFire MBAR ([P1](#P1)) | reported ([mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md)) |
+| R5 | `0x46000000` | SDRAM, data and application objects | reported ([mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md)) |
+| R6 | `0x90000000` | ATA task-file registers (Compact Flash), on FlexBus | reported ([mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md)) |
+| R7 | `0x100b0000` | small globals (current track `0x100b14cc`) in a separate small RAM | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
 
 All from an MKII; the MKI board is not confirmed to match. Free memory ("caves") used by mods is mapped in
 [nordseele/octalab](https://github.com/nordseele/octalab) (reported).

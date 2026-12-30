@@ -7,16 +7,61 @@
 | B1 | Elektron publishes the OS as a `.bin` (for the card) and a `.syx` (for MIDI); the current release is **1.40C** | documented ([Elektron's OS 1.40C notes](https://elektron.se/wp-content/uploads/2025/03/OCTATRACK_OS1.40C_readme.pdf), [Elektron support](https://support.elektron.se/support/solutions/articles/43000568024)) |
 | B2 | `.bin` layout: an `ELUP` header and a seed, then XOR-feedback obfuscation over (length + `ELEK` container of the aPLib-compressed OS), then an additive checksum. **No signature** | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
 | B3 | `.syx` carries the same container in 7-bit SysEx | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
-| B4 | The main OS is 1,112,560 bytes, loaded at `0x40000400`; the RTOS calls itself "ElektronOctatrack DPS-1" | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
-| B5 | MKI vs MKII image: one image for both per [nordseele/octalab](https://github.com/nordseele/octalab); [mxldyn/octamax](https://github.com/mxldyn/octamax) lists updater errors "MK1 not allowed" and "no downgrade", which point to a model check. Unsettled | reported |
+| B4 | The decompressed main OS (`ELEK` section 3, "MAIN OS") is 1,112,560 bytes of ColdFire code, loaded at `0x40000400`; [mxldyn/octamax](https://github.com/mxldyn/octamax) gives its SHA-256 as `164f3122…` (shortened there), with the firmware's own checksum passing on its decode; the kernel's banner is "ElektronOctatrack DPS-1" | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)) |
+| B5 | MKI vs MKII image: one image for both per [nordseele/octalab](https://github.com/nordseele/octalab); [mxldyn/octamax](https://github.com/mxldyn/octamax) lists updater errors "MK1 not allowed" (version below `0156`) and "cannot downgrade" (below `0178`), which point to a model and version check ([B6](#B6)); [elekloader/elekloader](https://github.com/elekloader/elekloader) lists 1.40C for both, its core run on an MKII. Unsettled | reported |
+| B6 | The updater (`0x4007f748`) deobfuscates and checks the file and returns -1 I/O error, -2 not a valid OS, -3 bad length, -4 bad checksum, -5 MK1 OS not allowed (version below `0156`), -6 cannot downgrade (below `0178`); versions are packed ASCII | reported ([mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md)) |
+| B7 | A custom OS is feasible: no layer is signed, the checksum is additive, and [mxldyn/octamax](https://github.com/mxldyn/octamax), [sambanks/octabam](https://github.com/sambanks/octabam) and [elekloader/elekloader](https://github.com/elekloader/elekloader) rebuild valid files from the owner's stock 1.40C | inferred, from [B2](#B2) and the reported tools |
 
 ## Boot sequence
 
 | ID | Point | Tag |
 |---|---|---|
 | K1 | **FUNCTION held at power-on** opens the startup menu; a TRIG key picks: 1 TEST MODE (a self test of the hardware), 2 EMPTY RESET (clears the battery-backed RAM; the card is untouched), 3 MIDI UPGRADE, 4 SEND UPGRADE, 5 EXIT | documented |
-| K2 | The boot loader uploads the DSP's program; the OS may update the boot loader after an OS upgrade, so the manual warns not to switch off until it has started | reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)); documented (the warning) |
-| K3 | Recovery from a bad mod: startup menu, then MIDI UPGRADE with a stock OS; the mods patch only the OS, never the boot loader | reported ([altstrument](https://altstrument.org/devices/elektron-octatrack)) |
+| K2 | After an upgrade the OS may upgrade the boot loader ("bootstrap"), so Elektron warns not to switch off until the unit has finished starting; its OS 1.11 notes record one such upgrade, to bootstrap version C | documented (the manual, [Elektron's OS 1.40C notes](https://elektron.se/wp-content/uploads/2025/03/OCTATRACK_OS1.40C_readme.pdf)) |
+| K3 | Recovery from a bad mod: startup menu, then MIDI UPGRADE (TRIG 3) with a stock OS `.syx`. The menu runs from the boot loader, which OS updates and mods leave in place, so it works with a broken OS | documented (the menu, [K1](#K1)); reported (that it survives a broken OS: [mxldyn/octamax](https://github.com/mxldyn/octamax), [elekloader/elekloader](https://github.com/elekloader/elekloader), [altstrument](https://altstrument.org/devices/elektron-octatrack)) |
+| K4 | At start-up the ColdFire uploads the DSP's program (routine `0x40001d4c`): 24-bit words, three bytes at a time through `0x20000014`, `18` and `1c`, with a handshake on the ready bit of `0x20000008`, then starts the DSP by writing `0x81` to `0x20000000`; where the program's bytes come from is open | reported ([mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md)) |
+| K5 | With no Compact Flash card in, ENTER/YES held at power-on starts demo mode: 16 demo patterns, nothing saved | documented (the manual) |
+
+## Kernel
+
+All rows: reported, from [mxldyn/octamax ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md) (MKII, OS 1.40C); none checked by us.
+
+| ID | Point |
+|---|---|
+| KR1 | A custom preemptive microkernel; no signatures of a commercial RTOS (MQX, ThreadX, VxWorks) are found, only the banner "ElektronOctatrack DPS-1" |
+| KR2 | Per-priority ready queues; the scheduler and context switch (`0x4000056e`) run on `TRAP #0` (a voluntary yield) and on the PIT at `0xFC080000` (reload `0xb3f`), the time slice |
+| KR3 | Blocking message queues (post at `0x40000c3c`) wake the waiting task and reschedule; storage I/O and the audio path both use them |
+| KR4 | Audio is producer and consumer: a trig becomes a voice command in a RAM mailbox (`0x40005178`); a control-rate frame builder (`0x4000c8a4`) updates the eight voices and writes a parameter frame into a ping-pong buffer in shared RAM (`0x800000e0`); the DSP reads it and does the signal work (playback, time-stretch, filters, effects) |
+| KR5 | Card I/O: an async command queue feeds a dispatcher that drives the ATA task-file registers at `0x90000000` by PIO |
+
+## Key addresses
+
+Addresses in the OS 1.40C image (base `0x40000400`) and the hardware, as [mxldyn/octamax](https://github.com/mxldyn/octamax) reports them in its [ARCHITECTURE.md](https://github.com/mxldyn/octamax/blob/main/ARCHITECTURE.md) and [NOTES.md](https://github.com/mxldyn/octamax/blob/main/NOTES.md); we have not checked them against an image. Names are descriptive.
+
+All rows: reported ([mxldyn/octamax](https://github.com/mxldyn/octamax)).
+
+| ID | Address | What | Kind |
+|---|---|---|---|
+| KA1 | `0x40000400` | OS image load base (1,441 string pointers resolve with it) | data |
+| KA2 | `0x4007f748` | OS update file check ([B6](#B6)) | function |
+| KA3 | `0x4000056e` | scheduler and context switch | function |
+| KA4 | `0x40000818` | `TRAP #0` wait or yield entry | function |
+| KA5 | `0x40000c3c` | message-queue post | function |
+| KA6 | `0x40001d4c` | DSP program loader ([K4](#K4)) | function |
+| KA7 | `0x40005178` | voice mailbox write (flags `0x80` start, `0x10` and others) | function |
+| KA8 | `0x4000c8a4` | DSP parameter frame builder | function |
+| KA9 | `0x20000000` | DSP registers: control `00`, command and status `04`, ready `08`, data `14`, `18`, `1c` | I/O |
+| KA10 | `0x90000000` | ATA task-file registers (Compact Flash), on FlexBus | I/O |
+| KA11 | `0xFC0451xx` | ColdFire on-chip ATA host | I/O |
+| KA12 | `0xFC04C010` | ColdFire interrupt controller | I/O |
+| KA13 | `0xFC080000` | ColdFire PIT, the time slice | I/O |
+| KA14 | `0x800068fc` | the running task's control block | RAM |
+| KA15 | `0x800068d8` | head of the highest-priority ready queue | RAM |
+| KA16 | `0x800049d8` | voice state, eight entries of `0xA8` bytes | RAM |
+| KA17 | `0x800000e0` | DSP parameter frames, ping-pong | RAM |
+| KA18 | `0x80006500` | MIDI track state | RAM |
+| KA19 | `0x100b14cc` | current track | RAM |
+| KA20 | `0x80000003` | current pattern | RAM |
 
 ## Firmware update
 
@@ -66,6 +111,7 @@ From [altstrument's catalogue](https://altstrument.org/devices/elektron-octatrac
 | AF32 | [OctaSlice](https://github.com/slevental/octaslice) ([altstrument](https://altstrument.org/firmware/elektron-octatrack/octaslice)) | slice files | both | reported |
 | AF33 | [Ghostbreak](https://github.com/pmsorhaindo/ghostbreak) ([altstrument](https://altstrument.org/firmware/elektron-octatrack/ghostbreak)) | Python tools that generate drum breaks as Octatrack MKII projects | both | reported |
 | AF34 | [rebirth2octatrack](https://github.com/alexandrubelc/rebirth2octatrack) ([altstrument](https://altstrument.org/firmware/elektron-octatrack/rebirth2octatrack)) | converts ReBirth songs into octabam projects | both | reported |
+| AF35 | [elekloader/elekloader](https://github.com/elekloader/elekloader) ([web builder](https://elekloader.github.io/elekloader/)) | a mod loader for several Elektron units that builds a custom OS from the owner's stock file, matched by hash; never touches the boot loader | MKI and MKII listed; core run on an MKII | reported |
 
 ## Open questions
 
@@ -73,3 +119,4 @@ From [altstrument's catalogue](https://altstrument.org/devices/elektron-octatrac
 |---|---|
 | Q1 | Do MKI and MKII take the same OS image (B5)? |
 | Q2 | What TEST MODE checks, page by page |
+| Q3 | Where the DSP program that [K4](#K4)'s loader uploads is kept in the OS image (open in [mxldyn/octamax](https://github.com/mxldyn/octamax)) |
