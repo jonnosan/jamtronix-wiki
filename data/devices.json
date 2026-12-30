@@ -15712,22 +15712,22 @@
   "slug": "fx2000",
   "name": "Virtualizer 3D FX2000",
   "maker": "Behringer",
-  "cpu": "ST STM32F10x (ARM Cortex-M3), probably STM32F103RCT6, + a Freescale DSPB56364 (from an opened unit)",
-  "firmware": "none read: no image published, the unit's own not read",
-  "documented": "yes: the user manual's chart and controller table (program change, CC 0 and 102–116, a whole-unit SysEx dump with no bytes given); the unit's preset numbering and bypass behaviour measured",
-  "undocumented": "none known: nothing undocumented sent; the DSP2024P's SysEx set untried",
-  "memory_map": "the controller's fixed map from ST's documents; the chips of a 2016 unit, an empty 10-pin header by the controller",
-  "boot": "no update path; STORE + PRESET factory restore; read protection erases the flash if removed",
+  "cpu": "ST STM32F103RC (ARM Cortex-M3; the 3 inferred) + a Freescale DSPB56364 (from an opened unit and the code)",
+  "firmware": "the controller's whole flash, built September 2009, read from a unit and decompiled off line: update loader, application, the DSP's program",
+  "documented": "yes: the user manual's chart and controller table (program change, CC 0 and 102–116, a SysEx dump with no bytes given); the code agrees on every controller; the DUMP sends one preset per frame, not the whole memory; the preset numbering and bypass behaviour measured",
+  "undocumented": "no SysEx command set and no remote panel (code); the dump frame 00 20 32 00 1E 0F and the loader's 1E 34 update stream decoded. From the code, untested",
+  "memory_map": "the flash map from the code: loader, application, DSP image, user pages; the DSP loaded over SPI2 as a kernel and overlays; X25 is the controller's SWD header",
+  "boot": "a MIDI update loader (EDIT + SETUP at power-on, CRC32-checked, write-protected); an undocumented test mode (EFFECT + COMPARE) that erases the user presets; STORE + PRESET factory restore",
   "study": [
    "unit",
    "2026-11-28",
-   "2026-12-24"
+   "2026-12-30"
   ],
   "kind": "fx",
   "form": "rack",
-  "year": null,
-  "storage": "Not known; most likely the STM32F10x controller's on-chip flash (inferred), as the opened board has no EPROM, socket or parallel flash (measured 24 Dec 2026); an 8-pin part, IC14, is unread (F1, C5)",
-  "update": "None: Behringer issued no update (inferred); the documented SysEx carries presets and settings only (documented, U1, U2)",
+  "year": 2009,
+  "storage": "The STM32F103's on-chip flash: loader, application and the DSP's program (code); user presets and settings in its top seven pages (code) (F1)",
+  "update": "A MIDI update loader in the bottom 8 KB of flash, held at power-on by EDIT + SETUP (code); Behringer issued no update file (inferred) (U1)",
   "emulator": [],
   "custom_fw": [],
   "aliases": [
@@ -15740,7 +15740,7 @@
   "processors": {
    "cpu": {
     "family": "Arm Cortex-M",
-    "part": "STM32F10x (Cortex-M3), probably STM32F103RCT6",
+    "part": "STM32F103RC (Cortex-M3), 256 KB flash; the 3 by marking, inferred",
     "rows": [
      "H1"
     ],
@@ -15750,9 +15750,10 @@
    },
    "dsp": {
     "family": "Motorola DSP56k",
-    "part": "Freescale DSPB56364 (DSP56300 family)",
+    "part": "Freescale DSPB56364 (DSP56300 family), loaded over SPI by the controller",
     "rows": [
-     "H2"
+     "H2",
+     "E1"
     ],
     "chips": [
      "dsp56300"
@@ -15760,11 +15761,11 @@
    }
   },
   "capabilities": [
-   "rom-only",
-   "not-yet-studied"
+   "service-mode",
+   "recoverable"
   ],
   "last_changed": "2026-12-30",
-  "commit": "4d1c392",
+  "commit": "d8cb439",
   "url": "https://wiki.jamtronix.com/fx2000/",
   "pages": [
    {

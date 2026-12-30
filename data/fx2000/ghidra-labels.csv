@@ -1,0 +1,59 @@
+address,name,kind,note
+0x08000000,loader_vectors,table,boot loader vector table Ghidra base 0x08000000
+0x0800027c,loader_reset,function,boot loader reset handler (vector 0x0800027D Thumb)
+0x080000e0,fw_name_string,data,FX2000 credit string joint Behringer software dev
+0x0800013b,fw_build_date,data,build date string reads 2009.Sept
+0x08000618,sysex_update_template,data,F0 00 20 32 00 1E 34 00 loader firmware packet header
+0x08000750,loader_select_app_or_update,function,checks app CRC and power-on keys then runs app or updater
+0x080002f0,loader_check_app_crc,function,computes STM32 CRC32 of app and compares header value
+0x080006f4,loader_check_update_keys,function,reads keys 0xFB and 0xDF to force update mode
+0x0800037c,loader_update_receive,function,MIDI update receive loop shows UPDT writes app pages
+0x08000c4c,loader_unpack_7to8,function,unpacks 7 data plus 1 carrier byte MSB-first
+0x08002000,app_vectors,table,application vector table
+0x0800319c,app_reset,function,application reset handler (vector 0x0800319D Thumb)
+0x080020e0,app_header_page_count,data,app size in 2KB pages value 80
+0x080020e4,app_header_crc,data,app CRC32 value 0x6F1ABC53 over 80 pages from 0x2000
+0x080020f0,dsp_build_overlay_table,function,builds 71 algorithm overlay pointer table in RAM
+0x080027cc,dsp_boot,function,resets DSP56364 clocks preamble host-loads resident kernel
+0x0800268c,dsp_load_algorithm,function,streams one algorithm overlay to the DSP
+0x080023bc,dsp_shi_xfer_byte,function,SPI2 send or receive one byte to DSP SHI
+0x080025ac,dsp_shi_read,function,reads a word back from the DSP SHI
+0x080023f8,dsp_shi_bulk_send,function,bulk host-load of 24-bit words to the DSP
+0x08002614,dsp_reg_write,function,writes a DSP X-data control slot via 9-byte SHI write
+0x08002a9c,display_write_4char,function,renders a 4-char ASCII buffer to the 14-segment display
+0x0802974e,display_font_14seg,table,ASCII-indexed 14-segment font two bytes per glyph
+0x08002d54,panel_scan_tick,function,SysTick key matrix scan jog decode and display mux
+0x08002cd8,panel_read_row,function,drives one matrix column and reads the key row
+0x080080c8,panel_mode_dispatch,function,dispatches the current UI screen to its key handler
+0x08003278,app_poweron_keycheck,function,app power-on tests key pairs then normal boot
+0x08003210,poweron_keypair_test,function,returns whether a given two-key combo is held at power-on
+0x080036ec,test_mode,function,EFFECT+COMPARE test mode DESTRUCTIVE rewrites user region
+0x08005088,factory_restore_erase_user,function,erases and rewrites pages 0x3C800 to 0x3FFFF
+0x080030c8,flash_page_erase,function,STM32 flash page erase helper
+0x08003108,flash_write,function,STM32 flash halfword program helper
+0x08004074,midi_rx_parse,function,MIDI receive parser discards clock and system messages
+0x08004624,midi_cc_pc_handler,function,handles Control Change and Program Change messages
+0x08004408,sysex_dump_build,function,builds the SysEx dump frame for the current preset
+0x0800671c,sysex_dump_send,function,SETUP DUMP action sends the dump frame
+0x080063c0,sysex_dren_receive,function,SETUP DR.EN action receives and stores a dump
+0x0800858c,sysex_unpack_7to8,function,unpacks received dump payload bytes
+0x080084fc,sysex_pack_8to7,function,packs dump payload bytes for sending
+0x08006650,sysex_header_check_const,data,dump header check constant 0x00203200
+0x080295a8,effect_name_table,table,71 algorithm 4-char abbreviations in manual order
+0x0801edac,dsp_image,data,DSP56364 program preamble kernel and overlays to 0x28169
+0x0803c800,user_preset_bank,data,user preset bank two A/B slots at 0x3C800 and 0x3D000
+0x0803f000,settings_config,data,SETUP settings page then a 16-bit value table at 0x3F800 to 0x3FFFF
+0x20000446,panel_button_events,ram,debounced front-panel button event word
+0x2000044a,panel_key_raw,ram,raw key scan accumulator word
+0x2000046e,panel_jog_knob_events,ram,jog and knob turn event array
+0x20000456,display_shadow,ram,display segment shadow four 16-bit words
+0x20001610,live_preset_buffer,ram,1000-byte working preset copied by the SysEx dump
+0x20001d64,ui_screen_mode,ram,current UI screen selector value 1 to 8
+0x40003800,SPI2,io,STM32 SPI2 master link to the DSP56364 SHI
+0x40010800,GPIOA,io,panel key row read inputs
+0x40010c00,GPIOB,io,PB12 software chip-select for the DSP SPI link
+0x40011000,GPIOC,io,PC7 DSP handshake and PC6 PC13 DSP reset and mode
+0x40013800,USART1,io,MIDI UART 31250 baud
+0x0802840c,setup_option_names,table,SETUP page option texts 4 chars each
+0x080285a8,param_name_table,table,per-effect parameter names 4 chars each to 0x080289CC
+0x4002201c,FLASH_OBR,io,option byte status: bit 1 set means read-protected

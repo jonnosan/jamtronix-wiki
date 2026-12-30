@@ -14,20 +14,21 @@
 
 ## Firmware builds read
 
-None. No FX2000 firmware image is published by Behringer or found anywhere else (searched 16 Dec 2026: the maker's
-site and download servers, EPROM-dump archives, owners' forums), and the unit's own program has not been read. The
-nearest relative that has been read is the [DSP2024P](https://wiki.jamtronix.com/dsp2024p/sources/index.md), version 1.01.
-
 | ID | Build | Size (bytes) | SHA-256 | Where from |
 |---|---|---|---|---|
-| B1 | none read | — | — | — |
+| B1 | the controller's whole flash: update loader, application (with the DSP's program) and one unit's presets; build string dated September 2009 | 262,144 | `abc8c8e60e66ec930cb06a31c53b95e4527dfc22fa68084fe35c20c940fc447c` | read from a unit over SWD, three reads alike; the top seven pages hold that unit's presets, so another unit's read differs there |
+
+Behringer has issued no FX2000 firmware (searched 16 Dec 2026: the maker's site and download servers, owners'
+forums). The nearest relative read here is the [DSP2024P](https://wiki.jamtronix.com/dsp2024p/sources/index.md), version 1.01, a different design.
 
 ## Tools
 
 | ID | Tool | Used for |
 |---|---|---|
-| T1 | A multimeter, unit unpowered | continuity of the empty header X25 and the controller's pins to ground |
-| T2 | Photographs of the opened board | the chip markings |
+| T1 | A multimeter, unit unpowered | continuity of the header X25 and the controller's pins to ground |
+| T2 | Photographs of the opened board | the chip markings and the tracks from X25 |
+| T3 | A Raspberry Pi Debug Probe (CMSIS-DAP) on X25, at 200 kHz | the SWD read: the ID code, the option bytes and the flash, read only |
+| T4 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), `ARM:LE:32:Cortex` | the decompile of the loader and the application ([Ghidra quick start](https://wiki.jamtronix.com/fx2000/boot-and-firmware/index.md#ghidra-quick-start)) |
 
 ## Prior art
 

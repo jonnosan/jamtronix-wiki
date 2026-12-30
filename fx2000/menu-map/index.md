@@ -117,8 +117,8 @@ stateDiagram-v2
 
 ## Remote navigation
 
-**No.** No documented message presses a key, turns the wheel or reads the display, and nothing undocumented is known
-([midi-undocumented.md](https://wiki.jamtronix.com/fx2000/midi-undocumented/index.md)). A script doesn't need to navigate for most work, though: every preset
+**No.** No documented message presses a key, turns the wheel or reads the display, and the code has no undocumented one
+([X4](https://wiki.jamtronix.com/fx2000/midi-undocumented/index.md#X4)). A script doesn't need to navigate for most work, though: every preset
 parameter and four of the SETUP settings (input mode CC 115, output mix CC 116, combination mode CC 114, bypass CC 113)
 have their own controller, and a program change picks a preset. What it can't reach is the MIDI pages themselves
 (channel, omni, directions, store enable), the dump pages and the factory restore. There is no way to read back where

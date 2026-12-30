@@ -1,29 +1,34 @@
 # Behringer Virtualizer 3D FX2000: undocumented MIDI
 
-Nothing undocumented is known yet. No FX2000 firmware has been read, and no message outside the manual has been sent
+From the controller's flash, read from a unit and decompiled off line ([B1](https://wiki.jamtronix.com/fx2000/sources/index.md#B1)). Nothing here was sent
 to a unit.
 
 ## Summary
 
-None found, and not yet looked for on a unit. The two Virtualizer relatives that have been read, the
-[DSP1000P](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md) and the [DSP2024P](https://wiki.jamtronix.com/dsp2024p/midi-undocumented/index.md), answer an
-undocumented SysEx set in the frame `F0 00 20 32 dd mm cc F7` (identify, meter and settings reads, a whole-unit
-dump on request) [code, on those units]. The FX2000 seen here has a different controller and DSP
-([hardware.md](https://wiki.jamtronix.com/fx2000/hardware/index.md)), so whether it shares that set is an open question [inferred].
+Very little: the FX2000's program has **no SysEx command set**. It never parses an incoming SysEx by command byte
+and never replies to one, so there is no identify, no parameter request and no remote panel. The SysEx it has is the
+panel's dump, whose bytes the manual leaves out (decoded below), and the update loader's packet stream. The two
+Virtualizer relatives that have been read, the [DSP1000P](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md) and the
+[DSP2024P](https://wiki.jamtronix.com/dsp2024p/midi-undocumented/index.md), answer an undocumented set in the frame `F0 00 20 32 dd mm cc F7`
+[code, on those units]; the FX2000's program has nothing of the kind [code].
 
 ## Messages
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| X1 | none known | — | not tried; no firmware read (inferred) |
+| X1 | any SysEx other than a dump | ignored: there is no dispatcher by command byte, so a stray SysEx does nothing; DR.EN takes a dump only while that page is armed | code |
+| X2 | `F0 00 20 32 00 1E 0F <1160 bytes> F7`, 1,168 bytes | the **dump** (SETUP → MIDI → DUMP out, DR.EN in): one preset and the settings ([file-formats.md](https://wiki.jamtronix.com/fx2000/file-formats/index.md#F1)). The `00` after the maker ID is fixed, not the MIDI channel; `1E` is shared with the loader's stream, `0F` is the dump's type. No checksum, and no acknowledge either way | code; not tried on a unit |
+| X3 | `F0 00 20 32 00 1E 34 00 …`, 321 bytes | the **update loader's** firmware packet, received only by the loader ([U4](https://wiki.jamtronix.com/fx2000/boot-and-firmware/index.md#U4)); the application ignores it | code |
+| X4 | none | **no remote panel**: nothing over MIDI reads the display or presses a key. The display buffer and the key and knob variables are used only by the panel scan, the menus and the test mode, never by a MIDI handler, in the application or the loader | code |
 
 ## How it was found
 
-Not yet studied. No image of the FX2000's program exists in public, and its controller's flash has not been read.
+The application's receive parser, its controller and program-change handler and its dump routines were read in
+Ghidra, and every reference to the display and key variables was followed ([Ghidra quick start](https://wiki.jamtronix.com/fx2000/boot-and-firmware/index.md#ghidra-quick-start)).
+The loader was read separately for its update stream.
 
 ## Open questions
 
-- Does the unit answer the relatives' identify command, with the DSP2024P's model byte `10`, the DSP1000P's `07` or
-  `7F` for any model: `F0 00 20 32 7F 10 40 F7`?
-- What header and model byte does the panel's DUMP carry? A captured dump would answer it without opening anything.
-- Is there a power-on key that shows the firmware version, as STORE + COMPARE does on the DSP2024P?
+- Does a captured DUMP have 1,168 bytes, as the code has it, and does a DR.EN of one frame restore that preset?
+- Does the test mode's version screen, held at power-on by EFFECT + COMPARE, read `V1.02`? It erases the user presets
+  when it ends ([B2](https://wiki.jamtronix.com/fx2000/boot-and-firmware/index.md#B2)).
