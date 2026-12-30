@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/iconnectivity/panel.json) | Front panel drawing of the mio4, from its manual |
 | C11 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/iconnectivity/hardware/index.md) | Tag line on single-source tables |
 | C10 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/iconnectivity/index.md), [midi-documented.md](https://wiki.jamtronix.com/iconnectivity/midi-documented/index.md#where-the-unit-differs-from-the-documents) | No stall on whole SysEx; host-port restart; Auracle X |
 | C9 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/iconnectivity/sources/index.md) | More related projects credited |

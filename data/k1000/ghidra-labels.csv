@@ -1,0 +1,40 @@
+address,name,kind,note
+0x000000,vectors,data,68000 vectors: SSP 0x008003F0 at 0; reset PC 0x404 at 4
+0x000404,reset_entry,function,reset PC; goes on to the boot routine at 0xADC
+0x0004b2,boot_check_versions,function,pairs the program EROM and SETUP SROM versions; SVMM on mismatch
+0x000adc,boot_main,function,reads buttons at 0x700001: 0xCF Test Supervisor; 0x3F hard reset; 0xFF boot
+0x000bfa,lcd_clear,function,LCD clear; blanks the 32-character display copy at 0x800944
+0x000c2c,lcd_write_char,function,writes a character to the LCD and to its copy at 0x800944
+0x000c72,lcd_set_addr,function,LCD set address (command 0x80 | addr)
+0x000ce0,lcd_display_on,function,LCD display on (0x0C; 0x0E with cursor)
+0x0021de,timer_isr_lvl2,function,level 2 interrupt: timer status 0x500003 and count 0x500005; ticks
+0x002090,midi_get_byte_timed,function,takes a byte from the MIDI receive queue with a timeout
+0x0081ae,sysex_get_byte,function,next SysEx byte; aborts on a timeout or a status byte
+0x0081cc,sysex_expect_eox,function,expects F7
+0x0081de,sysex_maker_dispatch,function,byte after F0 looked up in the table at 0x8230
+0x008230,tbl_sysex_maker,data,07 Kurzweil (0x8276); 7E universal non-real-time (0x8242); 7F dropped
+0x008242,sysex_universal,function,F0 7E dev 06 01: version request; reply built at 0x86AC
+0x008276,sysex_kurzweil,function,F0 07: device ID check; product byte to 0x83FE; else 0x829E
+0x00829e,tbl_packet_msgs,data,packet protocol: 78-7B sync; 7C data; 7E ACK; 7F NAK
+0x0082c0,pkt_sync0,function,78: starts a sync; resets the receive context
+0x0083c8,pkt_nak,function,7F NAK: sends the packet again through 0x8808
+0x0083ea,sysex_product_msg,function,after 64: next byte looked up in the table at 0x83FE
+0x0083fe,tbl_product_msgs,data,product messages in 2.1: only 01 (remote front panel buttons)
+0x008450,pkt_rx_init,function,receive context reset; state 78
+0x008564,pkt_unpack,function,data packet: seven bytes in eight; 14-bit checksum
+0x0086ac,version_reply,function,F0 7E dev 06 02 07; product ID (0x800912); versions (0x800916)
+0x0086dc,display_reply,function,F0 07 dev 64 02 and the 32-character display copy at 0x800944
+0x008808,pkt_send,function,packs and sends a data packet (seven bytes in eight; checksum)
+0x008ffc,tag_erom,data,'EROM' object tag of the program image
+0x010adc,str_diag_banner,data,Test Supervisor banner text (diagnostics V1.00 of 9/29/87)
+0x010b0a,test_supervisor,function,KURZWEIL 1000 TEST SUPERVISOR; entered with 0xCF at power-on
+0x010c50,str_test_supervisor,data,' KURZWEIL 1000  TEST SUPERVISOR '
+0x020000,setup_base,data,SETUP image: 'SROM' magic; programs and sound setups
+0x500001,timer_regs,io,timer (U48); status at 0x500003
+0x600001,lcd_data,io,LCD data
+0x600003,lcd_command,io,LCD command and status
+0x680001,out_latch,io,output latch: 0x81 at reset; 0 on NMI
+0x700001,panel_buttons,io,front-panel buttons (active low); read at power-on
+0x800912,product_id,ram,four product ID bytes (64 ...) sent in the version reply
+0x800916,versions,ram,engine and setup versions sent in the version reply
+0x800944,lcd_copy,ram,32-character copy of the display; sent by 0x86DC

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp1000p/panel.json) | Front panel drawing, from the user manual |
 | C10 | 30 Dec 2026 | [firmware-2.0.md](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md), [hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md) | Tag line on single-source tables |
 | C9 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/dsp1000p/index.md), [midi-documented.md](https://wiki.jamtronix.com/dsp1000p/midi-documented/index.md#D1) | Documented panel bulk dump; release date tagged |
 | C8 | 29 Dec 2026 | [vp303-3.03.md](https://wiki.jamtronix.com/dsp1000p/vp303-3.03/index.md), [README.md](https://wiki.jamtronix.com/dsp1000p/index.md), [hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md), [file-formats.md](https://wiki.jamtronix.com/dsp1000p/file-formats/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md), [sources.md](https://wiki.jamtronix.com/dsp1000p/sources/index.md), [firmware-2.0.md](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md) | VP303 3.03 page added beside firmware 2.0 |

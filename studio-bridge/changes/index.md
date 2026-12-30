@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/panel.json) | Top panel drawing, from the owner's manual |
 | C10 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/studio-bridge/index.md) | Dead links replaced |
 | C9 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/studio-bridge/boot-and-firmware/index.md), [hardware.md](https://wiki.jamtronix.com/studio-bridge/hardware/index.md), [menu-map.md](https://wiki.jamtronix.com/studio-bridge/menu-map/index.md), [midi-documented.md](https://wiki.jamtronix.com/studio-bridge/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/studio-bridge/midi-undocumented/index.md) | Tag line on single-source tables |
 | C8 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/studio-bridge/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/ghidra-labels.csv) | Ghidra quick start and labels file |

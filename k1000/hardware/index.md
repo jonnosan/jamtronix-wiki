@@ -113,11 +113,11 @@ The GX's PRO PGM V2.2 and SETUP V2.5, from
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
-| A1 | `0x000000`–`0x01FFFF` | PRO PGM; stack `0x8003F0`, reset `0x404` | reported |
+| A1 | `0x000000`–`0x01FFFF` | PRO PGM; stack `0x8003F0`, reset `0x404` | reported; code (2.1) |
 | A2 | `0x008FFC` | the "EROM" object tag checked at boot | reported |
 | A3 | `0x020000`–`0x03FFFF` | SETUP ("SROM") | reported |
 | A4 | `0x400000`, `0x480000` | Arnold 0, Arnold 1: voice registers at `+0x000`, more at `+0x180`, `+0x200`, `+0x400` | reported |
-| A5 | `0x500001`–`0x50000F` | timer | reported |
+| A5 | `0x500001`–`0x50000F` | timer: the level 2 interrupt at `0x21DE` reads its status at `0x500003` and a count at `0x500005`, and counts ticks | reported; code (2.1) |
 | A6 | `0x580001`, `0x780001` | written `0x03` at start-up (UART reset) | reported |
 | A7 | `0x600001`, `0x600003` | LCD data, command | reported |
 | A8 | `0x680001` | output latch | reported |
