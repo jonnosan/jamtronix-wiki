@@ -15,6 +15,10 @@ programming and MIDI pages are summarised from the guide's contents. Nothing was
 | C5 | Programme Variable knobs 1–7 | the selected voice's parameters; in Auto Trigger, knob 5 is the trigger level and 6 the speed | none | documented |
 | C6 | Sensitivity knobs | one per channel, two for the snare (head and rim) | none | documented |
 | C7 | Display | one 7-segment digit, bank and mode LEDs | none | documented |
+| C8 | Output level knobs | MIX and one per voice (bass, snare/rim, high, medium and low tom) | none | documented |
+| C9 | Channel lights | two under each sensitivity knob; the 8255's port A drives one programme light per channel, the other is not on the computer sheet | none | reported ([owner's schematic](https://archive.org/details/sm_SDS9-schematics), [Reverb listing photo](https://reverb.com/item/84797250-simmons-sds9-6-channel-drum-synthesizer-1985-black)) |
+| C10 | Rim PROM light | lit for rim sound B, dark for A | none | reported ([Reverb listing photo](https://reverb.com/item/84797250-simmons-sds9-6-channel-drum-synthesizer-1985-black), the printed legend) |
+| C11 | Headphones socket, power switch | on the top panel, top right | none | reported ([Reverb listing photo](https://reverb.com/item/84797250-simmons-sds9-6-channel-drum-synthesizer-1985-black)) |
 
 ## Overview
 

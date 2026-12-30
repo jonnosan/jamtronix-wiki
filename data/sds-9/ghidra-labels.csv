@@ -1,0 +1,42 @@
+address,name,kind,note
+0x0000,reset,function,8051 reset vector; long jump to 0x0030
+0x0003,int0_vector,function,external interrupt 0 (the 555 1 kHz clock); jumps to 0x1034
+0x000B,timer0_vector,function,timer 0 internal tick; jumps to 0x0625
+0x0013,int1_unused,data,external interrupt 1 vector: empty (ADC end of conversion is on P3.3)
+0x001B,timer1_unused,data,timer 1 vector: empty; timer 1 is the baud generator
+0x0023,serial_vector,function,serial (MIDI) interrupt; jumps to 0x3571
+0x0030,startup,function,SP=0x60; clears RAM; five set-up calls; enables EX0 ET0 ES EA
+0x0625,timer0_tick,function,timer 0 tick handler
+0x0752,init_0752,function,set-up call from start-up
+0x0779,timer0_setup,function,sets timer 0 to mode 2 (internal tick)
+0x1034,clock_1khz_isr,function,external interrupt 0 handler: the 555 1 kHz clock
+0x134F,init_134F,function,set-up call from start-up; a test-mode candidate (inferred)
+0x147F,table_f0_f7,table,a run F0 F1 .. F7: a lookup table; not a SysEx frame
+0x227F,init_227F,function,set-up call from start-up; a test-mode candidate (inferred)
+0x2F29,init_2F29,function,first set-up call from start-up
+0x3571,midi_serial_isr,function,serial handler: MIDI in and out; filters F8-FF; note-on path
+0x380B,init_380B,function,set-up call from start-up; a test-mode candidate (inferred)
+0x3828,uart_setup,function,SCON=0x50 TMOD timer 1 mode 2 TH1=0xFF: 31250 baud at 12 MHz
+EXTMEM::0x4000,dac_bass_switch,io,write: DAC to IC64 output 0 (bass switch); base of the 40 outputs
+EXTMEM::0x4001,dac_snare_trig,io,write: DAC to IC64 output 1 (snare trigger pulse)
+EXTMEM::0x4002,dac_rim_trig,io,write: DAC to IC64 output 2 (rim trigger pulse)
+EXTMEM::0x4003,dac_hitom_trig,io,write: DAC to IC64 output 3 (high tom trigger pulse)
+EXTMEM::0x4004,dac_midtom_trig,io,write: DAC to IC64 output 4 (medium tom trigger pulse)
+EXTMEM::0x4005,dac_lotom_trig,io,write: DAC to IC64 output 5 (low tom trigger pulse)
+EXTMEM::0x4006,dac_bass_audio,io,write: DAC to IC64 output 6 (bass audio); note-on writes scaled velocity
+EXTMEM::0x4008,dac_ic65,io,write: DAC to IC65 outputs 0x4008-0x400F (control voltages)
+EXTMEM::0x4010,dac_ic66,io,write: DAC to IC66 outputs 0x4010-0x4017 (control voltages)
+EXTMEM::0x4018,dac_ic67,io,write: DAC to IC67 outputs 0x4018-0x401F (control voltages)
+EXTMEM::0x4020,dac_ic68,io,write: DAC to IC68 outputs 0x4020-0x4027 (control voltages)
+EXTMEM::0x6000,adc_ch0,io,ADC: access latches channel from A0-A3 (0 bass hit); write starts; read result
+EXTMEM::0x6006,adc_knob1,io,ADC channel 6: programme knob 1 (channels 6-12 are knobs 1-7)
+EXTMEM::0x600F,adc_ch15,io,ADC channel 15 (grounded): read to fetch the last result
+EXTMEM::0x8000,ppi_port_a,io,8255 port A: channel programme LEDs and the prog and midi LEDs
+EXTMEM::0x8001,ppi_port_b,io,8255 port B: the 7-segment digit
+EXTMEM::0x8002,ppi_port_c,io,8255 port C: buttons and footswitch; also written by the program
+EXTMEM::0x8003,ppi_control,io,8255 control register
+EXTMEM::0xA000,out_latch,io,write: LEDs D20-D23 2-skin bass-trig LED tape disable (bits 0-6)
+EXTMEM::0xE000,battery_ram,ram,6116 battery RAM 2 KB; mirrored to 0xFFFF
+EXTMEM::0xE293,ram_e293,ram,battery RAM variable
+EXTMEM::0xE29A,ram_e29a,ram,battery RAM variable
+EXTMEM::0xE2A1,ram_e2a1,ram,battery RAM variable
