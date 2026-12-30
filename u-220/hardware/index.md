@@ -85,7 +85,7 @@ firmware change.
 | K2 | Samples | 8-bit "float" delta coding expanded to 16 bits | digital | reported |
 | K3 | Envelopes, LFOs | in the firmware, written to the LP as target and rate; U-110 chorus and tremolo are LFOs run on two spare envelope slots | digital | reported ([Helge666/ostrich220](https://github.com/Helge666/ostrich220/blob/main/analysis/README-ANALYSIS.md)) |
 | K4 | Filter | none | — | reported |
-| K5 | Effects | U-220: reverb, delay, chorus in IC25, whose program nobody has documented; U-110: chorus and tremolo only | digital | reported |
+| K5 | Effects | U-220: reverb, delay, chorus in IC25, whose program nobody has documented (the 1.02 code loads it at start-up from the EPROM at `0x1A000`: code); U-110: chorus and tremolo only | digital | reported |
 | K6 | Output | PCM56P DAC; a gentle high shelf and little image filtering, measured | converter, analogue | reported |
 
 ## Specifications

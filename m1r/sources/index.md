@@ -14,12 +14,18 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. MAME lists the M1R 1.06 and M1R EX 1.12 EPROM pairs with their checksums in its
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | M1R 1.06: IC23 high (880506) and IC32 low (880606), interleaved | 2 × 65,536 bytes; 131,072 interleaved | IC23 `206560a7e264832d4fc053124193588095fcfffd79516229e78251a1d2fefe8d`, IC32 `8668da03775fc85b386600c8148d32923566684359df280a1a5733b13534fcfd`, interleaved `9e7a803a71a5541b058014fefab8b47b5c08c57ab10ddd2a53b7ca84a1b145ce` | a dump shared by an owner; the chips' SHA-1s `30579364d224e8422941acd15b8c7cfc5ffc0e8d` and `6f0e4778edc48017dcd813c2688967e362c14328` match MAME's `korgm1r` set |
+
+MAME lists the M1R 1.06 and M1R EX 1.12 EPROM pairs with their checksums in its
 [driver](https://github.com/mamedev/mame/blob/master/src/mame/korg/korgm1.cpp); Korg never published an image.
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | Ghidra, `x86:LE:16:Real Mode` | the 1.06 read |
 
 ## Prior art
 

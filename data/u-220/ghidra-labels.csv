@@ -1,0 +1,25 @@
+address,name,kind,note
+0x2080,reset_entry,function,"MCS-96 reset: DI; LJMP 0x2100. CPU addr=file off in 0x2000-FFFF"
+0x2100,reset_init,function,reset init; jumps on to init_main 0x25BC
+0x25bc,init_main,function,power-on init: IC12 window 0x30 keyscan; loads effect DSP
+0x27e7,main_loop,function,main foreground loop
+0x2130,isr_hsi0,function,HSI0 interrupt handler (LCD queue)
+0x218b,isr_swtimer,function,software-timer interrupt handler
+0x224e,isr_serial_midi,function,serial RX/TX ISR; MIDI; RX ring at window 0x800+
+0x22dd,isr_extint_pcm,function,EXTINT handler (MB87419/87420 PCM chip)
+0x4221,sysex_tx_header,function,"builds F0 41 (dev&1F) 2B 12 = DT1 transmit header"
+0x424b,sysex_tx_trailer,function,appends Roland checksum (-sum)&0x7F then F7
+0x41d6,midi_tx_enqueue,function,push one byte to MIDI TX ring at 0x0900
+0x4309,midi_monitor_render,function,Util>MIDI Monitor: render incoming MIDI to LCD (local)
+0x443e,midi_dispatch,function,main MIDI receive/dispatch; status classify
+0x45d7,chan_voice_dispatch,function,"channel-voice dispatch via table at 0x45E6, (st&0x70)>>4"
+0xbb10,effect_dsp_load,function,"load IC25 24-bit microcode from EPROM 0x1A000, window 0x94"
+0x1000,ic12_window_sel,io,"IC12 gate-array window select (write); pages 0x0800-0x0FFF"
+0x1001,ic12_reg2,io,IC12 gate-array second register
+0x0800,win_base,io,"windowed region base: LCD/keys/PCM/effect/card/EPROM-hi per 0x1000"
+0x0801,win_lcd_data,io,LCD data when window sel=0x10 (HD44780); 0x0800=command
+0x080d,win_key_hi,io,key matrix bits 8-13 when window sel=0x30 (active low)
+0x080e,win_key_lo,io,"key bits 0-7 + card-detect 6/7 when window sel=0x30 (active low)"
+0x1405,sysex_device_id,data,"RAM: Roland SysEx device number (masked &0x1F on TX)"
+0x0900,midi_tx_ring,data,RAM: MIDI transmit ring buffer base
+0x2000,int_vector_table,data,"MCS-96 vector table; LE16 ptrs to stubs 0x2104-0x2124"

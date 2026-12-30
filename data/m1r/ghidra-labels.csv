@@ -1,0 +1,18 @@
+address,name,kind,note
+0xe0000,boot_entry,function,reset far-jumps here; RAM Oka test + 16-byte sig check + power-on key read
+0xe024e,v50_periph_init,function,sets up V50 on-chip peripherals via internal regs 0xFFF0-0xFFFE (incl SCU/MIDI)
+0xe00dd,ram_reinit,function,re-initialise working/battery RAM (power-on key-combo initialise path)
+0xeafd9,midi_status_classify,function,classify incoming status byte (0xC0/0xE0/0xF0/0xFC); sets rx state c7e5
+0xeb02c,midi_data_accumulate,function,store MIDI data bytes by rx-state into c3e1/c3e2
+0xeb055,midi_note_handler,function,note on/off (0x80/0x90) voice handling
+0xeb26c,midi_channel_voice,function,"channel-voice dispatch: note, CC (0x40 damper/0x66), pitchbend 0xE0"
+0xe060e,sysex_tx_buf_init,function,clear TX excl buffer ~0xC390; preload header F0 42 .. 19 at 0xC3BA
+0xea144,sysex_reply_build,function,build status reply e.g. 23 F7 (DATA LOAD COMPLETED); 3n=[0x9854]|0x30
+0xed3b3,sysex_dump_prep,function,prep dump TX buffer; special-cases func 0x12 (MODE REQUEST) vs param dumps
+0xed44c,sysex_dump_copy_a,function,pack+copy dump body A (RAM packer at 0xCE9D) into TX buffer
+0xed451,sysex_dump_copy_b,function,pack+copy dump body B (RAM packer at 0xCEA8)
+0xed456,sysex_dump_copy_c,function,pack+copy dump body C (RAM packer at 0xCEAE)
+0xed533,sysex_dump_size_chk,function,size/bounds check for dump; func 0x12 special-cased at ES:[8]
+0xed550,sysex_write_validate,function,"validate write target: mode byte 0xBEC2 in 0x11..0x32, &3==0"
+0xe9366,sysex_dump_dispatch,function,mode-dependent dump driver; reads mode byte 0xBEC2
+0xe93e5,tg_wave_mem_rw,function,TG wave-memory access: OUT 0x1230/0x1262 IN 0x1254/0x1238 as 16-bit words

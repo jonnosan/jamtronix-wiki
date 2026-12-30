@@ -2,10 +2,10 @@
 
 ## Summary
 
-Nothing beyond Roland's address map is reported, but the map's undocumented corners have been filled in by others:
+Nothing beyond Roland's documented RQ1/DT1 set was found in the U-220 1.02 code: it builds `F0 41 dd 2B 12 … sum F7`, and no compare in it looks for the handshake bytes `43`, `45` or `4F`, so it has none (code). No screen read or key press over MIDI was found: the MIDI Monitor page (`0x4309`) draws incoming MIDI on its own display only (code). The map's undocumented corners have been filled in by others:
 the U-110's patch layout ([Edisyn](https://github.com/eclab/edisyn/tree/master/edisyn/synth/rolandu110)) and the
 U-220's packed patch effect bits ([Helge666/ostrich220](https://github.com/Helge666/ostrich220/blob/main/analysis/U220-HARDWARE.md)).
-No firmware was read here.
+The U-220 1.02 image was read for the summary above ([R1](https://wiki.jamtronix.com/u-220/sources/index.md#R1)).
 
 ## Messages
 
@@ -20,7 +20,7 @@ No firmware was read here.
 
 By the authors of [Edisyn's U-110 editor](https://github.com/eclab/edisyn/tree/master/edisyn/synth/rolandu110) and of
 [Helge666/ostrich220](https://github.com/Helge666/ostrich220/blob/main/analysis/U220-HARDWARE.md), from Roland's partial documents, the firmware and units on their benches.
-Nothing was sent to a unit for this page.
+The summary is from a reading of the 1.02 image in Ghidra: the header builder `0x4221` (`F0`, `41`, the device number from RAM `0x1405` & `1F`, `2B`, `12`) and checksum `0x424B`, and a search of the code for the handshake compares. Nothing was sent to a unit for this page.
 
 ## Open questions
 
