@@ -136,14 +136,14 @@ flowchart LR
 | H4 | Akai L7A1414 (L6038) | effects, on the EB16 | I/O `0xA0` | reported ([MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp)) |
 | H5 | Fujitsu MB89352 | SCSI controller | I/O `0x00` | reported ([MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp)) |
 | H6 | NEC floppy controller | µPD72069 by MAME; the S2000's code drives it as a µPD72065 | I/O `0x20` | reported ([MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp), [yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md)) |
-| H7 | 8255 type | key matrix and LEDs | I/O `0x50` | reported ([MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp)) |
+| H7 | 8255 type | key matrix and LEDs | I/O `0x40`–`0x47`, and again at `0x50`–`0x57` (XL); the 2.00 code reads the keys at `0x40` | reported ([MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp)); code (the read) |
 | H8 | LCD controller | LC7981 (XL), HD44780 (S2000) | I/O `0x60` | reported ([MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp)) |
 | H9 | 8255 type | the ADC | I/O `0xC0` | reported ([MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp)) |
 | H10 | AM27C256 (S2000), AM27C040 (XL) | boot ROM, OS ROM | — | reported ([yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md), from the service manual's parts list and schematic) |
 
 ## Memory map
 
-From [MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp) and [yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md); not checked here.
+From [MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp) and [yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md), not checked here; A8 and A9 from our read of the S3000XL's 2.00 ROM.
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
@@ -154,6 +154,8 @@ From [MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/
 | A5 | I/O `0x00`–`0xE0` | SCSI, floppy, keys, LCD, voice chip, effects, ADC, filter, every 32 bytes ([Chips](#chips)) | reported |
 | A6 | V53 page registers | writing the S2000's at I/O `0xFFxx` hung the unit at once; they read back nothing useful | reported ([yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md)) |
 | A7 | tick | the OS's timer runs at about 1,957 Hz (0.511 ms) on an S2000 | reported ([yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md)) |
+| A8 | `0x0C0000`–`0x0FFFFF` | XL: the OS 2.00 code, the upper half of the ROM; the lower half (`0x080000`–`0x0BFFFF`) is blank, `FF` | code |
+| A9 | `0x7280`–`0x7C82` | the MIDI receive's variables in RAM: the ring indices, running status, the SysEx handler pointer (with DS = 0) | code |
 
 ## Sources
 

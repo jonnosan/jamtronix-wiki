@@ -1,7 +1,7 @@
 # Akai S3000XL family: undocumented MIDI
 
-Everything accepted or sent that Akai's documents leave out. No firmware was read and nothing was sent to a unit for
-this page: the S2000 rows were found and tried on an S2000 by [yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md), the S3000XL rows on
+Everything accepted or sent that Akai's documents leave out. The S3000XL's OS 2.00 was read for this page (the C rows); nothing
+was sent to a unit. The S2000 rows were found and tried on an S2000 by [yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md), the S3000XL rows on
 an S3000XL with OS 2.00 by [lentferj/s3ked](https://github.com/lentferj/s3ked/blob/main/docs/RESOLUTION_NOTES.md).
 
 ## Summary
@@ -9,7 +9,8 @@ an S3000XL with OS 2.00 by [lentferj/s3ked](https://github.com/lentferj/s3ked/bl
 The stock S2000 OS is a SCSI target with a remote front panel (key presses, the data wheel and a jump to any mode and
 page) and MIDI over SCSI; it has no screen read. On the S3000XL the miscellaneous SysEx bytes include the current mode,
 so a script can change mode without the panel, and several values hang the unit until it is switched off. Neither model
-answers anything but its own exclusive channel.
+answers anything but its own exclusive channel. In the 2.00 code, no message that reads the screen or presses a key was
+found, and beside the check for Akai's ID sits a second one, for `46`, whose purpose is open.
 
 ## Messages
 
@@ -47,6 +48,17 @@ over SCSI with the documented SysEx functions; its traffic is recorded in [micha
 | D1 | any request on another exclusive channel | ignored: the unit answers only on its own channel and has no broadcast address, so finding one means trying RSTAT (`F0 47 cc 00 48 F7`) on each channel. The factory channel is 0 | reported ([lentferj/s3ked](https://github.com/lentferj/s3ked/blob/main/docs/RESOLUTION_NOTES.md)) |
 | D2 | `15` SETEX | sets the exclusive channel; after it, nothing answers on the old one | documented; reported ([yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md)) |
 
+### From the 2.00 code (S3000XL)
+
+All rows: code (our reading of the OS 2.00 ROM), unless a row says otherwise.
+
+| ID | What | Detail |
+|---|---|---|
+| C1 | Receive path | the serial interrupt fills a ring buffer (indices at RAM `0x7280`, `0x7282`); `0xD6D80` empties it into the parser at `0xD6D9C`, which splits status from data, passes `F8` and up as real time, and keeps running status (`0x7A65`) and the expected count (`0x7A64`) |
+| C2 | SysEx | `F0` starts it and `F7` ends it and calls the dispatch; each data byte goes through `0xD6E17` to the handler whose address is at `0x7C76`, and each handler sets the next. About 26 handlers lie in `0xD7000`–`0xD8C00`; which byte each takes was not traced, so the opcodes in [midi-documented.md](https://wiki.jamtronix.com/s3000xl/midi-documented/index.md) stand |
+| C3 | Second ID | the command check at `0xD402B` compares its byte with `47` (Akai) and, on another branch, with `46`; what `46` does is open |
+| C4 | Remote panel | the key 8255 and the LCD are driven by the panel code, but no SysEx message that dumps the screen or presses a key was found; not every handler was read |
+
 ### Third-party firmware
 
 | ID | Message | Function | Tag |
@@ -55,7 +67,7 @@ over SCSI with the documented SysEx functions; its traffic is recorded in [micha
 
 ## How it was found
 
-Not found here. [yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md) disassembled OS 2.00 for the S2000 and tried the SCSI commands with an
+The C rows: a reading of the S3000XL's OS 2.00 ROM in Ghidra, starting from the serial receive. The rest was not found here: [yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md) disassembled OS 2.00 for the S2000 and tried the SCSI commands with an
 ESP32-S3 as SCSI initiator; [lentferj/s3ked](https://github.com/lentferj/s3ked/blob/main/docs/RESOLUTION_NOTES.md) swept SysEx values against an S3000XL and recorded each result.
 
 ## Open questions
@@ -64,5 +76,6 @@ ESP32-S3 as SCSI initiator; [lentferj/s3ked](https://github.com/lentferj/s3ked/b
 |---|---|
 | Q1 | Whether the S3000XL, S3200XL and CD3000XL OS has the S2000's SCSI front panel (`20`) |
 | Q2 | The mode numbers 1–7 of byte 91 |
-| Q3 | Whether any stock message reads the screen |
+| Q3 | Whether any stock message reads the screen: none found in the 2.00 code (C4), not every handler read |
+| Q5 | What the second ID check, `46` (C3), is for |
 | Q4 | Whether the units follow MIDI clock for Standard MIDI File playback |

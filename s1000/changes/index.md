@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 30 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/s1000/midi-undocumented/index.md#U14) | 4.40 writes model byte 49, checked in the image |
 | C5 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md#ghidra-quick-start) | OS 4.40 read: boot copy, test menu, SysEx send, Ghidra kit |
 | C4 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/s1000/sources/index.md) | More related projects credited |
 | C3 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/s1000/sources/index.md) | Other projects credited |

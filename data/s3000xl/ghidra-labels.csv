@@ -1,0 +1,28 @@
+address,name,kind,note
+0xc0000,os_header,function,OS block head (phys 0xC0000): JMP over header to boot_init
+0xc0053,boot_init,function,"boot: CLI/CLD, DS=ES=SS=0, SP=0x300, install far vectors, start OS"
+0xe41e0,reset_entry,function,far-jump target from reset vector FFFF:0000 (EA 00 00 1E E4)
+0xd6d80,midi_rx_drain,function,drain MIDI RX ring [7280/7282]; calls midi_rx_parse per byte
+0xd6d9c,midi_rx_parse,function,MIDI RX byte: status vs data; realtime >=F8; F0/F7; running status
+0xd6e17,sysex_feed_byte,function,feed one SysEx data byte to state handler ptr [7c76]; xchg [7c81]
+0xd402b,akai_cmd_interp,function,SysEx cmd interp: reads mailbox [72ae]; gates Akai mfr 0x47 / 0x46
+0xd4022,copy_until_ff,function,copy bytes ds:si -> es:di until 0xFF terminator
+0xd42d7,adc_ctrl_set,function,set ADC/DSP ctrl via OUT 0xC0 (shadow [7229]); clear bits then set 0x20
+0xd42e4,adc_ctrl_init,function,init ADC/DSP ctrl: OUT 0xC0 gated by [7300]; shadow [7229]
+0xd4305,adc_peak_read,function,read sampling-ADC peak via I/O 0xC001/0xC004; level accumulate
+0xd710b,sysex_parser_states,function,Akai SysEx byte-state machine; each state sets next in ptr [7c76]
+0xd5116,sysex_state_call,function,indirect SysEx state dispatch via ptr [7984]
+0x7280,midi_rx_ring_rd,ram,MIDI RX ring read index (compared with 7282)
+0x7282,midi_rx_ring_wr,ram,MIDI RX ring write index
+0x7a63,midi_status_flags,ram,MIDI RX status flags (bit1/bit2 mark SysEx in progress)
+0x7a64,midi_data_count,ram,expected data-byte count for the current status
+0x7a65,midi_running_status,ram,MIDI running-status byte
+0x7a66,midi_data_byte2,ram,second MIDI data byte of the current message
+0x7c76,sysex_handler_ptr,ram,near pointer to the current SysEx byte-state handler
+0x7c80,sysex_last_status,ram,last SysEx/system status byte stored at EOX
+0x7c81,sysex_data_byte,ram,current SysEx data byte being processed
+0x7c82,sysex_active_flag,ram,SysEx-in-progress flag (cleared at end of parse)
+0x72ae,sysex_cmd_mailbox,ram,SysEx mfr/command byte mailbox; gated against 0x47 (Akai)
+0x7229,adc_dsp_ctrl_shadow,ram,RAM shadow of ADC/DSP control port 0xC0
+0x7300,adc_ctrl_mono_gate,ram,flag read by adc_ctrl_init to gate control bit 0x10
+0x7381,akai_cmd_accept_flag,ram,cleared (0) when an Akai 0x47 command is accepted

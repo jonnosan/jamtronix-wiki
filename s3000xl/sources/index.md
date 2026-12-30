@@ -18,11 +18,17 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. No image was read for these pages; the builds named are as listed by others.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | S3000XL OS 2.00, the whole ROM | 524,288 | `67917482d2a26163d8aee4de676ecbce4fd42859a3f6223c5442426998a086c5` | a dump shared by an owner; the same as [MAME's s3000xl set](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp) (SHA-1 `ace009953aeccff4dfbee0ccfa091a0fea39a386`, CRC32 `26a00ddd`) |
+
+The other builds named in [boot-and-firmware.md](https://wiki.jamtronix.com/s3000xl/boot-and-firmware/index.md) are as listed by others.
 
 ## Tools
 
-None: no tool was run.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), `x86:LE:16:Real Mode` | the read of R1 |
 
 ## Prior art
 

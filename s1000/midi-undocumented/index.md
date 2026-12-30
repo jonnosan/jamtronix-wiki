@@ -46,7 +46,7 @@ an Akai SCSI document does is not known (inferred).
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| U14 | Header builder (`0xE39B`) | `F0 47 cc op 49`: Akai's ID, the exclusive channel (from RAM, one of two places by a flag), the function code, then `49`. Akai's document gives `48` as the S1000's model byte ([V1](https://wiki.jamtronix.com/s1000/midi-documented/index.md#V1)); which is right for 4.40, or whether only some messages carry `49`, is open (Q6) | code |
+| U14 | Header builder (`0xE39B`) | `F0 47 cc op 49`: Akai's ID, the exclusive channel (from RAM, one of two places by a flag), the function code, then `49` (the bytes `B4 F0` at `0xE39B`, `B4 47` at `0xE3A0`, `B4 49` at `0xE3BC`). Akai's document gives `48` as the S1000's model byte ([V1](https://wiki.jamtronix.com/s1000/midi-documented/index.md#V1)); 4.40's transmitter writes `49`. What `49` means is open until the receive parser is traced (Q6) | code; `48` documented |
 | U15 | Numbers | 14-bit values go as two 7-bit bytes, low first (`0xEB84`); blocks go as 7-bit groups ending `F7` (`0xE33D`) | code |
 
 ## How it was found
@@ -64,5 +64,5 @@ The transmit rows (U14, U15) are from our reading of the 4.40 image in Ghidra, f
 | Q3 | What CASPACK (`1D`) does |
 | Q4 | Whether the S1100 and S1100EX use the model byte `48` too |
 | Q5 | Whether MIDI clock, start and stop do anything; the documents read here don't say |
-| Q6 | Whether 4.40 sends the model byte `49` (U14) where Akai's document has `48`, and in which messages |
+| Q6 | What the model byte `49` that 4.40 writes (U14) means beside the documented `48`: a later format byte, an S1100 value, or one the receiver also takes; it turns on the receive parser's compare |
 | Q7 | The receive side of 4.40: its function-code table, and whether it has an S950-style peek, poke or execute |

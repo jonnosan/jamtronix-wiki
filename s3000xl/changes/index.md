@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 30 Dec 2026 | All files | OS 2.00 ROM read; Ghidra kit; key 8255 also at 0x40 |
 | C5 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/s3000xl/hardware/index.md) | Tag line on single-source tables |
 | C4 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/s3000xl/sources/index.md) | More related projects credited |
 | C3 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/s3000xl/sources/index.md) | More related projects credited |
