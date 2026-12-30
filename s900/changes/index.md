@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 31 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s900/panel.json) | Front panel drawn from a listing photo |
 | C7 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/s900/hardware/index.md) | Tag line on single-source tables |
 | C6 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/s900/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/s900/midi-undocumented/index.md#G1) | Fixed omni match; RS-232 input open |
 | C5 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/s900/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s900/ghidra-labels.csv) | Ghidra quick start and labels file |
