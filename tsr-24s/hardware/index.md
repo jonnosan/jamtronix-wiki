@@ -84,7 +84,7 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | Host CPU | part not named; 10 MHz on the TSR-24, 20 MHz on the TSR-24S, shown as a suffix after the version at power-on | reported ([tube-tester.com](https://www.tube-tester.com/sites/tsr24/tsr24-main.htm)) |
+| P1 | Host CPU | Zilog Z180 / Hitachi HD64180 family (Z180-only OUT0 instructions to the MMU registers at reset); 10 MHz on the TSR-24, 20 MHz on the TSR-24S, shown as a suffix after the version at power-on | code; reported (clocks: [tube-tester.com](https://www.tube-tester.com/sites/tsr24/tsr24-main.htm)) |
 | P2 | DSP | DigiTech S-DISC (Static/Dynamic Instruction Set Computer): 24-bit signal path, 48-bit internal path, 24 × 24 multiplier, 12.3 MIPS data ALU, 18.4 MIPS address ALU | documented |
 | P3 | Delay memory | 256 K × 24 bits dynamic (5.46 s); 256 static 24-bit registers (5.33 ms) | documented |
 | P4 | Memory | 128 user programs and 32 user algorithms in battery-backed RAM; factory programs 129–240 | documented; numbering reported ([tube-tester.com](https://www.tube-tester.com/sites/tsr24/tsr24-main.htm)) |
@@ -95,18 +95,30 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | host CPU, not named | runs the panel, MIDI and the algorithm compiler | — | reported (clock only) |
+| H1 | Z180 host CPU | runs the panel, MIDI and the algorithm compiler | — | code |
 | H2 | S-DISC | the DSP | — | documented |
 | H3 | RAM at U21 | user memory, kept by the lithium cell; the cell's voltage can be read between its pins 16 and 32 | — | reported ([tube-tester.com](https://www.tube-tester.com/sites/tsr24/tsr24-main.htm)) |
-| H4 | EPROMs | the program | — | reported |
+| H4 | EPROMs | the program: two 27C020 at U30 and U33 (2.00) or one 27C4001 at U30 (2.30, board 05-6209 rev B) | physical 0x00000–0x7FFFF | reported (parts, positions: the images' names and notes); code (size) |
+| H5 | MIDI in: the Z180's own serial channel ASCI1 | its interrupt (vector 0x0FD9) reads the status and data registers and fills a receive ring buffer at 0xED5C, which the MIDI routine at 0x105D empties | Z180 I/O 0x05, 0x09 | code |
 
 ## Memory map
 
-No addresses are known: no schematic, service manual or firmware read. DigiTech's
-[S-DISC SysEx document](https://www.tube-tester.com/sites/gsp2101/dat/SDisc-SysEx1-25.pdf) shows the host's RAM as banks
+From the 2.30 read (code); 2.00 sets the MMU the same way.
+
+| ID | Logical range | What | Tag |
+|---|---|---|---|
+| M1 | 0x0000–0x8FFF | common area 0: fixed ROM, physical 0x00000–0x08FFF; reset, the MIDI receive routine (0x105D) and most menu text | code |
+| M2 | 0x9000–0xAFFF | bank area, 8 KB: a window on the ROM chosen by the BBR register (I/O 0x39), written all through the code; the test menu, effect names and tables live out here | code |
+| M3 | 0xB000–0xFFFF | common area 1: physical 0x80000–0x84FFF, RAM apart from the panel block (M5); the stack starts at 0xFFFE; MIDI channel at 0xF7DC, SysEx state at 0xF4E9 | code; inferred (RAM, from its use) |
+| M4 | I/O 0x38, 0x39, 0x3A, 0x33 | the Z180's CBR (set to 0x75), BBR, CBAR (set to 0xB9) and IL (set to 0) | code |
+| M5 | 0xC814–0xC81B | the front-panel interface, set up at reset: 0xC814 is written and 0xC818–0xC81A are read, a scanned key matrix (row select, then columns) | code; inferred (a matrix) |
+| M6 | 0x8F00 | the interrupt table (I = 0x8F, the Z180's own vectors): timer 0 → 0x603F, timer 1 → 0x60C9, ASCI1 → 0x0FD9 | code |
+| M7 | 0xCAC7 | the clock flag set at start-up ([boot-and-firmware.md](https://wiki.jamtronix.com/tsr-24s/boot-and-firmware/index.md#boot-sequence)); delay loops and the power-on version screen read it | code |
+
+DigiTech's [S-DISC SysEx document](https://www.tube-tester.com/sites/gsp2101/dat/SDisc-SysEx1-25.pdf) shows the host's RAM as banks
 of a 16-bit address space, readable and writable over SysEx, with a 56-byte configuration block that gives the software
 version and the physical addresses (4 bytes each) of the factory and user program and algorithm tables (documented;
-untried). Reading that block from a unit is the first step to a map.
+untried).
 
 ## Sources
 

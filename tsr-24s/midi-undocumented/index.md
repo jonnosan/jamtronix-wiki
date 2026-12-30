@@ -2,7 +2,8 @@
 
 ## Summary
 
-None found: no firmware was read. DigiTech's
+None found. In the 2.30 read the receive routine (0x105D) handles program changes, control changes and SysEx, all
+documented; the SysEx procedures themselves run in banked code that was not traced (code). DigiTech's
 [S-DISC SysEx document](https://www.tube-tester.com/sites/gsp2101/dat/SDisc-SysEx1-25.pdf) already covers far more
 than the owner's manual: RAM read and write, key presses, the current parameter's name and value, resets and the
 algorithm tables (restated in [midi-documented.md](https://wiki.jamtronix.com/tsr-24s/midi-documented/index.md#sysex-procedures-s-disc-sysex)). What is left
@@ -18,7 +19,7 @@ is what lies at the RAM addresses, and whether the procedure numbers the documen
 
 ## How it was found
 
-From the owner's manual, DigiTech's S-DISC SysEx document and owners' reports only. Nothing was sent to a unit.
+From the owner's manual, DigiTech's S-DISC SysEx document, owners' reports, and a read of the 2.30 firmware in Ghidra (Z180). Nothing was sent to a unit.
 
 ## Open questions
 

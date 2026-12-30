@@ -12,11 +12,15 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Bytes | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 2.30, one 27C4001 (label 72-3142-03 V2.30) | 524,288 | `2a8fec39020a94f8191453d23eec05b972a7a1d4f548a1c429fecae72ca64091` | a public firmware collection |
+| R2 | 2.00, U30 (low half) | 262,144 | `13379241367661c3b28709604990610ed9b3276e10b85e8117e05cdffa8f05be` | a public firmware collection |
+| R3 | 2.00, U33 (high half) | 262,144 | `9e0b7de671e37054eb467f7175c96f6fba53313efa59411fa7c8cfd016771637` | a public firmware collection |
 
 ## Tools
 
-None.
+Ghidra, `z180:LE:16:default`.
 
 ## Prior art
 
