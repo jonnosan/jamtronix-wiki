@@ -4,7 +4,7 @@
 
 | ID | Part | Where it lives | Versions | Tag |
 |---|---|---|---|---|
-| V1 | Program ROM | three regions by the diagnostics: a base ROM and banks A and B; parts and sockets not found | LXP-15 1.31 (its MIDI chart); the II's not found | documented |
+| V1 | Program ROM | one 64 KB EPROM (U45, reported) with two 32 KB banks run at 0x0000 ([M1](https://wiki.jamtronix.com/lxp-15/hardware/index.md#memory-map), code); the diagnostics test a base ROM and banks A and B (documented); socket not known | 1.31 (Copyright 1991, the LXP-15's MIDI chart) and 2.00 (Copyright 1994; very likely the II's, inferred) | documented; code |
 
 Lexicon published no image.
 
@@ -14,6 +14,7 @@ Lexicon published no image.
 |---|---|---|
 | B1 | a power-up message, then the state the unit was in at power-off returns | documented |
 | B2 | after a brown-out the unit freezes, then resets itself as at power-on; if not, switch it off and on | documented |
+| B3 | reset jumps to 0x00C6, which sets the stack to 0xBC80, selects interrupt mode 1, disables interrupts and clears I/O port 0x20 | code |
 
 ### Power-on keys
 
@@ -56,6 +57,6 @@ then flashes the green headroom LED and shows passed, or lights the red LED and 
 
 | ID | Question |
 |---|---|
-| Q1 | The control CPU, the ROM parts and whether they are socketed |
+| Q1 | Whether the EPROM is socketed, and the port that switches its banks |
 | Q2 | Whether an LXP-15 II is the LXP-15's board with new ROMs only |
 | Q3 | What Nonvolatile Test Init and Slave Reset leave behind |

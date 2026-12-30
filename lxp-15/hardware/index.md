@@ -1,6 +1,6 @@
 # Lexicon LXP-15 and LXP-15 II: hardware
 
-No service manual or schematic was used. Connectors and specifications are from the
+No service manual or schematic was used. The control CPU and its memory are from a read of the 2.00 firmware (code). Connectors and specifications are from the
 [LXP-15 II manual](http://www.midimanuals.com/manuals/lexicon/lxp-15ii/owners_manual_english/lxp-15-ii_owners_original.pdf)
 (the [LXP-15's](http://www.midimanuals.com/manuals/lexicon/lxp-15/owners_manual_english/lxp-15_owners_original.pdf) agree);
 what is inside only from the names of the diagnostics.
@@ -80,7 +80,7 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | Control processor | not named; the diagnostics test a base ROM and ROM banks A and B, shared RAM, nonvolatile memory and interrupts | documented (names); inferred (a banked host) |
+| P1 | Control processor | Zilog Z80 (Z80 code throughout; interrupt mode 1 set at reset); clock not found; the diagnostics test a base ROM and ROM banks A and B, shared RAM, nonvolatile memory and interrupts | code; documented (test names) |
 | P2 | Audio processors | a master and a slave, each with RAM and a writable control store, and audio DRAM; very probably Lexicon's own DSP, as on the [JamMan](https://wiki.jamtronix.com/jamman/index.md) of the same years | documented (names); inferred (the part) |
 | P3 | Memory | 128 presets and 128 user registers | documented |
 | P4 | Display | two lines of 40 characters, backlit LCD | documented |
@@ -90,12 +90,25 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | control processor, not named | panel, MIDI, patches | — | inferred |
+| H1 | Z80 control processor | panel, MIDI, patches | — | code |
+| H3 | program EPROM, 64 KB, U45 | two 32 KB banks | 0x0000–0x7FFF | code; reported (U45, the image's file name) |
+| H4 | MIDI UART, part not found | MIDI in and out | I/O 0x28 data, 0x29 status | code |
 | H2 | master and slave audio processors, not named | the effects | — | documented (names in diagnostics) |
 
 ## Memory map
 
-Not known.
+From the 2.00 image (code); 1.31 is laid out the same way.
+
+| ID | Range | What | Tag |
+|---|---|---|---|
+| M1 | 0x0000–0x7FFF | program ROM, one of two 32 KB banks (the image's first or second half); the first 0x400 bytes are the same in both (0x1000 in 1.31): reset, the RST routines and the interrupt entry | code |
+| M2 | 0x8000–0xFFFF | RAM: the stack starts at 0xBC80; working variables around 0xA300–0xA6FF | code |
+| M3 | 0xA372 | the interrupt vector: the mode-1 interrupt (RST 38h) jumps through this word; the routine at 0x0032 sets it and re-enables interrupts | code |
+| M4 | I/O 0x28, 0x29 | MIDI UART data and status (bit 1 = byte received) | code |
+| M5 | I/O 0x80 | written before each read of the UART status; purpose not known | code |
+| M6 | I/O 0x20 | cleared at reset; purpose not known | code |
+
+Which half the diagnostics call base, bank A or bank B, and the port that switches banks, are not known.
 
 ## Sources
 

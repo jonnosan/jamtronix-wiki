@@ -12,11 +12,14 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Bytes | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 2.00 (Copyright 1994) | 65,536 | `ff7ba4dba58c3f3db78cbd3735db8f4ed1e1e28bf724b3f22524bd7f2cce6d4e` | a public firmware collection |
+| R2 | 1.31 (Copyright 1991) | 65,536 | `06b81a096df61acab288e12ce18288533431b2334252745aa412de77408955ac` | a public firmware collection |
 
 ## Tools
 
-None.
+Ghidra, `z80:LE:16:default`.
 
 ## Prior art
 

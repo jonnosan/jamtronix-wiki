@@ -2,8 +2,9 @@
 
 ## Summary
 
-None found. Lexicon documents all eight SysEx types (`0`–`7`), so the documents leave no gap to look into; no
-firmware was read.
+None found. Lexicon documents all eight SysEx types (`0`–`7`). In the 2.00 firmware the receive routine (0x3687)
+reads the UART at port 0x28 and, after `F0`, accepts only `06` then `06` (checks at 0x3718 and 0x3723), the
+documented header (code). How the type nibble is dispatched was not fully traced.
 
 ## Messages
 
@@ -11,7 +12,7 @@ None.
 
 ## How it was found
 
-From the two owner's manuals only.
+From the two owner's manuals, and a read of the 2.00 firmware in Ghidra (Z80).
 
 ## Open questions
 
