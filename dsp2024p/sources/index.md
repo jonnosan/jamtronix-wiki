@@ -6,6 +6,7 @@
 |---|---|---|---|---|
 | D1 | Virtualizer 3D FX2000 User Manual | Music Group era | Behringer's PDF, hosted by a retailer at [junocdn](https://imagescdn.juno.co.uk/manual/493489-01U.pdf) | the **sibling's** SETUP/MIDI structure, used where the DSP2024P's own manual was not in hand (tagged `documented` with that caveat) |
 | D2 | Sound On Sound review of the Virtualizer Pro | December 2002 | [Sound On Sound](https://www.soundonsound.com/reviews/behringer-virtualizer-pro) | the release year (README I7) |
+| D3 | Virtualizer Pro DSP2024P Technical Specifications | version 1.1, January 2005 | [Internet Archive](https://archive.org/details/manualsbase-id-119173) | the front-panel image (panel.json) |
 
 The DSP2024P's own user manual was not obtained for this read.
 
