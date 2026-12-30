@@ -55,4 +55,10 @@ Details in [sources.md](https://wiki.jamtronix.com/mc-50/sources/index.md).
 
 ## Where the unit differs from the documents
 
-Nothing measured or read from the code.
+Nothing measured. From the code (MC-50 0017 and mkII 0060 ROMs), nothing found that differs from the documents:
+
+| ID | Item | What the code shows | Tag |
+|---|---|---|---|
+| W1 | No SysEx of its own (N2) | neither ROM holds a Roland (`F0 41`) or universal (`F0 7E`) header anywhere, so no identity reply, bulk dump or remote command is expected; how a received `F0` is buffered for recording was not traced | code (no header bytes); no reply inferred |
+| W2 | MIDI ports (N4) | OUT 1 and IN are the HD64180's serial channel 0 and OUT 2 its channel 1, both at 31,250 baud (the ROM's MIDI check; [hardware.md](https://wiki.jamtronix.com/mc-50/hardware/index.md#A6)) | code; baud from the 10 MHz crystal inferred |
+| W3 | Sync (Y1–Y3) | the sync and clock handling was not traced; the documented behaviour stands | documented only |

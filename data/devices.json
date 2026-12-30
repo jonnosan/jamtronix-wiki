@@ -5095,13 +5095,13 @@
   "name": "LM-1 Drum Computer",
   "maker": "Linn",
   "cpu": "Z80, ~1.79 MHz",
-  "firmware": "v3.1, hashed; the start looked at only",
+  "firmware": "v3.1, disassembled (start-up, memory map, I/O)",
   "documented": "no MIDI; clock and tape sync from the manuals",
-  "undocumented": "none. Block diagrams of all three versions: a clock, counter, sample chips and AM6070 converter for every drum. Compared with the LinnDrum and Linn 9000",
-  "memory_map": "reported by joebritt/luma1, partly confirmed in the code",
+  "undocumented": "none; no port I/O, so no remote panel. The program runs from a second copy at 0x8000. Block diagrams of all three versions: a clock, counter, sample chips and AM6070 converter for every drum. Compared with the LinnDrum and Linn 9000",
+  "memory_map": "reported by joebritt/luma1, each I/O byte checked in the code",
   "boot": "EPROM swaps only; a memory test from the panel",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
@@ -5146,7 +5146,7 @@
    "rom-only"
   ],
   "last_changed": "2026-12-30",
-  "commit": "d990058",
+  "commit": "54ebb6e",
   "url": "https://wiki.jamtronix.com/lm-1/",
   "pages": [
    {
@@ -14487,20 +14487,20 @@
   "name": "MC-50 and MC-50mkII",
   "maker": "Roland",
   "cpu": "Hitachi HD64180R1F6 (Z180), 10 MHz crystal",
-  "firmware": "none read: documents only. One ROM change in service (at serial ZB74000); images named by MAME, the mkII labelled 0060",
-  "documented": "complete for what Roland publishes: Super-MRC and Super-MRP implementation and charts; no SysEx of its own",
-  "undocumented": "none found. Key 3 at power-on boots a system program from disk; CANCEL + 0 shows the ROM version; a nine-test service program (MC-50 from a test disk, mkII built in)",
-  "memory_map": "chips from the service notes; addresses from MAME",
-  "boot": "mask ROM, service swaps only; song files decoded by roland-super-mrc-tools and ksmith211/Roland-MC500-AKAIXR10 (disk images, SNG to and from MIDI); Roland still issues MC-series system disks as SDISK images, layout not read",
+  "firmware": "firmware read: MC-50 ROM 0017 and mkII 0060 (both matching MAME's set); a BIOS, an overlay system and Super-MRC in one 512 KB ROM banked by the MMU. One ROM change in service (at serial ZB74000)",
+  "documented": "complete for what Roland publishes: Super-MRC and Super-MRP implementation and charts; no SysEx of its own, and no SysEx header in either ROM",
+  "undocumented": "none found. Key 3 at power-on boots a system program from disk; CANCEL + 0 shows the ROM version (found in the code); a nine-test service program (MC-50 from a test disk, mkII built in); no remote panel",
+  "memory_map": "chips from the service notes; addresses from MAME, borne out by the code; MIDI on the CPU's own serial channels, the floppy controller at C0",
+  "boot": "mask ROM, soldered, service swaps only; no boot ROM checksum; Ghidra quick start and labels; song files decoded by roland-super-mrc-tools and ksmith211/Roland-MC500-AKAIXR10 (disk images, SNG to and from MIDI); Roland still issues MC-series system disks as SDISK images, layout not read",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "sequencer",
   "form": "desktop",
   "year": 1990,
-  "storage": "Super-MRC and Super-MRP in a 4-Mbit mask ROM, LH534H (documented); from the MC-50 service notes parts list, IC9 by its change notice; whether it is socketed is not stated (V1)",
+  "storage": "Super-MRC and Super-MRP in a 4-Mbit mask ROM, LH534H (documented); from the MC-50 service notes parts list, IC9 by its change notice; soldered to the board, not socketed (reported, an owner's write-up, 2020; V1)",
   "update": "Mask ROM swap by a service centre only (inferred); the MC-50's one documented change is a new ROM from serial ZB74000 (V3, documented)",
   "emulator": [
    "MAME roland_mc50",
@@ -14551,7 +14551,7 @@
    "not-yet-studied"
   ],
   "last_changed": "2026-12-30",
-  "commit": "57f24cd",
+  "commit": "ec284c8",
   "url": "https://wiki.jamtronix.com/mc-50/",
   "pages": [
    {

@@ -13,20 +13,23 @@ Facts are paraphrased from these documents, not quoted.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | v3.1, the three EPROMs in one file (identified, not disassembled) | 6,144 bytes | `f1a2081da8fd73d05ad4f10ec711326f153a0560f50c10d62ade252eda6d4814` | distributed with an open-source rebuild |
+| R1 | v3.1, the three EPROMs in one file; disassembled (Ghidra finds 96 routines) | 6,144 bytes | `f1a2081da8fd73d05ad4f10ec711326f153a0560f50c10d62ade252eda6d4814` | distributed with an open-source rebuild, the [Luma-1](https://github.com/joebritt/luma1) project, whose code names this file; not found in that project's current repository (reported; not verified) |
 
 A set of 17 sample chips (2,048 bytes each) from a public archive was also looked at: bass, conga, claps, hi-hat, snare, tambourine and tom as
 pairs; cabasa, cowbell and a rimshot as singles. No clave was among them.
 
 ## Tools
 
-None beyond a hex viewer and our own comparison scripts.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), its built-in Z80 language | disassembly of v3.1, with the image mapped twice ([J3](https://wiki.jamtronix.com/lm-1/boot-and-firmware/index.md#J3)) |
+| T2 | a hex viewer and our own scripts | operand and opcode counts, the start-up bytes |
 
 ## Prior art
 
 | ID | Project | What it covers |
 |---|---|---|
-| A1 | [joebritt/luma1](https://github.com/joebritt/luma1) | the Luma-1, an open-source rebuild by Joe Britt: schematics, and a header file with the original's I/O addresses, the source of our memory map |
+| A1 | [joebritt/luma1](https://github.com/joebritt/luma1) | the Luma-1, an open-source rebuild by Joe Britt: schematics, a header file with the original's I/O addresses (the source of our memory map), and notes and patches on the v3.1 program (key scan, pattern choice, RAM variables) |
 | A2 | [Deftaudio/Luma](https://github.com/Deftaudio/Luma) | software, sound banks and a tape-sync tone generator for the Luma-1 |
 | A3 | [ivop/am6070towav](https://github.com/ivop/am6070towav) | converts AM6070 sample chips to WAV and recognises known Linn sound chips |
 | A4 | [polynominal.com: LM-1](https://www.polynominal.com/roger-linn-lm1/) | photos, specifications, sounds, both manuals |

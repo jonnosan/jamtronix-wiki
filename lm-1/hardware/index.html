@@ -34,7 +34,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-z80-stock-firmware">Logical: inside the Z80, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">LM-1 Drum Computer pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/linn/">Linn</a> › <a href="/lm-1/">LM-1 Drum Computer</a> › Hardware · last changed 30 Dec 2026 (d990058) · <a id="report" data-title="LM-1 Drum Computer Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/lm-1/hardware.md">GitHub</a> · <a href="/lm-1/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Linn LM-1 Drum Computer: Hardware. jamtronix wiki, https://wiki.jamtronix.com/lm-1/hardware/ (last changed 30 Dec 2026, d990058). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/lm-1/" >Overview</a><a href="/lm-1/midi-documented/" >Documented MIDI</a><a href="/lm-1/midi-undocumented/" >Undocumented MIDI</a><a href="/lm-1/hardware/" class="on">Hardware</a><a href="/lm-1/boot-and-firmware/" >Boot and firmware</a><a href="/lm-1/file-formats/" >File formats</a><a href="/lm-1/menu-map/" >Menu map</a><a href="/lm-1/sources/" >Sources</a><a href="/lm-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="linn-lm-1-hardware">Linn LM-1: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-z80-stock-firmware">Logical: inside the Z80, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#ram-variables-in-v31">RAM variables in v3.1</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">LM-1 Drum Computer pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/linn/">Linn</a> › <a href="/lm-1/">LM-1 Drum Computer</a> › Hardware · last changed 30 Dec 2026 (54ebb6e) · <a id="report" data-title="LM-1 Drum Computer Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/lm-1/hardware.md">GitHub</a> · <a href="/lm-1/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Linn LM-1 Drum Computer: Hardware. jamtronix wiki, https://wiki.jamtronix.com/lm-1/hardware/ (last changed 30 Dec 2026, 54ebb6e). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/lm-1/" >Overview</a><a href="/lm-1/midi-documented/" >Documented MIDI</a><a href="/lm-1/midi-undocumented/" >Undocumented MIDI</a><a href="/lm-1/hardware/" class="on">Hardware</a><a href="/lm-1/boot-and-firmware/" >Boot and firmware</a><a href="/lm-1/file-formats/" >File formats</a><a href="/lm-1/menu-map/" >Menu map</a><a href="/lm-1/sources/" >Sources</a><a href="/lm-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="linn-lm-1-hardware">Linn LM-1: hardware</h1>
 <p>Three versions. Version 1 has its master volume at the top left; version 2 is a redesign with the volume at the top centre; version 3 is
 version 2 without the clock rate switch, the record/safe switch, External Clock In and the low-level mixer outputs (<span class="t t-documented">documented</span>).</p>
 <h2 id="io">I/O</h2>
@@ -176,7 +176,7 @@ separate generators:</p>
   classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
 </pre>
 <h3 id="logical-inside-the-z80-stock-firmware">Logical: inside the Z80, stock firmware</h3>
-<p>The program makes no sound except the beep. This is what the manuals describe; the code has not been read.</p>
+<p>The program makes no sound except the beep. This is what the manuals describe; the v3.1 code agrees at this level: it writes the drum starts, the displays and the lights, and reads the switches, all as memory (<a href="#memory-map">memory map</a>).</p>
 <pre class="mermaid">flowchart LR
   subgraph CPU[&quot;Z80 program&quot;]
     direction LR
@@ -379,8 +379,8 @@ separate generators:</p>
 <td><a class="rid" id="H2" href="#H2">H2</a></td>
 <td>3 × 2716</td>
 <td>program</td>
-<td><code>0x0000</code></td>
-<td><span class="t t-documented">documented</span>; the address <span class="t t-inferred">inferred</span></td>
+<td><code>0x0000</code>, and again at <code>0x8000</code></td>
+<td><span class="t t-documented">documented</span>; the addresses <span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="H3" href="#H3">H3</a></td>
@@ -427,8 +427,8 @@ separate generators:</p>
 </tbody>
 </table></div>
 <h2 id="memory-map">Memory map</h2>
-<p>Reported by <a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>, whose rebuild runs the original program. In the v3.1 image, addresses <code>0xA0xx</code> and <code>0xD8xx</code> are by far the commonest
-operands of the load instructions, which agrees (<span class="t t-code">code</span>).</p>
+<p>The I/O addresses are reported by <a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>, whose rebuild runs the original program; the v3.1 code reads or
+writes each of them as the row says (<span class="t t-code">code</span>). The program has no <code>IN</code> or <code>OUT</code> instruction, so all of its I/O is these memory addresses (<span class="t t-code">code</span>).</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -441,52 +441,95 @@ operands of the load instructions, which agrees (<span class="t t-code">code</sp
 <tbody>
 <tr>
 <td><a class="rid" id="A1" href="#A1">A1</a></td>
-<td><code>0x0000</code>–<code>0x17FF</code></td>
-<td>program</td>
-<td><span class="t t-documented">documented</span> (size); <span class="t t-inferred">inferred</span></td>
+<td><code>0x0000</code>–<code>0x17FF</code>, and the same at <code>0x8000</code>–<code>0x97FF</code></td>
+<td>program. The reset at <code>0x0000</code> calls <code>0x812D</code> at once, and all routines but the reset are at <code>0x8xxx</code>–<code>0x9xxx</code>: the program runs from the second copy</td>
+<td><span class="t t-documented">documented</span> (size); <span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="A2" href="#A2">A2</a></td>
 <td><code>0xA000</code> up</td>
-<td>RAM; the stack starts at <code>0xA07C</code> in v3.1, which keeps a copy of the <code>0xD802</code> byte at <code>0xA016</code></td>
-<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>) for <code>0xA016</code>; the base <span class="t t-inferred">inferred</span></td>
+<td>RAM, kept by the NiCd cells (<a href="#P3">P3</a>); the stack starts at <code>0xA07C</code> in v3.1, which keeps a copy of the <code>0xD802</code> byte at <code>0xA016</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> for the NiCd cells; <span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>) for <code>0xA016</code>; the base <span class="t t-inferred">inferred</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="A3" href="#A3">A3</a></td>
 <td><code>0xD800</code>, <code>0xD801</code></td>
 <td>write: pattern and link displays, two decimal digits each</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>); <span class="t t-code">code</span> (written, after a binary-to-decimal routine)</td>
 </tr>
 <tr>
 <td><a class="rid" id="A4" href="#A4">A4</a></td>
 <td><code>0xD802</code></td>
 <td>write: lights, beep (bit 4), clock out (bit 5), tape tone (bit 6), drum data enable (bit 7, active low)</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>); <span class="t t-code">code</span> (written in one place, from the copy at <code>0xA016</code>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="A5" href="#A5">A5</a></td>
 <td><code>0xD803</code></td>
 <td>read: tempo clock (bit 0), footswitch (1), record/safe (2), tape in (3), clock rate switch (4–7)</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>); <span class="t t-code">code</span> (read in eight places; bits 0, 1 and 2 tested, the top bits shifted down)</td>
 </tr>
 <tr>
 <td><a class="rid" id="A6" href="#A6">A6</a></td>
 <td><code>0xD804</code>–<code>0xD80E</code></td>
 <td>write: start bass, snare, hi-hat, claps, cabasa, tambourine, toms, congas, cowbell, clave, click</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>); <span class="t t-code">code</span> (a pointer from <code>0xD804</code>; <code>0xD80E</code> also written alone)</td>
 </tr>
 <tr>
 <td><a class="rid" id="A7" href="#A7">A7</a></td>
 <td><code>0xD80F</code></td>
 <td>write: shuffle and auto-correct lights</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h">joebritt/luma1</a>); <span class="t t-code">code</span> (written in the same routine as <code>0xD802</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ram-variables-in-v31">RAM variables in v3.1</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>0xA001</code></td>
+<td>sequencer status: chain on (bit 0), recording (bit 1), playing (bit 2); cleared at start-up</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Patches.h">joebritt/luma1</a>); <span class="t t-code">code</span> (cleared)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>0xA002</code></td>
+<td>the pattern selected, 0 to 99 in binary; the keypad stores it at <code>0x848D</code> and the main loop shows it from <code>0x85CE</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Patches.h">joebritt/luma1</a>); <span class="t t-code">code</span> (both places checked)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>0xA016</code></td>
+<td>the copy of the <code>0xD802</code> byte (<a href="#A4">A4</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>0xA035</code></td>
+<td><code>0x5A</code> once the pattern memory has been started (<a href="/lm-1/boot-and-firmware/#B3">B3</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>0xA07E</code> up</td>
+<td>where each pattern starts, two bytes each; the set-up code writes <code>0xA468</code> as the first</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Patches.h">joebritt/luma1</a>); <span class="t t-code">code</span> (the first entry)</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="sources">Sources</h2>
-<p>The LM-1 service manual (text, parts list and both sets of schematics) and instruction manual; <a href="https://github.com/joebritt/luma1">joebritt/luma1</a> for addresses. Details in
-<a href="/lm-1/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">LM-1 Drum Computer pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/lm-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/lm-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/lm-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/lm-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/lm-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/lm-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/lm-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/lm-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 1aec807 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<p>The LM-1 service manual (text, parts list and both sets of schematics) and instruction manual; <a href="https://github.com/joebritt/luma1">joebritt/luma1</a> for addresses; our reading of the v3.1 image. Details in
+<a href="/lm-1/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">LM-1 Drum Computer pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/lm-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/lm-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/lm-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/lm-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/lm-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/lm-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/lm-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/lm-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from ec284c8 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

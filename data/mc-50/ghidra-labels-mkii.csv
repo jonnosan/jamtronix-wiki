@@ -1,0 +1,23 @@
+address,name,kind,note
+0x0000,reset,function,JP 0x0120
+0x00E0,int_vectors,table,Z180 vectors (IL 0xE0); BIOS copies them here from 0xF216
+0x0100,str_copyright,data,Copyright (C) 1990 by Roland
+0x0120,boot_entry,function,XOR A then EX AF AF' then JR; reads port 0xE0 bit 0 first
+0x014D,z180_regs_otdmr,function,OTDMR: Z180 registers from the init table
+0x0155,z180_regs_otimr,function,OTIMR: ASCI registers 0x00-0x05
+0x01AF,keys_version,function,power-on key test (as MKI 0x01A3) then JP 0x0251
+0x028E,mmu_runtime,function,OTDMR: CBAR 0xA2 BBR 0x40 CBR 0x70
+0x02E4,ram_test,function,steps CBR from 0x38 over DRAM 0x40000-0x7FFFF
+0x03A2,dma_copy_tbl,table,DMA0 copies: ROM 0xFF000 or 0x84000 to DRAM 0x7F000
+0x0501,str_rom_version,data,ROM Version 0060 93/06/10 16:55
+0x2781,str_test_program,data,MC-50 TEST PROGRAM Ver 1.02 (built-in test program)
+0x3845,str_midi_check,data,MIDI CHECK test texts
+0x4010,str_bios_type_d,data,MC-50 BIOS TYPE-D 1992/10/01 (second BIOS at 0x4000)
+0xE000,bios_entry,function,BIOS linked at 0xE000 (file 0x7E000); JP 0xE015
+0xE53B,str_overlay_system,data,OVERLAY SYSTEM VER 2.00 1990/01/08
+0xF010,str_bios_ver,data,MC-50 BIOS TYPE-C 1992/09/06
+0xF17E,vectors_copy,function,LDIR 0x12 bytes to 0x00E0
+0xF572,fdc_force_int,function,LD A 0xD0 then OUT (0xC0) A: WD1772-style force interrupt
+0xFD63,fdc_int1_isr,function,INT1: IN A (0xC0) floppy controller status
+io::0xC0,fdc_cmd_status,io,floppy controller: WD1772-style commands written here
+io::0xF8,lcd_keys,io,LCD writes; keys read on 0xF8-0xFC

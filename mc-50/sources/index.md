@@ -17,17 +17,31 @@ name or IC number was garbled the row says so. ManualsLib refuses scripted downl
 
 ## Firmware builds read
 
-None.
+Both are third-party dumps of the system ROM, shared publicly by owners; not linked here. Their CRC-32 and SHA-1 match
+the ROM set in the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_mc50.cpp) (`mc50_mk1.ic9` and
+`mc50_mkii-firmware-v.0060.ic7`).
+
+| ID | Build | Size | SHA-256 |
+|---|---|---|---|
+| R1 | MC-50, ROM version 0017 (27 May 1990), BIOS TYPE-C | 524,288 bytes | `dfa17db713a90188170d0cc84c1522980f244d70d2bfe992a32f5f8e33ba9498` |
+| R2 | MC-50mkII, ROM version 0060 (10 Jun 1993), BIOS TYPE-C and TYPE-D | 524,288 bytes | `ac2561080009b00737ce1d2e778f558fc32142066cfc41cf573df040d7d701f5` |
+
+An owner's write-up on the MC-50 and mkII (2020, shared with the mkII dump) reports the standard MC-50's version as
+0016 (dated 19 Mar 1990), the mkII's and the service-upgraded MC-50's as 0060, and the ROM as soldered; it is cited as
+reported.
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), `z180:LE:16:default` | disassembly of the start-up, BIOS and test code |
+| T2 | [radare2](https://github.com/radareorg/radare2) and short byte-search scripts | port and opcode census, string and SysEx-header searches; the HD64180-only opcodes decoded by hand |
 
 ## Prior art
 
 | ID | Project | What it covers |
 |---|---|---|
-| A1 | [MAME roland_mc50.cpp](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_mc50.cpp) | skeleton driver for the MC-300, MC-50 and MC-50mkII (not working, no sound): CPU, ROM and RAM map, floppy controller, ROM labels |
+| A1 | [MAME roland_mc50.cpp](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_mc50.cpp) | skeleton driver for the MC-300, MC-50 and MC-50mkII (not working, no sound): CPU, ROM and RAM map, floppy controller, ROM labels and hashes, which match the two images read here |
 | A2 | [MaximilianWenzel/roland-super-mrc-tools](https://github.com/MaximilianWenzel/roland-super-mrc-tools) | converts Super-MRC song files (MC-50, MC-50mkII, MC-500) to Standard MIDI Files; [format notes](https://github.com/MaximilianWenzel/roland-super-mrc-tools/blob/main/docs/format-specification.md) on the catalogue and song file and [internals notes](https://github.com/MaximilianWenzel/roland-super-mrc-tools/blob/main/docs/internals.md) on the disk (MIT; written with an AI coding tool, its README says) |
 | A3 | [Music Technology, Jan 1991: Roland MC50 Micro Composer](https://www.muzines.co.uk/articles/roland-mc50-micro-composer/761) | review: system in ROM, compatibility with the older MCs, SysEx recording limits |
 | A4 | [Music Technology, Mar 1991: Roland MRM500](https://www.muzines.co.uk/articles/roland-mrm-500/788) | the MIDI file converter system disk for the MC-300, MC-500 and MC-50 |

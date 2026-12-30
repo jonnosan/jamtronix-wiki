@@ -4,13 +4,30 @@
 
 | ID | Part | Where it lives | Versions | Tag |
 |---|---|---|---|---|
-| V1 | Super-MRC and Super-MRP, 512 KB | one 4-Mbit mask ROM (LH534H, Roland part 15209267) on the main board; socketed or soldered not stated | MC-50: two revisions, the change at serial ZB74000 (V3); mkII: an image labelled version 0060, at IC7, is named by [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_mc50.cpp) | documented ([MC-50 service notes](https://www.manualslib.com/manual/3491626/Roland-Mc-50.html?page=3)); the mkII label reported |
+| V1 | Super-MRC and Super-MRP, 512 KB | one 4-Mbit mask ROM (LH534H, Roland part 15209267) on the main board; soldered, not socketed (reported, an owner's write-up, 2020) | MC-50: two revisions, the change at serial ZB74000 (V3); versions 0016 (reported, the same write-up) and 0017 (code, the image read). mkII: 0060, at IC7, named by [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_mc50.cpp); 0060 is also the ROM a service centre fitted to MC-50s for MIDI file load and save (reported, the same write-up) | documented ([MC-50 service notes](https://www.manualslib.com/manual/3491626/Roland-Mc-50.html?page=3)); versions as tagged |
 | V2 | System programs on disk | Roland's MRB-500 (bulk librarian) and MRM-500 (Standard MIDI File converter) system disks for the MC-50; MRC-300/500, the system disk of the MC-300 and MC-500 | not stated | MRB-500 documented ([owner's manual](https://static.roland.com/assets/media/pdf/MC-50_MC-50MKII_OM.pdf)); MRM-500 and MRC-300/500 documented ([Roland's support downloads](https://www.roland.com/us/support/general_apps_tools/), where Roland issues both as SDISK images, with the SDISK program that writes them to floppy); MRM-500 also reported ([Music Technology, Mar 1991](https://www.muzines.co.uk/articles/roland-mrm-500/788)) |
 | V3 | ROM change, MC-50 | IC9, part 15209267 for both | serials ZB40100–ZB73999 old ROM, ZB74000 on new. Fixes: FSK start-up when recording, tempo data in key-on recording, note-off in step write; the version numbers are unreadable in the scan | documented ([MC-50 service notes](https://www.manualslib.com/manual/3491626/Roland-Mc-50.html?page=9)) |
 
 No image is linked here; Roland never published one. The service notes' test screen shows the ROM revision as a
-four-digit number (the example reads `0016`) and [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_mc50.cpp)'s mkII
-image is labelled `0060`: so the ROM probably numbers its builds that way (inferred).
+four-digit number (the example reads `0016`); the ROMs read carry the same kind of string, `ROM Version` followed by
+the number, date and time, at `0501` (code, [J5](#J5)).
+
+### What has been read
+
+Two images, each 524,288 bytes, read in Ghidra and by byte search (hashes in [sources.md](https://wiki.jamtronix.com/mc-50/sources/index.md#R1)). Both are
+third-party dumps; their CRC-32 and SHA-1 match the two ROMs in the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_mc50.cpp), so two sources agree.
+
+| ID | Build | Version string | BIOS strings | Tag |
+|---|---|---|---|---|
+| R1 | MC-50 | `0017 90/05/27 12:38` | `BIOS TYPE-C 1990/ 2/24` | code |
+| R2 | MC-50mkII | `0060 93/06/10 16:55` | `BIOS TYPE-C 1992/09/06` and a second, `BIOS TYPE-D 1992/10/01`, at `4000` | code |
+
+The two share the reset code, the start-up's shape and the OVERLAY SYSTEM version 2.00 string (dated January 1990),
+but 73% of their bytes differ and only 24 of 128 4 KB blocks are the same, so addresses move between them: each has its
+own labels file. The mkII ROM carries the full test program (`MC-50 TEST PROGRAM Ver 1.02` at `2781`), which fits the
+service notes' built-in test (K3); the MC-50 ROM carries only a four-item check menu (`1 FSK 2 MIDI 3 DISK 4 METRONOME`
+at `0EC1`) beside the version screen (code). Neither image has a Roland (`F0 41`) or universal (`F0 7E`) SysEx header
+anywhere (code).
 
 The MC-50 is the first MC with its system in ROM: the MC-500, MC-500mkII and MC-300 loaded theirs from disk at every
 power-on (reported: [Music Technology, Jan 1991](https://www.muzines.co.uk/articles/roland-mc50-micro-composer/761);
@@ -23,6 +40,7 @@ and 1.02 (reported).
 | ID | Step | Tag |
 |---|---|---|
 | B1 | An M51953 supply detector holds the CPU in reset until the supply is up | documented (parts list); the role inferred from the part |
+| B1a | Reset jumps to `0120` and then `0130`: interrupts off, mode 1, external INT0 on; two block outputs load the HD64180's registers (`OTDMR` at `0141` from the table at `03EA`, then `OTIMR` at `0149` for the serial channels from `03E4`), leaving CBAR `82`, BBR `3E`, CBR `40`, DRAM refresh on and the on-chip I/O at `00`. The board ports at `E0`–`F4` are set, the LCD is set up through port `F8` with its own characters loaded, and the keys on `F8`–`FC` are read for the power-on keys. The start-up then tests the DRAM, sets CBAR `A2`, BBR `40`, CBR `70` and copies code from ROM to DRAM by DMA (the BIOS's top 4 KB from `FF000` to `7F000`); the BIOS then installs its jump table at `0000`–`0066` and its interrupt table at `00E0` in RAM. MC-50 addresses; the mkII's sit a few bytes later | code |
 | B2 | With no key held, Super-MRC starts from ROM: an initial display, then the standby display, within about three seconds. It sends Omni Off and Poly on all 16 channels as it starts | documented ([owner's manual](https://static.roland.com/assets/media/pdf/MC-50_MC-50MKII_OM.pdf)); the time reported ([Music Technology, Jan 1991](https://www.muzines.co.uk/articles/roland-mc50-micro-composer/761)) |
 | B3 | Numeric key **3** held at power-on: the unit asks for a system disk; insert it and press ENTER, and the program on it runs in place of Super-MRC | documented ([owner's manual](https://static.roland.com/assets/media/pdf/MC-50_MC-50MKII_OM.pdf)) |
 | B4 | A song disk put in while the initial display shows: Super-MRC loads the configuration file and the song named as its auto-load file | documented |
@@ -34,8 +52,8 @@ and 1.02 (reported).
 | ID | Keys | What happens | Erases | Tag |
 |---|---|---|---|---|
 | K1 | numeric key **3** | boot a system program from disk (B3) | nothing in ROM; internal song memory is empty at power-on anyway | documented |
-| K2 | **CANCEL + 0** (MC-50) | shows the ROM version number and its date; power off and on to leave | no | documented ([MC-50 service notes](https://www.manualslib.com/manual/3491626/Roland-Mc-50.html?page=9)); key names read from a poor scan |
-| K3 | two keys, names not legible in the scan (mkII) | the built-in test program: first the ROM version and date, then the nine tests (B7) | not stated | documented ([MC-50mkII service notes](https://www.manualslib.com/manual/4047596/Roland-Mc-50-Mk-Ii.html?page=4)) |
+| K2 | **CANCEL + 0** (MC-50) | shows the ROM version number and its date; power off and on to leave | no | documented ([MC-50 service notes](https://www.manualslib.com/manual/3491626/Roland-Mc-50.html?page=9)); key names read from a poor scan. Code: the start-up tests two key-matrix bits at `01A3` (`FA` bit 3, `FB` bit 2, all else up), then shows `ROM Version 0017 90/05/27 12:38`, runs the RAM test and loops until power-off; which panel keys the two bits are is not read from the code |
+| K3 | two keys, names not legible in the scan (mkII) | the built-in test program: first the ROM version and date, then the nine tests (B7) | not stated | documented ([MC-50mkII service notes](https://www.manualslib.com/manual/4047596/Roland-Mc-50-Mk-Ii.html?page=4)). Code: the mkII tests the same two key-matrix bits (at `01AF`), shows its version, runs the RAM test, then jumps to code copied to DRAM instead of stopping; so the two keys are probably CANCEL + 0, as on the MC-50 (inferred) |
 
 ### Test program
 
@@ -61,9 +79,23 @@ All rows: documented (MC-50 and mkII service notes), unless a row says otherwise
 
 | ID | Step | Tag |
 |---|---|---|
-| U1 | The system is in a mask ROM, so an update is a new chip fitted by a service centre; Roland issued no owner update | inferred from the service notes (one ROM part, a change notice by serial number) |
+| U1 | The system is in a mask ROM, so an update is a new chip fitted by a service centre; Roland issued no owner update | inferred from the service notes (one ROM part, a change notice by serial number); a service-fitted 0060 ROM in an MC-50 reported (an owner's write-up, 2020) |
+| U1a | No boot-time ROM checksum: the traced start-up checks only the RAM, so a changed ROM image is not refused at power-on. Whether the overlay system checks its overlays is not traced | code (start-up); overlays not read |
 | U2 | A system disk changes what runs until the next power-on without touching the ROM: the owner's way to run other Roland software, which Roland still issues as SDISK images ([Roland's support downloads](https://www.roland.com/us/support/general_apps_tools/)). A disk of one's own would need the loader's check and load address (Q1), not yet read | documented (B3); that the ROM is untouched inferred |
 | U3 | Mode 4's Restart starts Super-MRC, Super-MRP or a system disk without a power cycle, and erases the songs in memory first | documented ([owner's manual](https://static.roland.com/assets/media/pdf/MC-50_MC-50MKII_OM.pdf)) |
+
+## Ghidra quick start
+
+All rows: code (our reading of the two images), unless a row says otherwise.
+
+| ID | Row | Value |
+|---|---|---|
+| J1 | Image | MC-50 0017 or mkII 0060, 524,288 bytes each ([sources.md](https://wiki.jamtronix.com/mc-50/sources/index.md#R1)); load one per Ghidra program |
+| J2 | Language | Ghidra's built-in `z180:LE:16:default` (HD64180 / Z180), raw binary; the base `z80` language rejects `IN0`, `OUT0`, `OTIMR`, `OTDMR` and `MLT` |
+| J3 | Memory blocks | the CPU sees 64 KB at a time through its MMU ([A10](https://wiki.jamtronix.com/mc-50/hardware/index.md#A10)), so load pieces, not the whole file: file `00000`–`01FFF` at `0000` (the start-up area, always mapped); file `7E000`–`7FFFF` at `E000` (the BIOS, linked there: it starts `JP E015`); RAM blocks over `2000`–`DFFF`; the RAM copies at `0000`–`00FF` the BIOS makes (jump and interrupt tables) overlap the ROM, so put them in an overlay block. Overlays elsewhere in the file run at logical addresses set by the BBR and CBR writes; place each one as its own overlay block once its address is known |
+| J4 | Entry points | reset `0000` (`JP 0120`); in the BIOS, the interrupt table copied to `00E0` (IL `E0`): INT1 `FD3D` (floppy controller), DMA 1 `FD4D`, CSI/O `FD9E`, INT0 through `0038` to `FD28` (MC-50 addresses) |
+| J5 | Where to start | the start-up at `0130`; the register tables at `03E4` and `03EA`; the version-key test at `01A3` (mkII `01AF`); the ROM's MIDI check at `0B6D` (MC-50), which shows how the serial channels map to the sockets; the floppy routines at `F566`–`F5F0`. Labels: [ghidra-labels-mki.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mc-50/ghidra-labels-mki.csv) for the MC-50 (I/O ports as `io::0x..`, logical addresses for the BIOS), [ghidra-labels-mkii.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mc-50/ghidra-labels-mkii.csv) for the mkII |
+| J6 | Traps | the text on screen is stored backwards in the ROM (`POTS sserP` for Press STOP), so search for reversed strings; the HD64180's serial channels are reached with `IN r,(C)` and `OUT (C),r` as well as `IN0`/`OUT0`, so a search for one form misses the other; the port at `C0` is the floppy controller, and its command bytes (`D0`, `F8`, `A8`) look like MIDI status bytes; the BIOS addresses in the labels are logical, not file offsets |
 
 ## Open questions
 
@@ -71,6 +103,8 @@ All rows: documented (MC-50 and mkII service notes), unless a row says otherwise
 |---|---|
 | Q1 | What marks a disk as an MC-series system disk (B5), where the loader puts the program and where it jumps; Roland's own SDISK images ([Roland's support downloads](https://www.roland.com/us/support/general_apps_tools/)) are the material to read, and have not been |
 | Q2 | How the MC-50 ROM recognises the factory test disk at power-on without a key held (B6) |
-| Q3 | The ROM version numbers before and after the MC-50's change at ZB74000, and the mkII's versions |
-| Q4 | Whether the mask ROM is socketed, and which EPROM a replacement would take (a 27C4001-size part is the likely fit, inferred) |
-| Q5 | The two keys that start the mkII test program |
+| Q3 | Which of the MC-50's versions, 0016 and 0017, came before the change at ZB74000, and whether there were others; the mkII's versions other than 0060 |
+| Q4 | Which EPROM a replacement would take, given that the mask ROM is soldered (reported); a 27C4001-size part is the likely fit (inferred) |
+| Q5 | Which panel keys the two key-matrix bits in K2 and K3 are; the mkII's are probably CANCEL + 0 (inferred) |
+| Q6 | How the overlay system finds, banks and runs an overlay, and whether it checks them; where Super-MRC services the serial channels for MIDI |
+| Q7 | How the MC-50 ROM's four-item check menu is reached, and whether the test disk's program uses it |

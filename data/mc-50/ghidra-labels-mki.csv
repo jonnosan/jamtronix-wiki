@@ -1,0 +1,56 @@
+address,name,kind,note
+0x0000,reset,function,JP 0x0120
+0x0038,int0_entry,function,IM 1 entry; BIOS puts JP 0xFD28 here in RAM
+0x00E0,int_vectors,table,Z180 vectors (IL 0xE0); BIOS copies 9 words here from 0xF20C
+0x0100,str_copyright,data,Copyright (C) 1990 by Roland
+0x0120,boot_entry,function,XOR A then EX AF AF' then JR 0x0130
+0x0130,boot_init,function,DI and IM 1; sets ITC bit 0; loads the Z180 registers
+0x0141,z180_regs_otdmr,function,OTDMR: Z180 registers 0x3F down to 0x0A from table 0x03EA
+0x0149,z180_regs_otimr,function,OTIMR: ASCI registers 0x00-0x05 from table 0x03E4
+0x01A3,keys_version,function,power-on key test (F8 F9 FF; FA F7; FB FB) then 0x023A
+0x023A,version_screen,function,shows ROM Version; RAM test; DMA copy; then loops at 0x026E
+0x0276,mmu_runtime,function,OTDMR: CBAR 0xA2 BBR 0x40 CBR 0x70 from 0x027A
+0x02CC,ram_test,function,steps CBR 0x38 by 8 eight times: DRAM 0x40000-0x7FFFF
+0x037D,dma_copy_tbl,table,DMA0 copies: first ROM 0xFF000 to DRAM 0x7F000 (0x1000)
+0x03D3,lcd_write,function,OUT0 (0xF8) C then OUT0 (0xF8) A with delays
+0x03E4,asci_init_tbl,table,ASCI init bytes (CNTLA0 0x14 CNTLA1 0x04)
+0x03EA,z180_init_tbl,table,Z180 register init bytes (ends CBR 0x40 BBR 0x3E CBAR 0x82)
+0x0420,lcd_init_tbl,table,LCD init: 30 30 30 38 08 01 06 0C 80 with delays
+0x0479,str_ram_check,data,Error 1 RAM CHECK and RAM ACCESS ERROR texts
+0x0501,str_rom_version,data,ROM Version 0017 90/05/27 12:38
+0x0798,str_loading_system,data,Loading System / Please Wait (system disk boot)
+0x088C,str_metronome_check,data,METRONOME CHECK test text
+0x0B6D,midi_check,function,MIDI loopback: TX via TDR0 or TDR1 and RX via RDR0
+0x0EC1,str_check_menu,data,1 FSK 2 MIDI 3 DISK 4 METRONOME menu text
+0xE000,bios_entry,function,BIOS linked at 0xE000 (file 0x7E000); JP 0xE015
+0xE398,str_supermrc,data,MC-50 SUPER-MRC and SUPER-MRP titles
+0xE509,str_overlay_system,data,OVERLAY SYSTEM VER 2.00 1990/01/08
+0xF010,str_bios_ver,data,MC-50 BIOS TYPE-C 1990/2/24
+0xF171,vectors_copy,function,LDIR 0x12 bytes from 0xF20C to 0x00E0
+0xF20C,vector_tbl,table,INT1 FD3D INT2 FE6B PRT FE77 DMA0 FE80 DMA1 FD4D CSIO FD9E
+0xF566,fdc_force_int,function,LD A 0xD0 then OUT (0xC0) A: WD1772 force interrupt
+0xF56D,fdc_command,function,sets busy 0xF235; OUT (0xC0) command; waits for INT1
+0xF590,fdc_dma_setup,function,DMA0 between memory and I/O 0x00C3 (WD1772 data)
+0xFD14,soft_reset,function,RST 0 in RAM: CBAR 0xA2 then JP 0x0130
+0xFD28,int0_isr,function,INT0: IN A (0xA3) then flag 0xF276
+0xFD3D,fdc_int1_isr,function,INT1: IN A (0xC0) WD1772 status to 0xF234; clears 0xF235
+0xFD4D,dma1_isr,function,DMA1 end: reloads DMA1 from a pointer ring
+0xFD9E,csio_isr,function,CSI/O interrupt: periodic work (metronome port 0xE8)
+0xFE8E,asci0_off,function,ASCI0 vector stub: CNTLA0 0x14 and STAT0 0 (channel off)
+0xFE9C,asci1_off,function,ASCI1 vector stub: CNTLA1 0x04 and STAT1 0 (channel off)
+0xF234,fdc_status,ram,WD1772 status saved by the INT1 handler
+0xF235,fdc_busy,ram,set before an FDC command; cleared by the INT1 handler
+io::0x00,cntla0,io,Z180 ASCI0 control A (MIDI IN and OUT 1)
+io::0x01,cntla1,io,Z180 ASCI1 control A (MIDI OUT 2)
+io::0x06,tdr0,io,Z180 ASCI0 transmit (MIDI OUT 1 in the MIDI check)
+io::0x07,tdr1,io,Z180 ASCI1 transmit (MIDI OUT 2 in the MIDI check)
+io::0x08,rdr0,io,Z180 ASCI0 receive (MIDI IN in the MIDI check)
+io::0x0A,cntr,io,Z180 CSI/O control
+io::0x38,cbr,io,Z180 MMU common base
+io::0x39,bbr,io,Z180 MMU bank base
+io::0x3A,cbar,io,Z180 MMU area boundaries
+io::0xA3,int0_port,io,read by the INT0 handler; 0xA0-0xA3 set up at power-on
+io::0xC0,fdc_cmd_status,io,WD1772 command and status
+io::0xC3,fdc_data,io,WD1772 data (DMA0 I/O address)
+io::0xE8,metronome,io,metronome output
+io::0xF8,lcd_keys,io,LCD writes; keys read on 0xF8-0xFC

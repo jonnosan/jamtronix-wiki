@@ -75,7 +75,7 @@ flowchart LR
 
 ### Logical: inside the Z80, stock firmware
 
-The program makes no sound except the beep. This is what the manuals describe; the code has not been read.
+The program makes no sound except the beep. This is what the manuals describe; the v3.1 code agrees at this level: it writes the drum starts, the displays and the lights, and reads the switches, all as memory ([memory map](#memory-map)).
 
 ```mermaid
 flowchart LR
@@ -138,7 +138,7 @@ Version 2 and 3.
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | Z80 (µPD780C) | CPU | — | documented |
-| H2 | 3 × 2716 | program | `0x0000` | documented; the address inferred |
+| H2 | 3 × 2716 | program | `0x0000`, and again at `0x8000` | documented; the addresses code |
 | H3 | 8 or 16 × HM6504 (4K × 1) | RAM | `0xA000` | documented; the address inferred from the code |
 | H4 | 2716s, one or two per generator | samples | not on the CPU's bus | documented |
 | H5 | AM6070 × 9 | converters | — | documented |
@@ -148,20 +148,30 @@ Version 2 and 3.
 
 ## Memory map
 
-Reported by [joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h), whose rebuild runs the original program. In the v3.1 image, addresses `0xA0xx` and `0xD8xx` are by far the commonest
-operands of the load instructions, which agrees (code).
+The I/O addresses are reported by [joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h), whose rebuild runs the original program; the v3.1 code reads or
+writes each of them as the row says (code). The program has no `IN` or `OUT` instruction, so all of its I/O is these memory addresses (code).
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
-| A1 | `0x0000`–`0x17FF` | program | documented (size); inferred |
-| A2 | `0xA000` up | RAM; the stack starts at `0xA07C` in v3.1, which keeps a copy of the `0xD802` byte at `0xA016` | code; reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)) for `0xA016`; the base inferred |
-| A3 | `0xD800`, `0xD801` | write: pattern and link displays, two decimal digits each | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)) |
-| A4 | `0xD802` | write: lights, beep (bit 4), clock out (bit 5), tape tone (bit 6), drum data enable (bit 7, active low) | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)) |
-| A5 | `0xD803` | read: tempo clock (bit 0), footswitch (1), record/safe (2), tape in (3), clock rate switch (4–7) | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)) |
-| A6 | `0xD804`–`0xD80E` | write: start bass, snare, hi-hat, claps, cabasa, tambourine, toms, congas, cowbell, clave, click | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)) |
-| A7 | `0xD80F` | write: shuffle and auto-correct lights | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)) |
+| A1 | `0x0000`–`0x17FF`, and the same at `0x8000`–`0x97FF` | program. The reset at `0x0000` calls `0x812D` at once, and all routines but the reset are at `0x8xxx`–`0x9xxx`: the program runs from the second copy | documented (size); code |
+| A2 | `0xA000` up | RAM, kept by the NiCd cells ([P3](#P3)); the stack starts at `0xA07C` in v3.1, which keeps a copy of the `0xD802` byte at `0xA016` | code; documented for the NiCd cells; reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)) for `0xA016`; the base inferred |
+| A3 | `0xD800`, `0xD801` | write: pattern and link displays, two decimal digits each | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)); code (written, after a binary-to-decimal routine) |
+| A4 | `0xD802` | write: lights, beep (bit 4), clock out (bit 5), tape tone (bit 6), drum data enable (bit 7, active low) | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)); code (written in one place, from the copy at `0xA016`) |
+| A5 | `0xD803` | read: tempo clock (bit 0), footswitch (1), record/safe (2), tape in (3), clock rate switch (4–7) | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)); code (read in eight places; bits 0, 1 and 2 tested, the top bits shifted down) |
+| A6 | `0xD804`–`0xD80E` | write: start bass, snare, hi-hat, claps, cabasa, tambourine, toms, congas, cowbell, clave, click | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)); code (a pointer from `0xD804`; `0xD80E` also written alone) |
+| A7 | `0xD80F` | write: shuffle and auto-correct lights | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)); code (written in the same routine as `0xD802`) |
+
+### RAM variables in v3.1
+
+| ID | Address | Contents | Tag |
+|---|---|---|---|
+| M1 | `0xA001` | sequencer status: chain on (bit 0), recording (bit 1), playing (bit 2); cleared at start-up | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Patches.h)); code (cleared) |
+| M2 | `0xA002` | the pattern selected, 0 to 99 in binary; the keypad stores it at `0x848D` and the main loop shows it from `0x85CE` | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Patches.h)); code (both places checked) |
+| M3 | `0xA016` | the copy of the `0xD802` byte ([A4](#A4)) | code; reported |
+| M4 | `0xA035` | `0x5A` once the pattern memory has been started ([B3](https://wiki.jamtronix.com/lm-1/boot-and-firmware/index.md#B3)) | code |
+| M5 | `0xA07E` up | where each pattern starts, two bytes each; the set-up code writes `0xA468` as the first | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Patches.h)); code (the first entry) |
 
 ## Sources
 
-The LM-1 service manual (text, parts list and both sets of schematics) and instruction manual; [joebritt/luma1](https://github.com/joebritt/luma1) for addresses. Details in
+The LM-1 service manual (text, parts list and both sets of schematics) and instruction manual; [joebritt/luma1](https://github.com/joebritt/luma1) for addresses; our reading of the v3.1 image. Details in
 [sources.md](https://wiki.jamtronix.com/lm-1/sources/index.md).
