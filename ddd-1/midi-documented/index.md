@@ -58,9 +58,16 @@ All start `F0 42 30` (N3) and end `F7`.
 
 ## Where the unit differs from the documents
 
-Nothing was tried on a unit. Two points where sources differ:
+Nothing was tried on a unit. W1 and W2 are where sources differ; W3 to W8 are what the DDD-1 program does with the
+documented messages (code, from the image read; [sources.md](https://wiki.jamtronix.com/ddd-1/sources/index.md#R1)).
 
 | ID | Point | Tag |
 |---|---|---|
 | W1 | The decay notes start at 9 in Korg's tables and at 0 in a contemporary review | documented; reported ([Music Technology, Nov 1986](https://www.muzines.co.uk/articles/korg-ddd1/970)) |
 | W2 | The same review wanted a channel for each sound; Korg's chart gives one for each instrument key on transmit only | documented; reported ([Music Technology, Nov 1986](https://www.muzines.co.uk/articles/korg-ddd1/970)) |
+| W3 | The format byte carries no channel, as N3 says: the device-ID reply is sent from a fixed template in ROM, `F0 42 30 12 F7` | documented; code (`1299`) |
+| W4 | SysEx is read only while DATA TRANSFER f-3 MIDI is shown: the handler (`1410`) has one caller, that page's loop. Elsewhere incoming SysEx is passed over | documented (N4, for output); code |
+| W5 | The page's header check is looser than the tables: the second byte is never compared. A third byte of `40` before `F7` gets the device-ID reply; a fourth byte of `12` with a fifth of `10` (dump request), `48` (sequence data) or `4F` (end) is acted on. The LOAD itself then checks `F0 42 30` and the format byte | code (`1414`–`1483`, `13A8`–`13C5`) |
+| W6 | A dump request takes the same path as choosing SAVE on the panel, and a sequence block the same path as choosing LOAD | code (`1114`–`1156`); whether LOAD then asks for confirmation not traced |
+| W7 | Clock, Start, Continue and Stop are acted on inside the serial interrupt, ahead of the receive queue; other bytes go through a 128-byte ring to the parser | code (`0783`) |
+| W8 | The DDD-5 uses the same frames with model byte `16` in place of `12` (`F0 42 30 16 4F F7`, `F0 42 30 16 20 F7`), and `07` when saving to an SQD-1 | code (DDD-5 image, templates at `155A`) |

@@ -108,7 +108,7 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | µPD78C10 (IC2) | CPU | — | documented ([service manual](https://www.polynominal.com/Korg-DDD-1/korg-ddd1-service-manual.pdf)) |
+| H1 | µPD78C10 (IC2) | CPU; MIDI on its own serial port, the LCD and cassette on its ports (code, [A9](#A9)–[A11](#A11)) | — | documented ([service manual](https://www.polynominal.com/Korg-DDD-1/korg-ddd1-service-manual.pdf)) |
 | H2 | MB661107 (IC22) | sound gate array | `E000`–`E7FF` | documented ([service manual](https://www.polynominal.com/Korg-DDD-1/korg-ddd1-service-manual.pdf)) |
 | H3 | 27C256 (IC5) | program EPROM | `0000`–`7FFF` | documented ([service manual](https://www.polynominal.com/Korg-DDD-1/korg-ddd1-service-manual.pdf)) |
 | H4 | MB8464A × 2 (IC6, IC7) | 8 KB static RAMs, battery backed | `8000`–`BFFF` | documented ([service manual](https://www.polynominal.com/Korg-DDD-1/korg-ddd1-service-manual.pdf)) |
@@ -135,6 +135,26 @@ From the [service manual](https://www.polynominal.com/Korg-DDD-1/korg-ddd1-servi
 
 The card and sampling-board status lines go to CPU analogue inputs AN6 and AN7, low when fitted; the tap footswitch to INT2
 (documented).
+
+### From the code
+
+What the DDD-1 program does with the map (code, from the image read, [sources.md](https://wiki.jamtronix.com/ddd-1/sources/index.md#R1)); it bears out the
+service manual's map.
+
+| ID | Address | What | Tag |
+|---|---|---|---|
+| A1 | `8000`–`80FF` | working variables: the program runs with the V register at `80`, so `(V+nn)` operands land here | code |
+| A2 | `814D`–`81CC`, `81CD`–`824C` | the MIDI receive ring (128 bytes) and transmit ring; the transmit ring also holds outgoing SysEx | code |
+| A3 | `86C0`–`86C1` | battery-RAM signature, `1234` when memory is valid ([B3](https://wiki.jamtronix.com/ddd-1/boot-and-firmware/index.md#B3)) | code |
+| A4 | `86C2` | display text buffer, 31 bytes, loaded with the start-up banner; the display writer reads from it | code |
+| A5 | `C000` | initial stack pointer; the stack grows down into RAM 2 | code |
+| A6 | `E000`–`E020` | the gate array registers the program uses: voice parameters written four at a time to `E00D`–`E010`, status read at `E010`–`E015`, control at `E018` and `E020` | code; what each register means inferred |
+| A7 | `E800`–`E803` | the sampling board's chip: a command and strobe at `E803`, address or value at `E800`, data at `E801`; used only by the sampling and voice-assign code | code; the register meanings inferred |
+| A8 | `F000` | the key port, read after a select on port A | code |
+| A9 | ports A, B | the LCD, an HD44780, driven bit by bit: data on port A, E on port B bit 6 (`40`), RS on bit 5 (`20`); port A also selects the key lines | code |
+| A10 | port C bit 5 | cassette out; cassette in is timed with the CPU's event counter, not a UART | code |
+| A11 | on-chip serial port | MIDI, set up at `002B` (SMH `0E`, SML `4E`, MCC `3B`) for 8-bit asynchronous data; real-time bytes handled in its interrupt (`0783`) | code; 31,250 baud inferred |
+| A12 | interrupt slots | `0008` timers, `0010` INT1/INT2, `0018` INTE0/INTE1, `0020` A/D done, `0028` serial ([J4](https://wiki.jamtronix.com/ddd-1/boot-and-firmware/index.md#J4)) | code; the tap footswitch on INT2 documented |
 
 ## Sources
 

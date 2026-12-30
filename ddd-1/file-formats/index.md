@@ -22,6 +22,9 @@ What user data the DDD-1 stores and how. The SysEx messages are in [midi-documen
 | F1 | Blocks | `F0 42 30 12 48`, data, `F7`: 64 bytes each, so 56 data bytes, 57 in the first | documented |
 | F2 | End | `F0 42 30 12 4F F7` | documented |
 | F3 | Contents | patterns, songs and instrument settings; how they sit in the blocks, and how 8-bit memory becomes 7-bit MIDI, is not documented in the owner's manual | documented; not decoded |
+| F4 | Packing | the SAVE packs 8-bit memory into 7-bit bytes with the routine at `644C`, and the LOAD unpacks with `6454`; the scheme is not decoded | code |
+| F5 | Header check | the LOAD compares the first three bytes with `F0 42 30` and the format byte with `48` or `4F` (`13A8`–`13C5`) | code |
+| F6 | DDD-5 | the same frames with model byte `16` in place of `12` | code (DDD-5 image) |
 
 ### Cards
 

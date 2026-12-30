@@ -1,0 +1,60 @@
+address,name,kind,note
+0x0000,reset,function,DI then JMP 0x17A3
+0x0008,vec_timer,function,timer interrupt slot; JMP 0x01C7
+0x0010,vec_int1_int2,function,INT1/INT2 slot; JMP 0x015A
+0x0018,vec_inte,function,INTE0/INTE1 slot; JMP 0x01AC
+0x0020,vec_intad,function,A/D done slot; JMP 0x06CE
+0x0028,vec_serial,function,serial slot; JMP 0x0783 (MIDI)
+0x002B,chip_setup,function,ports; serial (SMH 0E SML 4E MCC 3B); timers
+0x0783,midi_serial_isr,function,MIDI in and out; F8 FA FB FC handled here; rest to RX ring
+0x0B6F,key_read,function,reads key port 0xF000 after a port A select
+0x10B3,lcd_write,function,writes the display buffer at 0x86C2 to the LCD
+0x1102,transfer_midi_page,function,DATA TRANSFER MIDI page loop; the only caller of 0x1410
+0x118C,midi_save,function,SAVE: picks template 0x1590 or 0x1596 and sends the blocks
+0x11EE,midi_save_buf,data,SAVE block buffer set-up: 7F then 55 x 12 then F7
+0x1299,device_id_reply,function,sends F0 42 30 12 F7 from template 0x1596
+0x12C2,serial_tx_poll,function,waits for the transmitter then MOV TXB A
+0x12C8,midi_load,function,LOAD: protect check; receives and unpacks the blocks
+0x13BF,midi_load_fmt_chk,data,LOAD checks the format byte for 48 or 4F
+0x1410,sysex_poll,function,returns at once when the RX ring is empty; else 0x1414
+0x1414,sysex_frame,function,frames F0..F7; flags 40 (inquiry) 12 then 10 48 4F
+0x158C,str_korg,data,KORG text before the SysEx templates
+0x1590,sysex_tmpl_07,data,F0 42 30 07 4F F7 (to an SQD-1)
+0x1596,sysex_tmpl_12,data,F0 42 30 12 4F F7 (end block; first 4 bytes = device ID)
+0x159C,sysex_tmpl_err,data,F0 42 30 12 20 F7 (dump error); compared at 0x1485
+0x17A3,boot_main,function,stack at 0xC000; start-up then main loop at 0x17A9
+0x17D4,boot_init,function,V=0x80; chip setup; display buffer; battery check
+0x17FB,batt_sig_check,data,0x86C0 must be 0x1234; reset keys tested at 0x1805
+0x1990,block_copy,function,copies a block; used for the ROM defaults at boot
+0x19B1,midi_out_clock,function,MIDI clock start continue stop and SPP out
+0x1AA5,midi_tx_spp,data,builds F2 00 00 through the TX ring
+0x1E2A,midi_parser,function,drains the RX ring; notes; SPP; song select
+0x1F78,midi_chan_table,table,channel-message dispatch by status high nibble
+0x1F9C,midi_sys_table,table,system-message dispatch; 16 words for F0 to FF
+0x1FDD,midi_data_table,table,data-byte dispatch by parser state
+0x23D3,midi_tx_enqueue,function,puts a byte in the TX ring at 0x81CD
+0x31A8,str_banner,data,start-up banner copied to 0x86C2
+0x644C,syx_pack,function,packs 8-bit memory into 7-bit bytes for SAVE
+0x6454,syx_unpack,function,unpacks 7-bit bytes into memory for LOAD
+0x6F76,sampling_path_a,function,sampling code; main loop runs it when 0x80F6 and 64 = 64
+0x737F,sampling_path_b,function,sampling code; main loop runs it when 0x80F6 and 64 = 44
+0x75C0,rom_defaults_b,data,default data copied to 0x85FD on a reset (0x1BE bytes)
+0x7F00,rom_defaults_a,data,default data copied to 0x8000 on a reset (0xBA bytes)
+0x8026,midi_clock_count,ram,counts received F8 while running
+0x8028,midi_rx_ptr,ram,RX ring index
+0x802A,midi_rx_count,ram,RX ring count
+0x8061,midi_rx_channel,ram,MIDI receive channel (low nibble)
+0x80C6,sysex_byte_count,ram,byte count within the frame being read
+0x80C7,sysex_flags,ram,what the frame asked for: inquiry dump request block end
+0x80F6,board_flags,ram,start-up senses; bit 40 from an analogue input
+0x814D,midi_rx_ring,ram,MIDI receive ring (128 bytes)
+0x81CD,midi_tx_ring,ram,MIDI transmit ring; also the outgoing SysEx buffer
+0x86C0,batt_signature,ram,0x1234 when the battery RAM is valid
+0x86C2,lcd_buffer,ram,display text (31 bytes)
+0xE000,io_gate_array,io,gate array; registers used up to 0xE020
+0xE00D,io_voice_params,io,voice parameters written four at a time (0xE00D-0xE010)
+0xE010,io_voice_status,io,voice status read (0xE010-0xE015)
+0xE800,io_sample_addr,io,sampling board chip: address or value
+0xE801,io_sample_data,io,sampling board chip: data
+0xE803,io_sample_cmd,io,sampling board chip: command and strobe
+0xF000,io_key_port,io,key port
