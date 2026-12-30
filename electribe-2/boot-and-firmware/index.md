@@ -5,9 +5,30 @@
 | ID | Point | Tag |
 |---|---|---|
 | B1 | Official releases: **2.02** for both the electribe (synth) and the electribe sampler, 21 Jul 2016, installed from the SD card; a synth on 1.18 or older goes through 1.19 first, a sampler on 1.15 or older through its own intermediate version | documented ([synth](https://www.korg.com/us/support/download/software/0/367/2578/), [synth 1.19](https://www.korg.com/us/support/download/software/0/367/3218/), [sampler](https://www.korg.com/us/support/download/software/0/368/2579/)) |
-| B2 | `SYSTEM.VSB` = a 0x100-byte header + a 0x200000-byte application image; `BOOT.VSB` holds the AIS boot loader | reported ([Hacktribe Debrick](https://github.com/bangcorrupt/hacktribe/wiki/Debrick)) |
-| B3 | The image is **not encrypted**: Hacktribe is a bsdiff patch over the raw file, checked by SHA-256 | reported ([Hacktribe how-to](https://github.com/bangcorrupt/hacktribe/wiki/how-to)) |
-| B4 | The header selects the model; changing it lets the sampler's firmware run on the synth | reported ([bangcorrupt/e2-scripts](https://github.com/bangcorrupt/e2-scripts)) |
+| B2 | `SYSTEM.VSB` = a 0x100-byte header + a 0x200000-byte application: 2.02's file is 2,097,408 bytes | code (checked on the 2.02 bytes); reported too ([Hacktribe Debrick](https://github.com/bangcorrupt/hacktribe/wiki/Debrick)) |
+| B3 | Hacktribe is a bsdiff patch over the raw sampler 2.02 file, checked by SHA-256 | reported ([Hacktribe how-to](https://github.com/bangcorrupt/hacktribe/wiki/how-to)) |
+| B4 | The header selects the model: the running firmware takes only a file whose header names its own model and refuses others as invalid, so the sampler's file with the synth's product tag and model byte written in installs on a synth; one image then serves both models | reported ([bangcorrupt/e2-scripts](https://github.com/bangcorrupt/e2-scripts), [Hacktribe FAQ](https://github.com/bangcorrupt/hacktribe/wiki/FAQ)) |
+| B5 | 2.02's header, field by field: see [the table below](#the-update-file-header) | code |
+| B6 | The application (from 0x100) opens with the ARM exception vector table, `18 f0 9f e5` (`ldr pc, [pc, #0x18]`) repeated: **plain little-endian ARM code, not encrypted or compressed** | code (checked on the 2.02 bytes) |
+| B7 | `BOOT.VSB` is a backup of the flash's AIS boot script with an update-file header; the AIS holds the secondary boot loader (SBL). The CPU's ROM boot loader loads the SBL into on-chip RAM at `0x80000000`, and the SBL loads the application into DDR at `0xC0000000` | reported ([Hacktribe Debrick](https://github.com/bangcorrupt/hacktribe/wiki/Debrick)) |
+| B8 | **No signature**: nothing in the header or the trailer has room for one, and patched images install through Korg's own update. The only integrity check found in the file is the trailer's 16-bit word sum | code (the file's layout); reported (patched images install: [Hacktribe how-to](https://github.com/bangcorrupt/hacktribe/wiki/how-to), [KuhlerBuhler/kuhlers-gelumpe](https://github.com/KuhlerBuhler/kuhlers-gelumpe)) |
+
+### The update file header
+
+From Korg's 2.02 `SYSTEM.VSB` for the electribe (synth).
+
+All rows: code (checked on the 2.02 bytes), unless a row says otherwise.
+
+| ID | Offset | Bytes in 2.02 | Meaning |
+|---|---|---|---|
+| FH1 | 0x00 | `KORG SYSTEM FILE` | magic, 16 ASCII bytes |
+| FH2 | 0x10 | `E2`, then zeros | product tag; the sampler's file reads `E2S` (reported: [bangcorrupt/e2-scripts](https://github.com/bangcorrupt/e2-scripts)) |
+| FH3 | 0x20 | `SYSTEM` | which part of the unit the file updates |
+| FH4 | 0x2A | `02 02` | version 2.02 |
+| FH5 | 0x2C | `00 01 23` | Korg's 3-byte model ID, the same bytes as the SysEx header after `F0 42 3g` ([midi-documented.md](https://wiki.jamtronix.com/electribe-2/midi-documented/index.md#C3)); the sampler's file has `24` in place of `23` (reported: [bangcorrupt/e2-scripts](https://github.com/bangcorrupt/e2-scripts)) |
+| FH6 | 0x34, 0x3C | `00 00 20 00` each | 0x200000 as a little-endian 32-bit word: the application's length (inferred) |
+| FH7 | 0x42 to 0xFF | `FF` | blank |
+| FH8 | the application's last 16 bytes | `KORG`, `02 02`, zeros, then `7e 24` | trailer: the version again, and a final word that makes the 16-bit little-endian word sum of the whole 0x200000-byte application zero (the sum is code; that the updater checks it is not known) |
 
 ## Boot sequence
 
@@ -16,6 +37,8 @@
 | K1 | No power-on key combination is documented by Korg; don't touch the panel while it starts | documented |
 | K2 | With BLECH installed, **EXIT held at power-on** boots without the patches | reported ([KuhlerBuhler/kuhlers-gelumpe](https://github.com/KuhlerBuhler/kuhlers-gelumpe)) |
 | K3 | Others have dual-boot `SYSTEM.VSB` and a USB-boot protocol, mostly tried in simulation | reported ([sk0ll0-dot/Digitribe](https://github.com/sk0ll0-dot/Digitribe)) |
+| K4 | **Factory test mode**: keys held while POWER is pressed open Korg's test pages, on stock and patched units alike: PATTERN SET + 1 to 4 (ALL, SHIP, MAIN, PNL), MFX SEND + 1 or 2 (EXT, SERV), MFX HOLD (XY calibration), PATTERN SET + STEP JUMP (XY test), PATTERN SET + MFX SEND (pad pressure). The tests are in the application, not the boot loader | reported ([Hacktribe wiki: Test Mode](https://github.com/bangcorrupt/hacktribe/wiki/Test-Mode), from [a Hacktribe discussion](https://github.com/bangcorrupt/hacktribe/discussions/109)) |
+| K5 | The 2.02 application holds the test mode's text: the group names `[ALL]`, `[SHIP]`, `[MAIN]`, `[PNL]`, `[EXT]`, `[SERV]`, `[XY]`, and checks named Switch & LED, Lcd, Knob, Encoder & LED, XYPad, TriggerPad, Battery, Power Measurement, DSP SDRAM&I/F, DDR2SDRAM, FlashROM, MIDI Loop back, Card Access, Sync Loop, Line and Phone Loop Back, and a Diagnostics page with the Main, Boot, PCM, User and Panel versions. Many of these strings carry VT100 cursor codes (`ESC [ row ; col H`), so the test output probably also goes to a serial terminal | code (strings only, no code read); inferred (the terminal) |
 
 ## Firmware update
 
@@ -43,5 +66,6 @@ From [altstrument's catalogue](https://altstrument.org/devices/korg-electribe-2)
 
 | ID | Question |
 |---|---|
-| Q1 | Is there a stock test or service mode, by keys or by SysEx? |
-| Q2 | What the update header's fields are beyond the model byte (see the projects above) |
+| Q1 | Can the factory test mode be reached by SysEx, and does any check write to the unit beyond the XY calibration? |
+| Q2 | What the header's `00 01` at 0x28 and `02 00` at 0x40 mean, and whether the updater checks the trailer's word sum |
+| Q3 | Where the test output goes: a serial port on the board, and which one |

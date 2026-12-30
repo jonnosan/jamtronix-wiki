@@ -76,8 +76,8 @@
   },
   {
    "ID": "C11",
-   "Control": "Synth knobs, touch pad, Master Fx, Gate Arp, Touch Scale",
-   "What it does": "play and edit the sound",
+   "Control": "Synth knobs, touch pad, Master Fx, MFX Hold, Gate Arp, Touch Scale",
+   "What it does": "play and edit the sound; MFX Hold keeps the master effect where the touch pad left it",
    "Remote": "CCs ([midi-documented.md](midi-documented.md))",
    "Tag": "documented"
   },
@@ -86,6 +86,27 @@
    "Control": "Part Mute, Part Erase, Part Select",
    "What it does": "part mutes, erase notes, choose the part",
    "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "Volume, Input Level",
+   "What it does": "output level at Line Out and headphones; Audio In level",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "Display",
+   "What it does": "pattern, part and parameter pages",
+   "Remote": "none on stock firmware",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "LPF, HPF, BPF, MFX Send, Amp EG, IFX On",
+   "What it does": "filter type (pressed again, the next type of that filter); part to the master effect; amp envelope on or off; insert effect on or off",
+   "Remote": "CC 104 (IFX on), CC 105 (MFX send)",
    "Tag": "documented"
   }
  ],
@@ -105,6 +126,14 @@
    "Path": "SHIFT+WRITE",
    "Set here": "the name",
    "Tag": "documented"
+  },
+  "test": {
+   "ID": "S14",
+   "State": "`test`",
+   "You see": "Korg's factory test pages: switch and LED, LCD, knob, encoder, XY pad, trigger pad, battery and power checks, memory, MIDI loop-back, card, sync and audio loop-back checks, and the versions of the main, boot, PCM, user and panel programs",
+   "Path": "power-on: PATTERN SET+1",
+   "Set here": "none known: it is a factory check",
+   "Tag": "reported ([Hacktribe wiki: Test Mode](https://github.com/bangcorrupt/hacktribe/wiki/Test-Mode)); code (the page names are strings in the 2.02 image; the code that draws them was not read)"
   },
   "edit.pattern-params": {
    "ID": "S3",
@@ -352,6 +381,17 @@
    "when": "opens the BPM page",
    "remote": "none",
    "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PATTERN SET+1",
+   "to": "test",
+   "when": "keys held while POWER is pressed; +1 gives the ALL group, PATTERN SET + 2, 3 or 4 SHIP, MAIN or PNL, MFX SEND + 1 or 2 EXT or SERV; MFX HOLD alone the XY calibration, PATTERN SET + STEP JUMP the XY test, PATTERN SET + MFX SEND the pad pressure measurement; stock and patched units alike",
+   "remote": "none",
+   "tag": "reported ([Hacktribe wiki: Test Mode](https://github.com/bangcorrupt/hacktribe/wiki/Test-Mode)); code (the six group names are strings in the 2.02 image)"
   }
  ],
  "take_care": [
@@ -378,6 +418,12 @@
    "Where": "M13",
    "What happens": "selecting another pattern drops unsaved edits",
    "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "`test`",
+   "What happens": "the test strings include WRITE CALIBRATION: the XY calibration writes its result to the unit; what the other checks write is not known",
+   "Tag": "code (strings only); inferred (that it writes)"
   }
  ],
  "traps": []

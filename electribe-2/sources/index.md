@@ -11,21 +11,27 @@
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | electribe (synth) OS 2.02, `SYSTEM.VSB`, inside Korg's System Updater `electribe_system_v202.zip` (782,240 bytes, SHA-256 `b80e52a222e73295a910a4e6c7383a5383030b454b388c16176c95f5c690ae52`) | 2,097,408 bytes | `41fc5f1c33209ef381d1c9fef21a72380bcd8d3431c9c1350a964f5c619ab8b8` | [Korg's download page](https://www.korg.com/us/support/download/software/0/367/2578/), freely downloadable; not redistributed here |
+
+Only R1's header, first words, trailer and strings were read; nothing was disassembled.
 
 ## Tools
 
-None of our own: this folder gathers other people's work.
+| ID | Tool | Use |
+|---|---|---|
+| T1 | `xxd`, `strings` and a few lines of Python | the header and trailer of R1, its word sum, its strings |
 
 ## Prior art
 
 | ID | Project | What it covers |
 |---|---|---|
-| A1 | [bangcorrupt/hacktribe](https://github.com/bangcorrupt/hacktribe) ([wiki](https://github.com/bangcorrupt/hacktribe/wiki)) | the sampler patch, the update format, debrick by JTAG |
+| A1 | [bangcorrupt/hacktribe](https://github.com/bangcorrupt/hacktribe) ([wiki](https://github.com/bangcorrupt/hacktribe/wiki)) | the sampler patch, the update format, debrick by JTAG and the boot chain ([Debrick](https://github.com/bangcorrupt/hacktribe/wiki/Debrick)), the factory test keys ([Test Mode](https://github.com/bangcorrupt/hacktribe/wiki/Test-Mode), from [discussion 109](https://github.com/bangcorrupt/hacktribe/discussions/109)) |
 | A2 | [bangcorrupt/freetribe](https://github.com/bangcorrupt/freetribe) | open replacement firmware; names the AM1802 and ADSP-BF523 |
 | A3 | [bangcorrupt/e2-scripts](https://github.com/bangcorrupt/e2-scripts) | the update header (model byte), a SysEx codec |
-| A4 | [KuhlerBuhler/kuhlers-gelumpe](https://github.com/KuhlerBuhler/kuhlers-gelumpe) | BLECH patch set, GELUMPE patcher and emulator |
-| A5 | [EliasTX09/e2-remote](https://github.com/EliasTX09/e2-remote) | remote panel over BLECH SysEx |
+| A4 | [KuhlerBuhler/kuhlers-gelumpe](https://github.com/KuhlerBuhler/kuhlers-gelumpe) | BLECH (BLECHTRIBE) patch set over Korg's own firmware, with a plugin VM; GELUMPE patcher, editor and emulator |
+| A5 | [EliasTX09/e2-remote](https://github.com/EliasTX09/e2-remote) (E2 Fernsteuerung) | remote panel over [BLECH](https://github.com/KuhlerBuhler/kuhlers-gelumpe)'s SysEx: buttons, knobs, display |
 | A6 | [vanasoft23/electribe2-re](https://github.com/vanasoft23/electribe2-re) | a Ghidra project of the boot loader and firmware |
 | A7 | [sk0ll0-dot/Digitribe](https://github.com/sk0ll0-dot/Digitribe) | dual-boot and a USB-boot protocol |
 | A8 | [untergeekDE/electribe2-docs](https://github.com/untergeekDE/electribe2-docs) | file formats and specifications |

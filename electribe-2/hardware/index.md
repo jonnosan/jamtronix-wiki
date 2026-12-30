@@ -1,6 +1,6 @@
 # Korg electribe 2: hardware
 
-All chip facts here are other people's; we have not opened a unit or read an image.
+All chip facts here are other people's; we have not opened a unit. Korg's 2.02 image was checked only for its header, first words and strings; the first words are ARM code, as an ARM926 would run ([boot-and-firmware.md](https://wiki.jamtronix.com/electribe-2/boot-and-firmware/index.md#B6)).
 
 ## I/O
 
@@ -55,7 +55,7 @@ flowchart LR
 
 ### Logical: inside the sound engine, stock firmware
 
-As Korg's manuals describe one part. That the Blackfin runs it, and the ARM chip the sequencer, is inferred; the stock program has not been read by us.
+As Korg's manuals describe one part. That the Blackfin runs it, and the ARM chip the sequencer, is inferred; the stock program has not been disassembled by us.
 
 ```mermaid
 flowchart LR
@@ -112,14 +112,14 @@ flowchart LR
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| P1 | TI AM1802 | main CPU | DDR at `0xC0000000` | reported ([Hacktribe Debrick](https://github.com/bangcorrupt/hacktribe/wiki/Debrick)) |
+| P1 | TI AM1802 | main CPU | on-chip RAM at `0x80000000` (the secondary boot loader runs there); DDR at `0xC0000000` (the application) | reported ([Hacktribe Debrick](https://github.com/bangcorrupt/hacktribe/wiki/Debrick)) |
 | P2 | ADSP-BF523 | DSP | — | reported ([bangcorrupt/freetribe](https://github.com/bangcorrupt/freetribe)) |
 
 ## Memory map
 
 No map of our own. The open replacement firmware [bangcorrupt/freetribe](https://github.com/bangcorrupt/freetribe)
 and the [Hacktribe wiki](https://github.com/bangcorrupt/hacktribe/wiki) carry the board support and memory layout;
-JTAG recovery loads code into DDR at `0xC0000000` (reported).
+the secondary boot loader runs in on-chip RAM at `0x80000000` and the application in DDR at `0xC0000000`, where JTAG recovery loads it (reported).
 
 ## Sources
 
