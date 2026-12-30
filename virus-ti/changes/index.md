@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 31 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/virus-ti/panel.json) | Desktop front panel drawn from a listing photo |
 | C6 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/virus-ti/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/virus-ti/ghidra-labels.csv) | Ghidra quick start and labels file for the DSP |
 | C5 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/virus-ti/hardware/index.md) | Tag line on single-source tables |
 | C4 | 30 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/virus-ti/midi-undocumented/index.md) | Links to the classic read |
