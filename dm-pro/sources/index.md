@@ -7,12 +7,18 @@
 | D1 | Alesis, DMPro MIDI Sysex Specification | v1.00, 25 Jan 1999 | [alesis.com](https://www.alesis.com/rscdn/1578/documents/dmprosysex_v10.pdf) | every SysEx message, the packing, the card protocol, the data layouts |
 | D2 | Alesis, DM Pro Reference Manual (Erik Norlander) | 1998 | [alesis.com](https://www.alesis.com/rscdn/1578/documents/DM_Pro_RefManual.pdf) | panel, modes, cards, version display, re-initialise, the chart |
 | D3 | Alesis, DM Pro product page | current | [alesis.com](https://www.alesis.com/products/view/dm-pro-drum-module) | specifications; the v1.02 preset bank |
+| D4 | Alesis, DM Pro (D6) Trigger Test Procedure, in the DM Pro service manual | software V2.00, trigger V2.00; rev D, 28 Dec 1999 | [manualslib.com](https://www.manualslib.com/manual/2787947/Alesis-Dm-Pro.html?page=8) | the factory test procedure's power-on keys ([K2](https://wiki.jamtronix.com/dm-pro/boot-and-firmware/index.md#K2)) |
 
 Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Bytes | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 2.00 main (9-61-0007, checksum C16D) | 524,288 | `934619953e1b12c1c2f37e6f5f626f05232c4b3280bef2544d9cc8edea11e459` | a public firmware collection |
+| R2 | 2.00 trigger (9-61-0008, checksum 06E9) | 65,536 | `cab5a2ab5db4ea5cd4a3aa370748cb5dcf3fa86c096e09d944395e0db80a3a27` | a public firmware collection |
+
+The main image is stored with each 16-bit word's bytes swapped against the CPU's order.
 
 ## Tools
 

@@ -86,7 +86,7 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | Main processor | not identified in any source found | inferred |
+| P1 | Main processor | not identified; its code is not 68000-family (code: almost no 68000 opcodes in either byte order), and it reads its 16-bit EPROM big-endian (inferred) | code; inferred |
 | P2 | Trigger processor | not identified; its own program has a version number of its own | documented (the version); inferred (a processor) |
 | P3 | Sound | 64 voices, 16 MB ROM, cards to 8 MB, up to 24 MB of samples at once | documented |
 | P4 | Effects | the Q20's engine | documented |
@@ -97,8 +97,8 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | not identified | main processor | — | inferred |
-| H2 | not identified | trigger processor | — | inferred |
+| H1 | not identified | main processor; program on a 27C4002 EPROM (512 KB, 16 bits wide, socketed) | — | code (size); reported (part, socket) |
+| H2 | not identified | trigger processor; program on a 27C512 EPROM (64 KB, socketed) | — | code (size); reported (part, socket) |
 | H3 | Am29F040-compatible flash, on the card | user samples and banks | card sectors 0–63 | documented |
 
 ## Memory map
