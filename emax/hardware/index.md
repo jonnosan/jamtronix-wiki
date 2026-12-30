@@ -119,21 +119,21 @@ Rows tagged documented without a link: [Emax service manual](https://archive.org
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | NS32008 | main CPU | — | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp): NS32008D-8) |
-| H2 | NS32201 | timing control: 8 and 16 MHz clocks, reset, wait states | — | documented |
+| H2 | NS32201 (MAME: NS32C201D-10) | timing control: 8 and 16 MHz clocks, reset, wait states | — | documented; reported (MAME's part: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H3 | E-chip (MAME: IM374) | sample playback, expansion, volume; owns the sound RAM | MAME comments `0xAA2000` | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
-| H4 | 2732 EPROM | boot loader and self-tests | from `0x000000` | documented |
+| H4 | 2732 EPROM | boot loader and self-tests; the v2 image is a 2 KB program stored twice ([boot ROM read](https://wiki.jamtronix.com/emax/boot-and-firmware/index.md#boot-rom-read)) | from `0x000000` | documented; code (image) |
 | H5 | 2 × 4464 DRAM | program RAM, 64 KB, refreshed by a CPU interrupt | from `0x008000` | documented |
 | H6 | 16 × 41256 DRAM | sound RAM, 512 KB | E-chip only | documented |
 | H7 | NS 9306 EEPROM | calibration: filter trims, controller ranges | — | documented |
 | H8 | 8254 | timers: interrupts that refresh DRAM and update two channels each, the sync input, the sample clock | MAME `0x2C0000` | documented; reported (address: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H9 | WD1772 | floppy controller | MAME `0x822000`–`0x823C00` | documented; reported (address: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
-| H10 | 6850 | MIDI and RS-422 | MAME `0x818048` (`0x818028` on the SCSI version) | documented; reported (address: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
+| H10 | 6850 | MIDI and RS-422; the boot ROM only resets it (code) | MAME `0x818048` (`0x818028` on the SCSI version) | documented; reported (address: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H11 | R6500/11 (6502 core, 3 KB ROM, 192 B RAM), mask ROM IM368 | scanner: keys, buttons, and sliders read by timing a capacitor | — | documented; reported (ROM part: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H12 | 6012 | 12-bit output DAC | — | documented |
 | H13 | SSM2047 × 8, SSM2300 | filter and VCA; control-voltage sample-and-holds | — | documented |
 | H14 | dbx 2155, LM311 | sample-input gain; converter comparator | — | documented |
 | H15 | NCR 5380 (SCSI version, at IC6) | SCSI, with an 8 KB boot ROM, part IP424A in MAME | MAME `0x0F8000` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
-| H16 | HD44780-type controller | LCD | MAME `0x890000` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
+| H16 | HD44780-type controller | LCD; the boot ROM writes its texts to it (code) | MAME `0x890000` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H17 | PAL16R4 (IP345C; IP379A on SCSI units) | chip selects; timing | — | documented (chip-select PAL); reported (parts: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H18 | IP355 boot EPROM (28-pin, IC13), IP356 HD timing PAL (IC49) | the SCSI retrofit's boot ROM and PAL | — | documented ([SCSI retrofit instructions](https://archive.org/details/EMAX-SCSI-Retrofit-Instructions)) |
 
@@ -143,17 +143,18 @@ Rows tagged documented without a link: [Emax service manual](https://archive.org
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
-| A1 | `0x000000` | boot EPROM, selected when A15 and A16 are low | documented |
+| A1 | `0x000000`–`0x000FFF` | boot EPROM, selected when A15 and A16 are low; MAME maps 4 KB, and the v2 image holds one 2 KB program twice | documented (select); reported (range: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)); code (contents) |
 | A2 | `0x008000`–`0x017FFF` | program DRAM, 64 KB; the boot test writes the top byte, `0x17FFF`, and a page at `0x8001`–`0x8100` | documented ([service manual](https://archive.org/details/e-mu_systems_emax_service_manual_searchable); [diagnostics manual](https://archive.org/details/E-mu-EMAX-Diagnostics)) |
 | A3 | `0x2C0000` | timer | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
-| A4 | `0x818048`–`0x81804E` | serial chip | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
-| A5 | `0x822000`–`0x823C00` | floppy controller, one register per 1 KB step | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
+| A4 | `0x818048`–`0x81804E` | the 6850: `0x818048` control (write), `0x81804A` status (read), `0x81804C` data (write), `0x81804E` data (read). The boot ROM writes `0x03` (master reset) to control | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)); code (the reset) |
+| A5 | `0x822000`–`0x823C00` | the WD1772, one register per 1 KB step, write and read at separate addresses: command `0x822000`, status `0x822400`, track `0x822800`, sector `0x823000`, data `0x823800` (writes; the reads 1 KB above each). The boot ROM loads the OS through it | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)); code (the load) |
 | A6 | `0x824004`, `0x824006` | multiplexer and control-voltage DAC | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
-| A7 | `0x890000` | LCD | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
+| A7 | `0x890000`–`0x890006` | the HD44780 LCD: control at `0x890000`, data at `0x890004` (writes; reads 2 bytes above each). The boot ROM writes its status texts here | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)); code (the texts) |
 | A8 | `0xFFFE00` | interrupt vector port: the state of every interrupt source, used as an index into the CPU's table | documented ([service manual](https://archive.org/details/e-mu_systems_emax_service_manual_searchable)) |
+| A9 | `0x008100`–`0x0081FF`, `0x010000`–`0x017FFF` | the RAM in MAME's map, parts of A2; the boot ROM's stack starts at `0x18000` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)); code (stack) |
 
 The service manual's chip selects come from a PAL, a '42 and a '139 decoder; wait states follow address lines A18 and A19 (documented). MAME's addresses are its author's reading of the boards and may be incomplete.
 
 ## Sources
 
-E-mu's [service manual](https://archive.org/details/e-mu_systems_emax_service_manual_searchable) and [diagnostics manual](https://archive.org/details/E-mu-EMAX-Diagnostics); [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp). Details in [sources.md](https://wiki.jamtronix.com/emax/sources/index.md).
+E-mu's [service manual](https://archive.org/details/e-mu_systems_emax_service_manual_searchable) and [diagnostics manual](https://archive.org/details/E-mu-EMAX-Diagnostics); [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp); the boot ROM's own accesses from the [boot ROM read](https://wiki.jamtronix.com/emax/boot-and-firmware/index.md#boot-rom-read). Details in [sources.md](https://wiki.jamtronix.com/emax/sources/index.md).

@@ -13,7 +13,40 @@
 | V6 | OS versions | the owner's manual is version 2.0 (1986); E-mu's SysEx document is for 3.0 (December 1986); E-mu's test disk had to carry 2.3 or later; then the SE software (1988), sold as disks for £199; the SCSI "Emax Plus" software disk (ZD856) needs an SE | documented ([owner's manual](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf); [SysEx document](https://synth-diy.org/yg-archives2/raw/emax/files/32_EmaxMIDI.pdf); [diagnostics manual](https://archive.org/details/E-mu-EMAX-Diagnostics); [SCSI retrofit instructions](https://archive.org/details/EMAX-SCSI-Retrofit-Instructions)); reported (price: [Music Technology, Jun 1988](https://www.muzines.co.uk/articles/e-mu-emax-se-hd/1103)) |
 | V7 | SE "BIOS" upgrade | the item titled so on the Internet Archive is E-mu's SE Update Manual (part FI349, rev A, 1988); rev C has the same text. No chip changes: the update is a disk that converts the unit once, then SE software runs from every disk ([Firmware update](#firmware-update)) | documented ([Emax SE update manual rev A](https://archive.org/details/EmaxSEBiosUpgrade); [Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
 
-MAME's source gives each ROM's CRC and SHA-1 for checking a copy; no image is linked here.
+MAME's source gives each ROM's CRC and SHA-1 for checking a copy; no image is linked here. The v2 image was read ([boot ROM read](#boot-rom-read)); IP424A was not.
+
+## Boot ROM read
+
+The image is boot ROM v2 for the Rev C main board, non-SE, the one in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)'s `emax` set ([R1](https://wiki.jamtronix.com/emax/sources/index.md#R1): size and SHA-256). Read off line; no unit was involved.
+
+**Scope**: this ROM loads the operating system from floppy. The OS, with the MIDI implementation, the voices and the hidden diagnostics, is on disk and was not read; the only MIDI fact the ROM gives is that a 6850 is there.
+
+| ID | Item | What the code shows | Tag |
+|---|---|---|---|
+| BR1 | Layout | 4,096 bytes whose two 2,048-byte halves are byte-identical: one 2 KB program, stored twice. Its LCD texts sit at `0x30F`–`0x432` and again 2 KB higher | code |
+| BR2 | CPU | NS32008, 8 MHz from a 16 MHz crystal, with an NS32C201 timing unit (MAME names the parts NS32008D-8 and NS32C201D-10); the service manual names the timing unit NS32201 | documented (CPU: [service manual](https://archive.org/details/e-mu_systems_emax_service_manual_searchable)); reported (parts, clock: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
+| BR3 | Size of the program | entry at `0x000000`, base 0; 31 functions, and about 45% of the 4 KB disassembles as instructions (half of the image is the second copy) | code |
+| BR4 | Reset | sets up the stack below `0x18000`, calls the start-up routine at `0x69D`, clears the peripheral latches, resets the 6850 (control `0x03`, master reset), then writes `55` and `AA` to the top byte of program RAM through the stack and reads each back | code |
+| BR5 | Loading the OS | drives the WD1772 (command `0x822000`, status `0x822400`, track, sector and data registers above it) to read the OS from the floppy, and jumps into it through a register at `0x2D7` | code; inferred (that `0x2D7` is the hand-off) |
+| BR6 | Display | writes its texts to the HD44780 at `0x890000` (control) and `0x890004` (data): "Loading Software"; "Please" and "Insert Disk!", "Disk Not" and "Formatted!" (each pair two texts, probably one per line); "Disk Error!", "Read Error!", "Seek Error!", "Timeout Error!" | code (strings and their writes); inferred (lines) |
+| BR7 | MIDI | none: the 6850 is reset and its status read, and no byte from it is acted on. No SysEx, no monitor, no serial loader | code |
+| BR8 | Power-on keys | none found: the reset path reads no panel key | code |
+| BR9 | Self-tests | E-mu's LED self-tests ([B1](#B1), [L1](#L1)–[L7](#L7)) are this ROM's; they were not matched to the code one by one. L1's address, `0x17FFF`, is the top byte the BR4 check writes | documented ([Emax Diagnostics and Trims](https://archive.org/details/E-mu-EMAX-Diagnostics)); inferred (the match) |
+
+## Ghidra quick start
+
+For your own session on your own copy of boot ROM v2 ([R1](https://wiki.jamtronix.com/emax/sources/index.md#R1)); we publish no image. The labels are in
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emax/ghidra-labels.csv), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md));
+the names are our own, and the I/O addresses are [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)'s.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | `emax.bin` from MAME's `emax` set, 4,096 bytes, SHA-256 `6113e5ee8e3312dcd352ca7182bd3f1af39f803b67f4a269489cc7026b857538`; MAME's SHA-1 and CRC check a copy. No unpacking: the bytes load as they are | code |
+| J2 | Language | stock Ghidra has no NS32000 support. Install the NS32016 extension from [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare)'s releases (v1.1.0 has builds for Ghidra 12.1.3, 12.1.4 and 12.2; source: [aleph-void's NS32016 SLEIGH module](https://github.com/aleph-void/AV-Ghidra-SLEIGH-NationalSemiconductor-NS32016), a fork of [raybellis/ghidra-NS32016](https://github.com/raybellis/ghidra-NS32016)), then import as a raw binary with `NS32016:LE:32:default`, base `0x0`. The NS32008 runs the same instruction set on an 8-bit bus, so the NS32016 language decodes it | code |
+| J3 | Memory blocks | ROM `0x000000`–`0x000FFF` from the file; uninitialised, volatile blocks for RAM `0x008100`–`0x0081FF` and `0x010000`–`0x017FFF`, the 6850 at `0x818048`, the WD1772 at `0x822000`–`0x823C00`, the multiplexer and DAC at `0x824004`/`0x824006`, the LCD at `0x890000` and the timer at `0x2C0000` ([memory map](https://wiki.jamtronix.com/emax/hardware/index.md#memory-map)) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
+| J4 | Entry points | reset at `0x000000`, the only one used here: it loads MOD and SB and branches to the start-up code | code |
+| J5 | Where to start | reset `0x000000`, the start-up routine `0x69D`, the floppy load and the hand-off at `0x2D7`, and the LCD texts from `0x30F`; 31 functions in all | code |
+| J6 | Traps | the second 2 KB is the same code again: work in the first. The module gives no p-code for the instruction at `0x2D7` (a known limitation of the module), so the decompiler stops there; a linear listing from MAME's NS32000 disassembler shows a register-indirect jump (`JUMP R4`). There is no MIDI code to find: it is in the OS on disk | code |
 
 ## Boot sequence
 
@@ -77,3 +110,5 @@ prompt as 1 to 6. Either way 8 is not on the menu.
 | Q1 | The list of OS versions and dates, and which boot ROM each needs |
 | Q2 | How the SE software's harder test-mode entry works |
 | Q3 | Whether the HD models boot from the hard disk without a floppy |
+| Q4 | Which code in the boot ROM runs each LED self-test (L1–L7) |
+| Q5 | What the Emax Plus boot ROM IP424A ([R2](https://wiki.jamtronix.com/emax/sources/index.md#R2)) adds to the floppy loader: not read |

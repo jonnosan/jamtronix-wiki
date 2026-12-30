@@ -22,11 +22,16 @@ Facts are paraphrased, not quoted.
 
 ## Firmware builds read
 
-None. [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp) lists the boot ROMs and PALs with their CRC and SHA-1.
+The boot ROM only: no operating system disk was read. Both images are the ones [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp) lists, and each matches MAME's SHA-1.
+
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | boot ROM v2, Rev C main board, non-SE (2732) | 4,096 bytes | `6113e5ee8e3312dcd352ca7182bd3f1af39f803b67f4a269489cc7026b857538` | the image MAME's `emax` set names |
+| R2 | boot ROM IP424A, SCSI units (2764; not read) | 8,192 bytes | `bf7c5db8f66e7cb6076928d166ca8235f985ec08ec4be76e4b33b99fb57bb64b` | the image MAME's `emaxp` set names |
 
 ## Tools
 
-None: desk research only.
+R1 was disassembled off line in Ghidra with the NS32016 module of [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) (language `NS32016:LE:32:default`; source: [aleph-void's NS32016 SLEIGH module](https://github.com/aleph-void/AV-Ghidra-SLEIGH-NationalSemiconductor-NS32016), forked from [raybellis/ghidra-NS32016](https://github.com/raybellis/ghidra-NS32016)), with the memory map from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp); a linear listing from MAME's NS32000 disassembler was used beside it; `strings` with offsets, and the two halves compared byte for byte. Steps: [quick start](https://wiki.jamtronix.com/emax/boot-and-firmware/index.md#ghidra-quick-start).
 
 ## Prior art
 
@@ -48,3 +53,4 @@ None: desk research only.
 | A14 | [EMAX 4.4 Loop Bar Seq (MATRIXSYNTH post)](https://www.matrixsynth.com/2026/10/new-os-with-loop-bar-sequencer-for-emax.html) | an unofficial OS for the Emax I with the SE software, built on 4.2.2: a looping bar sequencer with overdub, track mutes, quantise and swing, count-in; beta, its author not named |
 | A15 | [futschikato/EMuSer](https://github.com/futschikato/EMuSer) ([EMXP's EMuSer page](https://www.emxp.net/EMuSer.htm)) | the USB-to-RS-422 adapter's design, forked from Kris Van de Cappelle's |
 | A16 | [aselstyne/E4B-Repair-Tool](https://github.com/aselstyne/E4B-Repair-Tool) | Emax II banks translated by an Emulator IV: which E4B fields the translation gets wrong, and their correction |
+| A17 | [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) | Ghidra processor modules for rare CPUs, among them the NS32016 module that decodes the Emax's NS32008 |
