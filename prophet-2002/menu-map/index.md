@@ -84,7 +84,8 @@ stateDiagram-v2
 ## Remote navigation
 
 No. Nothing in the manual presses a panel switch or reads the display over MIDI. Every sound, preset and map can, however, be read and
-written by SysEx ([midi-documented.md](https://wiki.jamtronix.com/prophet-2002/midi-documented/index.md#parameter-dumps)), so an editor does not need the panel.
+written by SysEx ([midi-documented.md](https://wiki.jamtronix.com/prophet-2002/midi-documented/index.md#parameter-dumps)), so an editor does not need the panel. The program agrees: it only reads the panel switches, at `$4006`, and no SysEx
+handler writes to them (code, [hardware.md](https://wiki.jamtronix.com/prophet-2002/hardware/index.md#input-ports)).
 
 ## Open questions
 

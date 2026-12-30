@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Sequential Circuits Drumtraks: Boot and firmware", "url": "https://wiki.jamtronix.com/drumtraks/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Sequential Circuits Drumtraks: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Sequential Circuits Drumtraks: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/drumtraks/boot-and-firmware/"><meta property="og:description" content="Sequential Circuits Drumtraks: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/drumtraks.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Sequential Circuits Drumtraks: Boot and firmware", "url": "https://wiki.jamtronix.com/drumtraks/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Sequential Circuits Drumtraks: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Sequential Circuits Drumtraks: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/drumtraks/boot-and-firmware/"><meta property="og:description" content="Sequential Circuits Drumtraks: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/drumtraks.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#hidden-functions">Hidden functions</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Drumtraks pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/sequential-circuits/">Sequential Circuits</a> › <a href="/drumtraks/">Drumtraks</a> › Boot and firmware · last changed 28 Dec 2026 (7ad88b4) · <a id="report" data-title="Drumtraks Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drumtraks/boot-and-firmware.md">GitHub</a> · <a href="/drumtraks/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Sequential Circuits Drumtraks: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/drumtraks/boot-and-firmware/ (last changed 28 Dec 2026, 7ad88b4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/drumtraks/" >Overview</a><a href="/drumtraks/midi-documented/" >Documented MIDI</a><a href="/drumtraks/midi-undocumented/" >Undocumented MIDI</a><a href="/drumtraks/hardware/" >Hardware</a><a href="/drumtraks/boot-and-firmware/" class="on">Boot and firmware</a><a href="/drumtraks/file-formats/" >File formats</a><a href="/drumtraks/menu-map/" >Menu map</a><a href="/drumtraks/sources/" >Sources</a><a href="/drumtraks/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="drumtraks-boot-and-firmware">Drumtraks: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#hidden-functions">Hidden functions</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Drumtraks pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/sequential-circuits/">Sequential Circuits</a> › <a href="/drumtraks/">Drumtraks</a> › Boot and firmware · last changed 30 Dec 2026 (81593fc) · <a id="report" data-title="Drumtraks Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drumtraks/boot-and-firmware.md">GitHub</a> · <a href="/drumtraks/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Sequential Circuits Drumtraks: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/drumtraks/boot-and-firmware/ (last changed 30 Dec 2026, 81593fc). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/drumtraks/" >Overview</a><a href="/drumtraks/midi-documented/" >Documented MIDI</a><a href="/drumtraks/midi-undocumented/" >Undocumented MIDI</a><a href="/drumtraks/hardware/" >Hardware</a><a href="/drumtraks/boot-and-firmware/" class="on">Boot and firmware</a><a href="/drumtraks/file-formats/" >File formats</a><a href="/drumtraks/menu-map/" >Menu map</a><a href="/drumtraks/sources/" >Sources</a><a href="/drumtraks/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="drumtraks-boot-and-firmware">Drumtraks: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>The program is one 2764 EPROM, U206, read from address 0 at reset (<span class="t t-documented">documented</span>: <a href="https://polynominal.com/site/studio/gear/drum/sci_drumtraks/sequential-drumtraks-service-manual.pdf">Sequential, Drumtraks service data, Dec 1983</a>).</p>
 <div class="tw"><table>
@@ -69,10 +69,18 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>the last Sequential issued</td>
 <td>unverified: a seller of copied EPROMs claims it; no Sequential document found</td>
 </tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>the image read here</td>
+<td>not in the image</td>
+<td>an 8,192-byte image of U206 from a community EPROM read, shared publicly as 0.5 (<a href="/drumtraks/sources/#R1">R1</a>)</td>
+<td>the version <span class="t t-reported">reported</span> (unverified); the image holds no version string (<span class="t t-code">code</span>)</td>
+</tr>
 </tbody>
 </table></div>
 <p>The functions credited to 0.4 are all in the December 1983 manual, so that manual may describe 0.4 or later
-(<span class="t t-inferred">inferred</span>). No image is reproduced or linked here.</p>
+(<span class="t t-inferred">inferred</span>). The image read (V4) has a single source and no MAME driver to compare it with, so whether it is 0.5, or a
+clean copy of any Sequential issue, is not known. No image is reproduced or linked here.</p>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -97,6 +105,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td><a class="rid" id="B3" href="#B3">B3</a></td>
 <td>tempo 100 beats a minute; MIDI omni on; key events off; internal clock</td>
 <td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>the program's reset at <code>0x0000</code>: writes <code>0x0F</code> to port <code>0xE4</code>, sets interrupt mode 1, puts the stack at <code>0x21FC</code>, clears RAM, and writes <code>0x54</code> to port <code>0xFF</code> (an 8253 mode word, inferred)</td>
+<td><span class="t t-code">code</span>; which RAM is cleared not recorded (the battery-backed songs survive power-off by B1, so presumably only the working area, <span class="t t-inferred">inferred</span>)</td>
 </tr>
 </tbody>
 </table></div>
@@ -178,7 +191,8 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div>
-<p>No key held at power-on is documented.</p>
+<p>In the firmware read the keys are scanned through port <code>0xF4</code>, but the routines behind these combinations were not
+isolated by name (<span class="t t-code">code</span>); the table stays as documented. No key held at power-on is documented.</p>
 <h2 id="firmware-update">Firmware update</h2>
 <div class="tw"><table>
 <thead>
@@ -211,6 +225,49 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>All rows: code (our reading of the image in <a href="/drumtraks/sources/#R1">R1</a>), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Row</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>the U206 EPROM, one 2764, 8,192 bytes, SHA-256 in <a href="/drumtraks/sources/#R1">R1</a>; version reported as 0.5 (unverified), no version string inside</td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>z80:LE:16:default</code> (built into Ghidra), base <code>0x0000</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>ROM <code>0x0000</code>–<code>0x1FFF</code>; RAM <code>0x2000</code>–<code>0x3FFF</code> (<span class="t t-documented">documented</span>, <a href="/drumtraks/hardware/#H3">H3</a>); the UART sits in memory near the top (<span class="t t-documented">documented</span>, <a href="/drumtraks/hardware/#A5">A5</a>); the 8253 and the latches are on Z80 I/O ports (<a href="/drumtraks/hardware/#Q1">Q1</a>–<a href="/drumtraks/hardware/#Q6">Q6</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>reset <code>0x0000</code>; the tempo interrupt <code>0x0038</code> (<code>RST 38</code>, interrupt mode 1); the MIDI receive NMI <code>0x0066</code> (<span class="t t-documented">documented</span> source, <a href="/drumtraks/hardware/#N2">N2</a>). Seeded this way, auto-analysis finds 91 functions, about 79 % of the image</td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the MIDI parser at <code>0x0AF3</code>; the receive-ring reader at <code>0x0D87</code>; the dump's nibble and byte senders at <code>0x0DC2</code> and <code>0x0DB0</code>; the marker builder at <code>0x0465</code>; the note table near <code>0x1F00</code>. Labels: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drumtraks/ghidra-labels.csv">ghidra-labels.csv</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>the panel, LEDs, timer and latches are <code>IN</code>/<code>OUT</code> ports, not memory, so name the port numbers; <code>0x1D00</code>–<code>0x1FFF</code> is tables, not code; there is only one image, so a byte error can't be found by comparison</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -222,7 +279,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>Version numbers and dates from a Sequential document, and how a unit shows its version</td>
+<td>Version numbers and dates from a Sequential document, how a unit shows its version, and what differs between 0.4 and 0.5</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
@@ -232,9 +289,13 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
 <td>Whether the memory clear also resets the MIDI channel</td>
 </tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>A second image of the OS EPROM, to check the one read byte for byte</td>
+</tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">Drumtraks pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/drumtraks/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/drumtraks/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/drumtraks/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/drumtraks/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/drumtraks/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/drumtraks/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/drumtraks/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/drumtraks/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from d9c856e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">Drumtraks pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/drumtraks/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/drumtraks/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/drumtraks/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/drumtraks/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/drumtraks/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/drumtraks/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/drumtraks/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/drumtraks/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from dff44d8 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

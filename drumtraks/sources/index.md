@@ -13,13 +13,16 @@ the MIDI tables checked against the page images.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | OS EPROM U206 (one 2764); no version string inside; shared as 0.5 (reported, unverified) | 8,192 bytes | `dc96a23be9da83d9284a6da2ac173bb84ccb3df84113c5ffd8332e74e5aee9e4` | a community EPROM read, shared publicly; the only source found, and MAME has no Drumtraks driver to check it against |
 
 ## Tools
 
 | ID | Tool | Used for |
 |---|---|---|
 | T1 | [Tesseract](https://github.com/tesseract-ocr/tesseract) | reading the scanned manuals |
+| T2 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), built-in Z80 language | reading the OS EPROM ([quick start](https://wiki.jamtronix.com/drumtraks/boot-and-firmware/index.md#ghidra-quick-start)) |
 
 ## Prior art
 

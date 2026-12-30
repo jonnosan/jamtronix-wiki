@@ -1,0 +1,56 @@
+address,name,kind,note
+0x90f6,reset_entry,function,reset: latches set; DP=0x52; warm start check; RAM clear (4.3B rack)
+0xe527,firq_midi,function,FIRQ: 6850 ACIA service; moves bytes between the ACIA and ring buffers
+0xe56d,irq_entry,function,IRQ: jumps through the vector at 0x5000
+0xe571,irq_key_fifo,function,IRQ code that reads key data at 0x4000 into a ring until it reads 0
+0xcc25,nmi_tick,function,NMI: counts ticks in a direct-page byte
+0xd7ec,swi_stub,function,SWI SWI2 and SWI3 vector: RTI
+0xa21b,ring_put_keys,function,ring buffer put; the IRQ puts key data from 0x4000 here
+0xa245,ring_put_rx,function,MIDI ring buffer helper; FIRQ puts received bytes here
+0xa26f,ring_get_tx,function,MIDI ring buffer helper; FIRQ takes bytes to send here
+0xa284,ring_get_rx,function,MIDI ring buffer read; the MIDI parser consumes through it
+0xf831,midi_get_byte,function,waits for the next received MIDI byte (FIRQ masked around the read)
+0xf83b,midi_rx_loop,function,MIDI receive loop; F0 goes to sysex_dispatch
+0xf911,cc_rx,function,control change: acts on 1-4 7 64 69 122 123
+0xfb32,sysex_dispatch,function,after F0: 7E to sds_universal; 01 to the Sequential commands; else dropped
+0xfb67,seq_baud_set,function,F0 01 7A bb: bb below 04 ignored; 10 = normal speed
+0xfba2,seq_options_all,function,F0 01 7E (undocumented): sets the MIDI options byte to 0xFF
+0xfba9,seq_recover,function,F0 01 11 7F nn: recover sample memory (nn below 10)
+0xfbbf,seq_delete,function,F0 01 11 7E nn: delete (nn below 13)
+0xfbd4,seq_request,function,F0 01 00 pp: sound 00-0F; preset 40-4B; map 60-6F
+0xfc21,sds_universal,function,F0 7E cc: sub-ID 01 dump header or 03 dump request; others dropped
+0xfc60,seq_dump_rx,function,F0 01 11 pp: sound; preset (47 bytes); map; delete; recover
+0xf5bf,sds_send_wait,function,SDS send: waits for 7C WAIT or 7F ACK after a packet
+0xf629,sds_send_packet,function,SDS send loop: 60 words a packet read from 0x4004/0x4005
+0xf76e,sds_send_abort,function,SDS send: leaves the dump on any other reply
+0xffae,sds_packet_rx,function,SDS receive: F0 7E cc 02 kk; starts the XOR checksum
+0x2000,led_segments,io,display segment data; written with 0x2040
+0x2040,led_strobe,io,display digit strobe; also the panel and key scan column
+0x2080,voice_mode,io,voice or sample-engine mode latch: 0x30 at reset; 0x20 per voice
+0x20c0,ctrl_20c0,io,control latch written from tables (role inferred)
+0x2100,ctrl_2100,io,control latch written from tables (role inferred)
+0x2140,ctrl_2140,io,control latch written beside tests of 0x4001 (role inferred)
+0x2180,serial_out,io,bit-serial output (role inferred)
+0x21c0,cv_dac_chan,io,CV DAC channel and write strobe (OR 0x38)
+0x21c8,cv_dac_lo,io,CV DAC data low byte
+0x21d0,cv_dac_hi,io,CV DAC data high byte
+0x21e0,gate_21e0,io,gate or trigger latch: 0x02 at reset; 0x04 on key events
+0x21e8,gate_21e8,io,gate or trigger latch: 0x02 at reset
+0x21f0,gate_21f0,io,gate or trigger latch: 0x02 at reset
+0x21f8,gate_21f8,io,gate or trigger latch: 0x02 at reset
+0x3000,acia_ctrl,io,6850 ACIA status and control; set up with 0x95
+0x3001,acia_data,io,6850 ACIA data
+0x4000,key_fifo,io,read only: key data from the keyboard processor; 0 = none
+0x4001,key_status,io,read only: status bits tested before a voice is gated
+0x4002,sample_adc,io,read only: 12-bit sample A/D (signed); shown while sampling
+0x4004,data12_hi,io,read only: 12-bit read; sample data in the SDS send loop
+0x4005,data12_lo,io,read only: second byte of the 12-bit read
+0x4006,panel_buttons,io,read only: panel button byte (inverted)
+0x5000,irq_vector,ram,IRQ vector in RAM; the program changes it while it runs
+0x5006,ring_buffers,ram,ring buffers 0x5006-0x51FF: MIDI in and out and key data
+0x5200,direct_page,ram,direct page (DP=0x52)
+0x5283,midi_options,ram,MIDI options bits; set to 0xFF by F0 01 7E (0x527F on 3.0 and 4.x)
+0x6000,warm_word,ram,warm-start word: 0x55AA here at reset sends the CPU to 0x6002
+0x6002,warm_entry,ram,warm-start entry in RAM
+0x879f,copyright_text,data,Sequential 1985 copyright with model 2000; the only text in the image
+0xfff0,vectors,table,6809 vectors 0xFFF0-0xFFFF: reserved SWI3 SWI2 FIRQ IRQ SWI NMI RESET

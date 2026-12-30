@@ -8975,21 +8975,21 @@
   "slug": "prophet-2002",
   "name": "Sequential Prophet 2002 (and 2000)",
   "maker": "Sequential Circuits",
-  "cpu": "Motorola 68B09 (Sequential's technical manual)",
-  "firmware": "none read; documents only. OS 2.1 and 3.0 documented, 4.3B reported",
-  "documented": "yes: Sequential's V3.0 SysEx document (ID 01: sounds, maps, presets, delete, recover, MIDI at 2–3× speed, 4× on some units) and the operation manual's specification; the first Sample Dump Standard machine",
-  "undocumented": "none found; floppies carry extra program code",
-  "memory_map": "outline: 32 KB EPROM in the upper half (inferred); every chip's role documented",
-  "boot": "one 27256 EPROM; factory diagnostic disk autoloaded with a footswitch in AUX; disk layout from p2000floppy",
+  "cpu": "Motorola 68B09 (Sequential's technical manual; 6809 code)",
+  "firmware": "firmware read: 4.3B (rack), 4.x and 3.0 (keyboard); 2.1 and 3.0 documented",
+  "documented": "yes: Sequential's V3.0 SysEx document (ID 01: sounds, maps, presets, delete, recover, MIDI at 2–3× speed, 4× on some units) and the operation manual's specification; the first Sample Dump Standard machine; the code takes exactly these",
+  "undocumented": "one, from the code: F0 01 7E sets every MIDI options bit; floppies carry extra program code",
+  "memory_map": "from the code: latches $2000, ACIA $3000, inputs $4000, RAM $5000–$7FFF, ROM $8000; the panel is read only, so no remote panel",
+  "boot": "one 27256 EPROM; reset jumps into RAM on $55AA at $6000; factory diagnostic disk autoloaded with a footswitch in AUX; radare2 quick start and labels",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "sampler",
   "form": "rack",
   "year": 1985,
-  "storage": "One 27256 EPROM (32 KB), U214, on the computer board (documented: technical manual); the ROM fills the upper 32 KB (inferred, H3); a diagnostic disk's program runs from RAM (K1); sound disks carry extra code with a bootstrap (reported: p2000floppy)",
+  "storage": "One 27256 EPROM (32 KB), U214, on the computer board (documented: technical manual); the ROM fills the upper 32 KB, $8000–$FFFF, with the 6809 vectors at the top (code, memory map); a diagnostic disk's program runs from RAM (K1); sound disks carry extra code with a bootstrap (reported: p2000floppy)",
   "update": "A new EPROM in U214, with no MIDI loader (documented: technical manual); the absence is inferred (U1); Sequential issued no image files (firmware images)",
   "emulator": [],
   "custom_fw": [],
@@ -9004,20 +9004,24 @@
    "Sequential Circuits Prophet 2000",
    "SCI Prophet 2002"
   ],
-  "cpu_family": "Not identified",
+  "cpu_family": "Motorola 6809",
   "processors": {
    "cpu": {
-    "family": "Not identified",
-    "part": "",
+    "family": "Motorola 6809",
+    "part": "68B09, 2 MHz bus from an 8 MHz clock (documented; 6809 code)",
     "rows": [
-     "P1"
+     "P1",
+     "H2"
     ],
-    "chips": []
+    "chips": [
+     "m6809"
+    ]
    },
    "dsp": {
     "family": "None (analogue or discrete circuits)",
-    "part": "8 × CEM3379 filter and amplifier; the playback logic not identified",
+    "part": "four Sequential custom chips play the samples; 8 × CEM3379 filter and amplifier",
     "rows": [
+     "H9",
      "K4",
      "H1"
     ],
@@ -9025,11 +9029,11 @@
    }
   },
   "capabilities": [
-   "rom-only",
-   "not-yet-studied"
+   "service-mode",
+   "rom-only"
   ],
   "last_changed": "2026-12-30",
-  "commit": "57f24cd",
+  "commit": "13a0cfa",
   "url": "https://wiki.jamtronix.com/prophet-2002/",
   "pages": [
    {
@@ -9794,13 +9798,13 @@
   "name": "Drumtraks",
   "maker": "Sequential Circuits",
   "cpu": "Z80A, 4 MHz",
-  "firmware": "none read; documents only. The November 1983 manual and its MIDI implementation of 17 Dec 1983; later builds 0.4 and 0.5 claimed by a chip seller, unverified",
-  "documented": "complete: notes, song select, clock, Start, Stop, omni, SysEx ID 01: a pattern marker, the program dump and its request (F0 01 00 F7), with the dump's memory layout",
-  "undocumented": "none found; the spec page lists Song Position, Continue and System Reset, the implementation doesn't. ENTER + 7 and ENTER + 8: MIDI and clock loop-back tests; 7 + 8 + 9 + INC + DEC clears memory",
-  "memory_map": "partial: RAM from the dump layout, UART at the top",
-  "boot": "EPROM swaps only (one 2764)",
+  "firmware": "OS EPROM read (8 KB, one 2764; no version string, shared as 0.5, unverified; single source). The November 1983 manual and its MIDI implementation of 17 Dec 1983; 0.4 and 0.5 claimed by a chip seller, unverified",
+  "documented": "complete: notes, song select, clock, Start, Stop, omni, SysEx ID 01: a pattern marker, the program dump and its request (F0 01 00 F7), with the dump's memory layout; the code agrees, and restarts the unit after a received dump",
+  "undocumented": "none found in the code: no remote panel; the dump's nibble bit order and a note table to key 84 not in the manual. The spec page lists Song Position, Continue and System Reset, the implementation doesn't. ENTER + 7 and ENTER + 8: MIDI and clock loop-back tests; 7 + 8 + 9 + INC + DEC clears memory",
+  "memory_map": "RAM use, interrupts and I/O ports from code; UART at the top",
+  "boot": "EPROM swaps only (one 2764); reset sequence and Ghidra quick start",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
@@ -9847,11 +9851,10 @@
   },
   "capabilities": [
    "service-mode",
-   "rom-only",
-   "not-yet-studied"
+   "rom-only"
   ],
   "last_changed": "2026-12-30",
-  "commit": "bb757ee",
+  "commit": "f9d0945",
   "url": "https://wiki.jamtronix.com/drumtraks/",
   "pages": [
    {

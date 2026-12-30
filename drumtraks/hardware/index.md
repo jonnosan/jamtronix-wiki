@@ -2,7 +2,8 @@
 
 From Sequential's Model 400 Drumtraks preliminary service data TN400-0, December 1983
 ([polynominal.com](https://polynominal.com/site/studio/gear/drum/sci_drumtraks/sequential-drumtraks-service-manual.pdf)), and the specifications in the operation manual
-([polynominal.com](https://polynominal.com/site/studio/gear/drum/sci_drumtraks/sequential-drumtraks-manual.pdf)), unless a row says otherwise. Both scans were read by OCR.
+([polynominal.com](https://polynominal.com/site/studio/gear/drum/sci_drumtraks/sequential-drumtraks-manual.pdf)), unless a row says otherwise. Both scans were read by OCR. Rows tagged code come from one read of the OS
+EPROM, whose version is unverified ([R1](https://wiki.jamtronix.com/drumtraks/sources/index.md#R1)).
 
 ## I/O
 
@@ -123,8 +124,8 @@ None known.
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | Z80A | CPU | — | documented |
-| H2 | 2764 (U206) | program | `0x0000`–`0x1FFF` | documented; the range inferred from four 2 KB decoder outputs |
-| H3 | four 2 KB RAMs | battery-backed program memory | `0x2000`–`0x3FFF` | inferred (from the dump layout) |
+| H2 | 2764 (U206) | program | `0x0000`–`0x1FFF` | documented; the range inferred from four 2 KB decoder outputs, and code (the image runs from `0x0000`) |
+| H3 | four 2 KB RAMs | battery-backed program memory | `0x2000`–`0x3FFF` | code (the stack at `0x21FC`; the dump sends `0x2200`–`0x3FFF`) |
 | H4 | UART (U202), a 6800-family part | MIDI, 500 kHz clock divided by 16; a received byte raises NMI | top of memory, decoded from A0 and A13–A15 | documented; the part number not given (an MC6850-type inferred) |
 | H5 | 8253 (U211) | tempo base (4.8 kHz), tempo divider, knob converter | I/O port | documented |
 | H6 | U215, U214 | memory and I/O decoders | — | documented |
@@ -139,14 +140,37 @@ None known.
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
-| A1 | `0x0000`–`0x1FFF` | program EPROM | documented (decoder); range inferred |
-| A2 | `0x2000`–`0x21FF` | not in the dump; presumably working variables | inferred |
-| A3 | `0x2200`–`0x2391` | song and pattern pointer tables (dump offsets `0x000`–`0x191`) | documented (offsets); addresses inferred |
+| A1 | `0x0000`–`0x1FFF` | program EPROM | documented (decoder); code (reset at `0x0000`, 91 functions, about 79 % of the image disassembled as code) |
+| A2 | `0x2000`–`0x21FF` | not in the dump; working variables: the MIDI receive ring at `0x2080`, the transmit ring at `0x20C0`, the stack below `0x21FC`, the basic channel at `0x21FD` | code |
+| A3 | `0x2200`–`0x2391` | song and pattern pointer tables (dump offsets `0x000`–`0x191`) | documented (offsets); code (the dump starts at `0x2200`) |
 | A4 | `0x2392`–`0x3FFF` | songs from the bottom, patterns from the top, free space between | documented |
-| A5 | top of memory | the UART's two registers | documented |
+| A5 | top of memory | the UART: control written at `0xC000` and transmit at `0xC001`; status read at `0xE000` and receive at `0xE001` | documented; the addresses code |
+| A6 | `0x1D00`–`0x1FFF` | tables: the MIDI note-to-drum table near `0x1F00`, and data the read takes for envelope or level tables | code; the latter's use inferred |
 
-The dump's first song pointer is fixed at `0x2392` and songs and patterns fill `0x2392`–`0x3FFF` (documented); a
-7,680-byte dump ending at `0x3FFF` starts at `0x2200` (inferred).
+The dump's first song pointer is fixed at `0x2392` and songs and patterns fill `0x2392`–`0x3FFF` (documented); the
+program sends and receives the dump as RAM `0x2200`–`0x3FFF`, 7,680 bytes (code).
+
+## Interrupts
+
+| ID | Source | Entry | What it does | Tag |
+|---|---|---|---|---|
+| N1 | `INT`, clocked by the tempo counter | `0x0038` (`RST 38`; the reset routine sets interrupt mode 1) | the tempo tick; the read finds a large handler that also drives port `0xF4` | documented (source); code (entry, mode) |
+| N2 | `NMI`, from the UART when a byte arrives | `0x0066` | MIDI receive | documented; the handler not described by the read |
+| N3 | — | — | received bytes go through a ring at `0x2080`; a routine at `0x0D87` takes them out and skips real-time bytes (`F8` and up); sent bytes queue in a ring at `0x20C0` | code |
+
+## I/O ports
+
+From the code: the ports the program writes and what it writes. Which latch of the service data each one is has not been
+matched.
+
+| ID | Port | Use | Tag |
+|---|---|---|---|
+| Q1 | `0xF4` | the busiest port; taken for the panel, LED and key multiplex | code (busiest); role inferred |
+| Q2 | `0xF8` | written `0x18` and `0x38`. The read takes it for MIDI UART control, but the service data maps the UART into memory ([H4](#H4)), so its role is open | code (values); role not known |
+| Q3 | `0xFC`–`0xFE` | the 8253's three counters | code; the 8253 is I/O mapped (documented, [H5](#H5)) |
+| Q4 | `0xFF` | written `0x54` at reset, which is an 8253 mode word (counter 1, low byte only, mode 2) | code (value); meaning inferred |
+| Q5 | `0xE4` | written `0x0F` as the first thing at reset | code |
+| Q6 | `0x20`, `0x40`, `0xE0`, `0xE8`, `0xEC`, `0xF0` | output latches | code; which is which not known |
 
 ## Sources
 

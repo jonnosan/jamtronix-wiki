@@ -34,11 +34,12 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-cpu-stock-firmware">Logical: inside the CPU, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Sequential Prophet 2002 (and 2000) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/sequential-circuits/">Sequential Circuits</a> › <a href="/prophet-2002/">Sequential Prophet 2002 (and 2000)</a> › Hardware · last changed 30 Dec 2026 (57f24cd) · <a id="report" data-title="Sequential Prophet 2002 (and 2000) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/prophet-2002/hardware.md">GitHub</a> · <a href="/prophet-2002/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Sequential Circuits Sequential Prophet 2002 (and 2000): Hardware. jamtronix wiki, https://wiki.jamtronix.com/prophet-2002/hardware/ (last changed 30 Dec 2026, 57f24cd). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/prophet-2002/" >Overview</a><a href="/prophet-2002/midi-documented/" >Documented MIDI</a><a href="/prophet-2002/midi-undocumented/" >Undocumented MIDI</a><a href="/prophet-2002/hardware/" class="on">Hardware</a><a href="/prophet-2002/boot-and-firmware/" >Boot and firmware</a><a href="/prophet-2002/file-formats/" >File formats</a><a href="/prophet-2002/menu-map/" >Menu map</a><a href="/prophet-2002/sources/" >Sources</a><a href="/prophet-2002/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="sequential-prophet-2002-hardware">Sequential Prophet 2002: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-cpu-stock-firmware">Logical: inside the CPU, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#output-latches">Output latches</a></li><li><a href="#input-ports">Input ports</a></li></ul><li><a href="#open-questions">Open questions</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Sequential Prophet 2002 (and 2000) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/sequential-circuits/">Sequential Circuits</a> › <a href="/prophet-2002/">Sequential Prophet 2002 (and 2000)</a> › Hardware · last changed 30 Dec 2026 (13a0cfa) · <a id="report" data-title="Sequential Prophet 2002 (and 2000) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/prophet-2002/hardware.md">GitHub</a> · <a href="/prophet-2002/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Sequential Circuits Sequential Prophet 2002 (and 2000): Hardware. jamtronix wiki, https://wiki.jamtronix.com/prophet-2002/hardware/ (last changed 30 Dec 2026, 13a0cfa). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/prophet-2002/" >Overview</a><a href="/prophet-2002/midi-documented/" >Documented MIDI</a><a href="/prophet-2002/midi-undocumented/" >Undocumented MIDI</a><a href="/prophet-2002/hardware/" class="on">Hardware</a><a href="/prophet-2002/boot-and-firmware/" >Boot and firmware</a><a href="/prophet-2002/file-formats/" >File formats</a><a href="/prophet-2002/menu-map/" >Menu map</a><a href="/prophet-2002/sources/" >Sources</a><a href="/prophet-2002/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="sequential-prophet-2002-hardware">Sequential Prophet 2002: hardware</h1>
 <p>The computer and voice circuits are from Sequential's <a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf">technical manual TM2000A</a> (December 1985, for the Prophet 2000 with the 877/878 memory
 expansions), which has a functional description, parts lists with each chip's role, diagnostics and schematics. It describes
 the keyboard model; the 2002 runs the same program (<span class="t t-documented">documented</span>: <a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Operation-Manual.pdf">operation manual</a>) and has no keyboard. The rest is
-from reviews, owners' sites and <a href="https://sourceforge.net/projects/p2000floppy/">p2000floppy</a>.</p>
+from reviews, owners' sites and <a href="https://sourceforge.net/projects/p2000floppy/">p2000floppy</a>. Addresses are from our reading of three program images (<span class="t t-code">code</span>;
+<a href="/prophet-2002/sources/#firmware-builds-read">Sources</a>), given for the rack's 4.3B unless a row says otherwise; nothing was tried on a unit.</p>
 <h2 id="io">I/O</h2>
 <p>All rows: reported (<a href="https://polynominal.com/sequential-circuits-prophet-2002">polynominal.com</a>), unless a row says otherwise.</p>
 <div class="tw"><table>
@@ -143,10 +144,12 @@ from reviews, owners' sites and <a href="https://sourceforge.net/projects/p2000f
 <p>The CPU computes the envelopes and writes each voice's cutoff, resonance and level through one CV DAC; each voice's
 CEM3379 needs only those three voltages. Voices 1–4 sum to the left output, 5–8 to the right, both to mono (<span class="t t-documented">documented</span>: <a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf">technical manual</a>).</p>
 <h3 id="logical-inside-the-cpu-stock-firmware">Logical: inside the CPU, stock firmware</h3>
-<p>The program's structure is not published. The CPU makes no sound itself: four custom chips read sample memory for the
+<p>The program's structure, as read from the images: the FIRQ handler moves MIDI bytes between the ACIA and ring buffers, the
+IRQ handler (through a vector kept in RAM) takes key data from <code>$4000</code>, and a main loop parses MIDI and runs the panel (<span class="t t-code">code</span>).
+The CPU makes no sound itself: four custom chips read sample memory for the
 eight voices, and the CPU tells them what to play (pitch, direction, voice) and computes the control voltages (<span class="t t-documented">documented</span>: <a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf">technical manual</a>).</p>
 <pre class="mermaid">flowchart LR
-  subgraph CPU[&quot;CPU program (not studied)&quot;]
+  subgraph CPU[&quot;CPU program (read from the images)&quot;]
     direction LR
     m[&quot;MIDI, keys, arpeggiator&quot;]:::dig -.-&gt; v[&quot;voice allocation, sounds, maps, presets&quot;]:::dig -.-&gt; e[&quot;envelopes, LFO&quot;]:::dig
   end
@@ -285,6 +288,12 @@ eight voices, and the CPU tells them what to play (pitch, direction, voice) and 
 <td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/reviews/sequentials-prophet-2000-samplers">Sound On Sound</a>)</td>
 </tr>
 <tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>Display drive</td>
+<td>the refresh writes a segment byte to <code>$2000</code> and a digit strobe to <code>$2040</code>, from a display word in RAM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
 <td><a class="rid" id="P7" href="#P7">P7</a></td>
 <td>Master clock</td>
 <td>16 MHz crystal divided to 8 MHz (and 997 Hz); later units clock the custom chips from an added 6 MHz circuit</td>
@@ -315,28 +324,28 @@ eight voices, and the CPU tells them what to play (pitch, direction, voice) and 
 <td><a class="rid" id="H2" href="#H2">H2</a></td>
 <td>68B09 (U215)</td>
 <td>CPU; IRQ from the keyboard processor, FIRQ from the MIDI UART and the sample A/D, a third interrupt from the clock divider (NMI, inferred)</td>
-<td>—</td>
+<td>vectors at <code>$FFF0</code>–<code>$FFFF</code> (<span class="t t-code">code</span>)</td>
 <td><span class="t t-documented">documented</span> (<a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf">technical manual</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="H3" href="#H3">H3</a></td>
 <td>27256 (U214)</td>
 <td>operating ROM, selected when A15 is high</td>
-<td>upper 32 KB (<span class="t t-inferred">inferred</span>)</td>
+<td><code>$8000</code>–<code>$FFFF</code> (<span class="t t-code">code</span>)</td>
 <td><span class="t t-documented">documented</span> (<a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf">technical manual</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="H4" href="#H4">H4</a></td>
 <td>6116-type RAM (U212/13)</td>
 <td>scratchpad</td>
-<td>lower 32 KB (<span class="t t-inferred">inferred</span>)</td>
+<td>the program clears <code>$5000</code>–<code>$7FFF</code> at a cold start (<span class="t t-code">code</span>); how the chips fill that range is open (<a href="#open-questions">Q1</a>)</td>
 <td><span class="t t-documented">documented</span> (<a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf">technical manual</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="H5" href="#H5">H5</a></td>
 <td>68B50 ACIA (U211)</td>
 <td>MIDI; clocked at 500 kHz from the timer, which it divides by 16 for 31.25 kbaud; the faster rates of the baud-rate command presumably change the timer's divider (<span class="t t-inferred">inferred</span>)</td>
-<td>lower 32 KB (<span class="t t-inferred">inferred</span>)</td>
+<td><code>$3000</code> status and control, <code>$3001</code> data; set up with <code>$95</code> (<span class="t t-code">code</span>)</td>
 <td><span class="t t-documented">documented</span> (<a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf">technical manual</a>)</td>
 </tr>
 <tr>
@@ -378,7 +387,7 @@ eight voices, and the CPU tells them what to play (pitch, direction, voice) and 
 <td><a class="rid" id="H11" href="#H11">H11</a></td>
 <td>8 voice DACs, one CV DAC</td>
 <td>12-bit playback and control voltages</td>
-<td>—</td>
+<td>the CV DAC: <code>$21C0</code> channel and strobe, <code>$21C8</code> low byte, <code>$21D0</code> high byte (<span class="t t-code">code</span>)</td>
 <td><span class="t t-documented">documented</span> (<a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf">technical manual</a>)</td>
 </tr>
 <tr>
@@ -391,14 +400,213 @@ eight voices, and the CPU tells them what to play (pitch, direction, voice) and 
 </tbody>
 </table></div>
 <h2 id="memory-map">Memory map</h2>
-<p>Partly known. The <a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf">technical manual</a> says the ROM is read with A15 high and the scratchpad, timer, floppy controller, UART and latches
-are selected by a decoder on A12–A14 that A15 gates, so the ROM fills the upper 32 KB (where the 6809's vectors are) and the
-peripherals sit in 4 KB blocks of the lower half (<span class="t t-inferred">inferred</span>). Exact addresses are not given there and were not read off the
-schematics. Sample memory is not in the CPU's address space: the custom chips address it (<span class="t t-documented">documented</span>), and as the program
-and the disks see it, it is described in <a href="/prophet-2002/file-formats/#sample-memory">File formats</a>.</p>
+<p>From the code: the reset handler, the interrupt handlers and every load and store to a fixed address, the same in all three
+images unless a row says otherwise. It fits the <a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf">technical manual</a>'s
+decoding: ROM with A15 high, and the peripherals in 4 KB blocks of the lower half chosen by A12–A14 (<span class="t t-documented">documented</span>). Sample
+memory is not in the CPU's address space: the custom chips address it (<span class="t t-documented">documented</span>), and as the program and the disks see it,
+it is described in <a href="/prophet-2002/file-formats/#sample-memory">File formats</a>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Use</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>$2000</code>–<code>$21FF</code></td>
+<td>output latches, written and never read; decoded every <code>$40</code>, and every 8 bytes from <code>$21C0</code> (<a href="#output-latches">latches</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>$3000</code>, <code>$3001</code></td>
+<td>MIDI ACIA (68B50): status and control, data</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>$4000</code>–<code>$4006</code></td>
+<td>input ports (<a href="#input-ports">inputs</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><code>$5000</code>–<code>$7FFF</code></td>
+<td>work RAM, cleared at a cold start; the IRQ vector at <code>$5000</code>, ring buffers for MIDI and key data <code>$5006</code>–<code>$51FF</code>, the direct page at <code>$5200</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><code>$6000</code></td>
+<td>a warm-start word: <code>$55AA</code> here at reset sends the CPU to <code>$6002</code> (<a href="/prophet-2002/boot-and-firmware/#B5">B5</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>$8000</code>–<code>$FFFF</code></td>
+<td>the program EPROM; the 6809 vectors at <code>$FFF0</code>–<code>$FFFF</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td>the floppy controller</td>
+<td>not found among the addresses the code uses; it may be one of <code>$4000</code>–<code>$4006</code> (<a href="#open-questions">Q2</a>)</td>
+<td><span class="t t-code">code</span> (not found)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="output-latches">Output latches</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Use</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="O1" href="#O1">O1</a></td>
+<td><code>$2000</code></td>
+<td>display segment data</td>
+<td><span class="t t-code">code</span> (writes); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O2" href="#O2">O2</a></td>
+<td><code>$2040</code></td>
+<td>display digit strobe, written with every <code>$2000</code> write; also the panel and key scan column</td>
+<td><span class="t t-code">code</span> (writes); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O3" href="#O3">O3</a></td>
+<td><code>$2080</code></td>
+<td>voice or sample-engine mode: <code>$30</code> at reset, <code>$20</code> while a voice is set up</td>
+<td><span class="t t-code">code</span> (values); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O4" href="#O4">O4</a></td>
+<td><code>$20C0</code>, <code>$2100</code></td>
+<td>control latches written from tables during voice and parameter set-up</td>
+<td><span class="t t-code">code</span> (writes); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O5" href="#O5">O5</a></td>
+<td><code>$2140</code></td>
+<td>a control latch written beside the tests of <code>$4001</code></td>
+<td><span class="t t-code">code</span> (writes); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O6" href="#O6">O6</a></td>
+<td><code>$2180</code></td>
+<td>a bit-serial output: a word shifted out one bit at a time</td>
+<td><span class="t t-code">code</span> (writes); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O7" href="#O7">O7</a></td>
+<td><code>$21C0</code></td>
+<td>CV DAC channel and write strobe: the channel bits, then the strobe bits set (<code>OR $38</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O8" href="#O8">O8</a></td>
+<td><code>$21C8</code>, <code>$21D0</code></td>
+<td>CV DAC data, low and high byte; one DAC whose output goes to each voice's sample-and-hold (<a href="#H11">H11</a>)</td>
+<td><span class="t t-code">code</span> (addresses); <span class="t t-documented">documented</span> (one CV DAC)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O9" href="#O9">O9</a></td>
+<td><code>$21E0</code>, <code>$21E8</code>, <code>$21F0</code>, <code>$21F8</code></td>
+<td>gate or trigger latches: <code>$02</code> at reset; <code>$21E0</code> gets <code>$04</code> on key events</td>
+<td><span class="t t-code">code</span> (values); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O10" href="#O10">O10</a></td>
+<td><code>$21D8</code></td>
+<td>not used by any of the three images</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="input-ports">Input ports</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Use</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><code>$4000</code></td>
+<td>key data from the keyboard processor, read by the IRQ handler into a ring buffer until it reads 0</td>
+<td><span class="t t-code">code</span> (reads); <span class="t t-documented">documented</span> (IRQ from the keyboard processor)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><code>$4001</code></td>
+<td>status bits tested before a voice is gated</td>
+<td><span class="t t-code">code</span> (reads); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td><code>$4002</code></td>
+<td>the 12-bit sample A/D, signed (±2048), shown on the display while sampling</td>
+<td><span class="t t-code">code</span> (reads); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td><code>$4004</code>, <code>$4005</code></td>
+<td>a 12-bit read: sample data in the sample-dump send loop, and a control reading elsewhere</td>
+<td><span class="t t-code">code</span> (reads); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td><code>$4006</code></td>
+<td>the panel buttons, one byte, inverted</td>
+<td><span class="t t-code">code</span> (reads); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nothing in the program writes to <code>$4000</code>–<code>$4006</code>, and nothing reads <code>$2000</code>–<code>$21FF</code> (<span class="t t-code">code</span>): the panel can be read and lit,
+but no address takes a button press from outside.</p>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>How the two 6116-type RAMs of the technical manual sit in <code>$5000</code>–<code>$7FFF</code>, which the program clears as one 12 KB block</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Where the WD 1770 floppy controller and the 8254 timer are in the map</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>The exact role of each latch in <code>$2080</code>–<code>$2180</code> and of the gate latches</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>How the sample RAM is reached for the sample dump, beyond the 12-bit read at <code>$4004</code>/<code>$4005</code></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="sources">Sources</h2>
-<p>Sequential's <a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf">technical manual</a> and operation manual, reviews and owners' pages, and the <a href="https://sourceforge.net/projects/p2000floppy/">p2000floppy</a> definitions. Details in <a href="/prophet-2002/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Sequential Prophet 2002 (and 2000) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/prophet-2002/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/prophet-2002/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/prophet-2002/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/prophet-2002/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/prophet-2002/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/prophet-2002/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/prophet-2002/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/prophet-2002/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from d9c856e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<p>Sequential's <a href="https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf">technical manual</a> and operation manual, reviews and owners' pages, and the <a href="https://sourceforge.net/projects/p2000floppy/">p2000floppy</a> definitions. Details in <a href="/prophet-2002/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Sequential Prophet 2002 (and 2000) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/prophet-2002/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/prophet-2002/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/prophet-2002/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/prophet-2002/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/prophet-2002/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/prophet-2002/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/prophet-2002/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/prophet-2002/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from dff44d8 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

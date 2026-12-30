@@ -92,7 +92,22 @@ The 2002 runs the same program as the 2000 and so has the same MIDI implementati
 
 ## Where the unit differs from the documents
 
-Nothing was tried on a unit. For program change the manual gives the range as 0 to 11 with 0 for preset 1, and in the same
-entry says that selecting preset 1 sends `CN 01`; the two can't both hold (inferred). The
+Nothing was tried on a unit. The rows below are from our reading of the program images (code; addresses for the rack's
+4.3B, [sources.md](https://wiki.jamtronix.com/prophet-2002/sources/index.md#firmware-builds-read)); the documented messages above stand as Sequential wrote them.
+
+| ID | Message | What the code does | Tag |
+|---|---|---|---|
+| E1 | `F0` | the receive loop (`$F83B`) passes a SysEx to the dispatch at `$FB32`, which takes `7E` (Sample Dump Standard) or `01` (Sequential) and drops any other maker ID; the `01` branch has the same layout in 3.0, 4.x and 4.3B | code |
+| E2 | `F0 01 00 pp` | `pp` `00`–`0F` a sound, `40`–`4B` a preset, `60`–`6F` a map; other values are ignored. Agrees with N3 and D1 | code |
+| E3 | `F0 01 11 pp` | `7F` recover (`nn` below `10`), `7E` delete (`nn` below `13`), `60` and up a map, `40` and up a preset (47 bytes taken), below `40` a sound, `30`–`3F` with its addresses as sent. Agrees with D2–D7 | code |
+| E4 | `F0 01 7A bb` | a `bb` below `04` is ignored, so the fastest rate is 500,000 / 4 = 125,000 baud, 4 times normal; `bb` = `10` sets normal speed, any other value the fast mode; a delay loop follows, which fits the documented 20 ms wait (inferred) | code |
+| E5 | `F0 01 7E` | a message not in Sequential's document: [U1](https://wiki.jamtronix.com/prophet-2002/midi-undocumented/index.md#U1) | code |
+| E6 | `F0 7E cc` | the universal branch takes sub-ID `01` (a dump header) and `03` (a dump request) only; an Identity Request (`06 01`) gets no answer | code |
+| E7 | SDS send | after each packet the sender waits for `7C` (wait) or `7F` (ACK) and leaves the dump on anything else, as H3 documents; received packets are checked with the running XOR checksum of the standard | code |
+| E8 | Control change | the controllers acted on are 1–4, 7, 64, 69, 122 and 123, exactly the documented list C3 (`$F911`); controllers 1–4 are acted on only when a bit of the MIDI options byte is set | code |
+| E9 | MIDI port | the ACIA is set up with `$95`: divide by 16, 8 data bits and 1 stop bit, receive interrupt on (inferred from the 68B50's register layout) | code |
+
+For program change the manual gives the range as 0 to 11 with 0 for preset 1, and in the same entry says that selecting
+preset 1 sends `CN 01`; the two can't both hold (inferred). The
 [Prophet 2012 manual](https://github.com/wusel76/Prophet2012/blob/main/docs/manual/README.md) reports SysEx packets that arrive damaged with
 some disks loaded, for reasons its author did not find.

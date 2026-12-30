@@ -1,0 +1,19 @@
+address,name,kind,note
+0x0000,reset,function,Z80 reset: OUT 0xE4=0x0F; IM 1; SP=0x21FC; clears RAM; OUT 0xFF=0x54
+0x0038,irq_tempo,function,RST 38 in IM 1: the tempo interrupt; also drives port 0xF4
+0x0066,nmi_midi_rx,function,NMI: MIDI byte received (documented source; handler not described)
+0x0465,sysex_marker,function,builds F0 01 7F F7 (taken to be the documented pattern marker)
+0x0af3,midi_dispatch,function,MIDI parser: 9n note on; 8n; Bn; F0 SysEx; F3 song select
+0x0d87,midi_rx_byte,function,next byte from the receive ring at 0x2080; skips real-time bytes
+0x0db0,midi_tx_byte,function,queue a byte in the transmit ring at 0x20C0
+0x0dc2,midi_tx_nibble,function,queue a dump nibble: low nibble first right-justified
+0x1f00,note_drum_table,table,MIDI key to drum; keys 0x23-0x54 (35-84)
+0x00e4,io_init_latch,io,latch written 0x0F first at reset
+0x00f4,io_panel_mux,io,busiest port: panel; LED and key multiplex (role inferred)
+0x00f8,io_f8,io,written 0x18 and 0x38; role open (UART is memory-mapped per the documents)
+0x00fc,io_8253_c0,io,8253 counter 0 (0xFC-0xFE are the three counters)
+0x00ff,io_8253_mode,io,written 0x54 at reset: an 8253 mode word (inferred)
+0x2080,midi_rx_ring,ram,MIDI receive ring
+0x20c0,midi_tx_ring,ram,MIDI transmit ring; drained under interrupt
+0x21fd,midi_channel,ram,basic MIDI channel
+0x2200,dump_region,ram,start of the dumped memory 0x2200-0x3FFF (7680 bytes)

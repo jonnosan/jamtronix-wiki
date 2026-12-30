@@ -9,18 +9,29 @@
 | D5 | Sequential, Prophet 2000 manuel d'instructions CM2000B, French translation | October 1985 | [Audiofanzine](https://medias.audiofanzine.com/files/prophet-2000-2002-manuel-fr-480435.pdf) | the display-code list (`rO`), MIDI options of the earlier software |
 | D2 | "MIDI Sample Dump Standard", Chris Meyer (Sequential), Music Technology | December 1986 | [muzines.co.uk](https://www.muzines.co.uk/articles/the-new-standard/211) | the sample dump, its history and the Prophet 2000's part in it |
 | D3 | MIDI 1.0 specification, Sample Dump Standard | MMA | [MIDI Association](https://midi.org/midi-1-0-core-specifications) | the SDS messages |
+| D6 | Photos of a Prophet 2002 in a [Reverb listing](https://reverb.com/item/105978405-sequential-prophet-2002-rackmount-8-voice-polyphonic-synthesizer-1985-black) | seen 30 Dec 2026 | Reverb | the positions and printed names in [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/prophet-2002/panel.json) |
 
 Facts are paraphrased from these documents, not quoted. No copy was found on [soundprogramming.net](https://soundprogramming.net/synthesizers/sequential-circuits/sequential-circuits-prophet-2000/) (its links did not work on 28 Dec 2026); [ManualsLib](https://www.manualslib.com/manual/999433/Sequential-Prophet-2000.html) has the operation manual as images only.
 
 ## Firmware builds read
 
-None, and none is linked: Sequential did not issue the EPROM images as files.
+Sequential did not issue the EPROM images as files, so none is linked. The three read are community dumps from a public
+collection of synthesizer EPROM dumps; each is the 32 KB contents of one 27256.
+
+| ID | Build | Unit | Size | SHA-256 | Reset |
+|---|---|---|---|---|---|
+| B1 | 4.3B | Prophet 2002 and 2002+ (rack) | 32,768 bytes | `7278f516ef21df0cd63166707eb8f16860081c937d34c4fa00ea4d710e8aa56f` | `$90F6` |
+| B2 | 4.x (no finer number in the image) | Prophet 2000 (keyboard) | 32,768 bytes | `152ae3804a084edc2fd8acae33130890cf700e188ae385093522da8e97858b4b` | `$90CB` |
+| B3 | 3.0 | Prophet 2000 (keyboard) | 32,768 bytes | `0bac34d496ce9796eb8e108a4f614e3298a9de1e2bb5c689b7d753bc00fa714f` | `$90CB` |
+
+The build numbers are the labels the dumps came with; no version text is in the images (code).
 
 ## Tools
 
 | ID | Tool | What it does |
 |---|---|---|
 | L5 | Tesseract OCR | reading the scanned manuals |
+| L6 | [radare2](https://github.com/radareorg/radare2) with [Capstone](https://github.com/capstone-engine/capstone)'s m680x decoder in 6809 mode | every listing of the three images; checked against a decoding by hand of the reset handler |
 | L1 | [p2000floppy](https://sourceforge.net/projects/p2000floppy/), Klaus Michael Indlekofer | disk images to SysEx, WAV and listings, and SysEx back to images; the source of the disk format here. A sister project, [kmi9000/p2000floppyio](https://github.com/kmi9000/p2000floppyio), reads and writes the floppies themselves; its GitHub page holds only the licence |
 | L2 | [wusel76/Prophet2012](https://github.com/wusel76/Prophet2012) | editor and librarian over MIDI (macOS build; AGPL): samples by SDS, sounds, maps and presets by Sequential SysEx; WAV and SoundFont import |
 | L3 | [computerdisco/prophet-2012-plus](https://github.com/computerdisco/prophet-2012-plus) | a fork of it for Apple silicon, adding disk-image import and export (`.hfe`, `.img`) and Studio 440 tools |

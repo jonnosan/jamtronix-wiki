@@ -34,10 +34,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-z80-stock-firmware">Logical: inside the Z80, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Drumtraks pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/sequential-circuits/">Sequential Circuits</a> › <a href="/drumtraks/">Drumtraks</a> › Hardware · last changed 30 Dec 2026 (bb757ee) · <a id="report" data-title="Drumtraks Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drumtraks/hardware.md">GitHub</a> · <a href="/drumtraks/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Sequential Circuits Drumtraks: Hardware. jamtronix wiki, https://wiki.jamtronix.com/drumtraks/hardware/ (last changed 30 Dec 2026, bb757ee). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/drumtraks/" >Overview</a><a href="/drumtraks/midi-documented/" >Documented MIDI</a><a href="/drumtraks/midi-undocumented/" >Undocumented MIDI</a><a href="/drumtraks/hardware/" class="on">Hardware</a><a href="/drumtraks/boot-and-firmware/" >Boot and firmware</a><a href="/drumtraks/file-formats/" >File formats</a><a href="/drumtraks/menu-map/" >Menu map</a><a href="/drumtraks/sources/" >Sources</a><a href="/drumtraks/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="drumtraks-hardware">Drumtraks: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-z80-stock-firmware">Logical: inside the Z80, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#interrupts">Interrupts</a></li><li><a href="#io-ports">I/O ports</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Drumtraks pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/sequential-circuits/">Sequential Circuits</a> › <a href="/drumtraks/">Drumtraks</a> › Hardware · last changed 30 Dec 2026 (f9d0945) · <a id="report" data-title="Drumtraks Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drumtraks/hardware.md">GitHub</a> · <a href="/drumtraks/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Sequential Circuits Drumtraks: Hardware. jamtronix wiki, https://wiki.jamtronix.com/drumtraks/hardware/ (last changed 30 Dec 2026, f9d0945). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/drumtraks/" >Overview</a><a href="/drumtraks/midi-documented/" >Documented MIDI</a><a href="/drumtraks/midi-undocumented/" >Undocumented MIDI</a><a href="/drumtraks/hardware/" class="on">Hardware</a><a href="/drumtraks/boot-and-firmware/" >Boot and firmware</a><a href="/drumtraks/file-formats/" >File formats</a><a href="/drumtraks/menu-map/" >Menu map</a><a href="/drumtraks/sources/" >Sources</a><a href="/drumtraks/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="drumtraks-hardware">Drumtraks: hardware</h1>
 <p>From Sequential's Model 400 Drumtraks preliminary service data TN400-0, December 1983
 (<a href="https://polynominal.com/site/studio/gear/drum/sci_drumtraks/sequential-drumtraks-service-manual.pdf">polynominal.com</a>), and the specifications in the operation manual
-(<a href="https://polynominal.com/site/studio/gear/drum/sci_drumtraks/sequential-drumtraks-manual.pdf">polynominal.com</a>), unless a row says otherwise. Both scans were read by OCR.</p>
+(<a href="https://polynominal.com/site/studio/gear/drum/sci_drumtraks/sequential-drumtraks-manual.pdf">polynominal.com</a>), unless a row says otherwise. Both scans were read by OCR. Rows tagged code come from one read of the OS
+EPROM, whose version is unverified (<a href="/drumtraks/sources/#R1">R1</a>).</p>
 <h2 id="io">I/O</h2>
 <p>All rows: documented (the service data and the operation manual), unless a row says otherwise.</p>
 <div class="tw"><table>
@@ -372,14 +373,14 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>2764 (U206)</td>
 <td>program</td>
 <td><code>0x0000</code>–<code>0x1FFF</code></td>
-<td><span class="t t-documented">documented</span>; the range <span class="t t-inferred">inferred</span> from four 2 KB decoder outputs</td>
+<td><span class="t t-documented">documented</span>; the range <span class="t t-inferred">inferred</span> from four 2 KB decoder outputs, and <span class="t t-code">code</span> (the image runs from <code>0x0000</code>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="H3" href="#H3">H3</a></td>
 <td>four 2 KB RAMs</td>
 <td>battery-backed program memory</td>
 <td><code>0x2000</code>–<code>0x3FFF</code></td>
-<td><span class="t t-inferred">inferred</span> (from the dump layout)</td>
+<td><span class="t t-code">code</span> (the stack at <code>0x21FC</code>; the dump sends <code>0x2200</code>–<code>0x3FFF</code>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="H4" href="#H4">H4</a></td>
@@ -461,19 +462,19 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td><a class="rid" id="A1" href="#A1">A1</a></td>
 <td><code>0x0000</code>–<code>0x1FFF</code></td>
 <td>program EPROM</td>
-<td><span class="t t-documented">documented</span> (decoder); range <span class="t t-inferred">inferred</span></td>
+<td><span class="t t-documented">documented</span> (decoder); <span class="t t-code">code</span> (reset at <code>0x0000</code>, 91 functions, about 79 % of the image disassembled as <span class="t t-code">code</span>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="A2" href="#A2">A2</a></td>
 <td><code>0x2000</code>–<code>0x21FF</code></td>
-<td>not in the dump; presumably working variables</td>
-<td><span class="t t-inferred">inferred</span></td>
+<td>not in the dump; working variables: the MIDI receive ring at <code>0x2080</code>, the transmit ring at <code>0x20C0</code>, the stack below <code>0x21FC</code>, the basic channel at <code>0x21FD</code></td>
+<td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="A3" href="#A3">A3</a></td>
 <td><code>0x2200</code>–<code>0x2391</code></td>
 <td>song and pattern pointer tables (dump offsets <code>0x000</code>–<code>0x191</code>)</td>
-<td><span class="t t-documented">documented</span> (offsets); addresses <span class="t t-inferred">inferred</span></td>
+<td><span class="t t-documented">documented</span> (offsets); <span class="t t-code">code</span> (the dump starts at <code>0x2200</code>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="A4" href="#A4">A4</a></td>
@@ -484,17 +485,109 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="A5" href="#A5">A5</a></td>
 <td>top of memory</td>
-<td>the UART's two registers</td>
-<td><span class="t t-documented">documented</span></td>
+<td>the UART: control written at <code>0xC000</code> and transmit at <code>0xC001</code>; status read at <code>0xE000</code> and receive at <code>0xE001</code></td>
+<td><span class="t t-documented">documented</span>; the addresses <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>0x1D00</code>–<code>0x1FFF</code></td>
+<td>tables: the MIDI note-to-drum table near <code>0x1F00</code>, and data the read takes for envelope or level tables</td>
+<td><span class="t t-code">code</span>; the latter's use <span class="t t-inferred">inferred</span></td>
 </tr>
 </tbody>
 </table></div>
-<p>The dump's first song pointer is fixed at <code>0x2392</code> and songs and patterns fill <code>0x2392</code>–<code>0x3FFF</code> (<span class="t t-documented">documented</span>); a
-7,680-byte dump ending at <code>0x3FFF</code> starts at <code>0x2200</code> (<span class="t t-inferred">inferred</span>).</p>
+<p>The dump's first song pointer is fixed at <code>0x2392</code> and songs and patterns fill <code>0x2392</code>–<code>0x3FFF</code> (<span class="t t-documented">documented</span>); the
+program sends and receives the dump as RAM <code>0x2200</code>–<code>0x3FFF</code>, 7,680 bytes (<span class="t t-code">code</span>).</p>
+<h2 id="interrupts">Interrupts</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Source</th>
+<th>Entry</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><code>INT</code>, clocked by the tempo counter</td>
+<td><code>0x0038</code> (<code>RST 38</code>; the reset routine sets interrupt mode 1)</td>
+<td>the tempo tick; the read finds a large handler that also drives port <code>0xF4</code></td>
+<td><span class="t t-documented">documented</span> (source); <span class="t t-code">code</span> (entry, mode)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><code>NMI</code>, from the UART when a byte arrives</td>
+<td><code>0x0066</code></td>
+<td>MIDI receive</td>
+<td><span class="t t-documented">documented</span>; the handler not described by the read</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>—</td>
+<td>—</td>
+<td>received bytes go through a ring at <code>0x2080</code>; a routine at <code>0x0D87</code> takes them out and skips real-time bytes (<code>F8</code> and up); sent bytes queue in a ring at <code>0x20C0</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="io-ports">I/O ports</h2>
+<p>From the code: the ports the program writes and what it writes. Which latch of the service data each one is has not been
+matched.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Use</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td><code>0xF4</code></td>
+<td>the busiest port; taken for the panel, LED and key multiplex</td>
+<td><span class="t t-code">code</span> (busiest); role <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td><code>0xF8</code></td>
+<td>written <code>0x18</code> and <code>0x38</code>. The read takes it for MIDI UART control, but the service data maps the UART into memory (<a href="#H4">H4</a>), so its role is open</td>
+<td><span class="t t-code">code</span> (values); role not known</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td><code>0xFC</code>–<code>0xFE</code></td>
+<td>the 8253's three counters</td>
+<td><span class="t t-code">code</span>; the 8253 is I/O mapped (<span class="t t-documented">documented</span>, <a href="#H5">H5</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td><code>0xFF</code></td>
+<td>written <code>0x54</code> at reset, which is an 8253 mode word (counter 1, low byte only, mode 2)</td>
+<td><span class="t t-code">code</span> (value); meaning <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td><code>0xE4</code></td>
+<td>written <code>0x0F</code> as the first thing at reset</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td><code>0x20</code>, <code>0x40</code>, <code>0xE0</code>, <code>0xE8</code>, <code>0xEC</code>, <code>0xF0</code></td>
+<td>output latches</td>
+<td><span class="t t-code">code</span>; which is which not known</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="sources">Sources</h2>
 <p>Sequential's service data TN400-0 (theory of operation, MIDI, power supply, channels) and the operation manual's
-specifications and MIDI implementation. Full list in <a href="/drumtraks/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Drumtraks pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/drumtraks/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/drumtraks/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/drumtraks/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/drumtraks/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/drumtraks/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/drumtraks/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/drumtraks/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/drumtraks/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from d9c856e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+specifications and MIDI implementation. Full list in <a href="/drumtraks/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Drumtraks pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/drumtraks/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/drumtraks/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/drumtraks/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/drumtraks/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/drumtraks/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/drumtraks/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/drumtraks/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/drumtraks/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from dff44d8 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

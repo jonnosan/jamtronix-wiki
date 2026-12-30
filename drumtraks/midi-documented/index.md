@@ -86,7 +86,24 @@ other keys are ignored on receipt (documented).
 
 ## Where the unit differs from the documents
 
-Nothing was tried on a unit. Within Sequential's own manual the specification page lists Song Position Pointer,
+Nothing was tried on a unit. One OS image was read off line (its version unverified, [R1](https://wiki.jamtronix.com/drumtraks/sources/index.md#R1)); its MIDI
+code agrees with the implementation, and adds the details below.
+
+| ID | Message | What the code does | Tag |
+|---|---|---|---|
+| W1 | all | one parser at `0x0AF3` takes Note On (`9n`), Note Off (`8n`), Control Change (`Bn`), SysEx (`F0`) and Song Select (`F3`); voice messages pass when on the basic channel (kept at RAM `0x21FD`) or in omni | code |
+| W2 | `9n kk vv` in | keys go through a note-to-drum table near `0x1F00` that spans keys 35–84 (`0x23`–`0x54`); the manual assigns 35–58 ([K1](#K1)–[K13](#K13)); what the table gives above 58 has not been read | code |
+| W3 | `8n` in | the parser has a branch for it; the manual says note off is ignored ([D3](#D3)); what the branch does has not been traced | code |
+| W4 | Omni Off, Omni On | the parser's channel-message branch takes `Bn`, so the mode messages most likely work as `Bn 7C` and `Bn 7D` and the sheet's `1111 nnnn` is a misprint ([D4](#D4)) | code (the `Bn` branch); the rest inferred |
+| W5 | `F3 ss` in | taken for song numbers below 100 | code |
+| W6 | real-time bytes | skipped by the routine that takes bytes from the receive ring, so they don't break a message in progress | code |
+| W7 | `F0 01 00 F7` in | interrupts off, then RAM `0x2200`–`0x3FFF` goes out as `F0 01 06`, nibble pairs and `F7`: 15,360 nibbles, as documented ([P1](#P1), [P2](#P2)) | code |
+| W8 | `F0 01 06 …` in | the nibbles are written back into `0x2200`–`0x3FFF`, then the program jumps to its reset routine: the unit restarts with the new memory | code |
+| W9 | `F0 01 7F F7` out | built by a routine at `0x0465`; taken to be the documented pattern marker ([S8](#S8)) | code (the message); inferred (that it is S8) |
+| W10 | the dump's packing | the nibble routine at `0x0DC2` masks each byte with `0x0F` and sends the low nibble first, right-justified, as documented ([N7](#N7)) | code |
+| W11 | dump and request | neither carries a channel or device number, as documented | code |
+
+Within Sequential's own manual the specification page lists Song Position Pointer,
 Continue and System Reset among the MIDI functions, but the implementation of 17 December 1983 has none of them
 (documented, both); see [midi-undocumented.md](https://wiki.jamtronix.com/drumtraks/midi-undocumented/index.md#messages). The [DMX's Revision 4 addendum](https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf)
 lists the Drumtraks as following MIDI clock and taking a 96-pulse clock from the DMX (documented there).

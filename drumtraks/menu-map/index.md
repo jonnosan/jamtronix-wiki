@@ -135,7 +135,7 @@ stateDiagram-v2
 ## Remote navigation
 
 No. MIDI plays instruments, selects songs, starts and stops, and moves the whole memory, but no message presses a key or
-reads the display.
+reads the display (documented; the firmware read finds none either, code).
 
 ## Open questions
 

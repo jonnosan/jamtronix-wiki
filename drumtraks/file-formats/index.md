@@ -31,7 +31,9 @@ All rows: documented (the operation manual's MIDI implementation), unless a row 
 | L6 | m to `0x1DFF` | — | pattern data |
 
 Songs and patterns live at `0x2392`–`0x3FFF`, songs from the bottom and patterns from the top. All of it is dumped,
-and the pointers must stay consistent or the unit can crash (documented).
+and the pointers must stay consistent or the unit can crash (documented). In the firmware the dump is RAM
+`0x2200`–`0x3FFF` sent as it is, so an offset is its address less `0x2200`; after a dump is received the unit
+restarts (code, [W7](https://wiki.jamtronix.com/drumtraks/midi-documented/index.md#W7), [W8](https://wiki.jamtronix.com/drumtraks/midi-documented/index.md#W8)). The nibbles are packed plainly, right-justified, low nibble first, as documented (code, [W10](https://wiki.jamtronix.com/drumtraks/midi-documented/index.md#W10)).
 
 ### Song
 
