@@ -125,16 +125,18 @@ From [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc60.cpp)
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | Fujitsu MBL80186-10 | main CPU | — | reported (MAME); documented (80186) |
-| H2 | NEC µPD78C11, mask ROM 044, with a 2764 panel EPROM "op v1-1" | panel processor: keys, pads, slider, data wheel | serial link to the main CPU | reported (MAME) |
+| H2 | NEC µPD78C11 at 12 MHz, mask ROM 044 (4 KB), with a 2764 panel EPROM "op v1-1" | panel processor: keys, pads, slider, data wheel; sends to the main CPU over a serial line into H6 | serial link to the main CPU | reported (MAME) |
 | H3 | L4003 | sound chip: 16 voices of 12-bit samples, 8 individual outputs and a stereo pair, no DMA | I/O `0x0000`–`0x0003` | reported ([MAME L4003](https://github.com/mamedev/mame/blob/master/src/devices/sound/l4003.cpp)) |
 | H4 | NEC µPD72066 | floppy controller | I/O `0x0080`; DMA `0x00A0` | reported (MAME) |
-| H5 | Sanyo LC7981 (HD61830-compatible) | LCD controller | I/O `0x00B0`–`0x00B6` | reported (MAME) |
-| H6 | 2 × Fujitsu MB89371 | serial: MIDI ins 1–2 and outs 1–2 on one; panel, RS-232C and outs 3–4 on the other | I/O `0x0100`–`0x0137` | reported (MAME) |
+| H5 | Sanyo LC7981 (HD61830-compatible) | LCD controller, 240 × 64 dots; its display memory can be read back as well as written (status `0x00B0`, data read `0x00B2`, control `0x00B4`, data write `0x00B6`) | I/O `0x00B0`–`0x00B6` | reported (MAME) |
+| H6 | 2 × Fujitsu MB89371 | serial, two channels each: MIDI ins 1–2 and outs 1–2 on one (I/O `0x0100`–`0x0117`); the panel processor's line, RS-232C receive and outs 3–4 on the other (I/O `0x0120`–`0x0137`); 2.14's MIDI routine uses both | I/O `0x0100`–`0x0137` | reported (MAME); code (2.14) |
 | H7 | MB89255A (8255) | parallel port: foot switches, the I-0055 sync chip, floppy control | I/O `0x0200` | reported (MAME) |
 | H8 | I-0055 | tape sync chip (SMPTE, clock) | via H7 | reported (MAME) |
 | H9 | Sony CXK5816 SRAM, with battery | 2 KB of system parameters | memory `0xBF000` | reported (MAME); documented (kept at power-off) |
 | H10 | 4 × 81C4256 | 512 KB DRAM, sequences and program data | memory `0x00000` | reported (MAME) |
 | H11 | NCR5380 | SCSI, on the Marion Systems option board | I/O `0x0220`–`0x023F` | reported (MAME) |
+| H12 | 2 × HC259 latches | the key lights, low and high banks | I/O `0x01C0`, `0x01E0` | reported (MAME) |
+| H13 | 80186 on-chip peripherals | timers, DMA, interrupt controller and chip selects; 2.14's start-up writes the chip selects first ([B8](https://wiki.jamtronix.com/mpc60/boot-and-firmware/index.md#B8)) | I/O `0xFF00`–`0xFFFF` | code |
 
 ## Memory map
 
@@ -147,8 +149,12 @@ From [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc60.cpp)
 | A3 | `0xC0000`–`0xFFFFF` | program EPROMs: two pairs, even and odd bytes interleaved | reported |
 | A4 | sound chip's own bus | up to 1,024 K 12-bit words of sound memory | reported ([MAME L4003](https://github.com/mamedev/mame/blob/master/src/devices/sound/l4003.cpp)) |
 
+2.14 fits this map: its reset code runs from the top of `0xC0000`–`0xFFFFF` and its stack is in DRAM (code;
+[B8](https://wiki.jamtronix.com/mpc60/boot-and-firmware/index.md#B8)). The operating system runs on KADAK's AMX real-time kernel ([B9](https://wiki.jamtronix.com/mpc60/boot-and-firmware/index.md#B9)).
+
 ## Sources
 
 The 3.1 manual's specifications; [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc60.cpp) for the chips;
+the 2.14 code for what the program does with them;
 a 65-page service manual covering the memory expansion board is listed by
 [ManualsLib](https://www.manualslib.com/manual/997884/Akai-Mpc-60.html) but was not read. Details in [sources.md](https://wiki.jamtronix.com/mpc60/sources/index.md).
