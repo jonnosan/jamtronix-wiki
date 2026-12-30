@@ -5,8 +5,9 @@ What the maker documents, restated in our own words. Nothing here has been tried
 ## Sources
 
 The user manual, Rev1 (6 Apr 2026), and the firmware 1.0.5 release notes (27 Nov 2026)
-([sources.md](https://wiki.jamtronix.com/bcr32/sources/index.md) D1, D2); the SysEx frame and USB identity from the maker's
-[MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW) (D3). Behringer publishes no MIDI
+([sources.md](https://wiki.jamtronix.com/bcr32/sources/index.md) D1, D2); the SysEx frame, the boot loader hand-over commands and the USB identity from the maker's
+[MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW) (D3: its firmware-update protocol
+document, and the demo application's `App/sysex.c` for what the code does). Behringer publishes no MIDI
 implementation chart for the BCR32 in these documents.
 
 ## Conventions
@@ -16,7 +17,7 @@ implementation chart for the BCR32 in these documents.
 | N1 | Ports | DIN MIDI IN, OUT A, OUT B/THRU; USB-MIDI with two ports, `BCR-32 CTRL` and `BCR-32 ZAQ` | documented (D1 p.24; D3) |
 | N2 | Operation mode | a global setting decides what is live: **USB** (USB and analog sync on; DIN MIDI and the internal clock off), **STDL** (DIN MIDI, MIDI sync and the internal clock on; USB and analog sync off) or **MIXED** (everything; the default from 1.0.5). Several menus offer all their choices only in MIXED | documented (D1 p.17; D2) |
 | N3 | Device ID | 1–255, a global setting, so several BCR32s can share a chain | documented (D1 p.17) |
-| N4 | SysEx header | `F0 00 20 32` (Behringer), then a device byte and model `64`; the demo firmware also accepts device `7F` and model `7F` | documented (D3, for the demo firmware); inferred (that the official firmware uses the same header) |
+| N4 | SysEx header | `F0 00 20 32` (Behringer), then a device byte and model `64`. Requests use device `7F` (all); the demo also accepts its own address `00`, which its source pairs with device ID 1, and model `7F`. Replies carry `00` from the application and `7F` from the boot loader | documented (D3, for the demo firmware); code (demo `App/sysex.c`); inferred (that the official firmware uses the same header, and that the address is the device ID less one) |
 | N5 | Routing, ZAQ | each track has an output (USB, DIN A, DIN B or combinations, or "Input channel") and a channel 1–16 | documented (D1 p.21) |
 | N6 | Routing, CTRL | one output setting for the whole controller: USB, A, B or any combination | documented (D1 p.17) |
 | N7 | MIDI thru | a source (off, DIN MIDI IN or USB) to any combination of A, B and USB, plain or **filtered**: filtered drops incoming messages of kinds the unit makes itself, such as clock | documented (D1 p.17, p.20) |
@@ -79,9 +80,11 @@ encoder's ring has one of 12 display styles (D1 p.25–26) (documented).
 | H1 | `0x44` / `0x45`, parameters `20`–`2F` | the "ZAQ host protocol": read and write a step's values; `20`–`2F` are the drum hit levels | D2 | documented (the numbers only) |
 | H2 | `0x47`, parameters `20`–`23` | the four drum level percentages | D2 | documented (the numbers only) |
 | H3 | `0x7B` | read the installed boot loader's version | D2 | documented (the number only) |
-| H4 | `F0 00 20 32 7F 64 74 F7`, `… 00 F7`, `… 77 F7` | mode query, version query, start the boot loader | D3 | documented (for the demo firmware; see [boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md) U6) |
+| H4 | `F0 00 20 32 7F 64 74 F7`, `… 00 F7`, `… 77 F7` | mode query, version query, start the boot loader: the only three commands of the hand-over protocol, USB only | D3 | documented (for the demo firmware); code (demo `App/sysex.c`); see [boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md#U6) |
 
-The release notes give no frame, direction or reply for H1–H3. That they sit in the same frame as H4 is inferred.
+The release notes give no frame, direction or reply for H1–H3. They belong to the application's own host protocol,
+which is not part of the hand-over protocol in H4: H3 reads the boot loader's version through the application, and is
+not one of the boot loader commands (inferred). That H1–H3 sit in the same frame as H4 is inferred.
 
 ## Where the unit differs from the documents
 

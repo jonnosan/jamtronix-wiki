@@ -9,7 +9,7 @@ the dump messages are in [midi-documented.md](https://wiki.jamtronix.com/bcr32/m
 |---|---|---|---|---|
 | M1 | internal memory | 192 Zaquencer patterns (12 pages × 16 slots) and 64 controller presets | the panel; SysEx dump and load; the maker's Control Tribe app | documented |
 | M2 | internal flash sectors 6–7 (256 KB) | device presets and settings | as M1 | documented ([MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW)); inferred (that M1 lives here) |
-| M3 | SPI flash, first 320 KB | device data including the factory CV calibration | only through CV calibration, as far as the documents say | documented ([MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW)); inferred (how it is reached) |
+| M3 | SPI flash, first 320 KB | device data: presets, settings and factory information, the CV calibration in sector 50 | the panel and SysEx (inferred); CV calibration | documented ([MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW)); code (its demo's `Board/bsp_flash.h`); inferred (how it is reached) |
 | M4 | RAM | a pattern or preset after the first STORE, which keeps it only until power-off; a second, held-SELECT STORE writes it permanently | the panel | documented (D1 p.19, p.22) |
 
 There is no card slot, and no file import or export (MIDI files included) is mentioned (documented).

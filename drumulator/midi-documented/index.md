@@ -56,6 +56,10 @@ match the order in the manual's table, which prints the sounds without their hex
 
 ## Where the unit differs from the documents
 
-Nothing was tried on a unit. An [Electronic Soundmaker survey of May 1984](https://www.muzines.co.uk/articles/d-is-for-drum/3314) describes the clock out
+Nothing was tried on a unit. In OS 3.00 the EXT CLOCK + RUN/STOP mode (entered at `0x1749`) reads MIDI, not E-mu's 9,600-baud
+bytes: the program samples the input line every 32 µs, one MIDI bit, and takes note-on messages on the chosen channel
+(reported: [Lemus firmware notes](https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md)). The same entry keys and the same ENTER to leave make it the documented mode
+re-timed (inferred); whether P3.00 still accepts the 9,600-baud bytes as well is not known. Our read of OS 3.00 covered
+its reset and boot, not this mode (code). An [Electronic Soundmaker survey of May 1984](https://www.muzines.co.uk/articles/d-is-for-drum/3314) describes the clock out
 as six pulses a quarter note (reported); E-mu's specification says 24 (documented). The [DMX's Revision 4 addendum](https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf)
 lists the Drumulator as following MIDI clock, which only a retrofitted unit could (documented there; inferred).

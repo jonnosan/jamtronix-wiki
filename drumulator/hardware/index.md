@@ -16,7 +16,7 @@ All rows: documented (Drumulator service manual 1.0), unless a row says otherwis
 | IO5 | Gate A–D | in | 1/4" jack | positive pulse, threshold 1.5 V | play buttons A–D |
 | IO6 | Footswitches: Run/Stop, Repeat | in | 1/4" jack | momentary | |
 | IO7 | Mains | in | cable; 115/230 V switch on the board | 115 or 230 V AC, 50/60 Hz, 42 W | |
-| IO8 | MIDI In | in | 5-pin DIN | MIDI | retrofits only (reported: [HKA Design](https://hkadesign.org.uk/d8km.html)) |
+| IO8 | MIDI In | in | 5-pin DIN | MIDI | retrofits only (reported: [HKA Design](https://hkadesign.org.uk/d8km.html)); OS 3.00 reads it bit by bit, with no UART (reported: [Lemus](https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md)) |
 
 ## Block diagrams
 
@@ -112,7 +112,7 @@ Earlier switcher boards held three kits (reported: [HKA Design](https://hkadesig
 | P6 | Sounds | 12: bass, snare, rim, high, mid and low tom, clave, cowbell, claps, open and closed hi-hat, ride | documented |
 | P7 | Memory | 36 segments (six banks of six), 8 songs (64 from P2.00), 10,088 notes | documented |
 | P8 | Tempo | 40–240 beats a minute; 24 clocks a quarter note | documented |
-| P9 | Display | multiplexed LED digits and lamps, high-voltage drivers | documented |
+| P9 | Display | four multiplexed LED digits in two pairs, MODE/STEP and VALUE/SEG., and lamps, high-voltage drivers | documented (service manual; the pairs from its front panel legend, page 73) |
 | P10 | Built | over 10,000 in two years | reported ([Wikipedia](https://en.wikipedia.org/wiki/E-mu_Drumulator)) |
 
 ## Chips
@@ -120,7 +120,7 @@ Earlier switcher boards held three kits (reported: [HKA Design](https://hkadesig
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | Z80 | CPU | — | documented |
-| H2 | Z80 CTC | display and key scan interrupt, sequencer timing, slider reading (a one-shot gating the 833 kHz clock), sync and cassette edges (also pad and computer modes) | not stated | documented |
+| H2 | Z80 CTC | display and key scan interrupt, sequencer timing, slider reading (a one-shot gating the 833 kHz clock), sync and cassette edges (also pad and computer modes) | not stated; vectors at `0x003A` in OS 3.00 (reported: [Lemus](https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md)) | documented |
 | H3 | 2764 (12K) | program | not stated | documented |
 | H4 | 2 × 2114 (14J, 15J) | scratchpad RAM | not stated | documented |
 | H5 | 2 × 6116 | battery-backed RAM; selected only while power is good (4023 gate) | not stated | documented |
@@ -138,8 +138,23 @@ Earlier switcher boards held three kits (reported: [HKA Design](https://hkadesig
 
 Not given in the service manual. The debug tests name the RAM chips but no addresses (documented); the D8KM
 manual's wiring names signals, not addresses (reported: [HKA Design, D8KM manual](https://www.hkadesign.org.uk/d8km/d8km_manual.pdf)).
+The rows below are from OS 3.00: the program read here (code), and the notes of the
+[Lemus emulator](https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md), which runs OS 3.00 on a model of the board (reported).
+
+| ID | Address | What | Tag |
+|---|---|---|---|
+| A1 | `0x0000`–`0x1FFF` | program EPROM (8 KB); reset at `0x0000` | code |
+| A2 | `0x0000`, `0x0008`, `0x0038` | reset, `RST 08` and `RST 38` entries | code |
+| A3 | `0x003A` | the interrupt vector table (48 bytes), copied to RAM at `0x6000` at boot; interrupt mode 2 | reported ([Lemus](https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md)) |
+| A4 | `0x6000`–`0x63FF` | RAM: the vector table copy, working values, the stack (top `0x6400`); the range fits the two 2114s' 1 KB (inferred) | reported ([Lemus](https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md)) |
+| A5 | I/O `0x1A` | the sound controller's input register: register address and level | reported ([Lemus](https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md)) |
+| A6 | I/O `0x28`, bit 4 | the serial input line read bit by bit in MIDI mode | reported ([Lemus](https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md)) |
+| A7 | I/O `0x01`, `0x03` | used by the boot code read here; not identified | code |
+
+The CTC's port addresses and the battery RAM's addresses are not known here.
 
 ## Sources
 
 E-mu's Drumulator service manual (theory of operation, specifications, signal names, debug package, ECOs); the
-[HKA Design D8KM](https://hkadesign.org.uk/d8km.html) page and manual. Full list in [sources.md](https://wiki.jamtronix.com/drumulator/sources/index.md).
+[HKA Design D8KM](https://hkadesign.org.uk/d8km.html) page and manual; the OS 3.00 program image, read off line;
+[Lemus's firmware notes](https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md). Full list in [sources.md](https://wiki.jamtronix.com/drumulator/sources/index.md).

@@ -13,13 +13,18 @@ handwritten line of its software release notice is partly illegible.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | OS 3.00 program EPROM (file named 3.0, 840917), E-mu's 1984 copyright inside | 8,192 bytes | `bd9ae4d21ed562a07406c101a1cc14863acfacaf179f5d3994d6068c68e6cd02` | a dump shared in a public EPROM archive |
+
+The sound ROMs were not read.
 
 ## Tools
 
 | ID | Tool | Used for |
 |---|---|---|
 | T1 | [Tesseract](https://github.com/tesseract-ocr/tesseract) | reading the service manual's scanned pages |
+| T2 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), headless, `z80:LE:16:default` | the OS 3.00 image: auto-analysis, function list, strings, the reset and boot routines |
 
 ## Prior art
 
@@ -37,5 +42,5 @@ None.
 | A10 | [Vintage Synth Explorer: Drumulator](https://vintagesynth.com/e-mu/drumulator) | overview |
 | A11 | [drumucass](https://sourceforge.net/projects/drumucass/) ([GitHub page](https://github.com/kmi9000/drumucass)) | Klaus Michael Indlekofer's tools for the Drumulator's data cassette format |
 | A12 | [BenZonneveld/DrumulatorRomEditor](https://github.com/BenZonneveld/DrumulatorRomEditor) | a Windows sound ROM editor working with WAV files; source only, no notes |
-| A13 | [Lemus em-drums-d](https://github.com/lemus-dev/lemus/tree/main/machines/drumulator) ([firmware notes](https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md)) | an emulator plug-in (AGPL-3.0) that runs E-mu's operating system 3.00, with the MIDI IN board, on a Z-80 (MAME's core) and models the board from the service manual's schematics (reported) |
+| A13 | [Lemus em-drums-d](https://github.com/lemus-dev/lemus/tree/main/machines/drumulator) ([firmware notes](https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md)) | an emulator plug-in (AGPL-3.0) that runs E-mu's operating system 3.00, with the MIDI IN board, on a Z-80 (MAME's core) and models the board from the service manual's schematics; its firmware notes give OS 3.00's boot, interrupt table, display font, slider, sound table, MIDI receive and cassette routines with addresses (reported) |
 | A14 | [ivop/am6070towav](https://github.com/ivop/am6070towav) | ROM-to-WAV decoder (FLTK GUI + CLI) for companded sample ROMs; its database lists the E-mu Drumulator banks alongside Linn, Oberheim DX/DMX and DrumTraks |

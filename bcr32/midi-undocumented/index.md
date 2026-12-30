@@ -4,8 +4,11 @@ Everything the firmware accepts or sends that no maker's document for this devic
 
 ## Summary
 
-**None found, and none looked for in code:** no official firmware has been read
-([boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md)). What is known about where something could hide:
+**None found.** The official firmware has not been read: no image of it was found. The maker's open-source demo
+application ([MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW)) was read in full, and
+it answers nothing beyond the three documented hand-over commands
+([boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md#U6)) (code, demo `App/sysex.c`). What is known about where something
+could hide:
 
 | ID | Point | Tag |
 |---|---|---|
@@ -14,6 +17,8 @@ Everything the firmware accepts or sends that no maker's document for this devic
 | X3 | The maker's demo firmware documents a mode query, a version query and a start-boot-loader command (`74`, `00`, `77` after `F0 00 20 32 7F 64`). Whether the official firmware answers them is not documented | documented (demo firmware, [MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW)); inferred (official firmware) |
 | X4 | The unit enumerates as two USB-MIDI ports, `BCR-32 CTRL` and `BCR-32 ZAQ`. The manual never says which messages go to which port | documented (the ports, D3); inferred |
 | X5 | Display text and LED-ring feedback from incoming messages are not documented, though the hardware can show both (a 128 × 32 display, 15 LEDs per ring) | documented (not stated); inferred |
+| X6 | **Service or test mode:** none is documented. The demo carries flash self-tests (external NOR sector 127, internal sector 5) that run at each power-up, and the only other special state is the boot loader. A factory test, if there is one, would be in the closed official application or the boot loader | documented (demo README); code (demo `App/flash_test.c`, `App/iflash_test.c`); inferred |
+| X7 | **Remote panel:** nothing in the documented protocol reads the display or presses a key; the hand-over commands are its whole surface | documented (update protocol); code (demo `App/sysex.c`) |
 
 ## Messages
 
@@ -21,8 +26,9 @@ None.
 
 ## How it was found
 
-The maker's manual, release notes and open-source repository were read. No unit has been probed and no firmware
-read.
+The maker's manual and release notes were read, and its open-source repository: the firmware-update protocol and MCU
+interface documents, and every C source of the demo application. The official application could not be read: no
+image of it was found as a file. No unit has been probed.
 
 ## Open questions
 

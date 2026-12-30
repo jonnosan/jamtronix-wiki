@@ -17,7 +17,7 @@ route.
 | C1 | ZAQ/CTRL (1) | switch between CTRL (keys amber) and ZAQ (keys pink); held 3 s, the global settings (keys blue); in the settings or CV calibration, leave them | none | documented |
 | C2 | keys 5–20: NOTE PITCH, NOTE VELOCITY, NOTE MUTE, NOTE DELAY, NOTE LENGTH, MIDI CTRL α, MIDI CTRL β, WAVE GEN, CHORD, STEP SKIP, SEQ START, SEQ LENGTH, SEQ OFFSET, CLOCK DIVIDER, SHUFFLE, DIRECTION | ZAQ: choose what the step encoders edit for the selected track; with INST SEL, drum voices 1–16 and a 13-note keyboard; in the global settings, keys 5–12 choose DEVICE MODE, DEVICE ID, OPERATION MODE, CV1 MEASURE, FOOTSWITCH 1, FOOTSWITCH 2, FIRMWARE VERSION, FACTORY RESTORE; in the ZAQ settings, keys 5–8 choose GATE OUT (DRUM VEL from 1.0.5), SYNC IN CLOCK, SYNC OUT CLOCK, SYNC IN START; in the CTRL settings, keys 5–6 choose OUTPUT ROUTING and MIDI THROUGH; in STORE and LOAD, the 16 slots of a page; CTRL: assignable | none (CTRL: each sends what it is assigned) | documented |
 | C3 | TRACK SELECT T1–T4 (21–24) | choose the track to edit (it flashes); green playing, red muted; held, copy a track onto another; in the mixer, mute; CTRL: assignable | none | documented |
-| C4 | encoders 25–56 (turn and push) | ZAQ: one per step 1–32; in ZAQ GLOBAL, settings 25–56; CTRL: assignable (turn continuous, push on/off) | none (CTRL: each sends what it is assigned) | documented |
+| C4 | encoders 25–56 (turn and push; the panel also prints 1–32 above them) | ZAQ: one per step 1–32; in ZAQ GLOBAL, settings 25–56; CTRL: assignable (turn continuous, push on/off) | none (CTRL: each sends what it is assigned) | documented |
 | C5 | SELECT encoder (58), with push | change and confirm a value; held, with STORE, writes permanently; held, with an encoder after STORE, opens erase, export and import | none | documented |
 | C6 | GLOBAL/EDIT (59) | ZAQ: ZAQ GLOBAL; held while turning an encoder, every step at once; held with STORE, the ZAQ or CTRL settings; CTRL: held with a control, assign it | none | documented |
 | C7 | EXIT (60) | leave STORE, LOAD, GLOBAL, EDIT and the settings | none | documented |
@@ -206,4 +206,4 @@ maker's Control Tribe app edits many functions over USB in a protocol that is no
 | Q5 | Chains: range or list, longest chain, whether it is saved, whether it crosses pages |
 | Q6 | Whether the mixer can be opened with the sequencer running (the manual says stopped) |
 | Q7 | Where GATE OUT went when 1.0.5 put DRUM VEL on key 5 of the ZAQ settings |
-| Q8 | Which encoders the boot loader hold means (see [boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md) Q4), and what the display shows there |
+| Q8 | What the display shows in the boot loader (the hold is encoders 41, 42, 49 and 50, printed 17, 18, 25 and 26: [boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md#B3)) |

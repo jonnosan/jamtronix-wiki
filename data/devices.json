@@ -4465,11 +4465,11 @@
   "name": "BCR32",
   "maker": "Behringer",
   "cpu": "GigaDevice GD32F405RE (Arm Cortex-M4F, 120 MHz) (documented)",
-  "firmware": "none read: official firmware installed through the Control Tribe app; hardware and boot loader layout from the maker's open-source repo",
+  "firmware": "none read: official firmware installed through the Control Tribe app, no image found; the maker's open-source demo sources and update-protocol documents read",
   "documented": "partial: controller message types and sequencer outputs in the manual; no chart; transport and SPP not stated; host protocol and dump named only",
-  "undocumented": "none found; no firmware read",
-  "memory_map": "yes: flash layout from the maker's demo firmware",
-  "boot": "Control Tribe app over USB; protected boot loader, power-on encoder hold to stay in it",
+  "undocumented": "none found; the demo answers only the three documented boot loader hand-over commands; no service mode or remote panel documented",
+  "memory_map": "yes: full pin map and flash layout from the maker's documents and demo sources",
+  "boot": "Control Tribe app over USB; protected boot loader, power-on encoder hold to stay in it; the update tool encrypts the image in transfer",
   "study": [
    "documents",
    null,
@@ -4518,7 +4518,7 @@
    "not-yet-studied"
   ],
   "last_changed": "2026-12-30",
-  "commit": "d990058",
+  "commit": "5f59a9c",
   "url": "https://wiki.jamtronix.com/bcr32/",
   "pages": [
    {
@@ -9905,13 +9905,13 @@
   "name": "Drumulator",
   "maker": "E-mu Systems",
   "cpu": "Z80, 2.5 MHz, with Z80 CTC",
-  "firmware": "none read; documents only. P1.05 and P2.00 from the service manual; P3.00 named by HKA Design",
+  "firmware": "OS 3.00 (8 KB, file dated 840917) read off line: reset, boot, restart routines, about a fifth disassembled; P1.05 and P2.00 from the service manual",
   "documented": "no MIDI as built; E-mu's documented RS-232 External Computer Control mode (EXT CLOCK + RUN/STOP: one byte a hit, level and sound) restated",
-  "undocumented": "E-mu's later MIDI retrofit plays notes through that same mode on P3.00, its channel sharing the clock divider's number, reported by HKA Design; MEM + CASSETTE shows the revision; a PADS mode",
-  "memory_map": "no; block level from the service manual (register-file sound controller, one shared converter)",
-  "boot": "EPROM swaps only; E-mu's debug PROM set: 14 tests",
+  "undocumented": "E-mu's later MIDI retrofit plays notes through that same mode on P3.00, its channel sharing the clock divider's number, reported by HKA Design; OS 3.00 reads MIDI bit by bit with no UART, by Lemus's notes; MEM + CASSETTE shows the revision; a PADS mode",
+  "memory_map": "ROM, RAM and ports partly mapped (code; reported from Lemus); block level from the service manual (register-file sound controller, one shared converter)",
+  "boot": "EPROM swaps only; E-mu's debug PROM set: 14 tests; Ghidra quick start",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
@@ -9957,10 +9957,11 @@
   "capabilities": [
    "service-mode",
    "rom-only",
+   "alternative-firmware",
    "not-yet-studied"
   ],
   "last_changed": "2026-12-30",
-  "commit": "57f24cd",
+  "commit": "e4acf0c",
   "url": "https://wiki.jamtronix.com/drumulator/",
   "pages": [
    {

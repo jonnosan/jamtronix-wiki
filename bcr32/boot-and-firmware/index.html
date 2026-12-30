@@ -30,21 +30,66 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer BCR32: Boot and firmware", "url": "https://wiki.jamtronix.com/bcr32/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-22", "description": "Behringer BCR32: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Behringer BCR32: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/bcr32/boot-and-firmware/"><meta property="og:description" content="Behringer BCR32: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/bcr32.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer BCR32: Boot and firmware", "url": "https://wiki.jamtronix.com/bcr32/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Behringer BCR32: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Behringer BCR32: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/bcr32/boot-and-firmware/"><meta property="og:description" content="Behringer BCR32: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/bcr32.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">BCR32 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/bcr32/">BCR32</a> › Boot and firmware · last changed 22 Dec 2026 (c54d292) · <a id="report" data-title="BCR32 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bcr32/boot-and-firmware.md">GitHub</a> · <a href="/bcr32/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Behringer BCR32: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/bcr32/boot-and-firmware/ (last changed 22 Dec 2026, c54d292). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/bcr32/" >Overview</a><a href="/bcr32/midi-documented/" >Documented MIDI</a><a href="/bcr32/midi-undocumented/" >Undocumented MIDI</a><a href="/bcr32/hardware/" >Hardware</a><a href="/bcr32/boot-and-firmware/" class="on">Boot and firmware</a><a href="/bcr32/file-formats/" >File formats</a><a href="/bcr32/menu-map/" >Menu map</a><a href="/bcr32/sources/" >Sources</a><a href="/bcr32/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="behringer-bcr32-boot-and-firmware">Behringer BCR32: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#image-format">Image format</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#hand-over-from-the-application">Hand-over from the application</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">BCR32 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/bcr32/">BCR32</a> › Boot and firmware · last changed 30 Dec 2026 (5f59a9c) · <a id="report" data-title="BCR32 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bcr32/boot-and-firmware.md">GitHub</a> · <a href="/bcr32/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Behringer BCR32: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/bcr32/boot-and-firmware/ (last changed 30 Dec 2026, 5f59a9c). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/bcr32/" >Overview</a><a href="/bcr32/midi-documented/" >Documented MIDI</a><a href="/bcr32/midi-undocumented/" >Undocumented MIDI</a><a href="/bcr32/hardware/" >Hardware</a><a href="/bcr32/boot-and-firmware/" class="on">Boot and firmware</a><a href="/bcr32/file-formats/" >File formats</a><a href="/bcr32/menu-map/" >Menu map</a><a href="/bcr32/sources/" >Sources</a><a href="/bcr32/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="behringer-bcr32-boot-and-firmware">Behringer BCR32: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
-<p>None read. The application is in the GD32F405's internal flash from <code>0x08010000</code>, behind a 64 KB boot loader
-(<a href="/bcr32/hardware/">Hardware</a>, M1–M2) (<span class="t t-documented">documented</span>). Official builds are installed with Behringer's <strong>Control Tribe</strong>
-app, which also edits many of the unit's functions (D1 p.23) (<span class="t t-documented">documented</span>). The version on a unit is shown in the
-global settings (<a href="/bcr32/menu-map/">Menu map</a>, <code>settings</code>, MIDI CTRL β) (<span class="t t-documented">documented</span>). Whether the maker publishes the
-image as a file outside the app was not checked.</p>
-<p>The maker's <a href="https://github.com/MusicTribeOpenSource/0715-AAW">MusicTribeOpenSource/0715-AAW</a> builds a demo
-application into an update file named <code>BCR32_FW_V&lt;version&gt;_&lt;date&gt;_&lt;time&gt;.bin</code> and installs it with its own update
-tool for Windows (<span class="t t-documented">documented</span>). The image transfer to the boot loader is not specified there: the tool does it
-(<span class="t t-documented">documented</span>).</p>
+<p>The official application has not been read: no image of it was found as a file, and it reaches a unit only through
+Behringer's <strong>Control Tribe</strong> app, which also edits many of the unit's functions (D1 p.23) (<span class="t t-documented">documented</span>). It lives in
+the GD32F405's internal flash from <code>0x08010000</code>, behind a 64 KB boot loader (<a href="/bcr32/hardware/">Hardware</a>, M1–M2)
+(<span class="t t-documented">documented</span>). The version on a unit is shown in the global settings (<a href="/bcr32/menu-map/">Menu map</a>, <code>settings</code>, MIDI
+CTRL β) (<span class="t t-documented">documented</span>).</p>
+<p>What was read instead is the maker's own open-source release, <a href="https://github.com/MusicTribeOpenSource/0715-AAW">MusicTribeOpenSource/0715-AAW</a>: its firmware-update protocol document, its MCU
+interface document and the C sources of its bare-metal demo application (version 0.0.1). The demo is a test program
+for every peripheral, not the shipping controller and sequencer. Facts below tagged <strong>code</strong> are from those sources,
+and name the file; facts from the two documents and the READMEs are <strong>documented</strong>.</p>
+<h3 id="image-format">Image format</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset in the image</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td><code>0x00</code> (address <code>0x08010000</code>)</td>
+<td>a pointer to the software information block: the boot loader reads it first</td>
+<td><span class="t t-code">code</span> (demo <code>Board/startup_bcr32.s</code>, <code>Board/bcr32_demo.sct</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td><code>0x04</code>, 16 bytes</td>
+<td>the software information block: entry address (4 bytes), a validity marker <code>0x0B0C3204</code> (4), a 16-bit program checksum, a 16-bit software revision, then four device-information bytes (main and sub version, default mode, device number)</td>
+<td><span class="t t-code">code</span> (demo <code>Board/startup_bcr32.s</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>after the block</td>
+<td>the application's vector table (512-byte aligned) and code. The boot loader calls the entry address, not the reset vector, so the application sets its own vector table base and stack</td>
+<td><span class="t t-code">code</span> (demo <code>Board/startup_bcr32.s</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>whole file</td>
+<td>the update file is the plain linked binary, named <code>BCR32_FW_V&lt;version&gt;_&lt;date&gt;_&lt;time&gt;.bin</code>; nothing is added to it at build time</td>
+<td><span class="t t-code">code</span> (demo <code>tools/update/generate_BCR.bat</code>); <span class="t t-documented">documented</span> (README)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>in transfer</td>
+<td>the maker's update tool encrypts the image in memory while sending it to the boot loader, so what crosses USB is not the plain file. The method is not published</td>
+<td><span class="t t-code">code</span> (a comment in demo <code>tools/update/generate_BCR.bat</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The demo leaves the checksum and revision fields at zero; whether the boot loader checks the checksum is not stated.
+That the official images, and the files Control Tribe sends, are encrypted in the same way is inferred from F5.</p>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -82,8 +127,41 @@ tool for Windows (<span class="t t-documented">documented</span>). The image tra
 </tr>
 </tbody>
 </table></div>
-<p>The encoder numbers in B3 are the maker's repository's; the manual numbers the encoders 25–56. Counted 1–32 they
-would be controls 41, 42, 49 and 50: the first two encoders of the third and fourth rows (<span class="t t-inferred">inferred</span>).</p>
+<p>The panel prints a second number, 1–32, above each encoder (D1 p.16) (<span class="t t-documented">documented</span>). Encoders 17, 18, 25 and 26 in that
+count are the manual's controls 41, 42, 49 and 50: the first two encoders of the third and fourth rows (<span class="t t-documented">documented</span>, the
+printed numbers; <span class="t t-inferred">inferred</span>, that the repository counts the same way).</p>
+<h3 id="hand-over-from-the-application">Hand-over from the application</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>The boot loader's own entry is found through the last word of its region, <code>0x0800FFFC</code>: it points to a block holding the entry address and the same validity marker <code>0x0B0C3204</code>. The application checks that the pointer lies inside the boot loader's 64 KB and that the marker is there before it jumps</td>
+<td><span class="t t-code">code</span> (demo <code>App/boot_jump.c</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>It stops USB (the host sees the unit disconnect), waits 200 ms, stops its DMA channels, masks and clears every interrupt, stops the SysTick, and calls that entry</td>
+<td><span class="t t-code">code</span> (demo <code>App/boot_jump.c</code>); <span class="t t-documented">documented</span> (update protocol §4.2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Flash is not changed by the hand-over: without an update, a reset starts the application again</td>
+<td><span class="t t-documented">documented</span> (update protocol §4.2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>The demo hands over on SysEx <code>77</code> or when T1, T2, T3 and T4 are held together while it runs (the demo numbers them buttons 18–21). This is the demo's own way out, not a power-on hold</td>
+<td><span class="t t-code">code</span> (demo <code>App/main.c</code>, <code>App/input.h</code>); <span class="t t-documented">documented</span> (demo README, update protocol §4.4)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="firmware-update">Firmware update</h2>
 <div class="tw"><table>
 <thead>
@@ -116,13 +194,13 @@ would be controls 41, 42, 49 and 50: the first two encoders of the third and fou
 </tr>
 <tr>
 <td><a class="rid" id="U5" href="#U5">U5</a></td>
-<td>In application mode the unit is USB <code>1397:12CF</code> with two MIDI ports; in the boot loader it is <code>1397:12CE</code> with one</td>
+<td>In application mode the unit is USB <code>1397:12CF</code> with two MIDI ports; in the boot loader it is <code>1397:12CE</code> with one. Both call themselves Behringer BCR-32</td>
 <td><span class="t t-documented">documented</span> (D3)</td>
 </tr>
 <tr>
 <td><a class="rid" id="U6" href="#U6">U6</a></td>
-<td>The demo firmware answers three SysEx commands on either USB port, framed <code>F0 00 20 32 7F 64 cmd F7</code>: <code>74</code> mode query (reply <code>00</code> application, <code>01</code> boot loader), <code>00</code> version query, <code>77</code> start the boot loader (USB disconnects, then the boot loader enumerates). The demo also starts the boot loader when T1–T4 are held together</td>
-<td><span class="t t-documented">documented</span> (D3, for the demo firmware)</td>
+<td>The demo answers exactly three SysEx commands, each exactly 8 bytes, <code>F0 00 20 32 7F 64 cmd F7</code>, with device byte <code>7F</code> or the application's own address <code>00</code> and model byte <code>64</code> or <code>7F</code>, on either USB-MIDI port, and replies on the port the request came from: <code>74</code> mode query (reply <code>F0 00 20 32 dd 64 74 mm F7</code>, <code>mm</code> = <code>00</code> application or <code>01</code> boot loader, <code>dd</code> = <code>00</code> from the application and <code>7F</code> from the boot loader), <code>00</code> version query (reply <code>… 00 64 00 01 00 00</code> then the running version's three bytes), <code>77</code> start the boot loader (no reply; H1–H2). Any other length, maker, device or model byte is ignored; DIN MIDI is not used for them</td>
+<td><span class="t t-documented">documented</span> (update protocol §3–4); <span class="t t-code">code</span> (demo <code>App/sysex.c</code>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="U7" href="#U7">U7</a></td>
@@ -138,6 +216,16 @@ would be controls 41, 42, 49 and 50: the first two encoders of the third and fou
 <td><a class="rid" id="U9" href="#U9">U9</a></td>
 <td>A factory restore from the global settings takes more than a minute; from 1.0.5 on it writes two demo pieces into patterns 1 and 2</td>
 <td><span class="t t-documented">documented</span> (D1 p.17; D2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U10" href="#U10">U10</a></td>
+<td>The maker's update tool exists for Windows (<code>update.exe</code>) and, in the same repository, as a macOS program; both are binaries without source. It finds the unit, sends the mode query, starts the boot loader with <code>77</code> when an application runs, transfers the image and restarts the unit. <code>-force</code> reinstalls over custom firmware already on the unit</td>
+<td><span class="t t-documented">documented</span> (README, demo README; the macOS file's presence)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U11" href="#U11">U11</a></td>
+<td>The host should allow at least 500 ms for a mode-query reply and up to 5 s for the boot loader to appear after <code>77</code></td>
+<td><span class="t t-documented">documented</span> (update protocol §5.1)</td>
 </tr>
 </tbody>
 </table></div>
@@ -156,23 +244,23 @@ would be controls 41, 42, 49 and 50: the first two encoders of the third and fou
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>What protocol does the boot loader use to receive an image? (The maker documents only how to enter it.)</td>
+<td>What protocol does the boot loader use to receive an image, and how is it encrypted (F5)? The maker documents only how to enter it; its update tools, without source, carry the rest</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
-<td>Is the official image published as a file anywhere, and is it encrypted or signed?</td>
+<td>Is the official image published as a file anywhere, and is it signed as well as encrypted?</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
-<td>Which physical encoders are "17, 18, 25 and 26" in B3?</td>
+<td>Does the boot loader check the information block's checksum (F2)?</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
 <td>Is the flash read-out protection set on shipped units?</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">BCR32 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/bcr32/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/bcr32/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/bcr32/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/bcr32/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/bcr32/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/bcr32/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/bcr32/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/bcr32/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 0515b45 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">BCR32 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/bcr32/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/bcr32/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/bcr32/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/bcr32/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/bcr32/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/bcr32/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/bcr32/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/bcr32/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 5f59a9c · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Drumulator: Boot and firmware", "url": "https://wiki.jamtronix.com/drumulator/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "E-mu Systems Drumulator: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Drumulator: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/drumulator/boot-and-firmware/"><meta property="og:description" content="E-mu Systems Drumulator: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/drumulator.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Drumulator: Boot and firmware", "url": "https://wiki.jamtronix.com/drumulator/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "E-mu Systems Drumulator: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Drumulator: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/drumulator/boot-and-firmware/"><meta property="og:description" content="E-mu Systems Drumulator: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/drumulator.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#hidden-keys">Hidden keys</a></li><li><a href="#the-debug-package">The debug package</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Drumulator pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/drumulator/">Drumulator</a> › Boot and firmware · last changed 28 Dec 2026 (7ad88b4) · <a id="report" data-title="Drumulator Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drumulator/boot-and-firmware.md">GitHub</a> · <a href="/drumulator/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Drumulator: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/drumulator/boot-and-firmware/ (last changed 28 Dec 2026, 7ad88b4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/drumulator/" >Overview</a><a href="/drumulator/midi-documented/" >Documented MIDI</a><a href="/drumulator/midi-undocumented/" >Undocumented MIDI</a><a href="/drumulator/hardware/" >Hardware</a><a href="/drumulator/boot-and-firmware/" class="on">Boot and firmware</a><a href="/drumulator/file-formats/" >File formats</a><a href="/drumulator/menu-map/" >Menu map</a><a href="/drumulator/sources/" >Sources</a><a href="/drumulator/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="drumulator-boot-and-firmware">Drumulator: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#hidden-keys">Hidden keys</a></li><li><a href="#the-debug-package">The debug package</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Drumulator pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/drumulator/">Drumulator</a> › Boot and firmware · last changed 30 Dec 2026 (9767b8b) · <a id="report" data-title="Drumulator Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drumulator/boot-and-firmware.md">GitHub</a> · <a href="/drumulator/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Drumulator: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/drumulator/boot-and-firmware/ (last changed 30 Dec 2026, 9767b8b). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/drumulator/" >Overview</a><a href="/drumulator/midi-documented/" >Documented MIDI</a><a href="/drumulator/midi-undocumented/" >Undocumented MIDI</a><a href="/drumulator/hardware/" >Hardware</a><a href="/drumulator/boot-and-firmware/" class="on">Boot and firmware</a><a href="/drumulator/file-formats/" >File formats</a><a href="/drumulator/menu-map/" >Menu map</a><a href="/drumulator/sources/" >Sources</a><a href="/drumulator/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="drumulator-boot-and-firmware">Drumulator: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>One 2764 EPROM in socket 12K holds the program; its label carries a release date such as 830405 (<span class="t t-documented">documented</span>:
 <a href="https://manuals.fdiskc.com/tree/EMU/EMU%20Drumulator%20Service%20Manual.pdf">E-mu, Drumulator service manual</a>). E-mu asked owners to get written permission before copying it for service.</p>
@@ -66,9 +66,9 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="V3" href="#V3">V3</a></td>
 <td>P3.00</td>
-<td>not found</td>
-<td>the final version; it takes MIDI notes in the computer-control mode</td>
-<td><span class="t t-reported">reported</span> (<a href="https://hkadesign.org.uk/d8km.html">HKA Design</a>; <a href="https://www.hkadesign.org.uk/d8km/d8km_manual.pdf">D8KM manual</a>)</td>
+<td>840917 (17 Sep 1984) by the image's file name</td>
+<td>the final version; it takes MIDI notes in the computer-control mode. An image of it was read here (<a href="/drumulator/sources/#R1">R1</a>): 8,192 bytes, E-mu's 1984 copyright at <code>0x0002</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://hkadesign.org.uk/d8km.html">HKA Design</a>; <a href="https://www.hkadesign.org.uk/d8km/d8km_manual.pdf">D8KM manual</a>); the date <span class="t t-reported">reported</span> (file name); the size and copyright <span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="V4" href="#V4">V4</a></td>
@@ -80,7 +80,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tbody>
 </table></div>
 <p>An <a href="https://www.muzines.co.uk/articles/d-is-for-drum/3314">Electronic Soundmaker survey of May 1984</a> mentions a chip update that increased memory (<span class="t t-reported">reported</span>), which fits P2.00's memory savings (<span class="t t-inferred">inferred</span>).
-No image is reproduced or linked here.</p>
+No image is reproduced or linked here. The version number is not stored as text in the image; MEM + CASSETTE (<a href="#K1">K1</a>) shows it on the unit (<span class="t t-documented">documented</span>); where the program keeps it was not found.</p>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -110,6 +110,21 @@ No image is reproduced or linked here.</p>
 <td><a class="rid" id="B4" href="#B4">B4</a></td>
 <td>if the battery RAM changed while the power was off, the display shows bAd and the memory must be cleared (POOF, K3)</td>
 <td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>OS 3.00: the reset at <code>0x0000</code> is a relative jump over the copyright text to the boot routine at <code>0x006A</code>, which calls a second stage at <code>0x0159</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>OS 3.00's boot sets the stack to <code>0x6400</code>, interrupt mode 2 with the vector table (48 bytes at <code>0x003A</code>) copied to <code>0x6000</code>, and starts CTC channels 0 and 3 as timers; then the lamp test, then the battery RAM check</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md">Lemus firmware notes</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B7" href="#B7">B7</a></td>
+<td><code>RST 38</code> at <code>0x0038</code> is a two-byte jump, used as a one-byte call 18 times in the boot code; <code>RST 08</code> at <code>0x0008</code> is a 92-byte routine</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -162,7 +177,7 @@ No image is reproduced or linked here.</p>
 </tr>
 </tbody>
 </table></div>
-<p>No key held at power-on is documented.</p>
+<p>No key held at power-on is documented, and the boot code read here (about a fifth of the image) tests none (<span class="t t-code">code</span>).</p>
 <h3 id="the-debug-package">The debug package</h3>
 <p>Fit the debug program PROM in 12K and the debug sound PROM A in 1E (which removes the ride sound). At power-on the
 display shows -- 00; PLAY A (called Play1) steps the test number and RUN/STOP runs it (<span class="t t-documented">documented</span>).</p>
@@ -284,6 +299,59 @@ display shows -- 00; PLAY A (called Play1) steps the test number and RUN/STOP ru
 </tr>
 </tbody>
 </table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copy of the OS 3.00 program image (<a href="/drumulator/sources/#R1">R1</a>); we publish no image. The
+labels are in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drumulator/ghidra-labels.csv">ghidra-labels.csv</a>, loaded by <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a>
+(<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>); the names are our own. <a href="https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md">Lemus's firmware notes</a> name many more addresses
+in OS 3.00 (<span class="t t-reported">reported</span>); they are not in the labels file.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>OS 3.00, one 2764 EPROM read as 8,192 bytes, SHA-256 in <a href="/drumulator/sources/#R1">R1</a>; loaded as it is, with no unpacking</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>z80:LE:16:default</code>, Ghidra's own, raw binary, base 0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>ROM <code>0x0000</code>–<code>0x1FFF</code>. The program uses RAM from <code>0x6000</code> (vector table, stack top <code>0x6400</code>) and the sound controller through I/O port <code>0x1A</code> (<span class="t t-reported">reported</span>: <a href="https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md">Lemus</a>); our read saw I/O ports <code>0x01</code> and <code>0x03</code> and did not identify them</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>reset <code>0x0000</code> (a jump to the boot at <code>0x006A</code>); <code>RST 08</code> <code>0x0008</code>; <code>RST 38</code> <code>0x0038</code>. Interrupts arrive in mode 2 through the CTC's vector table at <code>0x003A</code> (<span class="t t-reported">reported</span>: <a href="https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md">Lemus</a>); mark its words as pointers to find the interrupt handlers</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the boot <code>0x006A</code> and its second stage <code>0x0159</code>; the routine at <code>0x1023</code>, called from three places. By <a href="https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md">Lemus's notes</a>, the MIDI mode starts at <code>0x1749</code>, the sound start routine is <code>0x181E</code>, the display font is at <code>0x190E</code> and the sound table at <code>0x1EBC</code> (<span class="t t-reported">reported</span>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>the copyright text at <code>0x0002</code> sits between the reset jump and the boot; most of the image is tables, not code (auto-analysis disassembles about a fifth); <code>RST 38</code> is a one-byte call, so a search for calls misses those 18 sites; a search for MIDI status bytes found no MIDI receive code (<span class="t t-code">code</span>), because, by <a href="https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md">Lemus</a>, OS 3.00 reads MIDI bit by bit with no UART and compares the status byte with a stored, complemented copy (<span class="t t-reported">reported</span>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -295,7 +363,7 @@ display shows -- 00; PLAY A (called Play1) steps the test number and RUN/STOP ru
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>P3.00's date and its other changes, and any version between P2.00 and P3.00</td>
+<td>P3.00's other changes, and any version between P2.00 and P3.00; whether the 840917 of the image's name is E-mu's label date</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
@@ -303,11 +371,11 @@ display shows -- 00; PLAY A (called Play1) steps the test number and RUN/STOP ru
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
-<td>Whether a power-on key exists that the manual leaves out</td>
+<td>Whether a power-on key exists that the manual leaves out; the rest of the image (about four fifths) is still to be read</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">Drumulator pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/drumulator/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/drumulator/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/drumulator/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/drumulator/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/drumulator/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/drumulator/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/drumulator/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/drumulator/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 0515b45 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">Drumulator pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/drumulator/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/drumulator/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/drumulator/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/drumulator/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/drumulator/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/drumulator/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/drumulator/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/drumulator/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 5f59a9c · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
