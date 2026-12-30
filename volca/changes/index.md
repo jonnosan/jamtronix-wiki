@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C14 | 30 Dec 2026 | [panel-bass.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/volca/panel-bass.json), [panel-beats.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/volca/panel-beats.json) | Front panel drawings of both models, from photos |
 | C13 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/volca/boot-and-firmware/index.md), [hardware.md](https://wiki.jamtronix.com/volca/hardware/index.md), [menu-map.md](https://wiki.jamtronix.com/volca/menu-map/index.md) | Tag lines and sources for every table row |
 | C12 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/volca/index.md) | Findings date |
 | C11 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/volca/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels-bass.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/volca/ghidra-labels-bass.csv), [ghidra-labels-beats.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/volca/ghidra-labels-beats.csv) | Ghidra quick start and labels files |
