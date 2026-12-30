@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tt606/panel.json) | Panel re-measured from photos of a unit; legends added |
 | C9 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tt606/panel.json), [menu-map.md](https://wiki.jamtronix.com/tt606/menu-map/index.md#panel) | Front panel drawing from the manual's panel drawing |
 | C8 | 30 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/tt606/file-formats/index.md), [hardware.md](https://wiki.jamtronix.com/tt606/hardware/index.md), [midi-documented.md](https://wiki.jamtronix.com/tt606/midi-documented/index.md) | Tag line on single-source tables |
 | C7 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/tt606/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/tt606/midi-undocumented/index.md#K1) | Firmware version; tags on the command tables |
