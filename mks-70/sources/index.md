@@ -14,11 +14,17 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | ROM A 1.08 (assigner, IC6) | 32,768 bytes | `6b2b712b48df3b78ecdda8c8581dedcee19b2849c08db4bd86c7f75f05a7a782` | a dump shared by an owner; CRC32 `d0f2ed4e`, the same as MAME's mks70 set |
+| R2 | ROM B (sound board) | 16,384 bytes | not recorded here; CRC32 `d568f6d3`, the same as MAME's set | a dump shared by an owner |
+| R3 | ROM C (sound board) | 16,384 bytes | not recorded here; CRC32 `4808729c`, the same as MAME's set | a dump shared by an owner |
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | Ghidra, `HD6301:BE:16` and `8051:BE:16` | the ROM A read; ROMs B and C identified |
 
 ## Prior art
 

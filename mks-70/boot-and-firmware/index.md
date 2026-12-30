@@ -2,7 +2,8 @@
 
 ## Firmware images
 
-No image was read here. Roland never published one; Vecoven publishes his own firmware as SysEx files on his
+ROM A 1.08 was read for this folder (32,768 bytes, the same as MAME's mks70 set; [sources](https://wiki.jamtronix.com/mks-70/sources/index.md#R1)); ROMs B and C were
+identified but not disassembled. Roland never published an image; Vecoven publishes his own firmware as SysEx files on his
 site's download page, not linked here because it links the image files.
 
 | ID | Part | Where it lives | Versions | Tag |
@@ -36,6 +37,7 @@ the keyboard, [altstrument's JX-10 page](https://altstrument.org/devices/roland-
 |---|---|---|
 | B1 | At power-on a message is shown with the outputs muted, then after a few seconds the play display | documented |
 | B2 | The sound board's 8031 runs without interrupts but for the serial port: one loop of about 10 ms updates every voice's CVs | reported ([Vecoven, history](https://www.vecoven.com/superjx/superjx/history.html)) |
+| B3 | 1.08: the reset vector (`0xFFFE`) points to `0xC000`, which first checks cartridge byte `0x3FFF` for `A5` and jumps to `0x2000` if it finds it ([R4](https://wiki.jamtronix.com/mks-70/midi-undocumented/index.md#R4)); otherwise it sets up RAM and the stack and starts. The sign-on text is `ROLAND MKS-70` and `VER 1.08` | code |
 
 ### Power-on keys
 
@@ -58,6 +60,19 @@ Roland's manual documents none. With Vecoven's firmware (reported: [Vecoven FAQ]
 | U4 | Dump patches and tones before 4.x: 4.x converts tones and 3.x can't read them back | reported ([Vecoven release notes, 4.00](https://www.vecoven.com/superjx/superjx/release.html)) |
 | U5 | Development: Vecoven built a USB EPROM emulator and a PIC-based stand-in assigner to work on the sound boards | reported ([Vecoven, history](https://www.vecoven.com/superjx/superjx/history.html)) |
 
+## Ghidra quick start
+
+All rows: code (our reading of ROM A 1.08), unless a row says otherwise.
+
+| ID | Row | Value |
+|---|---|---|
+| J1 | Image | ROM A 1.08, 32,768 bytes ([sources](https://wiki.jamtronix.com/mks-70/sources/index.md#R1)); ROMs B and C are the sound boards' 8031 programs, not covered by the labels |
+| J2 | Language | `HD6301:BE:16:default` from the community [HC11 module](https://github.com/aleph-void/AV-Ghidra-SLEIGH-Motorola-HC11/blob/ghidra-rare/GHIDRA-RARE.md) (it covers the HD6303R), raw binary loader; the sound boards: `8051:BE:16:default`, built in |
+| J3 | Memory blocks | ROM A at `0x8000`–`0xFFFF` (address = file offset + `0x8000`); the HD6303's registers and RAM at `0x00`–`0xFF`; cartridge `0x2000`–`0x3FFF`; battery RAM `0x6000`–`0x7FFF` ([A1](https://wiki.jamtronix.com/mks-70/hardware/index.md#A1)–[A7](https://wiki.jamtronix.com/mks-70/hardware/index.md#A7)) |
+| J4 | Entry points | vectors at `0xFFF0`: serial (MIDI) `0xACB1`, timer overflow `0xFE4A`, output compare `0xD2FA`, input capture `0xFE55`, IRQ1 (panel scanner) `0xE239`, SWI `0xFE60`, NMI `0xFE6B`, reset `0xC000` |
+| J5 | Where to start | the serial interrupt `0xACB1`, the status parser `0xAD0A`, the data dispatch `0xADD9` with its table `0xADE6`, the SysEx parser `0xAE00`, the `4n` handler `0xB036`; the edit-parameter names near `0xE41A` and the factory tone names near `0xF10E`. Labels: [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mks-70/ghidra-labels.csv) |
+| J6 | Traps | `LDAA #$41` at `0x8C02` is an ASCII `A` in a display routine, not the Roland ID (the ID check is at `0xAE0B`); the reset code uses `0x1000`–`0x17FF` with the stack at `0x17FF`, where MAME maps the MB63H149 scanner ([Q5](#Q5)); a flat import of ROMs B and C into Ghidra's 8051 finds no functions until the bytes go in the CODE space |
+
 ## Open questions
 
 | ID | Question |
@@ -65,3 +80,5 @@ Roland's manual documents none. With Vecoven's firmware (reported: [Vecoven FAQ]
 | Q1 | Whether Roland's program shows its version on any key combination |
 | Q2 | What changed between ROM A 1.03 and 1.08 |
 | Q3 | Which MKS-70 button is the FAQ's LEFT |
+| Q4 | What a cartridge must hold for the reset hook ([B3](#B3)) |
+| Q5 | What sits at `0x1000`–`0x17FF`: MAME maps the MB63H149 scanner there, while the 1.08 reset code puts its stack at `0x17FF` and its MIDI send buffer at `0x1200`–`0x137F` (the scanner may hold RAM, or MAME's map is wrong) |

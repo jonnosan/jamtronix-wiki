@@ -14,9 +14,9 @@ by AJR that boots no sound (reported); connectors from the [owner's manual](http
 | IO3 | Output level switch | — | switch | matches the amplifier type | documented |
 | IO4 | Headphones | out | jack, front | stereo | documented; stereo inferred |
 | IO5 | MIDI In, Out, Thru | in; out | 5-pin DIN | MIDI | documented |
-| IO6 | Programmer connector | in, out | DIN | PG-800 programmer | documented |
+| IO6 | Programmer connector | in, out | DIN, front panel | PG-800 programmer | documented |
 | IO7 | Cartridge | — | slot | M-64C | documented |
-| IO8 | Protect switch | — | rear switch | memory protect | documented |
+| IO8 | Protect switch | — | switch, front panel | memory protect | documented |
 | IO9 | Mains | in | cable | AC, 32 W | documented |
 
 ## Block diagrams
@@ -144,7 +144,7 @@ HD6303R's own registers and RAM sit at the bottom of its space.
 | ID | Address range | Contents | Tag |
 |---|---|---|---|
 | A1 | 0000–00FF | HD6303R internal registers and RAM | inferred (the part) |
-| A2 | 1000–17FF | MB63H149 scanner | reported |
+| A2 | 1000–17FF | MB63H149 scanner; the 1.08 reset code puts its stack at 17FF and its MIDI send buffer at 1200–137F here (code; [Q5](https://wiki.jamtronix.com/mks-70/boot-and-firmware/index.md#Q5)) | reported |
 | A3 | 2000–3FFF | cartridge | reported |
 | A4 | 4000–4007 | switches | reported |
 | A5 | 5000 | LEDs | reported |

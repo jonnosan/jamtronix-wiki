@@ -1,0 +1,33 @@
+address,name,kind,note
+0x0010,romA_sci_rmcr,io,HD6303 on-chip SCI rate/mode control register
+0x0011,romA_sci_trcs,io,HD6303 SCI status/ctrl; bit 0x20 TDRE; bit 0x40 RDRF
+0x0012,romA_sci_rdr,io,HD6303 SCI RX data register = MIDI IN (read in SCI ISR)
+0x0013,romA_sci_tdr,io,HD6303 SCI TX data register = MIDI OUT (written in SCI ISR)
+0x008a,romA_sysex_opcode,ram,Roland SysEx opcode byte (saved at SysEx byte 2)
+0x008b,romA_sysex_subindex,ram,0x3n-group sub-index (opcode-0x34; range 0-3)
+0x00a3,romA_sysex_req_flags,ram,request/handshake flags set by 0x4n opcode group
+0x00c0,romA_midi_status,ram,current MIDI status byte
+0x00c1,romA_midi_data,ram,current MIDI data byte
+0x00c2,romA_midi_state_idx,ram,MIDI RX state index into table 0xADE6 (6 or 7)
+0x00c3,romA_sysex_bytecount,ram,byte position within a SysEx message
+0x00f6,romA_midi_tx_ptr,ram,pointer into MIDI TX ring 0x1200-0x137F
+0x1000,romA_ext_ram,ram,0x1000-0x17FF: stack top 0x17FF in code; MAME maps the scanner here
+0x1200,romA_midi_tx_ring,data,MIDI TX ring buffer 0x1200-0x137F in ext RAM
+0x3fff,romA_cart_signature,io,cartridge byte; A5 makes reset and the MIDI ISR jump into the cart
+0x4000,romA_panel_switches,io,panel switch inputs (switches_r)
+0x5000,romA_panel_leds,io,panel LED latch (leds_w)
+0x6000,romA_nvram_patch,ram,battery-backed patch/config NVRAM 0x6000-0x7FFF
+0x7f2d,romA_cfg_basic_channel,ram,NVRAM basic MIDI channel = SysEx unit number
+0x7f2f,romA_cfg_exclusive_en,ram,NVRAM SysEx/exclusive enable flag
+0xacb1,romA_sci_midi_isr,function,SCI MIDI RX/TX ISR (@FFF0); 0xA5 cart hook to 0x2018
+0xad0a,romA_midi_rx_status,function,MIDI RX status-byte parse (F0/F7/realtime/channel)
+0xadd9,romA_midi_rx_data,function,MIDI data-byte dispatch via JMP 0xADE6 plus state*3
+0xade6,romA_midi_state_table,table,8-entry 3-byte-JMP MIDI RX state table
+0xae00,romA_sysex_parser,function,SysEx frame 41 op unit 24; validates per byte (state 7)
+0xb036,romA_sysex_handshake,function,4n operation-code class handler
+0xb06b,romA_handshake_table,table,4n operation-code sub-dispatch table (range not pinned)
+0xc000,romA_reset,function,RESET entry (@FFFE); inits RAM/stack; 0xA5 cart hook to 0x2000
+0xd2fa,romA_timer_ocf_isr,function,timer output-compare ISR (@FFF4)
+0xe239,romA_irq1_isr,function,IRQ1 ISR (@FFF8); panel keyscan per MAME routing
+0xe41a,romA_param_name_table,table,patch edit-parameter name strings (11 onward)
+0xf10e,romA_preset_name_table,table,factory preset/tone name strings
