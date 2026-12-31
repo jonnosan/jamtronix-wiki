@@ -127,7 +127,7 @@ All rows: reported ([francoisromain/tanzmaus-specs](https://github.com/francoisr
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
-| A1 | `0x08000000` on | the CPU's flash: the OS image as the update file carries it starts here (about 112 KB for 1.63), with a separate loader the file doesn't carry | reported ([francoisromain/tanzmaus-specs](https://github.com/francoisromain/tanzmaus-specs/blob/main/reverse/firmware.md)) |
+| A1 | `0x08000000` on | the CPU's flash: the OS image as the update file carries it starts here (109,325 bytes for 1.63), its vector table at `0x080001E0`; a separate loader the file doesn't carry | code (1.63); reported ([francoisromain/tanzmaus-specs](https://github.com/francoisromain/tanzmaus-specs/blob/main/reverse/firmware.md): the loader) |
 | A2 | the DataFlash chips | the samples, by their size: both banks of 16 slots fill about 3.2 MB | reported |
 
 ## Sources

@@ -6,12 +6,18 @@
 |---|---|---|---|---|
 | D1 | MFB, Tanzmaus User Manual, English | ©2015, file made 7 Jan 2016; 39 printed pages as two-page spreads; SHA-256 `c23caf9eef60419ca5de5f4f7d0ae2fe26fd1bc8041cd9a127f2d7ebb5de1deb` | [Thomann's copy](https://images.static-thomann.de/pics/atg/atgdata/document/manual/tanzmaus_en.pdf) | panel drawing (p. 10), connections, modes, sound parameters, record modes, memory, setup menu, dump, MIDI implementation |
 | D2 | MFB, Tanzmaus Bedienungsanleitung, German | file made 7 Jan 2016; SHA-256 `7eac0d331ad89f033a3599cbf0687436860b00e5be2695a5f5262d40106a45c1` | [Thomann's copy](https://images.static-thomann.de/pics/atg/atgdata/document/manual/tanzmaus_dt.pdf) | checked against D1 |
+| D3 | MFB, Update Procedure of MFB Tanzmaus and MFB Tanzbär Lite | one page, in the update package; SHA-256 `bd3d314b3d6e6ddba71ba83ccb94ad2a4cb57f3d8cdc985d05d10c6449fd987f` | [MFB's update package, archived](https://web.archive.org/web/20190428161354/http://mfberlin.de/wp-content/sysex/mfb%20tanzmaus%20update.rar) | the update's power-on keys |
 
 Facts are paraphrased, not quoted.
 
 ## Firmware builds read
 
-None by us. The builds others decoded are listed in [boot-and-firmware.md](https://wiki.jamtronix.com/tanzmaus/boot-and-firmware/index.md#firmware-images).
+| ID | Build | Bytes | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 1.63 OS file, `Tanzmaus_v1_63.syx` | 112,743 | `d6b8bd899c4e56fb0bf5de48371cfef61aab101cdce56d34f4774daeaab443df` | [MFB's update package, archived](https://web.archive.org/web/20190428161354/http://mfberlin.de/wp-content/sysex/mfb%20tanzmaus%20update.rar) |
+| R2 | 1.63 image decoded from R1 | 109,325 | `b480bf6744f5da0f88aa4d6b84dd7f39f42379f22d39d3e12a1fd36278398634` | decoded here; the same as the published decoder gives |
+
+The other builds others decoded are listed in [boot-and-firmware.md](https://wiki.jamtronix.com/tanzmaus/boot-and-firmware/index.md#firmware-images).
 
 ## Tools
 

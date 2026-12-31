@@ -35,5 +35,4 @@ Not by us: from the two projects linked on each row. Their findings were read, n
 |---|---|
 | Q1 | The bank dump's two possible checksum bytes and its one unknown byte ([Windfisch/tanzmaus-reversing](https://github.com/Windfisch/tanzmaus-reversing)) |
 | Q2 | Whether `00 03 00 00` (dump) and `04 00` (sample and OS) are a model number and device number, and why they differ |
-| Q3 | How the unit enters its OS loader: a power-on key, or a SysEx from the update tool |
 | Q4 | Whether the unit answers a Universal Identity Request |
