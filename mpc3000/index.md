@@ -38,7 +38,7 @@
 | F5 | MIDI SysEx is passed through: up to 1,000 bytes a message can be recorded into a track; mixer moves are stored in sequences as SysEx events | documented |
 | F6 | The 3.0 manual's charts and a 1995 review say there is no Sample Dump; the 3.1 update adds it, with MMC and MIDI files | documented; reported ([The Mix](https://www.muzines.co.uk/articles/back-to-the-future/12262)) |
 | F8 | **3.12's reset vector is a far jump to `FFF0:0000`** (bytes `EA 00 00 F0 FF`, address `0xFFF00`), not `F000:0000`; the start-up code there sets the V53's own peripheral registers first. The OS runs straight from the EPROMs, with code and data across the whole 512 KB | code |
-| F9 | 3.12 has a crash screen, "System Error" with a four-digit error code and a line sending the owner to a service centre; no test or service menu text is in the image | code |
+| F9 | 3.12 has a crash screen, "System Error" with a four-digit error code and a line sending the owner to a service centre. It also holds a read-only "Debug Functions" screen (build date 03/24/97, stack and timer counters), but the routine that draws it (`0xB4FC0`) has no caller, so nothing reaches it ([W12](https://wiki.jamtronix.com/mpc3000/boot-and-firmware/index.md#W12)) | code |
 | F7 | An emulation exists: MAME (marked not working) and a plugin built on it that boots 3.12 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp), [Tuth/MPC3K-VST](https://github.com/Tuth/MPC3K-VST)) |
 
 Across models: [Akai samplers compared](https://wiki.jamtronix.com/topics/compare-akai-s-series/index.md); [sampler disk formats and their tools](https://wiki.jamtronix.com/topics/topic-sampler-disk-formats/index.md).

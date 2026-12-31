@@ -4,7 +4,7 @@
 |---|---|---|
 | I1 | Maker | Yamaha |
 | I2 | Model(s) covered | the TG77 RCM tone generator (three rack units), the SY77 workstation without keys, sequencer or disk drive. The family: the SY77 (1989) and the larger SY99 (1991), which share its AFM and AWM2 voice architecture and its SysEx (reported: [nseaSeb/Sysex77](https://github.com/nseaSeb/Sysex77)) |
-| I3 | Firmware studied | 1.02, the 256 KB program image ([R1](https://wiki.jamtronix.com/tg77/sources/index.md#R1)); addresses in this folder are for that image, loaded flat at 0 (no version string in it: 1.02 is from the file's name and owners' reports, inferred) |
+| I3 | Firmware studied | a 256 KB program image of 1.02 modified for musitronics' "PCM Expanded" wave-ROM expansion, version text 1.02.1 ([W10](https://wiki.jamtronix.com/tg77/boot-and-firmware/index.md#W10), code), not Yamaha's stock 1.02 ([R1](https://wiki.jamtronix.com/tg77/sources/index.md#R1)); addresses are for that image, loaded flat at 0. The CPU, memory map, MIDI and debug-menu facts are very likely shared with stock; the wave tables ([W11](https://wiki.jamtronix.com/tg77/boot-and-firmware/index.md#W11)) may be the modification's (inferred) |
 | I4 | Units examined | none |
 | I5 | Findings as of | 30 Dec 2026 |
 | I6 | Study level | firmware read |

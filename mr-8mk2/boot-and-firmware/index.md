@@ -18,7 +18,7 @@ is clearly shared:
 - The **MMC SysEx builder is the same construction byte-for-byte** (see [undocumented MIDI](https://wiki.jamtronix.com/mr-8mk2/midi-undocumented/index.md)).
 - The feature set, menu structure and product behaviour match.
 
-What is **added** on top: the ARM platform itself; the ATA hard disk (HD); USB Host mode; the expanded service/test suite below; and the `DEBUGMODE` enable.
+What is **added** on top: the ARM platform itself; the ATA hard disk (HD); USB Host mode; the expanded service/test suite below; and a built-in `DEBUGMODE` setting.
 
 ## Interesting strings
 
@@ -48,7 +48,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | ID | Step | Tag |
 |---|---|---|
 | B1 | Boots execute-in-place from flash at `0x60000000`. The first instructions write `0xaa55` to `0x80940000` (a watchdog/unlock kick, inferred), then set up the ARM CP15 MMU and caches from a page table at physical `0x60004000` (a flat identity map; see [hardware.md](https://wiki.jamtronix.com/mr-8mk2/hardware/index.md)) and run the application | code |
-| B2 | **`DEBUGMODE` — a config-file debug enable.** A boot routine reads a `DEBUGMODE` key through the image's config/CSV token reader and sets a debug flag when its value is ≥ 1. So a setting on the card switches on a debug mode. What the flag gates is not yet traced | code |
+| B2 | **`DEBUGMODE` — a built-in setting.** T-Kernel's system configuration, built into the image, holds `DEBUGMODE 1` (`0x600ABEC4`), read through T-Kernel's configuration reader (`0x60062F22`). The routine that would set a debug flag from it (`0x6004D1BE`, flag bit 0 at `0x10EED0`+`0x20`) has no caller, so it is not shown to be live. It is not read from the card, and has nothing to do with the card-file service tests ([B3](#B3)) | code |
 | B3 | **Service / test suite.** The image carries `Fader Test`, `LED Test`, `Display Test`, `Key sw test`, `Bus Check`, a `Service Mode` / `Service(1/1)` UI, and a CSV card-access test (`a:\acc_test.csv`). This is far richer than the original MR-8, which had only a red/green-LED + key-matrix test. The power-on entry is not yet found (its strings sit in disassembled code with no resolved caller — likely a key-combo check or RAM dispatch) | code |
 
 ## Firmware update
@@ -74,7 +74,7 @@ first-pass file naming the anchors below, loaded by [import_labels.py](https://g
 | J2 | Language | `ARM:LE:32:v5t`, Ghidra's own; the application is mostly Thumb | code |
 | J3 | Memory blocks | flash `0x60000000` up, the image, run in place; RAM `0x00000000`, 32 MB; peripherals from `0x80000000` ([memory map](https://wiki.jamtronix.com/mr-8mk2/hardware/index.md#memory-map)). The MMU maps every address to itself, so no remapping is needed | code |
 | J4 | Entry points | reset at `0x60000000`: it writes `0xAA55` to `0x80940000` and sets up the MMU and caches ([B1](#B1)); the page table is at `0x60004000` | code |
-| J5 | Where to start | the card config reader `0x60062F22` and the `DEBUGMODE` check `0x6004D1BE` ([B2](#B2)); the main screen routine `0x6002FF96` | code |
+| J5 | Where to start | T-Kernel's configuration reader `0x60062F22` and the uncalled `DEBUGMODE` routine `0x6004D1BE` ([B2](#B2)); the main screen routine `0x6002FF96` | code |
 | J6 | Traps | the service and test texts near `0x6002B500` have no reference found, and that address is approximate: it is not a function. This is a different platform from the red [MR-8](https://wiki.jamtronix.com/mr-8/index.md) (SuperH), though the two share text tables | code |
 
 ## Open questions

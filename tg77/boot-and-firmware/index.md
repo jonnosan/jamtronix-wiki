@@ -30,7 +30,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | W8 | 0x04CEC | debug | +========== Debug mode HELP ===========+, LRD0:(load pre2) … LRD9:bye bye | the debug menu ([K2](#K2)) |
 | W9 | 0x3E7B2 | version | version n.mm, latest,19XX | a template for a version screen, filled in at run time ([Q1](#Q1)) |
 | W10 | 0x3F440 | credit, version | PCM Expanded by musitronics, C.Bruese O.Schwarz Ver 1.02.1 | text of a third-party wave-ROM expansion by musitronics, with two names and a version: this image is very likely a 1.02 modified for that expansion, not Yamaha's stock 1.02 (inferred) |
-| W11 | 0x2D800 | voices | Piano, Trumpet, Mute Tp, Horn, Flugel, Trombone, … Wave 7, WaveSeq1, WaveSeq2 | the AWM wave names, 8-character fields |
+| W11 | 0x2D800 | voices | Piano, Trumpet, Mute Tp, Horn, Flugel, Trombone, … Wave 7, WaveSeq1, WaveSeq2 | the AWM wave names, 8-character fields; in this modified image the list may differ from stock ([W10](#W10), inferred) |
 | W12 | 0x3850F | algorithms | 00:Through, 01:Rev. Hall, 02:Rev. Room, … 38:Ind. Reverb, 39:Ind. Delay & Rev, 40:Ind. Rev & Delay | the effect types, 18-character fields; the micro-tuning names follow the same pattern at 0x30A05 (Equal, P Major, P Minor, Mean T, Pythago, Werckmeist, Kirnberger, …, Far East, Blue) |
 
 ## Boot sequence

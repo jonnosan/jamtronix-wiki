@@ -74,7 +74,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | W3 | 0xD5900 | version | 2.14 | the version text, alone in a zero-filled field ([V7](#V7)) |
 | W4 | 0xF07ED, 0xF0EAC | version, credit | AKAI S56K, S56k Settings; AKAI Professional M.I. Corp, AKAI S5000 Midi Stereo Digital Sampler | the codename and product names ([L6](#L6)) |
 | W5 | 0xC6A5F, 0xC6EBA | updater | Write Flash OS ?, Flash programming complete, Please re-start your machine | writing a floppy-booted OS to flash ([B2](#B2), [U1](#U1)) |
-| W6 | 0xC68EB | updater | Write Boot block ?, Set JP26 to BOOT BLOCK UNLOCK, Set JP27 to FLASH, Press YES to write boot block | a prompt to rewrite the boot block, guarded by a jumper; how it is reached not traced (inferred; [Q2](#Q2)) |
+| W6 | 0xC68EB | updater | Write Boot block ?, Set JP26 to BOOT BLOCK UNLOCK, Set JP27 to FLASH, Press YES to write boot block | a prompt to rewrite the boot block, guarded by a jumper; a step of "Copy O/S Floppy to Flash" ([B6](#B6)) |
 | W7 | 0xDE14D | updater | Erasing boot block..., Writing boot block, Verifying boot block; Boot block write is complete, Set JP26 to BOOT BLOCK LOCK, Press YES to write O/S as well (0xC6DCE) | the boot-block write's progress, then an offer to write the OS too |
 | W8 | 0xC6FDA | errors | Cannot write boot block, Check that JP26 is set to BOOT BLOCK UNLOCK | the boot-block write refused with the jumper locked (inferred) |
 | W9 | 0xBE723 | test mode | TEST TONE, DISK UTILS, MEMORY TEST; Testing SIMM memory slots... (0xC4292) | menu items and the memory test ([T1](#T1), [T2](#T2)) |
@@ -91,6 +91,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | B3 | without a floppy, the OS in flash starts | reported ([Tubbritt/S56K-Expanded-Edition](https://github.com/Tubbritt/S56K-Expanded-Edition/blob/main/docs/INSTALLATION.md)) |
 | B4 | **how B1 works**: a message in the image describes a signature at the start of sector 0 of a recovery disk: when the boot block in the flash ROM is intact and such a disk is in the drive at power-up, the boot block finds the signature and runs the OS code from the disk's sectors 1, 2, 3 and on instead of the code in flash. The boot block is not in the 1 MiB image; the image is the payload it loads from such a disk | code (the message in the image) |
 | B5 | the OS runs in 32-bit protected mode, with its own interrupt descriptor table ([hardware.md](https://wiki.jamtronix.com/s5000/hardware/index.md#interrupts)) | code; inferred (from the table) |
+| B6 | **the boot block is rewritten only on request:** "Copy O/S Floppy to Flash" offers it as a separate step that asks first and refuses unless JP26 is set to BOOT BLOCK UNLOCK ([W6](#W6) to [W8](#W8)); it erases and reprograms the 16 KB boot block at flash `0xFC000` from the floppy (routine `0x187E1`). The OS write itself leaves `0xFC000` alone. The software never reads JP26, only the flash's own status, so the jumper is very likely a hardware write-protect, and JP27 the flash programming voltage (inferred) | code; inferred (the jumpers) |
 
 ## Firmware update
 
@@ -132,7 +133,7 @@ For your own session on your own copy of OS 2.14 ([R1](https://wiki.jamtronix.co
 | ID | Question |
 |---|---|
 | Q1 | The main processor's part number (32-bit x86, [hardware.md](https://wiki.jamtronix.com/s5000/hardware/index.md#P1)) and the voice-engine chip |
-| Q2 | Whether a flash update ever rewrites the boot block (B4), and what the boot block checks besides the sector-0 message |
+| Q2 | What the boot block checks at power-on besides the sector-0 message (it is not in the OS image) |
 | Q3 | Dates of 2.13 and 2.14, and what changed in each |
 | Q4 | Whether any key held at power-on does something |
 | Q5 | The handlers behind the memory test, the test tone and the debug surface (T1 to T3) |

@@ -23,7 +23,7 @@
 | S1 | Documented MIDI | partial: no maker chart; a sync-master port, as on the original MR-8 | [midi-documented.md](https://wiki.jamtronix.com/mr-8mk2/midi-documented/index.md) |
 | S2 | Undocumented MIDI | the full transmit set, traced: transport, SPP, MTC, MIDI clock, MTC Full, MMC builder | [midi-undocumented.md](https://wiki.jamtronix.com/mr-8mk2/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | ARM core, MMU map and I/O read from the image; exact chips need the board | [hardware.md](https://wiki.jamtronix.com/mr-8mk2/hardware/index.md) |
-| S4 | Boot and firmware update | boot, MMU, the `DEBUGMODE` config enable and the card update path | [boot-and-firmware.md](https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/index.md) |
+| S4 | Boot and firmware update | boot, MMU, a built-in `DEBUGMODE` setting and the card update path | [boot-and-firmware.md](https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | CompactFlash / ATA disk; tagged project files (not decoded) | [file-formats.md](https://wiki.jamtronix.com/mr-8mk2/file-formats/index.md) |
 | S6 | Menu map | pages only; a script cannot navigate it | [menu-map.md](https://wiki.jamtronix.com/mr-8mk2/menu-map/index.md) |
 
@@ -31,7 +31,7 @@
 
 - **A different platform from the original MR-8** — **ARM** (an application-class core with an MMU), where the red MR-8 is Hitachi SuperH. One v1.05 image serves both the mkII and the MR-8HD (code).
 - **But the same codebase.** It is the original MR-8's firmware **ported to ARM and extended**, not a rewrite: 470 distinct strings are byte-identical between the two images — including UI text with identical padding — and the MMC SysEx builder is the same construction byte-for-byte (code). See [boot-and-firmware.md](https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/index.md#lineage).
-- **An undocumented `DEBUGMODE` enable** read from a config file on the card: a boot routine reads a `DEBUGMODE` key and sets a debug flag when its value is ≥ 1 (code).
+- **A built-in `DEBUGMODE 1` setting** in T-Kernel's system configuration; the routine that would act on it has no caller, so it is not shown to be live (code).
 - **A full service/test suite** — Fader Test, LED Test, Display Test, Key-sw test, Bus Check, a `Service Mode` / `Service(1/1)` UI and a CSV card-access test. This is new in the mkII; the original MR-8 had only a red/green-LED + key-matrix test (code). The power-on entry is not yet traced.
 - **USB Host *and* Device modes**, and an **ATA hard disk** (the HD variant), neither present on the original MR-8 (code).
 - **MIDI**: the same sync-master surface as the original MR-8, now fully traced — transport, Song Position Pointer, MTC quarter-frame, **24-PPQN MIDI clock**, an MTC Full Message, and a MIDI Machine Control builder (byte-identical to the original's, but with no live caller on this build). `Midi Sync Out = On` is a MIDI-clock master; `= MTC` an MTC master. Out only, no receive path found (code). See [midi-undocumented.md](https://wiki.jamtronix.com/mr-8mk2/midi-undocumented/index.md).

@@ -34,6 +34,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | W9 | 0xA0A2D | voices | HIHT, SNR1, SNR2, BASS, TOM1 … TOM4, RID1, RID2, CRS1, CRS2, PRC1 … PRC4 | 4-letter pad sound names |
 | W10 | 0xA3E9C | loader | Load MPC60 SET or ST1 File, Load MPC60 SEQ File, Load MPC60 ALL File | loading the MPC60's files; their sounds are converted on loading |
 | W11 | 0xA5945 | menu | <Init PAR><Rec 16 Chs><Version>, Initialize Parameter File Data | soft keys on the screen with the foot switch and free memory settings; one shows the version |
+| W12 | 0xA2190 | debug | Debug Functions | a read-only diagnostics screen (build date, stack and timer counters); its drawing routine `0xB4FC0` has no caller, so it cannot be reached |
 
 ## Boot sequence
 
@@ -45,7 +46,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | B3 | with no floppy and a SCSI hard disk, `STARTUP.APS` (with its sounds) and `STARTUP.ALL` are loaded from partition A | documented |
 | B4 | with a floppy (or Gotek image) holding an OS file (`STARTUP.SYS`) in the drive at power-on, that OS is loaded and run in place of the EPROMs' own; it is looked for on the floppy only, not on SCSI | reported ([3K PLUS on altstrument.org](https://altstrument.org/firmware/akai-mpc3000/3k-plus), [SPODMOD on altstrument.org](https://altstrument.org/firmware/akai-mpc3000/spodmod-mpc3000xl), [Deep88](https://www.deep88.com/vibecod/mpc3000/)) |
 
-No key held at power-on, test mode or diagnostics was found in the manual, the service manual or any other source read, nor in the 3.12 code: its only service text is the crash screen's line sending the owner to a service centre (code).
+No key held at power-on, test mode or diagnostics was found in the manual, the service manual or any other source read, nor in the 3.12 code: its only reachable service text is the crash screen's line sending the owner to a service centre. A "Debug Functions" screen is in the image (`0xA2190`), read-only diagnostics with a build date of 03/24/97, but its drawing routine (`0xB4FC0`, the string's only reference at `0xB4FC7`) has no caller: dead code (code).
 
 ## Firmware update
 
