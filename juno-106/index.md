@@ -4,10 +4,10 @@
 |---|---|---|
 | I1 | Maker | Roland |
 | I2 | Model(s) covered | the Juno-106, a 61-key six-voice synthesizer with DCOs (documented). Relatives not covered here: the Juno-106S and HS-60, versions with built-in speakers (reported: [Wikipedia](https://en.wikipedia.org/wiki/Roland_Juno-106)), and the MKS-7 Super Quartet module, which [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp) runs in the same driver and whose bass section uses the same 80017 chip (reported: [Wikipedia](https://en.wikipedia.org/wiki/Roland_Juno-106)) |
-| I3 | Firmware studied | none read. Two programs: the CPU board's (IC1 with an external EPROM at IC2, or a mask-ROM CPU) and the module board's (IC29, with EPROM IC37 or a mask-ROM CPU) (documented: service notes). [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp)'s juno106 set names `v5 a_5.ic2` and `v2 b_2.ic37`, 8 KB each (reported) |
+| I3 | Firmware studied | the CPU board's v5 and module board's v2 EPROM images, from a public firmware collection (the same as MAME's set); v5 read for its MIDI receive only. Two programs: the CPU board's (IC1 with an external EPROM at IC2, or a mask-ROM CPU) and the module board's (IC29, with EPROM IC37 or a mask-ROM CPU) (documented: service notes). [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp)'s juno106 set names `v5 a_5.ic2` and `v2 b_2.ic37`, 8 KB each (reported) |
 | I4 | Units examined | none |
 | I5 | Findings as of | 31 Dec 2026 |
-| I6 | Study level | documents only |
+| I6 | Study level | firmware read |
 | I7 | Released | February 1984 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Roland_Juno-106)); the service notes' first edition is dated 31 Jul 1984 (documented) |
 | I8 | Latest official firmware | not found; [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp)'s set is labelled v5 (CPU board) and v2 (module board) (reported) |
 | I9 | Program storage | Two NEC CPUs, each a µPD7810 with a 2764 EPROM or a µPD7811 with its program inside (documented); see [V1](https://wiki.jamtronix.com/juno-106/boot-and-firmware/index.md#V1) and [V2](https://wiki.jamtronix.com/juno-106/boot-and-firmware/index.md#V2) |
@@ -23,7 +23,7 @@
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | complete for the owner's manual's MIDI implementation: the three MIDI functions, channel messages, and the three SysEx messages `30`, `31` and `32` with the parameter table | [midi-documented.md](https://wiki.jamtronix.com/juno-106/midi-documented/index.md) |
-| S2 | Undocumented MIDI | not studied: no firmware read; two behaviours reported by [williamweston/jamrouter](https://github.com/williamweston/jamrouter/blob/master/doc/juno-106.txt) are in midi-documented.md | [midi-undocumented.md](https://wiki.jamtronix.com/juno-106/midi-undocumented/index.md) |
+| S2 | Undocumented MIDI | none: the v5 program takes only the documented SysEx; two behaviours reported by [williamweston/jamrouter](https://github.com/williamweston/jamrouter/blob/master/doc/juno-106.txt) are in midi-documented.md | [midi-undocumented.md](https://wiki.jamtronix.com/juno-106/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | chips, CPU ports and the voice path from the service notes; both CPUs' maps from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp) | [hardware.md](https://wiki.jamtronix.com/juno-106/hardware/index.md) |
 | S4 | Boot and firmware update | the program chips, the documented test mode (KEY TRANSPOSE at power-on), chip swaps | [boot-and-firmware.md](https://wiki.jamtronix.com/juno-106/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | battery RAM, tape; the 18-byte patch record as sent in SysEx | [file-formats.md](https://wiki.jamtronix.com/juno-106/file-formats/index.md) |

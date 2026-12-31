@@ -16,12 +16,10 @@ documents, not quoted.
 
 ## Firmware builds read
 
-None. The images [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/alphajuno.cpp) names are listed, with
-their CRC32 and SHA-1, in [boot-and-firmware.md](https://wiki.jamtronix.com/alpha-juno/boot-and-firmware/index.md#V3).
-
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | none read | — | — | — |
+| R1 | JU-1 2.6U (IC10) | 16,384 bytes | `f80bdeaecb35bf34df3e5df6adac0a4a563fdbaea08eea56404b75fcdb5e0aec` (CRC32 `9797fd5b`, as MAME's) | a public firmware collection |
+| R2 | JU-2 2.5U (IC24) | 16,384 bytes | `b548d6b2f201b77d493a78a72e4cd0ad401d938fbe3039fdd9de323dd648daf1` (CRC32 `13b9e68e`, as MAME's) | a public firmware collection |
 
 ## Tools
 

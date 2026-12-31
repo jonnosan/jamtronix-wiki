@@ -2,7 +2,8 @@
 
 ## Firmware images
 
-No image was read for this folder. Each model runs one 16 KB program from a socketed 27128 beside a ROM-less 8032
+JU-1 2.6U and JU-2 2.5U were read here ([sources.md](https://wiki.jamtronix.com/alpha-juno/sources/index.md#firmware-builds-read)); both show their version from
+`0x3FE8`: `Ver 3.2  2.04 86` (JU-1 2.6U) and `Ver 4.3  2.12 86` (JU-2 2.5U) (code). Each model runs one 16 KB program from a socketed 27128 beside a ROM-less 8032
 (documented: [JU-1/HS-10 service notes](https://archive.org/details/Roland_JU-1_HS-10_Service_Notes_1985)). Dumps are known
 to exist: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/alphajuno.cpp) names one image for the JU-1,
 three for the JU-2 and its relatives, and owners' copies circulate in owners' communities. Roland never published one.

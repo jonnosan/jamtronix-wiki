@@ -4,10 +4,10 @@
 |---|---|---|
 | I1 | Maker | Roland |
 | I2 | Model(s) covered | the Alpha Juno-1 (JU-1, 49 keys) and Alpha Juno-2 (JU-2, 61 keys with velocity, aftertouch and a cartridge slot): six-voice DCO synths (documented: [JU-1/HS-10 service notes](https://archive.org/details/Roland_JU-1_HS-10_Service_Notes_1985), [HS-10](https://cdn.roland.com/assets/media/pdf/HS-10_OM.pdf) and [HS-80](https://cdn.roland.com/assets/media/pdf/HS-80_OM.pdf) owner's manuals). Related, not covered: the HS-10 and HS-80 (SynthPlus 10 and 80; the HS-80 adds panel switches and input jacks) and the [MKS-50](https://cdn.roland.com/assets/media/pdf/MKS-50_OM.pdf) module |
-| I3 | Firmware studied | none read; versions known: JU-1 1.4, 1.5, 2.3U, 2.5U, 2.6U, and JU-2 1.1, 1.2, 1.4, 2.1U, 2.2U, 2.4U, 2.5U (reported: [llamamusic](https://llamamusic.com/mks50/mks-50_info.html#roms)); [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/alphajuno.cpp) names JU-1 2.6 and JU-2 2.4 and 2.5 images (reported) |
+| I3 | Firmware studied | JU-1 2.6U and JU-2 2.5U, from a public firmware collection (the images MAME's sets name), read for SysEx receive and version text; versions known: JU-1 1.4, 1.5, 2.3U, 2.5U, 2.6U, and JU-2 1.1, 1.2, 1.4, 2.1U, 2.2U, 2.4U, 2.5U (reported: [llamamusic](https://llamamusic.com/mks50/mks-50_info.html#roms)); [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/alphajuno.cpp) names JU-1 2.6 and JU-2 2.4 and 2.5 images (reported) |
 | I4 | Units examined | none |
 | I5 | Findings as of | 31 Dec 2026 |
-| I6 | Study level | documents only |
+| I6 | Study level | firmware read |
 | I7 | Released | JU-1 1985, JU-2 1986 (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/alphajuno.cpp)); the JU-1 service notes are dated December 1985 (documented) |
 | I8 | Latest official firmware | JU-1 2.6U, JU-2 2.5U (reported: [llamamusic](https://llamamusic.com/mks50/mks-50_info.html#roms)); no dates found |
 | I9 | Program storage | One 16 KB EPROM (27128) beside a ROM-less 8032, socketed (documented); see [V1](https://wiki.jamtronix.com/alpha-juno/boot-and-firmware/index.md#V1) |
@@ -23,7 +23,7 @@
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | complete for the HS-10's implementation (channel messages, MIDI functions, APR, IPR, BLD and the handshake set), whose format byte names the JU-1 and JU-2 | [midi-documented.md](https://wiki.jamtronix.com/alpha-juno/midi-documented/index.md) |
-| S2 | Undocumented MIDI | none found: the firmware has not been read; open questions listed | [midi-undocumented.md](https://wiki.jamtronix.com/alpha-juno/midi-undocumented/index.md) |
+| S2 | Undocumented MIDI | none: JU-1 2.6U and JU-2 2.5U take only the documented SysEx; no Identity reply | [midi-undocumented.md](https://wiki.jamtronix.com/alpha-juno/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | the JU-1 chip list from the service notes; MAME's memory map for both models | [hardware.md](https://wiki.jamtronix.com/alpha-juno/hardware/index.md) |
 | S4 | Boot and firmware update | versions, the images MAME names, four service-note power-on keys and the version display | [boot-and-firmware.md](https://wiki.jamtronix.com/alpha-juno/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | battery RAM, tape, cartridge; the 32-byte tone record | [file-formats.md](https://wiki.jamtronix.com/alpha-juno/file-formats/index.md) |

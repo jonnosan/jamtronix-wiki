@@ -13,7 +13,8 @@ Facts are paraphrased from these documents, not quoted.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | none read | — | — | the images [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp)'s juno106 set names are listed in [boot-and-firmware.md](https://wiki.jamtronix.com/juno-106/boot-and-firmware/index.md#V1) with MAME's CRC32 and SHA-1 |
+| R1 | CPU board v5 (`v5 a_5.ic2`) | 8,192 bytes, the second half blank | `d43cce5578ee2f16b27c8b06bff30743e3e2dffc796d033811e565d5d578c52e` (CRC32 `4818686b`, as MAME's) | a public firmware collection |
+| R2 | module board v2 (`v2 b_2.ic37`), not read | 8,192 bytes, the second half blank | `f3c48e14434e29e264407e9163f30c0473f94c20957799ecf75746099d1bd2a2` (CRC32 `e0dc721e`, as MAME's) | a public firmware collection |
 
 ## Tools
 

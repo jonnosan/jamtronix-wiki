@@ -7,4 +7,5 @@ One row per change: the date, the file (a link, with `#section` if it is one par
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C2 | 31 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/juno-106/midi-undocumented/index.md) | v5 MIDI receive read: only documented SysEx |
 | C1 | 31 Dec 2026 | All files | First published |
