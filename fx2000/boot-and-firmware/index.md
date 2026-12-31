@@ -27,6 +27,24 @@ tables, RAM variables and I/O), loaded by [import_labels.py](https://github.com/
 | J5 | Where to start | the application's power-on (`0x08003278`: the key pairs, then the DSP boot) and main loop (`0x080086B4`); MIDI receive `0x08004074`, controllers and program change `0x08004624`, the dump `0x08004408`; the panel tick `0x08002D54` and display writer `0x08002A9C`; the DSP boot `0x080027CC` and parameter write `0x08002614`; the test mode `0x080036EC`; the routine that erases the user pages `0x08005088` | code |
 | J6 | Traps | the loader and the application are separate programs with their own vector tables in one image; the application's header at `0x080020E0` lies inside the span of its vector table; about 36 KB from `0x0801EDAC` is the DSP56300 program, data to the ARM, and Ghidra has no DSP563xx module to read it; the top seven pages hold one unit's presets, not code | code; inferred (no DSP563xx module in Ghidra) |
 
+## Interesting strings
+
+From the September 2009 image ([B1](https://wiki.jamtronix.com/fx2000/sources/index.md#B1)); curated, not every string. Labels are 4-character display
+fields; a character with its top bit set is shown here with a full stop after it, very likely the display's decimal
+point (inferred).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x080000E0 | credit, date | FX2000 JOINT DEV BY BEHRINGER SOFTWARE CN AND SOFTWARE GLOB. … 2009.Sept | who wrote it, with the programmers' initials, and the build date ([F3](#F3)) |
+| W2 | 0x08000DA2 | updater | UPDT, SUCC, FAIL | the loader's display words ([B3](#B3)) |
+| W3 | 0x080283AD | menu | CHAN OMNI CONT PRGM STOR DUMP DR.EN | the SETUP items; their values follow: OFF, C-01 to C-16; OFF, ON; OFF, RECV, SEND, BOTH; MONO, STER; EXTN, INTN; SER.1, SER.2, PARA |
+| W4 | 0x080295A8 | algorithms | CATH PLAT HALL ROOM CONC STUD STAG SPRG AMBI EARL … VOCO VOIC RESO | the effect names, reverbs first, then delays, modulation, dynamics, enhancers, filters, amp and lo-fi, vocoder |
+| W5 | 0x08029698 | algorithms | CH/R FL/R LE/R PS/R DL/R TR/R PH/R CH/D FL/D PS/D TR/D | the combined effects: chorus, flanger and others with reverb (/R) or delay (/D) |
+| W6 | 0x0802970E | controls | -OK- GO BYP MUTE EXT COMP BTN1 … BTN7 EXTN INTN | short panel and status words |
+| W7 | 0x080299CE | test mode | KEY, ENC, K OK, AU 1 to AU 7, V1.02 | the test mode's screens: keys, encoder, seven audio steps, and the version it blinks ([B2](#B2), [F3](#F3)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

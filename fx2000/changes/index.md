@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/fx2000/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C9 | 30 Dec 2026 | [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/fx2000/ghidra-labels.csv), [sources.md](https://wiki.jamtronix.com/fx2000/sources/index.md#firmware-builds-read) | Labels file and the flash image read |
 | C8 | 30 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/fx2000/file-formats/index.md) | Dump frame and the preset pages decoded |
 | C7 | 30 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/fx2000/midi-undocumented/index.md), [menu-map.md](https://wiki.jamtronix.com/fx2000/menu-map/index.md#remote-navigation) | No SysEx command set; no remote panel |
