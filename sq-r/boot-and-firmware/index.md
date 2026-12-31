@@ -49,7 +49,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | ID | Keys | What happens | Erases | Tag |
 |---|---|---|---|---|
 | K1 | **SYSTEM held, then Down arrow** (not at power-on); answer Up arrow (yes) | asks to reinitialise all RAM, then reloads the 80 ROM sounds into internal memory | yes: every internal sound and preset | documented ([SQ-R musician's manual](https://www.manualslib.com/manual/1309129/Ensoniq-Sq-R.html)) |
-| K2 | not traced | the image holds "Analog Tests" (`0xC055AC`), a demo mode ("H to stop demo") and "Re-initialize all RAM?" (`0xC0563C`) | not known | code (the text) |
+| K2 | not traced | the image holds "Analog Tests" (`0xC055AC`), a demo mode ("… to stop demo.", the key named by a display code before it) and "Re-initialize all RAM?" (`0xC0563C`) | not known | code (the text) |
 
 No test mode is documented or reported for the SQ-R; the 1.02 image holds the text of one ([K2](#K2)). The SQ-1 Plus and SQ-2 reinitialise with SYSTEM and Screen 9 in
 Edit Sequence/Preset mode instead (documented: [SQ-1 Plus/SQ-2 musician's manual](https://soundprogramming.net/synthesizers/ensoniq/ensoniq-sq-1/)).

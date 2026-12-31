@@ -14,7 +14,7 @@ emulator projects give them.
 | V4 | MPC2000XL 1.10, 1.11 | 2 and 23 Mar 2000 | as V3 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
 | V5 | MPC2000XL 1.12 | 15 Dec 2000 | as V3 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
 | V6 | MPC2000XL 1.14 | 16 May 2001 | as V3 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
-| V7 | MPC2000XL 1.20 | 7 Feb 2005 | as V3; the last; read here, one flat image (no byte-wide halves to interleave), banner `MPC2000XL`, version shown as `1.2` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)); code |
+| V7 | MPC2000XL 1.20 | 7 Feb 2005 (MAME's date); the image's own build stamp reads `Last Build:Sep 25 2002 18:21:48` | as V3; the last; read here, one flat image (no byte-wide halves to interleave), banner `MPC2000XL`, version shown as `1.2` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)); code (the stamp) |
 | V8 | panel 1.0 | — | the µPD78C10's 32 KB program, one for each model | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp)) |
 | V9 | third-party modifications | 2026 | assembly source for features added to the Classic (lines named C17 R2 and 2.1) and the XL (named Update 1.3); no images are published | reported ([dariuszchynek/mpc2000_2000xl_mod_pack](https://github.com/dariuszchynek/mpc2000_2000xl_mod_pack)) |
 

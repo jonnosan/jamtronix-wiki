@@ -64,7 +64,7 @@ product) is not among them, so it lives in the loader (`0x08000000`–`0x080027F
 
 | ID | Address | Text | What it is | Tag |
 |---|---|---|---|---|
-| S1 | `0x08003884` | `metalorAfoxmailDcom` | The 19-byte fixed pattern the test-mode EEPROM read-back self-test writes to 0x3FC0 and reads back ([test mode](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#test-mode-50-01)). Literal bytes (`A` = 0x41, `D` = 0x44), used only as recognisable test data; it reads like an obfuscated developer address `metalor@foxmail.com` (foxmail.com is a Tencent webmail). The image's only reference is the self-test | code |
+| S1 | `0x08003884` | `metalorAfoxmailDcom` | The 19-byte fixed pattern the test-mode EEPROM read-back self-test writes to 0x3FC0 and reads back ([test mode](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#test-mode-50-01)). Literal bytes (`A` = 0x41, `D` = 0x44), used only as recognisable test data. The image's only reference is the self-test | code |
 
 ## Open questions
 

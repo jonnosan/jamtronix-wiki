@@ -49,7 +49,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | ID | Hold | What it does | Tag |
 |---|---|---|---|
 | K1 | BYPASS + STORE | edit buffer and MIDI settings to their defaults (`0x01E0`); the 100 programs stay | code; untried |
-| K2 | **BYPASS + PROGRAM** | **overwrites all 100 programs** (`0x0198`): 00–89 factory, 90–99 `BLANK PROGRAM`; also resets the settings. Nothing asks, and nothing on the display says so. PROGRAM is right next to STORE | code; untried |
+| K2 | **BYPASS + PROGRAM** | **overwrites all 100 programs** (`0x0198`): 00–89 factory, 90–99 `BASIC PROGRAM`; also resets the settings. Nothing asks, and nothing on the display says so. PROGRAM is right next to STORE | code; untried |
 | K3 | BYPASS + CONFIG | diagnostics / self-test (`0xC0EF`); the programs stay ("The self-test") | code; untried |
 
 A footswitch that is closed in the BYPASS jack at power-on counts as BYPASS, so STORE or PROGRAM alone is then enough [code; untried].

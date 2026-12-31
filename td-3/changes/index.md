@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C17 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md#interesting-strings) | Reading of the test pattern as an address dropped |
 | C16 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md#interesting-strings) | Interesting strings section; the test-mode string named |
 | C15 | 31 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#test-mode-50-01) | Test mode: self-test pattern and byte-flip method |
 | C14 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/td-3/panel.json) | Panel re-measured from photos of a unit; legends added |

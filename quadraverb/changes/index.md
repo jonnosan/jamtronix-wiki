@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C17 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/quadraverb/boot-and-firmware/index.md#K2), [menu-map.md](https://wiki.jamtronix.com/quadraverb/menu-map/index.md#H3) | Programs 90–99 are named BASIC PROGRAM |
 | C16 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/quadraverb/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C15 | 30 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/quadraverb/menu-map/index.md#panel), [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/quadraverb/panel.json) | Front panel drawing from the manual, names checked on a unit |
 | C14 | 30 Dec 2026 | [sound-chip.md](https://wiki.jamtronix.com/quadraverb/sound-chip/index.md) | Tag lines and sources for every table row |
