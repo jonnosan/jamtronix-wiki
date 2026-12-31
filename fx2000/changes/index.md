@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 31 Dec 2026 | [README.md](https://wiki.jamtronix.com/fx2000/index.md) | DSP mapped; custom code runs on both processors |
+| C12 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/fx2000/boot-and-firmware/index.md#firmware-update) | DSP disassembled; modified app and live overlay run |
+| C11 | 31 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/fx2000/hardware/index.md#the-dsp-and-its-load-path) | DSP memory map, audio I/O, overlay call ABI, live load |
 | C10 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/fx2000/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C9 | 30 Dec 2026 | [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/fx2000/ghidra-labels.csv), [sources.md](https://wiki.jamtronix.com/fx2000/sources/index.md#firmware-builds-read) | Labels file and the flash image read |
 | C8 | 30 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/fx2000/file-formats/index.md) | Dump frame and the preset pages decoded |

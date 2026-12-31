@@ -62,10 +62,14 @@ flowchart LR
 
 ### Logical: inside the DSPB56364, stock firmware
 
-The DSP's program is in the controller's flash, as a resident kernel and about 29 overlays [code], but its DSP56300
-code has not been disassembled. What the manual describes is two effect engines: one effect at a time for
+The DSP's program is in the controller's flash, as a resident kernel and about 29 overlays [code]. The DSP56300
+code has since been disassembled with a dedicated DSP56300 toolchain (Ghidra has no module for it): the resident
+kernel does the boot and host-interface setup, then runs a per-sample-block loop that **calls the current
+algorithm as a subroutine**, around the codec I/O and a shared EQ/mix stage ([the DSP and its load
+path](#the-dsp-and-its-load-path)). What the manual describes is two effect engines: one effect at a time for
 algorithms 1–60, and two for the combinations 61–71, which SETUP → CONFIG puts in series either way round or in
-parallel, before a shared EQ [documented]. How the engines share the one DSP is not known.
+parallel, before a shared EQ [documented]. How the two engines share the one DSP within that per-block call is not
+yet pinned down.
 
 ```mermaid
 flowchart LR
@@ -83,7 +87,19 @@ flowchart LR
 
 ### Logical: modified firmware
 
-None known.
+The kernel loads each algorithm's compute as a replaceable per-block subroutine ([E9](#E9)), and the controller's
+host-load routine will load a supplied image to the DSP the same way a preset change does ([E10](#E10)) — so
+custom DSP code can be run on the unit in place of a stock algorithm, without touching the controller's flash.
+This was confirmed by host-loading a minimal pass-through overlay and seeing the DSP's output change, then
+restoring the stock algorithm by recalling the preset (measured 31 Dec 2026). A full custom effect or instrument
+would still need the kernel's per-call register setup (what the pointer registers address at the call), which is
+not yet mapped.
+
+The controller runs custom code too: a modified application flashed through the MIDI update loader
+([U9](https://wiki.jamtronix.com/fx2000/boot-and-firmware/index.md#U9)) runs on the STM32 — the loader checks only the CRC32, which is computed over the
+new image, so no signature stands in the way. Such a modified application is what drove the DSP reads and the live
+overlay above (measured 31 Dec 2026). So both processors will run code of one's own: the controller through the
+loader, the DSP through the controller's host-load path.
 
 ### Block by block
 
@@ -171,8 +187,12 @@ here [code]. Nothing outside the chip is memory-mapped: the DSP, DRAM and codec 
 | E2 | Transfer | 3-byte groups, each a 24-bit big-endian word, each waiting on the PC7 handshake: `80 hi lo` sets a 15-bit auto-incrementing load address, `01 00 hi` then `12 mid lo` write one data word. The link reads back too | code |
 | E3 | The DSP's program | in the controller's flash, about `0x0801EDAC`–`0x08028169` (36 KB), not encrypted: a 544-byte boot preamble for the host interface, a 412-word resident kernel, then about 29 overlay images, one per algorithm or group of algorithms. Each block is framed `[address high, bit 7 = last][address low][word count × 2]`, then its words; the blocks follow each other with no gap | code |
 | E4 | Boot | at power-on the controller resets the DSP, clocks in the preamble, host-loads the kernel and starts it, then loads one algorithm's overlay (`0x080027CC`, `0x0800268C`) | code; inferred (that each effect change loads its overlay the same way) |
-| E5 | Parameters | each parameter change is a 9-byte write into the kernel's control block in the DSP's X memory (`0x08002614`): either a direct slot (DSP addresses `0x2181`–`0x2184`) or an index and value (`0x2176`, `0x2177`) | code; inferred (what the DSP addresses mean) |
+| E5 | Parameters | each parameter change is a 9-byte write into the kernel's control block in the DSP's X memory (`0x08002614`): either a direct slot (DSP addresses `0x2181`–`0x2184`) or an index and value (`0x2176`, `0x2177`) | code; inferred (what the DSP addresses mean); measured 31 Dec 2026 (both write paths seen to change the DSP's state on a running unit) |
 | E6 | DRAM and codec | the ISSI DRAM is the DSP's delay memory and the codec is clocked from the DSP: neither is on the controller's link | code (absent from the link); inferred (their wiring to the DSP) |
+| E7 | DSP memory map | from a read of the running DSP across its P, X and Y spaces: the kernel's control block and parameter slots are in X around `0x2176`–`0x2184` ([E5](#E5)); the per-algorithm code is in P memory; Y memory holds the audio working buffers ([E8](#E8)). The kernel's own code lives from program address `P:0x00c0`, disassembled and read as boot/host-interface setup followed by the per-block command loop | measured 31 Dec 2026; code |
+| E8 | Audio I/O inside the DSP | the staged audio input is at X `0x2004` (left) and `0x2005` (right); the stereo output bus is the pair Y `0x40f2` and `0x40ea` (their left/right roles swap from one algorithm to another), inside the kernel's audio block `0x40e6`–`0x40f4`. The left channel's short delay/filter state is on-chip (Y `0x4100`–`0x4149`); the right channel's processing memory is in the external DRAM, so it does not appear in an on-chip read. (These are the host-load addresses the controller uses; in the DSP's own code the same words are Y addresses `$00f2`, `$00ea` and so on) | measured 31 Dec 2026; code (the DSP-side addressing) |
+| E9 | The per-block effect call | the kernel runs the current algorithm as a subroutine: each sample block it calls the overlay's entry at program address `P:0x021f`, so an overlay **ends in a return** (`rts`). The stock "pass nothing through" overlay at that entry is a single `nop; rts`; the kernel does the codec I/O and the EQ/mix around the call. A real algorithm overlay is a block of DSP56300 code loaded at that entry, reaching its working memory through pointer registers the kernel sets up | code |
+| E10 | Loading an overlay live | the controller's host-load routine (`0x080023f8`) takes a framed image from its RAM and loads it into the DSP — the same path a preset or effect change uses to swap the active overlay. A supplied overlay placed at `P:0x021f` runs in place of the stock algorithm. Confirmed by host-loading a minimal pass-through overlay and seeing the output bus change, then recalling the preset to restore the stock algorithm (measured 31 Dec 2026) | code; measured 31 Dec 2026 |
 
 ## Sources
 
