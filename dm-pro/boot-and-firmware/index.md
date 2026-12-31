@@ -76,6 +76,6 @@ and AUDIO TEST (code).
 
 | ID | Question |
 |---|---|
-| Q1 | The main and trigger processors; how the test menu is opened |
+| Q1 | The trigger processor; how the test menu is opened |
 | Q2 | What changed in 1.02 and 2.00 |
 | Q3 | Whether the unit can boot or update from a card, as some Alesis units of its time could not |

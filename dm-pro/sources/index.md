@@ -7,7 +7,7 @@
 | D1 | Alesis, DMPro MIDI Sysex Specification | v1.00, 25 Jan 1999 | [alesis.com](https://www.alesis.com/rscdn/1578/documents/dmprosysex_v10.pdf) | every SysEx message, the packing, the card protocol, the data layouts |
 | D2 | Alesis, DM Pro Reference Manual (Erik Norlander) | 1998 | [alesis.com](https://www.alesis.com/rscdn/1578/documents/DM_Pro_RefManual.pdf) | panel, modes, cards, version display, re-initialise, the chart |
 | D3 | Alesis, DM Pro product page | current | [alesis.com](https://www.alesis.com/products/view/dm-pro-drum-module) | specifications; the v1.02 preset bank |
-| D4 | Alesis, DM Pro (D6) Trigger Test Procedure, in the DM Pro service manual | software V2.00, trigger V2.00; rev D, 28 Dec 1999 | [manualslib.com](https://www.manualslib.com/manual/2787947/Alesis-Dm-Pro.html?page=8) | the factory test procedure's power-on keys ([K2](https://wiki.jamtronix.com/dm-pro/boot-and-firmware/index.md#K2)) |
+| D4 | Alesis, DM Pro (D6) Trigger Test Procedure, in the DM Pro service manual | software V2.00, trigger V2.00; rev D, 28 Dec 1999 | [manualslib.com](https://www.manualslib.com/manual/2787947/Alesis-Dm-Pro.html?page=8) | the factory test procedure's power-on keys ([K2](https://wiki.jamtronix.com/dm-pro/boot-and-firmware/index.md#K2)); its schematic sheets: the CPU, SRAM and voice chip ([H1](https://wiki.jamtronix.com/dm-pro/hardware/index.md#H1), [H4](https://wiki.jamtronix.com/dm-pro/hardware/index.md#H4) to [H6](https://wiki.jamtronix.com/dm-pro/hardware/index.md#H6)) |
 
 Facts are paraphrased from these documents, not quoted.
 

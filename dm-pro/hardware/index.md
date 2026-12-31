@@ -86,7 +86,7 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | Main processor | not identified; its code is not 68000-family (code: almost no 68000 opcodes in either byte order), and it reads its 16-bit EPROM big-endian (inferred) | code; inferred |
+| P1 | Main processor | Hitachi H8/510 (H8/500 family, 16-bit, big-endian), 24 MHz crystal, at U8 | documented ([the service manual's schematic](https://www.manualslib.com/manual/2787947/Alesis-Dm-Pro.html)); code (big-endian: the image reads in the CPU's order only with each word's bytes swapped) |
 | P2 | Trigger processor | not identified; its own program has a version number of its own | documented (the version); inferred (a processor) |
 | P3 | Sound | 64 voices, 16 MB ROM, cards to 8 MB, up to 24 MB of samples at once | documented |
 | P4 | Effects | the Q20's engine | documented |
@@ -97,14 +97,29 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | not identified | main processor; program on a 27C4002 EPROM (512 KB, 16 bits wide, socketed) | — | code (size); reported (part, socket) |
+| H1 | Hitachi H8/510, U8 | main processor: panel, MIDI, card, the voice chip's host | — | documented ([the service manual's schematic](https://www.manualslib.com/manual/2787947/Alesis-Dm-Pro.html)) |
 | H2 | not identified | trigger processor; program on a 27C512 EPROM (64 KB, socketed) | — | code (size); reported (part, socket) |
 | H3 | Am29F040-compatible flash, on the card | user samples and banks | card sectors 0–63 | documented |
+| H4 | 27C4002 EPROM, U17 | the main program, 512 KB on the 16-bit bus | — | documented ([the service manual's schematic](https://www.manualslib.com/manual/2787947/Alesis-Dm-Pro.html)); reported (socketed, the image's notes) |
+| H5 | KM681000 SRAM, 128 K × 8, U14 | user memory, battery-backed | — | documented ([the service manual's schematic](https://www.manualslib.com/manual/2787947/Alesis-Dm-Pro.html)) |
+| H6 | Alesis "SG2" ASIC, U35, 24.576 MHz | voice and effects engine: a host port to the H8/510, its own bus to the sample ROM, effects DRAMs and the converters; the QSR's SG family ([qsr](https://wiki.jamtronix.com/qsr/index.md)) | — | documented ([the service manual's schematic](https://www.manualslib.com/manual/2787947/Alesis-Dm-Pro.html)); inferred (the family) |
 
 ## Memory map
 
-Not known for the processors. A card is addressed as up to 64 sectors of 1 KB blocks, 128 blocks a sector
+Main processor, from its code (offsets in the byte-swapped image). Its on-chip registers are not at the
+generic H8/510 addresses. A card is addressed as up to 64 sectors of 1 KB blocks, 128 blocks a sector
 (documented).
+
+| ID | Address | What | Tag |
+|---|---|---|---|
+| M1 | from 0x00000 | vector table, 4 bytes an entry: reset → 0x001F4; NMI (0x2C), IRQ0–7 (0x80–0x9C) and the timers (0xA0–0xB8) | code |
+| M2 | 0x0D4, 0x0E4 | two serial-receive vectors, to 0x00D95 and 0x00E70; both handlers read 0xFE8B | code |
+| M3 | 0xFE80–0xFF1F | the chip's register block; port set-up at 0xFF00–0xFF17 | code |
+| M4 | 0xFE88–0xFE8B | a serial port: 0xC2 written to 0xFE89 at reset (0x00209), status read at 0xFE8A, data at 0xFE8B; it carries MIDI | code; inferred (MIDI) |
+| M5 | 0x1178–0x1577 | the MIDI receive ring in SRAM, 1 KB; write pointer at 0x00AA, read pointer at 0x00AC | code |
+| M6 | 0x0BF89 | channel-message dispatch: status in 0x013F, data in 0x0140–0x0141, the status's high nibble picks the handler; SysEx is one of its entries | code |
+| M7 | 0x16114 | the main program's entry after start-up | code |
+
 
 ## Sources
 
