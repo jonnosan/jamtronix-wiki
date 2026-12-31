@@ -26,7 +26,7 @@ That the factory OS of the first units was older than 1.6 follows from the sampl
 |---|---|---|
 | B1 | the setup functions (MIDI and record switches, MIDI learn) are kept through power-off | documented |
 | B2 | the version shows on Shift + Setup, step 16: one lit step of 1–6 for the whole number, one of 7–16 for the decimal (steps 1 and 7 mean 1.0) | documented |
-| B3 | the OS image carries its own Cortex-M vector table at offset `0x1E0`, after 480 zero bytes, a place the CPU's table register can't point to directly, so it is very probably copied at start-up: stack top `0x2000A000` (the end of the STM32F303's 40 KB RAM), reset `0x08012FC5`; it has no flash-writing code, and a separate loader, not in the update file, writes updates | code (1.63: the table); inferred (the copy); reported ([francoisromain/tanzmaus-specs](https://github.com/francoisromain/tanzmaus-specs/blob/main/reverse/firmware.md): the loader) |
+| B3 | the OS image carries its own Cortex-M vector table at offset `0x1E0` (stack top `0x2000A000`, the end of the STM32F303's 40 KB RAM; reset `0x08012FC5`), after 480 bytes the file leaves zero. It never touches the CPU's vector-table register, so the hardware vectors very probably belong to a loader at the start of flash, which the update file doesn't carry and the update leaves alone; it has no flash-writing code | code (1.63: the table, no table-register access); inferred (the loader's vectors); reported ([francoisromain/tanzmaus-specs](https://github.com/francoisromain/tanzmaus-specs/blob/main/reverse/firmware.md): no flash writer) |
 
 By B2, a unit on 1.6x shows steps 1 and 13; the second decimal cannot be shown (inferred).
 
@@ -41,8 +41,9 @@ By B2, a unit on 1.6x shows steps 1 and 13; the second decimal cannot be shown (
 | ID | Step | Tag |
 |---|---|---|
 | U1 | the update is a `.syx` sent to MIDI In after powering on with steps 1 and 16 held ([K1](#K1)): one session of `F0 00 21 0B 04 00 01` frames, the last one a header whose address is the frame count; MFB's manual says to wait some minutes, after which the unit restarts | documented (MFB's OS update manual); reported ([francoisromain/tanzmaus-specs](https://github.com/francoisromain/tanzmaus-specs/blob/main/reverse/firmware.md): the frames) |
-| U2 | each data frame: a 14-bit address, 38 bytes of 7-bit packed image (unpacked low bit first, frame by frame), a 21-bit XOR-linear checksum over address and payload | reported |
-| U3 | with the checksum solved, a new image could be framed the same way (the project says so); nobody is reported to have tried | reported; untried |
+| U2 | each data frame: a 14-bit address, 38 bytes of 7-bit packed image (unpacked low bit first, frame by frame), a 21-bit XOR-linear checksum over address and payload | reported; code: an affine model over GF(2) learned from 1.63's frames predicts the checksum of every full frame of 1.6, 1.61 and 1.62 (10,190 frames, none wrong); the short last frame and the exact formula not pinned |
+| U2a | the header frame, sent first, carries a zero word, a 16-bit check (not a common CRC or sum) and the image size, big-endian, equal to the image's length less 481 (`0x1E1`) in all four versions | code |
+| U3 | with the checksum reproducible ([U2](#U2)), a new image could be framed the same way; the header's 16-bit check ([U2a](#U2a)) is the one part not solved; nobody is reported to have tried | code (the checksum); untried |
 
 ## Open questions
 

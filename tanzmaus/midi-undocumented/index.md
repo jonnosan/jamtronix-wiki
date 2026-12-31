@@ -7,7 +7,8 @@ checked by us: the **bank dump**, decoded from captures by [Windfisch/tanzmaus-r
 (2020); the **sample upload**, read from the source of MFB's sample tool by
 [francoisromain/tanzmaus-specs](https://github.com/francoisromain/tanzmaus-specs/blob/main/sysex.md); and the **OS
 file**, decoded by the same project ([firmware.md](https://github.com/francoisromain/tanzmaus-specs/blob/main/reverse/firmware.md)).
-That project's author says it was written with AI help and may hold errors.
+That project's author says it was written with AI help and may hold errors. Our read of OS 1.63 confirms the OS file's
+checksum, finds two more received commands, and shows the unit never replies ([X8](#X8), [X9](#X9)).
 
 ## Messages
 
@@ -20,6 +21,8 @@ That project's author says it was written with AI help and may hold errors.
 | X5 | Sample: end (`07`) | `F0 00 21 0B 04 00 07 F7` | ends the upload | reported |
 | X6 | Sample rules | one-way, no reply; 22 ms between messages; OS 1.6 or later, sequencer stopped, Rec and Real lights off | | reported |
 | X7 | OS frame (`01`) | `F0 00 21 0B 04 00 01 00 aH aL` + 38 bytes + `k0 k1 k2 F7` (52 bytes) | address high first, counting from 1; 38 bytes of 7-bit packed image; a 21-bit XOR-linear checksum over address and payload; the last data frame shorter, then a header frame whose address is the frame count | reported ([francoisromain/tanzmaus-specs](https://github.com/francoisromain/tanzmaus-specs/blob/main/reverse/firmware.md)) |
+| X8 | Two more received commands, `02` and `04` | `F0 00 21 0B 04 00 02 …` and `F0 00 21 0B 04 00 04 ss …` (`ss` 0–3) | the 1.63 receiver takes them beside `01`, `03` and `05`–`07`; what they do was not traced | code (1.63: the dispatch) |
+| X9 | No replies | nothing in the receiver sends; the MIDI output is only set up at start, and no handler compares `7E`, so there is no answer to an Identity Request | | code (1.63) |
 
 The CRC step (restated from the sample tool's source as the project gives it): for each byte `d` with `c` the running
 CRC, from 0: `d ^= c << 1; if (d & 0x80) d ^= 9; c = (d ^ (c & 0x78) ^ (c << 4) ^ ((c >> 3) & 15)) & 0x7F`. The
@@ -35,4 +38,4 @@ Not by us: from the two projects linked on each row. Their findings were read, n
 |---|---|
 | Q1 | The bank dump's two possible checksum bytes and its one unknown byte ([Windfisch/tanzmaus-reversing](https://github.com/Windfisch/tanzmaus-reversing)) |
 | Q2 | Whether `00 03 00 00` (dump) and `04 00` (sample and OS) are a model number and device number, and why they differ |
-| Q4 | Whether the unit answers a Universal Identity Request |
+| Q3 | What commands `02` and `04` ([X8](#X8)) do |

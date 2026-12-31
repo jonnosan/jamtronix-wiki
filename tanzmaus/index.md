@@ -40,6 +40,7 @@
 | F5 | The CPU is reported as an **STM32F303CCT6** with an 8 MHz resonator, two Adesto SPI DataFlash chips (32 and 8 Mbit) for the samples, shift registers for keys and lights, an LM13700 and a TL064 in the audio path. The project's author says its notes were made with AI help and may hold errors | reported ([francoisromain/tanzmaus-specs](https://github.com/francoisromain/tanzmaus-specs/blob/main/reverse/pcb-visual-analysis.md)) |
 | F6 | MIDI channels 1–9 are learned per instrument (setup 1); each instrument's CCs come on its own channel; program change 0–63 is received | documented (manual p. 35, 38) |
 | F7 | MFB's maker ID `00 21 0B` is confirmed by two independent decodes: the Tanzmaus bank dump ([Windfisch/tanzmaus-reversing](https://github.com/Windfisch/tanzmaus-reversing)) and the Tanzbär 2 sample transfer ([linuxbender/tanzbaer-2-app](https://github.com/linuxbender/tanzbaer-2-app)) | reported |
+| F8 | **OS 1.63 read**: the OS file's checksum is confirmed on every frame of four versions; the receiver also takes commands `02` and `04`, which no one has described; the unit never replies to SysEx, Identity Request included ([X8](https://wiki.jamtronix.com/tanzmaus/midi-undocumented/index.md#X8), [X9](https://wiki.jamtronix.com/tanzmaus/midi-undocumented/index.md#X9)) | code |
 
 Related: the [Tanzbär](https://wiki.jamtronix.com/tanzbar/index.md) (2013) and the [Tanzbär 2](https://wiki.jamtronix.com/tanzbar-2/index.md) (2018), MFB's larger drum machines.
 
