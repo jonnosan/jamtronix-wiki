@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | V1 | Program EPROMs, three: U76 (`-0`), U63 (`-1`), U75 (`-2`) | processor board, in 24-pin sockets | 1.00 to 3.04, below. Two 2732s and a 2716 up to 1.01; three 2732s from 2.00, after ECO 202 rewires U75 | documented ([service manual](https://www.electrongate.com/obfiles/DSX/DSXServiceManual.pdf#page=38), [ECOs](https://www.electrongate.com/obfiles/DSX/DSX_ECOs_201-217.pdf#page=2)) |
 | V2 | Diagnostic cassette | a tape, labelled DSX DIAGNOSTIC CASSETTE | one | documented ([service manual](https://www.electrongate.com/obfiles/DSX/DSXServiceManual.pdf#page=6)) |
-| V3 | Debug EPROM | a 4 KB image, dumped with the 3.04 set | one | code: its text names it DSX TEST EPROM, a test program for RAM, interrupts, the synth interface, lights, display, DAC, metronome, cassette, keyboard and clock, with a Z80 mnemonic table ([W1](#W1)–[W6](#W6)); its code not yet read |
+| V3 | Test EPROM ("debug") | a 4 KB image, dumped with the 3.04 set; very probably fitted in place of EPROM `-0` at `0x0000` for service | one | code: its reset jumps to `0x00AE`, reads the panel through the input strobe at `0x3000` and runs the tests the switches choose: RAM by socket, interrupts, the synth interface, lights, display, DAC, metronome, cassette, keyboard and clock ([W1](#W1)–[W4](#W4)). It also holds a **Z80 monitor with a disassembler** ([W6](#W6)), whose entry was not found; inferred (the socket) |
 
 No image is linked here. [Electrongate's Oberheim page](https://www.electrongate.com/obfiles/index.html) lists a DSX test EPROM image for a 2732 (reported); whether it is the debug EPROM above is not known.
 
@@ -47,7 +47,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | W3 | 0x0575 | test | INTERRUPT TEST, INTERRUPT ERROR, INTERUPT CHECKED | an interrupt test; the misspelling is in the image |
 | W4 | 0x05A6 | test | CONNECT SYNTH, INTERFACE TEST, ALL LEDS ARE ON, A/N DISPLAY TEST, DAC TEST VOLTS, METRONOME TEST, CASSETTE TEST, KBD TST NOTE, EXT CLOCK TEST | the other tests: synth interface, lights, display, CV DAC, metronome, cassette, keyboard, external clock; close to the diagnostic cassette's list ([B4](#B4)) |
 | W5 | 0x03A1 | table | C C# D D# E F F# G G# A A# B | note names, very probably for the keyboard test (inferred) |
-| W6 | 0x0D33 | table | RET EI DI EXX HALT CCF SCF CPL DAA … LDIR CPIR INIR OTIR … IX IY AF (IX+ (IY+ | the Z80's mnemonics and register names: a disassembler is very probably built in (inferred) |
+| W6 | 0x0D33 | table | RET EI DI EXX HALT CCF SCF CPL DAA … LDIR CPIR INIR OTIR … IX IY AF (IX+ (IY+ | the Z80's mnemonics and register names for the monitor's disassembler, whose decoder is at `0x0788` |
 
 ## Boot sequence
 
@@ -121,5 +121,5 @@ All rows: code (our reading of the 3.04 image), unless a row says otherwise.
 | Q4 | What the eight gate DIP switches set in normal use |
 | Q5 | What changed in 3.03, if it existed |
 | Q6 | The full synth addresses behind the NMI handler's `IN` and `OUT` (the upper byte in A or B), and what ports `2A`, `C6` and `CC` reach ([A9](https://wiki.jamtronix.com/dsx/hardware/index.md#A9)) |
-| Q7 | Where the test EPROM goes and how it is started, and whether it is the diagnostic cassette's program in EPROM form (its tests are close to [B4](#B4)'s) |
+| Q7 | Which key or switch opens the test EPROM's monitor and disassembler ([V3](#V3)); it is a separate program from the diagnostic cassette's ([B4](#B4)), whose tests it tests rather than loads (inferred) |
 | Q8 | Where in 3.04 the version display, the memory reset and the tape-loaded test program are handled |

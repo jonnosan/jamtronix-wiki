@@ -94,8 +94,8 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | CPU | not identified | not known |
-| P2 | DSP | not identified; Boss calls it twin COSM engines | documented (the description) |
+| P1 | CPU | Hitachi H8S/2312 (HD6412312SVF), big-endian, advanced (24-bit) mode | reported (the image's board photo); code (the vectors: reset to `0x00441C`) |
+| P2 | DSP | two Toshiba TC223C080AF, Roland-marked, Boss's twin COSM engines | documented (twin engines); reported (the parts, the board photo) |
 | P3 | Patches | 200 user, 200 preset | documented |
 | P4 | Converters | AD 24-bit plus AF method; DA 24-bit; 44.1 kHz | documented |
 | P5 | Display | 16 × 2 backlit LCD, two-digit seven-segment bank display | documented |
@@ -105,12 +105,27 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | not identified | CPU, DSPs, USB, memory | — | not known |
+| H1 | Hitachi H8S/2312 | CPU: panel, display, MIDI, USB host side, the DSPs | — | reported (board photo); code |
+| H2 | AM29LV800 flash, 1 MB | the program, DSP tables, the USB chip's program | `0x000000` | reported (board photo); code (size) |
+| H3 | Toshiba TC223C080AF × 2 | COSM DSPs | registers in the `0x64xxxx`–`0x66xxxx` window | reported (board photo); code (the window) |
+| H4 | a USB controller with an 8051-family core | USB audio and MIDI; its program is in the flash at about `0x095BC6` and loaded by the CPU | — | code (8051 code and USB descriptors there); inferred (the loading) |
+| H5 | DRAM | work RAM | `0x600000` | code |
 
 ## Memory map
 
-Not known for the processors. The SysEx address map, which is the data's map rather than the CPU's, is in
+From the 1.01 image (code). The SysEx address map, which is the data's map rather than the CPU's, is in
 [midi-documented.md](https://wiki.jamtronix.com/gt-pro/midi-documented/index.md#address-map).
+
+| ID | Address | Contents | Tag |
+|---|---|---|---|
+| M1 | `0x000000`–`0x0003FF` | vector table, 4 bytes an entry; reset `0x00441C` | code |
+| M2 | `0x000000`–`0x07FFFF` | the CPU's program, with a boot block at the start (its texts at `0x1801`–`0x1F05`) | code |
+| M3 | `0x080000`–`0x095995` | DSP tables | code; inferred (what they are) |
+| M4 | `0x095996`–`0x095BC5` | USB descriptors: Roland's vendor ID `0582`, products `008A` and `0089` | code |
+| M5 | `0x095BC6`–about `0x097000` | the USB chip's 8051 program, with its update texts | code |
+| M6 | `0x600000` | external DRAM | code |
+| M7 | `0x640000`–`0x66FFFF` | memory-mapped peripherals and the DSPs' registers | code |
+| M8 | `0xFF0000`–`0xFFFFFF` | the H8S's on-chip RAM and registers | code |
 
 ## Sources
 

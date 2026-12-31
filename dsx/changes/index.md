@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/dsx/boot-and-firmware/index.md) | Test EPROM's start, monitor and disassembler |
 | C9 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/dsx/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C8 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/dsx/hardware/index.md#memory-map), [boot-and-firmware.md](https://wiki.jamtronix.com/dsx/boot-and-firmware/index.md), [README.md](https://wiki.jamtronix.com/dsx/index.md), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsx/ghidra-labels.csv) | Memory map: EPROM-2 at 6000, strobes, I/O to synth bus |
 | C7 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsx/panel.json) | Front panel drawing from a listing photo |

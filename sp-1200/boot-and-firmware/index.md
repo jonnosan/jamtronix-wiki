@@ -23,8 +23,8 @@ All rows: code (the text in the image), unless a row says otherwise.
 | ID | Address | Kind | Text | What it is |
 |---|---|---|---|---|
 | W1 | 0x003C | version | Main FW Rev 1.04 | the version text |
-| W2 | 0x3910 | menu | 11 Catalog Funcs, 12 Clear All Mem, 13 Mem Remaining, 14 Write SMPTE … 25 Reverse Sound | the Special functions by number |
-| W3 | 0x3AE4 | test | Lamp Test | a lamp test, its text beside Special 12's; how it is reached was not traced |
+| W2 | 0x3910 | menu | 11 Catalog Funcs, 12 Clear All Mem, 13 Mem Remaining, 14 Write SMPTE … 29 RcvLegacyBank | the Special functions, from a table of text pointers at `0x39DA` beside their handlers' jump table at `0x3990` |
+| W3 | 0x3AE4 | test | Lamp Test | a hidden lamp test with no Special number: its text is printed only by the code at `0x3AAF`, which follows Clear All Memory's confirmation; how a user reaches it was not traced |
 | W4 | 0x42AE | updater | Insert Card with newSW,pressENTER, UpdatingSoftware, Cycle Power, 28 UpdateSftware | the update from the memory card ([U6](#U6)) |
 | W5 | 0x43A9 | menu | 27 Create Folder, 26 LCD Control, LCD Color, Brightness % | Specials the reissue added |
 | W6 | 0x4491 | menu | 29 RcvLegacyBank, Waiting4Transfer, PrsENTERtoCancel | a Special that receives a bank, very probably from an original SP-1200 (inferred from the name) |

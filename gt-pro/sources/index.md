@@ -15,7 +15,9 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Bytes | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 1.01, the whole AM29LV800 flash | 1,048,576 | `32c3eb3cc0e58ec0a52a8e93d9280c4efffc3954f84a98a808a753fc54d7a87e` | a public firmware collection, with a photo of the board |
 
 ## Tools
 
