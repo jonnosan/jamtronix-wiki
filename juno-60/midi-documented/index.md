@@ -22,7 +22,7 @@ All rows: documented (service notes), unless a row says otherwise.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| N1 | Line | asynchronous serial from an 8251A USART: 31,250 bit/s (2 MHz / 64), 8 data bits, odd parity, 2 stop bits | documented |
+| N1 | Line | asynchronous serial from an 8251A USART: 31,250 bit/s (2 MHz / 64), 8 data bits, odd parity, 2 stop bits | documented; code (`-238`: mode byte `DD` written to the 8251 at `0x0606`) |
 | N2 | Handshake | separate BUSY, DATA and CLOCK lines in each direction; a receiver's busy line holds off the sender | documented |
 | N3 | Connector | pins 1–3 BUSY, DATA, CLOCK in; 4 ground; 5–7 BUSY, DATA, CLOCK out; 8 unregulated supply. Ground (pin 4) must stay connected | documented |
 | N4 | Block | an identifier byte, data bytes, and an end mark; sent again continuously or every 10–100 ms, always whole | documented |
@@ -41,7 +41,7 @@ All rows: documented (service notes), unless a row says otherwise.
 | K1 | `FE c1 c2 c3 c4 c5 c6 FF` | the key code: one byte a channel, bit 7 the gate (1 on), bits 0–6 the key number from the service notes' key table; the Juno-60 sends six channels, continuously; a released channel stays in the block with its gate off | service notes | documented |
 | K2 | `FE` + any number of channels, from another unit | received: the Juno-60 assigns its six voices to the channels as if they were played on its own keyboard; when more than six gates are on, the voice whose gate came on first is taken | service notes | documented |
 | K3 | the same note on both keyboards | the first gate wins while it is on; both must be released before it sounds again | service notes | documented |
-| K4 | `FD p` (patch code) | sent by the JP-8 and OP-8; **ignored** by the Juno-60, which goes back to its main loop on any identifier but `FE` | service notes | documented |
+| K4 | `FD p` (patch code) | sent by the JP-8 and OP-8; **ignored** by the Juno-60, which goes back to its main loop on any identifier but `FE` | service notes | documented; code (`-238`: the check for `FE` at `0x0048`) |
 
 ### Through outside interfaces
 

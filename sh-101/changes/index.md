@@ -7,4 +7,5 @@ One row per change: the date, the file (a link, with `#section` if it is one par
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C2 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/sh-101/boot-and-firmware/index.md) | A circulating ROM copy found to be a failed read |
 | C1 | 31 Dec 2026 | All files | First published |

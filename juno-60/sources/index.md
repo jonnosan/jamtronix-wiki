@@ -15,11 +15,9 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. The one image known is listed so a later read can check its copy:
-
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | µPD8049C-238, assigner (IC56), not read here | 2,048 bytes | not recorded here; CRC32 `18fa7cc5`, SHA-1 `eebda5bbe6c3153a5549de1853e69da403811df3` | the image [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno6.cpp)'s juno6 set names (`upd8049c-238.ic56`) |
+| R1 | µPD8049C-238, assigner (IC56) | 2,048 bytes | `9373f259aa20e4e1ef146d2c2bef1fd16aa7ef78f4cbd2bf82849416a4dafe34` (CRC32 `18fa7cc5`, SHA-1 `eebda5bbe6c3153a5549de1853e69da403811df3`) | a public firmware collection, labelled Juno-6; the same image [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno6.cpp)'s juno6 set names (`upd8049c-238.ic56`) |
 
 ## Tools
 

@@ -12,6 +12,12 @@ The 80C49 was read in an ordinary EPROM programmer after it was desoldered (repo
 [joebritt/SH101_Disassembled](https://github.com/joebritt/SH101_Disassembled)). The disassembly notes four subroutines,
 one level of stack, no timer or interrupts, and one main loop (reported).
 
+A copy in a public firmware collection (2,048 bytes, SHA-256 `9a0e99ca9d8aad0e64fc3870b204b858a0fdbce62c6d083e09003fdcbd5c3a4f`)
+is a failed read: only its first 176 bytes are program. From `0x0B0` on, almost every byte equals the low byte of its
+own address, and the program's first call, to `0x20A`, lands in that run (code). The image in
+[joebritt/SH101_Disassembled](https://github.com/joebritt/SH101_Disassembled) is whole: program up to `0x488`, then
+empty (code, 31 Dec 2026).
+
 Custom firmware is listed on neither [altstrument](https://altstrument.org) nor the
 [awesome list](https://github.com/Lapin/awesome-music-gear-firmware#roland) (both searched 31 Dec 2026); the CPU
 replacement [Tubbutec SH-1oh1](https://tubbutec.de/sh-1oh1/) is commercial, and

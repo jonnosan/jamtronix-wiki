@@ -160,7 +160,7 @@ the parts are selected, not an address table:
 |---|---|---|---|
 | A1 | IC14, external data | the patch RAM, 1024 four-bit cells in each of two chips: address bits 8–9 from port 2.0–2.1, bits 0–7 latched from the bus with ALE; selected when port 2 reads `x1111xxx` with RD or WR low and RESET high; writes pass only with PROTECT off | documented |
 | A2 | IC14, port 2 `x1110xxx` | the two switch-bit latches (6 + 8 bits) take the panel's 14 switch bits | documented |
-| A3 | IC56, external bus | the 8251 when port 2 bit 3 is low (bit 0 its C/D); the two 8253s when bit 4 or bit 5 is low (bits 0–1 the register) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno6.cpp), for the Juno-6) |
+| A3 | IC56, external bus | the 8251 when port 2 bit 3 is low (bit 0 its C/D); the two 8253s when bit 4 or bit 5 is low (bits 0–1 the register) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno6.cpp), for the Juno-6); code (`-238`: the 8251 set up at `0x0606` with bus address `0x0D`, bit 0 high for control) |
 
 ## Sources
 

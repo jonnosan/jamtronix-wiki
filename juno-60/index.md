@@ -4,10 +4,10 @@
 |---|---|---|
 | I1 | Maker | Roland |
 | I2 | Model(s) covered | the Juno-60 (JU-60), a six-voice analogue polysynth with 56 patches and DCB; the earlier Juno-6 shares its assigner program but has no patch memory (documented: service notes, the shared program; reported: [Wikipedia](https://en.wikipedia.org/wiki/Roland_Juno-60), the Juno-6; [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno6.cpp), its image) |
-| I3 | Firmware studied | none read. Known parts: assigner µPD8049C-238 and its replacement -380 (IC56), panel µPD8049C-028 (IC14) (documented: service notes) |
+| I3 | Firmware studied | the `-238` assigner (IC56), 2 KB, from a public firmware collection where it is labelled Juno-6; it is the image MAME's juno6 set names. Read for the DCB set-up and receive check only; the panel CPU's `-028` program is not public. Addresses here are in that image |
 | I4 | Units examined | none |
 | I5 | Findings as of | 31 Dec 2026 |
-| I6 | Study level | documents only |
+| I6 | Study level | firmware read |
 | I7 | Released | 1982 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Roland_Juno-60)); service notes dated 10 Apr 1983 (documented) |
 | I8 | Latest official firmware | assigner µPD8049C-380 (documented: service notes); no date found |
 | I9 | Program storage | Mask ROM in two NEC µPD8049C MCUs, 2 KB each (documented, inferred); assigner IC56, panel IC14; see [V1](https://wiki.jamtronix.com/juno-60/boot-and-firmware/index.md#V1) |
@@ -26,7 +26,7 @@ at the top of the device page.
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | none: no MIDI; the DCB key code is documented in full in the service notes | [midi-documented.md](https://wiki.jamtronix.com/juno-60/midi-documented/index.md) |
-| S2 | Undocumented MIDI | none found; documents only | [midi-undocumented.md](https://wiki.jamtronix.com/juno-60/midi-undocumented/index.md) |
+| S2 | Undocumented MIDI | none: no MIDI; the assigner's DCB code matches the service notes | [midi-undocumented.md](https://wiki.jamtronix.com/juno-60/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | the chips, the RAM and latch selection and the voice circuit from the service notes; no address table | [hardware.md](https://wiki.jamtronix.com/juno-60/hardware/index.md) |
 | S4 | Boot and firmware update | the CPU parts, the one known dump, three documented test modes, the Juno-66 replacement | [boot-and-firmware.md](https://wiki.jamtronix.com/juno-60/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | the patch RAM and the tape modulation; the tape framing not decoded | [file-formats.md](https://wiki.jamtronix.com/juno-60/file-formats/index.md) |

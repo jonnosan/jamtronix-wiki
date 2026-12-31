@@ -7,4 +7,5 @@ One row per change: the date, the file (a link, with `#section` if it is one par
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C2 | 31 Dec 2026 | All files | Assigner -238 read: DCB set-up and FE check |
 | C1 | 31 Dec 2026 | All files | First published |
