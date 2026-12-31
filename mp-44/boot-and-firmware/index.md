@@ -12,6 +12,28 @@ The same collection holds a set of firmware updates for MIDItemp's later MP seri
 MT-16X) are covered by a later owner's manual ([ManualsLib](https://www.manualslib.com/manual/2618562/Miditemp-Mp-22-W.html))
 that does not name the MP-44. "Floppy drive version" suggests an MP-44 without a floppy drive existed (inferred).
 
+## Interesting strings
+
+From the 1.09 floppy-drive EPROM ([R1](https://wiki.jamtronix.com/mp-44/sources/index.md#R1)); curated, not every string. Addresses are CPU addresses, file
+offset + `0x8000` ([J3](#J3)). Texts end with a zero byte; a few carry display control bytes before them (a clear,
+a cursor position), not shown here. No credit, date or test-mode text was found ([K1](#K1)).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x80E9, 0x80FD | version | MIDI PLAYER MP-44; VERSION 1.09 | the start-up screen ([V3](#V3)) |
+| W2 | 0x83CD | errors | INVALID M-PRG(S); DELETED! | matrix programs found bad and cleared, likely a check of the battery RAM at start-up (inferred) |
+| W3 | 0x8538 | menu | PANIC, ROUTING, FILTER (LOC.), SPLIT/TRANSP., VELOCITY PROC., PRG.CH/VOLUME, TRANSPOSE, DELETE MPRG., FILTER (GLOB.), SEND DATA, FLAGS, REMOTE | the matrix functions, a `-` for each unused number; the position, counted from 0, is the function number (ROUTING 1 and PRG.CH/VOLUME 7 agree with [menu-map S16](https://wiki.jamtronix.com/mp-44/menu-map/index.md#S16) and [S17](https://wiki.jamtronix.com/mp-44/menu-map/index.md#S17)) |
+| W4 | 0x85CA | menu | PANIC, RECORD, SYNC, TEMPO, TIME SIGNATURE, MEMORY..., OUTPUT ASSIGNM., FILE ASSIGNMENT, REMOVE SONG, DIVISION, RMV.TEMPO/SIGN., JOB, MPF1, MPF2, LOAD MPF, ERASE FILE | the sequencer functions, numbered the same way (RECORD 1 to FILE ASSIGNMENT 9 agree with [menu-map S5](https://wiki.jamtronix.com/mp-44/menu-map/index.md#S5)–[S10](https://wiki.jamtronix.com/mp-44/menu-map/index.md#S10)); MPF1 and MPF2 look like slots for loaded function files (inferred; [U2](#U2)) |
+| W5 | 0x880E, 0x8821 | menu | MATRIX FN. SELECT; SEQ.FUNCTION SELECT | the two function pickers ([menu-map S15](https://wiki.jamtronix.com/mp-44/menu-map/index.md#S15), [S4](https://wiki.jamtronix.com/mp-44/menu-map/index.md#S4)) |
+| W6 | 0x8931 | status | POWER UP: Load ASSIGN.ASG; POWER UP: Load Songs | the start-up loading from the floppy ([B2](#B2)) |
+| W7 | 0x8B0D, 0x8E73, 0xD5D9, 0xDD7C | menu | \*.MPF; \MATRIX.M44; \ASSIGN.ASG; *.MID, *.MPJ | the file names and patterns the disk dialogues use ([file-formats X2](https://wiki.jamtronix.com/mp-44/file-formats/index.md#X2), [X4](https://wiki.jamtronix.com/mp-44/file-formats/index.md#X4), [X5](https://wiki.jamtronix.com/mp-44/file-formats/index.md#X5)) |
+| W8 | 0xC392 | menu | Create JOB? (ENTER); Edit JOB; FOOT-SWITCH; START; WAIT FOR STOP; WAIT FOR START; JOB calling itself! | the Job editor and its step types ([file-formats X4](https://wiki.jamtronix.com/mp-44/file-formats/index.md#X4)) |
+| W9 | 0x9C30 | menu | Send Data Out   #; 1:add 2:delete Byte; 3:dec/hex ENT:transm | a page that builds a string of bytes and sends it to an output (inferred) |
+| W10 | 0x8DB3 | status | *TRANSPARENT PANIC*; MAKE ROUTING FIRST! | panic and routing messages |
+| W11 | 0xE199 | errors | MIDI Data Error; MIDI Buffer full; invalid Tempo; Wrong File Format; Can't open File; DISK: read only … Bad Sector; Wrong Disk Format | MIDI and disk errors |
+
 ## Boot sequence
 
 | ID | Step | Tag |

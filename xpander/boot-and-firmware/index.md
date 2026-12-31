@@ -23,6 +23,29 @@ cassette software version. Oberheim issued updates as replacement EPROMs.
 | W1 | Xpander | MASTER PAGE, PAGE 2, VERSION | main processor, voice and cassette software versions | documented (owner's and service manuals) |
 | W2 | Matrix-12 | MASTER PAGE, PAGE 2, VERSION; PAGE 2 again | the software versions; then the copyright notice | documented (Matrix-12 owner's manual) |
 
+## Interesting strings
+
+From the Matrix-12 main 1.1 ([R3](https://wiki.jamtronix.com/xpander/sources/index.md#R3)) unless a row says Xpander main 1.2 ([R1](https://wiki.jamtronix.com/xpander/sources/index.md#R1)); curated,
+not every string. Addresses are CPU addresses: the Matrix-12 ROM at `0x6000`, the Xpander's at `0x8000`
+([J3](#J3)). Labels are fixed-width display fields with no end marker (the modulation sources are 5 characters); the
+rows here are split on those widths. Row IDs use X, as W is taken above.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| X1 | 0x6913 | version | VERSION, MAIN SOFTWARE VERSION -  ., CASS -  ., LOWER VOICE -  ., UPPER VOICE -  . | the version page, the digits filled in at run time ([W2](#W2)) |
+| X2 | 0x696B | credit | HI DAD! (C) 1985, MATRIX SOFTWARE COPYRIGHT 1985 OBERHEIM | the copyright notice shown after the versions ([W2](#W2)), with a greeting before it |
+| X3 | Xpander 0xFE8F, 0xFEDF | credit | MAIN PROCESSOR SOFTWARE VERSION -    ., … HI MOM! (C) 1984, XPANDER SOFTWARE COPYRIGHT 1984 OBERHEIM | the Xpander's version page ([W1](#W1)) and its notice, with the matching greeting |
+| X4 | 0x63D0 | errors | VOICE 0 PROCESSOR MALFUNCTION, VOICE 1 PROCESSOR MALFUNCTION | the voice-board check's messages, one per voice CPU on the Matrix-12 ([B4](#B4)) |
+| X5 | 0x6BEB | menu | MEMORY PROTECTED, RESET MEMORY?, (DOESN'T AFFECT PATCHES), YES, NO | the memory-reset question ([K1](#K1)) |
+| X6 | 0x708F | test mode | SERVICE, DAC OFFSET, DAC MONO, LEDS, DISP, VMEM, MEM, UNTUNE | the SERVICE page's items ([S1](#S1) to [S7](#S7), [B7](#B7)) |
+| X7 | 0x7308 | test mode | RAM, BAD, OK, TESTING - TO EXIT,, VMEM OK, VRAM BAD AND VROM BAD | the memory tests' results ([S1](#S1), [S2](#S2)) |
+| X8 | 0xD680 | test mode | TUNE, VCOS, PW, RES, VCF, VCA, ALL, … PASS, FAIL, RESET | the Tune page and its results |
+| X9 | 0x783C | errors | DATA COMPLETE, ABORTED, ERROR IN SINGLE PATCH DATA, … WRONG VERSION NUMBER, NOT A MATRIX-12 TAPE, CASSETTE SPEED TOO SLOW, CASSETTE SPEED TOO FAST | the cassette messages ([B7](#B7)) |
+| X10 | 0x600C | parameters | KEYBD, LAG, VEL, R VEL, PRESS, TRK 1 … RAMP1 … ENV 1 … PED 1, LFO 1 … VIB, LEV 1, LEV 2 | the modulation sources, then the destinations (VCO1 FRQ, VCF RES, LFO1 SPD …) |
+| X11 | 0xB939 | errors | COMPARING - CAN'T STORE, EDITING MULTIPLE VOICES - CAN'T STORE, … COMPARING - CAN'T CHANGE PATCHES; MAXIMUM OF 20 MODULATIONS PER VOICE (0xD04A) | edit-state refusals and the modulation limit |
+
 ## Boot sequence
 
 | ID | Step | Tag |

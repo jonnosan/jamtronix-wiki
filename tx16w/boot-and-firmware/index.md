@@ -29,6 +29,28 @@ built in 1999 (reported: [Cyclone FAQ](https://soniccharge.com/forum/topic/431-c
 | T6 | Lossless compressed audio files, AIFF read and write, incremental saving; reads ordinary 720 KB DOS disks | 1.0 | reported ([NuEdge](http://www.nuedge.net/typhoon2000/WhatIsTyphoon.htm), [Typhoon FAQ](http://www.pierregander.com/typhoon/typhoon1.html)) |
 | T7 | Import of Yamaha setups; a new low-pass filter table; fade, mix, reverse, emphasise and time-stretch; up to 20 filter tables (from 16); keys up to C8 | 2000 | reported ([NuEdge](http://www.nuedge.net/typhoon2000/WhatIsTyphoon2000.htm)) |
 
+## Interesting strings
+
+From `T8WSYS.SYS` of OS 2.06 ([R2](https://wiki.jamtronix.com/tx16w/sources/index.md#R2)); curated, not every string. Addresses are run-time addresses (file
+offset + `0x400`, [J3](#J3)). The resident file holds little text: the error messages, the start-up screens and the
+names of the files it loads; the page and job names are not in it as plain text.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x21DE | version | *****        YAMAHA  TX16W         ***** | the start-up banner |
+| W2 | 0x2208 | status | EMPTY >           < FULL | a bar gauge's ends, shown beside the banner while the OS loads (inferred) |
+| W3 | 0x2222 | status | ***** READY !!!  Hit function key  ***** | the home screen once the OS is in ([B4](#B4), [menu-map S1](https://wiki.jamtronix.com/tx16w/menu-map/index.md#S1)) |
+| W4 | 0x224C | loader | T8WSYS  SYS, FILSYS  SYS, BC       SYS | file names in the disk's 8.3 form: the OS itself ([B2](#B2)), its curve tables ([file-formats X1](https://wiki.jamtronix.com/tx16w/file-formats/index.md#X1)), and a third file whose job was not found |
+| W5 | 0x226C | version | LM8953, Y LM T8W | identification words; LM8953 is very likely Yamaha's internal project code for the unit (inferred) |
+| W6 | 0x2554 | version | VERSION **.** | the version screen's template, the digits filled in at run time (inferred) |
+| W7 | 0xA4A | voices | i n i t   v o i c e | the default voice name, stored with a space after each letter |
+| W8 | 0xE65 | errors | FD not ready, FD hardware error, … File not found, Illegal file format, MIDI buffer full, … Partner wave data is missing, … File copy protected !!!, Function is not available !! | the message table, disk errors first, then MIDI and wave memory |
+| W9 | 0x22EC | errors | RS422 not ready, RS422 receive error | the fast serial port's errors ([midi-undocumented U9](https://wiki.jamtronix.com/tx16w/midi-undocumented/index.md#U9)) |
+| W10 | 0x234C | status | MIDI wait  ENTER key is break, MIDI bulk rejected by dev# conflict ! | waiting for a bulk dump, and refusing one sent to another device number |
+| W11 | 0x23C0 | status | wave memory ****** BL used ***** BL free | the wave-memory use display, in blocks |
+
 ## Boot sequence
 
 | ID | Step | Tag |

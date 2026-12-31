@@ -12,6 +12,28 @@
 What 2.0E and 3.00a change over 2.0 is not published. MAME also has the Quasimidi Sirius (2.03, 2.05a) on the same
 machine, and the Quasar and TechnoX on an 8052-class one ([qmquasar.cpp](https://github.com/mamedev/mame/blob/master/src/mame/skeleton/qmquasar.cpp)), which may share code (inferred).
 
+## Interesting strings
+
+From OS 2.0E ([R1](https://wiki.jamtronix.com/rave-o-lution-309/sources/index.md#R1)); curated, not every string. Addresses are file offsets; every row is in bank 0
+(`0x00000`–`0x0FFFF`), where they equal the CPU's code addresses ([J3](#J3)). The board test's words are German.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x2176 | version | 2.00e | the version text ([V3](#V3)), also sent in the identity reply ([midi-undocumented U6](https://wiki.jamtronix.com/rave-o-lution-309/midi-undocumented/index.md#U6)) |
+| W2 | 0x217C | version, credit | RAVE-O-LUTION309 by QUASIMIDI, Version No., Expanded: | the start-up and version screens ([K2](#K2)) |
+| W3 | 0x21BC | errors | DSP Init Error! | shown when the effects DSP fails to start (inferred) |
+| W4 | 0x21CE | status | Initialize All?, Initialize... | the power-on initialise ([K1](#K1)) |
+| W5 | 0xE0DA | test mode | QM309 Board-Test, Display-Test, RAM-Test, RAM-Datenfehler, RAM-Adressfehler, RAM ok, ROM-Test, ROM-Fehler, Eprom ok | the board test's first steps: data and address errors in RAM, then the ROM ([K2](#K2), [J5](#J5)) |
+| W6 | 0xE15E | test mode | EXP1-Test, kein EXP1?, EXP1-Fehler, EXP1 ok, EXP2-Test …, MIDI-IN/OUT Fehler, MIDI-THRU Fehler, MIDI ok, Panel-Test, Panel-Fehler, Panel ok, Board-Test Ende | the board test's later steps: the two expansion slots ("kein": none fitted), a MIDI loop and the panel ([K2](#K2)) |
+| W7 | 0x299C | status | System-Exclusive message received | the SysEx receive message |
+| W8 | 0x1CE8 | menu | Select Edit, [Snd][Set] [Mix], [Pattern] [Song], [FX1] [FX2] [EQ], [Pads] [System] | the edit-select page |
+| W9 | 0x7E6B | menu | Edit System/Midi, Sys.Chan:, Local:, MidiSync:, RxPrgChg:, RxParam:, TxPrgChg:, TxParam:, TxClock:, M.Tune: | the system and MIDI page |
+| W10 | 0x84D8 | algorithms | Room1, Room2, Room3, Hall1, Hall2, Plate, Delay, PanDelay, Chorus1 … Chorus4, FbChorus, Flanger, ShDelay, FbDelay | the effect types, 8 characters each |
+| W11 | 0x9C6E | voices | D_Kick1, 808Kick1, 909Kick1, … MoogBDrm, … 606Snare, 808Snar1, … MS20_Snr, … 909HiHat, 606HiHat, … Metronom, MoogWav1 | the drum and wave names, 8 characters each |
+| W12 | 0xBCB5 | menu | Store Patt.?, Init Song?, Send Temp?, Send Sounds?, Send Songs?, Send All?, Copy Motif?, Clear Seq?, Init Ext?, [ok] [cancel] | the store, send and init prompts ([U3](#U3)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

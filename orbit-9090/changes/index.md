@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/orbit-9090/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C10 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/orbit-9090/panel.json), [menu-map.md](https://wiki.jamtronix.com/orbit-9090/menu-map/index.md#panel) | Front panel drawing from the operation manual's panel drawing |
 | C9 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/orbit-9090/boot-and-firmware/index.md), [file-formats.md](https://wiki.jamtronix.com/orbit-9090/file-formats/index.md), [hardware.md](https://wiki.jamtronix.com/orbit-9090/hardware/index.md), [midi-documented.md](https://wiki.jamtronix.com/orbit-9090/midi-documented/index.md) | Tag line on single-source tables |
 | C8 | 30 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/orbit-9090/menu-map/index.md#N9), [README.md](https://wiki.jamtronix.com/orbit-9090/index.md) | Edit-menu rules for scripts; release dates tagged |

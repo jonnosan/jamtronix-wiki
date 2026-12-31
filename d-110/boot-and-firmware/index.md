@@ -24,6 +24,30 @@ its author). Roland never published an image.
 | H5 | 1.07 | — | matches the 1M-type mask ROM; 1.07 or later is needed with the LH5310-DJ tone ROM | documented (service notes) |
 | H6 | 1.10 | 30 Aug 1988 | the last build found | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_d10.cpp)) |
 
+## Interesting strings
+
+From the 1.06 program EPROM ([R1](https://wiki.jamtronix.com/d-110/sources/index.md#R1)); curated, not every string. Addresses are file offsets, which are
+the CPU's own from `0x1000` up; the test mode's text, below `0x1000`, runs through the bank window at `0x8000` plus
+the offset ([J3](#J3), [J6](#J6)). The display has two lines of 16 characters, and most screens are stored as both
+lines back to back, padded with spaces; a / here marks the line break.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x2206 | version, date | D-110  ver1.06 / Apr.  5, 1988 | the version screen of the three-key start ([K2](#K2), [V1](#V1)) |
+| W2 | 0x2227 | credit | by S.Ishida, T.Khono | the programmers' credit, straight after the version string; whether it is ever shown was not traced |
+| W3 | 0x1F7C | debug, date | D-110, mon 3/14; 88/03/14 (`0x1F41`) | the serial monitor's name and its date, 14 March 1988 (inferred from the form) ([M1](#M1)) |
+| W4 | 0x1F4B | debug | load ok, adrs err, sum err, hex err, #break at: | the serial monitor's load and break messages ([M1](#M1)) |
+| W5 | 0x0A0A | test mode | D-110 TEST MODE / analog out test, all switch ok (`0x0A78`) | the factory test mode's title and key test ([K1](#K1), [M3](#M3)) |
+| W6 | 0x0B63, 0x0C19, 0x0CBE | test mode | Multi out, Acou Piano Right, Tom+Reverb Centr | the output tests: the Multi outs, a piano tone on each output, the reverb ([K1](#K1)) |
+| W7 | 0x0D35 | test mode | D/A Msb Adjust | the D/A adjust step ([K1](#K1)) |
+| W8 | 0x0D91 | test mode | MIDI OUT/IN OK / check THRU, MIDI OUT/IN ERR! / [EDIT]:retry | the MIDI loop-back test ([K1](#K1)) |
+| W9 | 0x0E6A | test mode | ram card test / insert M-256D, RAM test / data will clear, r/w error! | the card and internal RAM tests, which erase what they test ([K1](#K1)) |
+| W10 | 0x07AC | menu | INITIALIZE MODE / Are you sure ?, All Internal / Data Initialized (`0x07FE`) | very probably the factory restore ([K3](#K3)) (inferred) |
+| W11 | 0x07DD | status | Check / Internal Battery | the low-battery warning ([B4](#B4)) |
+| W12 | 0x406A | errors | Exclusive Data / Checksum Error, Handshake Mode / Sequence Error, Handshake Mode / Timeout Occured | SysEx receive errors, spelling as in the image |
+
 ## Boot sequence
 
 | ID | Step | Tag |

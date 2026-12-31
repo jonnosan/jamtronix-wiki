@@ -14,6 +14,29 @@ ROMs fitted (reported: [K1000.net](https://www.k1000.net/upgrades/upgradeprocess
 16-bit sum of its other bytes; the OS's own check was not found (reported:
 [yuyoi/Kurzweil-1000-Rosetta](https://github.com/yuyoi/Kurzweil-1000-Rosetta/blob/main/docs/FINDINGS.md)).
 
+## Interesting strings
+
+From OS 2.1, the two chips interleaved ([R3](https://wiki.jamtronix.com/k1000/sources/index.md#R3), [J1](#J1)), and its keyscan program ([R4](https://wiki.jamtronix.com/k1000/sources/index.md#R4));
+curated, not every string. Addresses are the 2.1 image's own (it runs at 0, [J3](#J3)); W12 is a file offset in the
+keyscan program. The Test Supervisor's menu items are 15-character fields run together.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x10ADE | credit, date | KMS 1000 Diagnostics V1.00 9/29/87 Tim Thompson | the diagnostics' name, version, date and author, at the start of the Test Supervisor |
+| W2 | 0x10C51 | test mode | KURZWEIL 1000 TEST SUPERVISOR | its title ([K1](#K1), [B2](#B2)) |
+| W3 | 0x10CB0 | test mode | RUN ALL TESTS, RUN SELF TESTS, RUN LCD TEST, RUN BUTTON TEST, RUN MIDI TEST, RUN SINE WAVE T, RUN BATTERY TST, TEST SEL MENU, CONFIGURE MENU, ERROR STATS, EXIT SUPERVISOR | its main menu ([menu-map S4–S14](https://wiki.jamtronix.com/k1000/menu-map/index.md#S4)) |
+| W4 | 0x11DAD | errors | PGM ROM LB CHECKSUM ERR U32, PGM ROM HB CHECKSUM ERR U21, SU ROM LB CHECKSUM ERR U33 … RAM HB ADDRESS ERR U19, LB BATTERY BACKUP ERROR U30 | the Test Supervisor's failure messages, naming the chip; so the diagnostics check the program and SETUP ROMs' sums ([Q2](#Q2) asks about the OS's own check) |
+| W5 | 0x0AB4 | errors | SVMM | the version-mismatch stop ([B4](#B4), [menu-map S3](https://wiki.jamtronix.com/k1000/menu-map/index.md#S3)) |
+| W6 | 0x16260 | version | Engine: v%1d.%02d Setups: v%1d.%02d | the version display behind "Show Version?" (0xE921) |
+| W7 | 0x07AC | debug | SR D0 D1 … D7 A0 … A4 DP FP SP PC, REG-, VREG+, MEM-, MEM+, MEMW, M->M, R->M, RSET | register names and commands of a small debug monitor (inferred); entry not found |
+| W8 | 0x8FDF | debug | MIDI Scope, any button quits; %6ld Note On Ch%2d Kn%3d Kv%3d … %6ld Sys Excl, %6ld Clock | a MIDI monitor that lists incoming events with a time stamp (from 0x8E38); entry not found (inferred) |
+| W9 | 0x84F3 | status | Remote Connect, Device ID %d | the screen while a computer is connected over SysEx (inferred) |
+| W10 | 0x94B0 | parameters | Memory Block, Object Index, Master Table … Program, Sound Layer, ASR Parameter Block … MXR Parameter Block | the names of the object types in a SETUP, beside their four-letter tags MBLK, INDX, MTBL … MXRB (0x9343) ([B5](#B5)) |
+| W11 | 0xE975 | menu | Reset 1000?, Delete All Prgs?, WARNING! Delete everything? (0x15C91) | menu questions that reset the unit or delete every RAM program, and a warning; which page holds them is not traced |
+| W12 | file 0x2000 | version | KMSI PORTABLE KEYBOARDS 2.0 | the keyscan program's name ([V4](#V4)) |
+
 ## Boot sequence
 
 From the 2.1 code (the boot routine at `0xADC`), which agrees with the GX's ([yuyoi/Kurzweil-1000-Rosetta](https://github.com/yuyoi/Kurzweil-1000-Rosetta/blob/main/docs/FINDINGS.md)); untried on a unit:

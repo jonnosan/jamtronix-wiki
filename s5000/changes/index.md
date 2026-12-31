@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C10 | 31 Dec 2026 | [panel-s6000.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s5000/panel-s6000.json) | S6000 remote panel drawn from listing photos |
 | C9 | 31 Dec 2026 | [panel-s5000.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s5000/panel-s5000.json) | S5000 front panel drawn from a listing photo |
 | C8 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/s5000/index.md), [midi-documented.md](https://wiki.jamtronix.com/s5000/midi-documented/index.md#G13), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s5000/ghidra-labels.csv) | SysEx key presses traced into the panel key queue |

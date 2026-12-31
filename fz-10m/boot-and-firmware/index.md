@@ -13,6 +13,28 @@
 
 No image is linked: Casio never issued one for download. A full disassembly of the FZ-1 OS (about 1 MB of source) and a help file on its ROM routines have been shared on an owners' site; they were not read for this page, and are not linked because they are made from the ROM image (reported).
 
+## Interesting strings
+
+From ROM version B, the two EPROMs interleaved ([R1](https://wiki.jamtronix.com/fz-10m/sources/index.md#R1)); curated, not every string. Addresses are the
+linear addresses with the image loaded at `F000:0000` ([J3](#J3)), so `0xF0000` is the image's first byte. Menu
+items are 22-byte records: 16 characters of text, then 6 bytes of menu links (inferred).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0xFFFF5 | credit | HIROYUKI | the eight-letter signature right after the reset jump ([V6](#V6), [B3](#B3)); a given name, very likely a programmer's (inferred) |
+| W2 | 0xFBD02 | version | CASIO, DIGITAL SAMPLING, SYNTHESIZER | the banner at power-on ([B2](#B2)) |
+| W3 | 0xFDC99 | version | - ROM ver.[B] - | the version line among the System Tools items ([K1](#K1)) |
+| W4 | 0xFDC41 | test mode | [OPT  SOFTWARE], [SYSTEM  TOOLS], [FLOPPY  CHECK], [LCD     CHECK] | the main-menu items for loaded programs ([U2](#U2)) and the power-on System Tools ([K1](#K1)) |
+| W5 | 0xFF776 | test mode | [READ SEC=****], [WRIT SEC=****], FDC READ ERROR, FDC WRITE ERROR | FLOPPY CHECK's read and write of one sector ([K1](#K1)) |
+| W6 | 0xFD2F9 | menu | MAIN MENU, [SOURCE SELECT], [SAMPLING], [WAVE SYNTH], [VOICE EDIT], [BANK EDIT], [EFFECT/MIDI], [DATA DUMP] … | the main menu and its sub-items (spacing inside the brackets shortened here) |
+| W7 | 0xFA89F | menu | -- PORT DUMP --, -- MIDI DUMP --, -- DISK DUMP --, DUMP DEV = ****, DISKPORTMIDI, [ REMOTE MODE ] | the dump device choice (4-letter fields: DISK, PORT, MIDI) and the remote mode screen ([J5](#J5)) |
+| W8 | 0xFA814 | status | FULL-DATA-FZ | the name given to a full dump ([V6](#V6)) |
+| W9 | 0xF4CE7 | errors | DISK ERROR, FILE NAME EXIST, NO DISK SPACE, FILE NOT FOUND, DISK PROTECTED … BANK No. ERROR, ERROR OPERATION | the disk and dump errors, 16-character fields |
+| W10 | 0xF71A8 | parameters | SIN, SAW UP, SAW DOWN, TRIANGLE, SQUARE, RANDOM | the LFO waveforms, 8-character fields |
+| W11 | 0xF95D7 | parameters | SAW-TOOTH, SQUARE, PULSE, DOUBLE SIN, SAW-PULSE, RANDOM | the preset waves for wave synthesis, 10-character fields |
+
 ## Boot sequence
 
 | ID | Step | Tag |

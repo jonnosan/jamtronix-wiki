@@ -8,6 +8,30 @@
 
 Lexicon published no image.
 
+## Interesting strings
+
+From 2.00 ([R1](https://wiki.jamtronix.com/lxp-15/sources/index.md#R1)); curated, not every string. Addresses are CPU addresses ([M1](https://wiki.jamtronix.com/lxp-15/hardware/index.md#M1)): plain
+ones are in the image's first 32 KB bank; those written `2:` are in its second half, run at the same addresses (file
+offset = address + 0x8000). Names and labels are fixed-width, space-padded fields; the second half also has C-style
+format strings (`%-12.12s`), which suggest the program was written in C (inferred).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x1165 | version, credit | …exicon LXP-15  Version 2.00, Copyright 1994 Lexicon, Inc. | the power-up message ([B1](#B1)); the "L" is a byte `0x08`, very likely a custom character for the logo (inferred) |
+| W2 | 0x026A | status | Hi! This is Bank A., Bank B, here. | in the code both banks share, the answers of the bank test ([G9](#G9)) (inferred) |
+| W3 | 0x0EDF | test mode | LXP-15 Diagnostics, Turn ADJUST to select test., Press VIEW to start | the diagnostics' opening screen ([K1](#K1)) |
+| W4 | 0x12FE | test mode | Pre-burnin Test, incl Clear RAM; Post-burnin Test; Rep Test - runs until failure; Bank Test; Base ROM Test … Audio DRAM Test (takes 25 seconds); Clear All RAM, (inits registers); Go To System (skip diags) | the diagnostics items as the display names them ([G1](#G1) to [G33](#G33)) |
+| W5 | 0x171E | debug | mumble, poop, scu | loose text just before the "Interrupt Test" label, with no use found; very likely a programmer's leftover (inferred) |
+| W6 | 0x1D46 | test mode | No way. | just before "Slave Reset Test" ([G25](#G25)); very likely shown when that test is refused (inferred) |
+| W7 | 0x0020 | test mode | Passed, Failed | the result words of the diagnostics, Clear All RAM among them |
+| W8 | 0x07A7 | status | MIDI Error, Register Store Received, MIDI Store Failed: Memory Protected, All Registers Dump Received, Dump Failed: Memory Protected | what a SysEx store or dump puts on the display ([MIDI](https://wiki.jamtronix.com/lxp-15/midi-documented/index.md)) |
+| W9 | 0x4313 | algorithms | Large Hall, Bright Hall, Chamber, Smacko!, Big Plate, Mega Gate, 6VoiceChorus, Glub...Glub., Elvis Gate … Bypass | the presets' 12-character names, one per 0x43-byte preset record |
+| W10 | 0x703B | parameters | Delay 1, Feedbk3, Pitch Intrvl, Decay Time, Room Size, Diffusion, Patch Src 1, Threshold 1, Patch Dest 1 … MIDI Channel, Disp Cntrast, Mem Protect | each parameter's 7-character and 12-character names, in pairs |
+| W11 | 2:0x15BE | menu | %s %-3d Name Edit: %-12.12s, Store into Register %-3d %-12.12s ?, Stored Register …, SysEx Transmit | the store, name and SysEx-send pages' format strings |
+| W12 | 2:0x2F15 | parameters | InLevel, Foot 5 … Foot 1, Hi Note, LowNote, LFO Out, Tempo, PchBend, Aftrtch, Velocty … Breath, Mod Whl | the patch sources, 8-byte fields in reverse order |
+
 ## Boot sequence
 
 | ID | Step | Tag |

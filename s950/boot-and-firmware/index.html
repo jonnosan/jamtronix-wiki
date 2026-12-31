@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Akai S950: Boot and firmware", "url": "https://wiki.jamtronix.com/s950/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Akai S950: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Akai S950: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/s950/boot-and-firmware/"><meta property="og:description" content="Akai S950: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/s950.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Akai S950: Boot and firmware", "url": "https://wiki.jamtronix.com/s950/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Akai S950: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Akai S950: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/s950/boot-and-firmware/"><meta property="og:description" content="Akai S950: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/s950.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#reset-a-program-loader-on-the-midi-port">Reset: a program loader on the MIDI port</a></li><li><a href="#debug-monitor-on-cpu-traps">Debug monitor on CPU traps</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S950 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s950/">S950</a> › Boot and firmware · last changed 30 Dec 2026 (f64c178) · <a id="report" data-title="S950 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s950/boot-and-firmware.md">GitHub</a> · <a href="/s950/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S950: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/s950/boot-and-firmware/ (last changed 30 Dec 2026, f64c178). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s950/" >Overview</a><a href="/s950/midi-documented/" >Documented MIDI</a><a href="/s950/midi-undocumented/" >Undocumented MIDI</a><a href="/s950/hardware/" >Hardware</a><a href="/s950/boot-and-firmware/" class="on">Boot and firmware</a><a href="/s950/file-formats/" >File formats</a><a href="/s950/menu-map/" >Menu map</a><a href="/s950/sources/" >Sources</a><a href="/s950/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s950-boot-and-firmware">Akai S950: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#reset-a-program-loader-on-the-midi-port">Reset: a program loader on the MIDI port</a></li><li><a href="#debug-monitor-on-cpu-traps">Debug monitor on CPU traps</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S950 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s950/">S950</a> › Boot and firmware · last changed 31 Dec 2026 (786af5c) · <a id="report" data-title="S950 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s950/boot-and-firmware.md">GitHub</a> · <a href="/s950/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S950: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/s950/boot-and-firmware/ (last changed 31 Dec 2026, 786af5c). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s950/" >Overview</a><a href="/s950/midi-documented/" >Documented MIDI</a><a href="/s950/midi-undocumented/" >Undocumented MIDI</a><a href="/s950/hardware/" >Hardware</a><a href="/s950/boot-and-firmware/" class="on">Boot and firmware</a><a href="/s950/file-formats/" >File formats</a><a href="/s950/menu-map/" >Menu map</a><a href="/s950/sources/" >Sources</a><a href="/s950/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s950-boot-and-firmware">Akai S950: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>The OS is in two EPROMs; the S900's disk-booted updates are built in (<span class="t t-documented">documented</span>; <span class="t t-reported">reported</span>:
 <a href="https://www.muzines.co.uk/articles/akai-s950-digital-sampler/16">Music Technology, Jan 1989</a>). All three were read
@@ -74,6 +74,101 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tbody>
 </table></div>
 <p>No release dates are known. Size and SHA-256 are in <a href="/s950/sources/#firmware-builds-read">Sources</a>.</p>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From 1.0a, the joined image (<a href="/s950/sources/#R1">R1</a>); curated, not every string. Addresses are offsets in the joined
+image, which are also the runtime addresses (<code>0000:0000</code>, <a href="#J3">J3</a>). Screen texts are stored as fixed-width runs,
+one 40-character display line after another, with <code>*</code> before each field the cursor can stop on.</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x9FAF</td>
+<td>version</td>
+<td>AKAI S950 1.0  xxxx Kwords installed … AKAI professional</td>
+<td>the start-up screen; the memory size is filled in at <code>xxxx</code> (<a href="#B1">B1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0x0513</td>
+<td>debug</td>
+<td>DIVIDE ERROR.</td>
+<td>a divide fault's message; divide faults go to the trap monitor (<a href="#D1">D1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0x1153</td>
+<td>test mode</td>
+<td>45 46 47 48 … 49 50 51 … L1 L2 L3 … H4 H5 H6, Bad IC##, RAM test, RAM OK</td>
+<td>the trap monitor's RAM test: the 2-character chip names it reports, then its messages (<a href="#D2">D2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0x02A6</td>
+<td>menu</td>
+<td>PROGRAMS. Scroll with knob. Select with single key … Select with two digits</td>
+<td>the program list's help line</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0x1ED0</td>
+<td>menu</td>
+<td>*HDunit1 *Park_ *Rename Floppy … *01 VOLUME … *02 *Clear mem &amp; load disk (1), … Load disk (2), Clear prev (3)</td>
+<td>the DISK pages, hard disk included (<a href="/s950/menu-map/#S12">menu-map S12</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0x19BB</td>
+<td>menu</td>
+<td>*01 ME35T Audio trigger to MIDI unit *Send settings _ *Read settings _</td>
+<td>the UTILITY page for the ME35T (<a href="/s950/menu-map/#S6">menu-map S6</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0x5172</td>
+<td>parameters</td>
+<td>*01 … PROGRAM … *02 *MIDI prog … *03 KEYGROUP … *Put_ *Get_ … *05 *Soft sample</td>
+<td>the EDIT PROGRAM pages (<a href="/s950/menu-map/#S5">menu-map S5</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0x799F</td>
+<td>parameters</td>
+<td>*14 STRETCH *New name NEW SAMPLE *200% *D-time 1000 *Auto D_ *Mon1/pol2 2 *Do_</td>
+<td>the time-stretch page of EDIT SAMPLE (<a href="/s950/menu-map/#S4">menu-map S4</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0x131D</td>
+<td>parameters</td>
+<td>*01 Basic MIDI channel … *02 MIDI … TEST … *05 Control by MIDI(1) RS232(2) … RS232 Baud rate 9600</td>
+<td>the MIDI pages; TEST is the test note (<a href="/s950/menu-map/#S7">menu-map S7</a>, <a href="/s950/menu-map/#S8">S8</a>, <a href="/s950/menu-map/#S11">S11</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0x9B29</td>
+<td>errors</td>
+<td>OOPS! Too many samples in memory. … OOPS! Disk is write-protected. … ENOUGH ALREADY!</td>
+<td>the error messages, as on the S900</td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>0x47BE</td>
+<td>status</td>
+<td>Waiting for digital leader</td>
+<td>shown while waiting for incoming data; which input is not traced</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -277,8 +372,8 @@ Untried.</p>
 <td>Which keys reach port B at reset, and the loader's baud rate</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">S950 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s950/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s950/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s950/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s950/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s950/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s950/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s950/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s950/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">S950 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s950/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s950/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s950/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s950/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s950/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s950/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s950/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s950/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

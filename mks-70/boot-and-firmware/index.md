@@ -31,6 +31,30 @@ the keyboard, [altstrument's JX-10 page](https://altstrument.org/devices/roland-
 [awesome list](https://github.com/Lapin/awesome-music-gear-firmware#roland) has no Super JX entry (both searched 28 Dec
 2026).
 
+## Interesting strings
+
+From ROM A 1.08 ([R1](https://wiki.jamtronix.com/mks-70/sources/index.md#R1)); curated, not every string. Addresses are CPU addresses, file offset + `0x8000`
+([J3](#J3)). The long messages are 32-character blocks, two display lines of 16, stored back to back with no
+terminator, so a row's address is the start of its block; the tone-parameter names are 10-byte fields and the
+short messages 16 characters with two bytes between each. Rows use X because W is taken by the Vecoven table.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| X1 | 0xEC92 | version | ******  ROLAND  MKS-70  ******** | the sign-on ([B1](#B1), [B3](#B3)) |
+| X2 | 0xECD2, 0xECF2 | credit | PROGRAMED  BY  TAKAHARU  FUKUI; 89/ 6/ 7 VER 1.08 ( GALLEY     ) | the programmer's credit, and the build line: version 1.08, dated 7 June 1989 (the date order is inferred); `VER 1.08` is the sign-on's version ([B3](#B3)) |
+| X3 | 0xED12, 0xED32 | credit | THANKS  ERIC & ADRIAN; FU-25B MAKOTO | thanks, in two more blocks |
+| X4 | 0xED52, 0xED72 | credit | MIDI SOUND MODULE ROLAND  MKS-70; DESIGNED  BY  YOSHIAKI  HAYASHI; HARDWARE  BY  YOSHIHIRO  TANAKA; SPETIAL THANKS TO MIHOKO ASAKURA | the product line and the design, hardware and thanks credits; how these credit blocks are shown: entry not found (inferred) |
+| X5 | 0xEDD2 | credit | HELLO  I'M SUPER JX SOUND MODULE | a greeting block; where it is shown: entry not found (inferred) |
+| X6 | 0xEDF2 | status | *******  BEND RANGE 12   *******, *******  BEND RANGE  2   ******* | two bend-range banners; what shows them: entry not found (inferred) |
+| X7 | 0xEC32, 0xEC72 | menu | COPY CARTRIDGE TO INTERNALMEMORY; COPY INTERNALMEMORY TO CARTRIDGE; MASTER TUNE         A=     HZ | cartridge copy prompts and the master tune page |
+| X8 | 0xEA54 | status | WRITE  TONE, LOAD  COMPLETE, INSERT CARTRIDGE, MEMORY PROTECTED, MEMORY  ERR, MIDI  BULK DUMP, MISMATCH, BULK DUMP ERROR | short messages for writing, the cartridge and bulk dumps |
+| X9 | 0xE41A | parameters | 11 A / B  BALANCE, 12 DUAL DETUNE, 13 UPPER SPLIT POINT … 54 CHASE PLAY SWITCH | the patch edit parameters, numbered as on the panel ([J5](#J5)) |
+| X10 | 0xE77D | parameters | 12 CONTROL CHANNEL, 13 PATCH PROG CHANGE, 14 SYSTEM EXCLUSIVE, 22 A PROG CHANGE … 34 B MIDI VOLUME | the MIDI settings |
+| X11 | 0xEEE2 | parameters | DCO1 RANG, DCO1 WF, DCO1 TUNE … VCF FREQ, VCF RES … ENV2 KEY, VCA MODE | the tone edit parameters |
+| X12 | 0xF10E | voices | PIANO 1, E.GRAND 1, PIANO 3, CELLO SECT, ARCO STRNG … | the factory tones, a name at the head of each tone record ([J5](#J5)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

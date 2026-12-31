@@ -20,6 +20,30 @@ Read here: the boot ROM 1.50B and OS 3.53 ([R1 to R3](https://wiki.jamtronix.com
 | V7 | Boot ROM 1.50B | a resident kernel, not only a loader: reset and 68302 set-up, a start-up test, the disk and SCSI drivers, the MIDI port's interrupt, a task scheduler, the service test pages and a serial monitor (B7 to B11) | code |
 | V8 | OS 3.53 | a RAM overlay linked into that kernel through a table of handler pointers and the scheduler; it has no reset vectors and no MIDI interrupt of its own, and reaches MIDI and the I/O through calls into the ROM | code |
 
+## Interesting strings
+
+From the boot ROM 1.50B, the two EPROMs joined ([R1](https://wiki.jamtronix.com/asr-10/sources/index.md#R1)); curated, not every string. Addresses are the
+CPU's, with the ROM at `0xFFF80000` ([J3](#J3)). Much of the display text is stored as single words and fragments,
+zero-terminated, from which the screens are very probably built (inferred); the start-up messages are 22-character
+fields padded with spaces, the ESP test names 12-character fields and the envelope names 13-character fields, both
+with no terminator.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0xFFFB8FBC | loader | ENSONIQ ASR-10, LOADING SYSTEM, O. S. NOT ON DISK | the start-up screen and the OS load from disk ([B1](#B1), [B3](#B3)); PLEASE INSERT DISK is just before, at `0xFFFB8F76` |
+| W2 | 0xFFFB907C | loader | SCSI INSTALLED, SEARCHING FOR SCSI DEV | the start-up with SCSI fitted ([B2](#B2)) |
+| W3 | 0xFFFB901C | errors | BAD DISK/NOT EPS DISK, DISK OPERATION SUCCESS, INCOMPATIBLE O.S. DISK, INCOMPATIBLE ROM | the boot loader's results; which check gives which message was not traced ([B9](#B9)) |
+| W4 | 0xFFF8242E | errors | RAM VERSION MISMATCH, INCOMPATIBLE OVERLAY, WRITE VERIFY ERROR, OVERLAY MISMATCH-ROM | the ROM and OS versions disagreeing ([B9](#B9)) |
+| W5 | 0xFFF87C86 | test mode | RAM TEST1 FAILED XXXXH, RAM TEST2 FAILED XXXXH, RAM FAILED AT XXXXXXH | the start-up RAM test's failures; the X's are very probably filled with the address at run time (inferred) ([B8](#B8)) |
+| W6 | 0xFFF853E0 | test mode | LOW VOLTAGE, HIGH VOLTAGE, ESP RAM TEST | the ESP TESTS page's three tests ([K2](#K2), [B8](#B8)) |
+| W7 | 0xFFF8101C | test mode | GPR MONITOR, INSTRUCTION MONITOR, GPR, TEST, A/D TO D/A, DC OFFSET, MIDI LOOP, PASS, FAIL, COUNT | the hidden service pages' words ([K2](#K2)) and the serial monitor's ([B11](#B11)); A/D TO D/A is not among the pages listed, perhaps a loop-through test of the converters (inferred; entry not found) |
+| W8 | 0xFFF813E7 | test mode | SOFTWARE INFORMATION, ESP TESTS (`0xFFF814F4`), CALIBRAT (`0xFFF812D3`), - HANDS OFF (`0xFFF81194`) | more of the hidden pages, and the key calibration ([K2](#K2), [B4](#B4)) |
+| W9 | 0xFFF81417 | updater | LOAD OS DISK-HIT ENTER, READING OS INTO MEMORY, WRITING OS TO DISK, COPY OS DONE. ANOTHER? | COPY OS TO DISK ([U1](#U1)); COPY OS TO SCSI DRIVE? is at `0xFFF82206` |
+| W10 | 0xFFF80592 | errors | SCSI ERROR - UNKNOWN, UNCONNECTED SCSI DEV, NOT AN EPS SCSI DEV | SCSI failures |
+| W11 | 0xFFF83508 | parameters | CURRENT VALUE, FULL ON, ALL ZEROS, FULL VELRANGE, SLOW STRING, PIANO DECAY, PERCUSSION … WIND PITCH, REVERB, SAVED | envelope templates (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

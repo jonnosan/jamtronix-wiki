@@ -25,6 +25,28 @@ The K2000 OS 2.0J and setup v12ts, as dumped from their four EPROMs in a MAME RO
 | L3 | Chip labels | each EPROM is labelled with its half, the version (V2.0J for the OS, V12TS for the setup) and a four-hex-digit code | reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
 | L4 | Sample ROMs | the factory sound ROMs are separate chips, not part of the OS or setup image | reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
 
+## Interesting strings
+
+From the K2000 OS 2.0J ([R1](https://wiki.jamtronix.com/k2000/sources/index.md#R1)); the K2500 and K2600 sets were not mined. Curated, not every string.
+Addresses are run-time addresses, with the image at `0x100000` ([J3](#J3)). The diagnostics' item names are
+12-byte fields (11 characters and a zero).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x16E67E | version | Welcome to the K2000!, Version %ld.%02ldJ | the start-up screen; the J marks the Janis-board build ([V2](#V2)) |
+| W2 | 0x16E6A7 | status | Waiting for keyscanner..., You have old keyscan software., Battery voltage is low. (%x.%x volts) | start-up checks of the panel processor and the battery ([D6](#D6)) |
+| W3 | 0x1A5074 | menu | HARD RESET, DIAGNOSTICS | the menu offered with 1, 2 and 3 held at power-on ([K2](#K2), [D5](#D5)) |
+| W4 | 0x1A58D7 | test mode | K2000J Diagnostic. Ver (1.0), 1-BurnIn 2-Forever ENTER-Single, Test Abort. Please Power Reset..... | the diagnostics' title, modes and abort ([D1](#D1), [D2](#D2), [D4](#D4)) |
+| W5 | 0x1A5102 | test mode | Boot EPROM, Setup EPROM, PSRAM, I/O Port, Interrupt, Audio Board, MIDI Uart, Floppy … Janis&Hobbs, SamplingOpt, Sine Wave, Sound ROM, Sound RAM, 1st NVRAM, 2nd NVRAM | the test items ([D3](#D3)) |
+| W6 | 0x1A5609 | test mode | Hob1 ch Regs, Hob1 sum Reg, Hob1 Dither … JanMEM Signe, H1 REG Signe, Hobbes GCR | the sound-chip register and signature tests (Hobbes and Janis chips) |
+| W7 | 0x1A5820 | test mode | (to cancel: turn off the K2000), Now turn the power switch off and back on and your k2000 will be returned to factory defaults, (NOTE: All user RAM has been erased) | the hard reset's screens |
+| W8 | 0x1A529C | test mode | EXIT-Stop Diags. Total-0000 Fail-0000, PASS !!!, User's Break. Press Anykey to Continue. | the pass and fail counters ([D3](#D3)) |
+| W9 | 0x16F16C | status | Welcome to K2000 Game!, New Max Score = %d, Score = %d (Max Score = %d) | the Pong game ([menu-map S15](https://wiki.jamtronix.com/k2000/menu-map/index.md#S15)) |
+| W10 | 0x16D7F3 | errors | No Akai sample files found., Sorry, can't save to non-Kurzweil disks. (0x16D4EA) | disk messages; the Akai one shows the sample-disk reading ([D6](#D6)) |
+| W11 | 0x170460 | menu | WARNING! Hard reset? Are you sure?; WARNING! Delete all RAM progs? (0x16F1C5) | the warnings before erasing user memory |
+
 ## Boot sequence
 
 | ID | Step | Tag |

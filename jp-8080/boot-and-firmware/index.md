@@ -11,6 +11,29 @@ From a read of two builds, JP-8000 1.05 (the main target) and JP-8080 1.04 (cros
 | V3 | ESP programs | loaded by the H8/3002 into the ESPs' host windows; where in the image they sit was not examined | | inferred |
 | V4 | Layout of the JP-8000 image | vector table `0x000000`–`0xFF`, program from `0x000200` to about `0x80000` (code, preset, wavetable and parameter data; about a quarter is code), string, menu and preset tables from about `0x50000` | 1.05 | code |
 
+## Interesting strings
+
+From the JP-8000 1.05 image ([B1](https://wiki.jamtronix.com/jp-8080/sources/index.md#firmware-builds-read)); curated, not every string. Addresses are the
+image's own (it runs at 0, [J3](#J3)). Screens are two 16-character lines stored as one 32-byte string; lists are
+fixed-width fields padded with spaces.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x68924 | version | JD-4 VER1.00 '96 | the internal codename the JP-8000 and JP-8080 share (see the top of this page) |
+| W2 | 0x75A93 | credit | Introduce, JP-8000 Staff, Thanks! | the title screens of the credits ([Q5](#Q5)); how they are called up is not found |
+| W3 | 0x75B99 | credit | Producer T.Arakaki, Team Leader Y.Numaguti, Spec Manager T.Shintani, Software T.Kishimoto, Software N.Tsuji, Software K.Nogami, Hardware K.Kusunoki, Hardware Y.Sugahara, Hardware Mr.YF, Manual C.Mori, Special Thanks to Kazz | the credits, one 32-character screen each |
+| W4 | 0x2CB1 | updater | JP-8000 Updater, Ready to update, [Play SMF], Update IPL block, Check Sum:, Now updating, [Keep power on], Completed, [Play next SMF], CAN'T update!! | the updater's screens ([U4](#U4), [U5](#U5)); "Update IPL block" suggests an update can also rewrite the boot block (inferred; recovery is open, [U7](#U7)) |
+| W5 | 0x2C20 | updater | Erase your data!, Sure? [REC/EXIT], Data not enough!, Canceled., [Power off], Your data erased | the updater's erase prompts ([U4](#U4)) |
+| W6 | 0x2DDC | errors | FlashROM error, or circuit error, Check MainBoard,or exchange ROM., Call Service | the self-test's failure screens ([B3](#B3)) |
+| W7 | 0x75D04 | test mode | CPU DSP SRAM BAT | the power-on self-test's result line ([B3](#B3), [menu-map S13](https://wiki.jamtronix.com/jp-8080/menu-map/index.md#S13)) |
+| W8 | 0x75D25 | test mode | [1] MIDI Test WAITING, [2] Sw&LED Test (43) … Factory Preset [WRITE] | the factory test pages ([K1](#K1), [menu-map S14](https://wiki.jamtronix.com/jp-8080/menu-map/index.md#S14)); a second set, from [1] A/D Test, [2] MIDI Test, sits at 0x7668E |
+| W9 | 0x7646C | test mode | AN0 NG, AN1-0 NG … AN7-7 NG | the A-D page's per-channel failure words ([menu-map S14](https://wiki.jamtronix.com/jp-8080/menu-map/index.md#S14)) |
+| W10 | 0x7537E | status | 1:Prologue, 2:Labyrinth, 3:Shadow, 4:Tornado, 5:Feedbacker, 6:Volcano, 7:Marine Snow, 8:RPS /Bonus Trk | the demo songs' names ([menu-map S12](https://wiki.jamtronix.com/jp-8080/menu-map/index.md#S12)) |
+| W11 | 0x75180 | algorithms | SUPER CHORUS SLW … FLANGER SLOW … JET PHASING, TWISTING, FREEZE PHASE 1 … PANNING L->R … SPACE ECHO | the multi-effects types, 16-character fields |
+| W12 | 0x74631 | parameters | OFF, MODULATION:CC01, BREATH:CC02 … HOLD1:CC64 … PHASER:CC95, EXCLUSIVE | the control-change names, very likely for assigning a controller (inferred), 16-character fields |
+
 ## Boot sequence
 
 | ID | Step | Tag |

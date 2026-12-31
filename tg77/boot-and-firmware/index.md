@@ -10,6 +10,29 @@
 This folder reads a 256 KB image of program version 1.02 ([R1](https://wiki.jamtronix.com/tg77/sources/index.md#R1)), in the CPU's byte order as it stands (code). How it maps onto the chips listed above is open (Q4). Yamaha published no version list and no image for the TG77. A prototype SY77 reviewed in 1990 carried OS 1.00 and
 1.03 EPROMs (reported: [Sound On Sound, Feb 1990](https://www.muzines.co.uk/articles/sy77-the-power-behind-the-buttons/5757)).
 
+## Interesting strings
+
+From the 1.02 program image ([R1](https://wiki.jamtronix.com/tg77/sources/index.md#R1)); curated, not every string. Addresses are the image's own, loaded
+flat at 0 and not byte-swapped ([J1](#J1), [J3](#J3)). Screen lines are separated by `FF` bytes; label tables are
+fixed-width fields with no separator.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x36F27 | credit | YAMAHA, Copyright 1990 YAMAHA CORPORATION | the copyright screen; a second one at 0x3DA08 reads Presented by YAMAHA LM SY Design, Copyright 1990 YAMAHA Corporation |
+| W2 | 0x3700B | credit | TG77 designers: TAMORI IWASE KAKIZAKI ZEN SHIRAI MIYANO TANJI SHIBUTANI TERUI OHSHIMA ASAKURA All SY77 designers and SY Voicing team | a credit line, very likely the debug menu's LRD7 "designers" or LRD8 "show title" ([K2](#K2); which one inferred) |
+| W3 | 0x21BFC | credit | \*Total Manager\* Tamori Nobuyuki, \*Chief Designer\* Iwase Hiroyuki, \*Software Designer\* Kakizaki Tadasu, Tanji Ryoji, Miyano Yasuhisa, Shibutani Motoyuki, Ohshima Osamu, Ohkuma Yasuhiko, Asakura-san, \*Electronic Designer\* Suzuki Yoshihisa, Shirai-shidoin, \*Mechanic Designer\* Terui Keizo, \*Product Planner\* Sawada Yoshiyuki, Nakata Takuya, \*Debugger\* Satoh Hiroshi | the TG77 team, one credit screen per person ([README F9](https://wiki.jamtronix.com/tg77/index.md#F9)) |
+| W4 | 0x21E67 | credit | \*SY Voicing Team\* Kawaguchi Yukihiro, Yano Masamichi, Hasebe Kiyoshi, Nishimori Suzu | the voice programmers |
+| W5 | 0x21EC6 | credit | \*SY77 Desiners (part1)\* Toda Hiroyuki (Manager), Adachi Jun (Software Chief), Tanaka Soh, Takeda Fumiteru, Ojima Fumihiko; (part2) Ide Kensuke, Miyamoto Hiromu, Kounosu Ken, Monna-san, Yamanaka-san; (part3) Sawase Takamichi (Electronic Chief), Takeyama Akihisa, Nonaka Tatsuya, Mishima Kazuhito, Itoh Tadashi; (part4) Sekiya Atsushi (Mechanic Chief), Ohsuga Ichiro, Kamiya Hirotsugu | the SY77 team, credited in the TG77 (spelling as in the image) |
+| W6 | 0x22154 | credit | Music by Ohshima 'Nagisa'; THANKS to all people helped us and SPECIAL THANKS to YOU | the credits' closing screens |
+| W7 | 0x302E4 | status | Go \*\* Sorry, not completed !! by YAMAHA \*\* | an unfinished-feature message ([README F9](https://wiki.jamtronix.com/tg77/index.md#F9)) |
+| W8 | 0x04CEC | debug | +========== Debug mode HELP ===========+, LRD0:(load pre2) … LRD9:bye bye | the debug menu ([K2](#K2)) |
+| W9 | 0x3E7B2 | version | version n.mm, latest,19XX | a template for a version screen, filled in at run time ([Q1](#Q1)) |
+| W10 | 0x3F440 | credit, version | PCM Expanded by musitronics, C.Bruese O.Schwarz Ver 1.02.1 | text of a third-party wave-ROM expansion by musitronics, with two names and a version: this image is very likely a 1.02 modified for that expansion, not Yamaha's stock 1.02 (inferred) |
+| W11 | 0x2D800 | voices | Piano, Trumpet, Mute Tp, Horn, Flugel, Trombone, … Wave 7, WaveSeq1, WaveSeq2 | the AWM wave names, 8-character fields |
+| W12 | 0x3850F | algorithms | 00:Through, 01:Rev. Hall, 02:Rev. Room, … 38:Ind. Reverb, 39:Ind. Delay & Rev, 40:Ind. Rev & Delay | the effect types, 18-character fields; the micro-tuning names follow the same pattern at 0x30A05 (Equal, P Major, P Minor, Mean T, Pythago, Werckmeist, Kirnberger, …, Far East, Blue) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

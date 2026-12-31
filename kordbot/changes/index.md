@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C25 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C24 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kordbot/panel.json) | Front panel drawing, measured from photos of a unit |
 | C23 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kordbot/hardware/index.md) | Sources and tags for the remaining rows |
 | C22 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/kordbot/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U7) | Half-written unit recovery; restore checked; disk0rd v1.0 |

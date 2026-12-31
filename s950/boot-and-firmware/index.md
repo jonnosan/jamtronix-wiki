@@ -14,6 +14,28 @@ The OS is in two EPROMs; the S900's disk-booted updates are built in (documented
 
 No release dates are known. Size and SHA-256 are in [sources.md](https://wiki.jamtronix.com/s950/sources/index.md#firmware-builds-read).
 
+## Interesting strings
+
+From 1.0a, the joined image ([R1](https://wiki.jamtronix.com/s950/sources/index.md#R1)); curated, not every string. Addresses are offsets in the joined
+image, which are also the runtime addresses (`0000:0000`, [J3](#J3)). Screen texts are stored as fixed-width runs,
+one 40-character display line after another, with `*` before each field the cursor can stop on.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x9FAF | version | AKAI S950 1.0  xxxx Kwords installed … AKAI professional | the start-up screen; the memory size is filled in at `xxxx` ([B1](#B1)) |
+| W2 | 0x0513 | debug | DIVIDE ERROR. | a divide fault's message; divide faults go to the trap monitor ([D1](#D1)) |
+| W3 | 0x1153 | test mode | 45 46 47 48 … 49 50 51 … L1 L2 L3 … H4 H5 H6, Bad IC##, RAM test, RAM OK | the trap monitor's RAM test: the 2-character chip names it reports, then its messages ([D2](#D2)) |
+| W4 | 0x02A6 | menu | PROGRAMS. Scroll with knob. Select with single key … Select with two digits | the program list's help line |
+| W5 | 0x1ED0 | menu | *HDunit1 *Park_ *Rename Floppy … *01 VOLUME … *02 *Clear mem & load disk (1), … Load disk (2), Clear prev (3) | the DISK pages, hard disk included ([menu-map S12](https://wiki.jamtronix.com/s950/menu-map/index.md#S12)) |
+| W6 | 0x19BB | menu | *01 ME35T Audio trigger to MIDI unit *Send settings _ *Read settings _ | the UTILITY page for the ME35T ([menu-map S6](https://wiki.jamtronix.com/s950/menu-map/index.md#S6)) |
+| W7 | 0x5172 | parameters | *01 … PROGRAM … *02 *MIDI prog … *03 KEYGROUP … *Put_ *Get_ … *05 *Soft sample | the EDIT PROGRAM pages ([menu-map S5](https://wiki.jamtronix.com/s950/menu-map/index.md#S5)) |
+| W8 | 0x799F | parameters | *14 STRETCH *New name NEW SAMPLE *200% *D-time 1000 *Auto D_ *Mon1/pol2 2 *Do_ | the time-stretch page of EDIT SAMPLE ([menu-map S4](https://wiki.jamtronix.com/s950/menu-map/index.md#S4)) |
+| W9 | 0x131D | parameters | *01 Basic MIDI channel … *02 MIDI … TEST … *05 Control by MIDI(1) RS232(2) … RS232 Baud rate 9600 | the MIDI pages; TEST is the test note ([menu-map S7](https://wiki.jamtronix.com/s950/menu-map/index.md#S7), [S8](https://wiki.jamtronix.com/s950/menu-map/index.md#S8), [S11](https://wiki.jamtronix.com/s950/menu-map/index.md#S11)) |
+| W10 | 0x9B29 | errors | OOPS! Too many samples in memory. … OOPS! Disk is write-protected. … ENOUGH ALREADY! | the error messages, as on the S900 |
+| W11 | 0x47BE | status | Waiting for digital leader | shown while waiting for incoming data; which input is not traced |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -19,6 +19,30 @@ Alesis published no image or update file. The D4's 1.04 was read here ([R1](http
 | H4 | D4 1.04 | 19 Mar 1992 | crash on a flurry of notes with SINGLE or GROUP voices fixed; SysEx timeout 250 ms (from 80 ms); MIDI BUFFER OVERFLOW shown correctly; lower self-test trigger threshold | documented |
 | H5 | DM5 1.01 | 22 Sep 1995 | first production release | documented |
 
+## Interesting strings
+
+From the D4's 1.04 image ([R1](https://wiki.jamtronix.com/d4/sources/index.md#R1)); curated, not every string. Addresses are the image's own (8051 code
+space from `0x0000`, [J3](#J3)). The display has two lines of 16 characters and the screens are stored both lines
+back to back, padded with spaces; a / here marks the line break. Run-time fields are held as letters (`v.rr`, `xx`,
+`nn`). The sound names are 8-character fields, each after two other bytes.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x0004, 0x0015, 0x001E | credit | Alesis, MILLER, DAVID | three words in the unused gaps of the 8051 interrupt vectors, very probably the maker's and the programmer's names as a signature (inferred) |
+| W2 | 0x3C62 | credit | (C) 1991 ALESIS / CORPORATION | the copyright screen ([J5](#J5)) |
+| W3 | 0x3C82 | version | SOFTWARE VERSION / NUMBER: v.rr | the version screen ([B5](#B5)); the digits are filled at run time ([V1](#V1)) |
+| W4 | 0x4574 | status | ALESIS D4, DRUM, MODULE | very probably the start-up screen, with custom characters near it (inferred) |
+| W5 | 0x3CA3 | errors | SOFTWARE ERROR / NUMBER: xx, MIDI BUFFER / OVERFLOW! | a software fault, and the overflow message fixed in 1.04 ([H4](#H4)) |
+| W6 | 0x3FE3 | status | SYSEX BACKUP:, RECEIVING SYSEX / DATA FROM MIDI.., SYSEX DATA / ERROR!, SENDING SYSEX / DATA OUT MIDI.. | the SysEx backup screens ([U2](#U2)) |
+| W7 | 0x0D00 | menu | SYSTEM (ALL), EDIT BUFFER, TRIGGER SETUP, PROGRAM TABLE | what a SysEx backup can send ([U2](#U2)) |
+| W8 | 0x3D82, 0x3DE3 | menu | RECALL ALL 21 / ALESIS DRUMSETS; PLAYING ALESIS / DEMO SONG | the factory recall ([menu-map S20](https://wiki.jamtronix.com/d4/menu-map/index.md#S20)) and the demo ([menu-map S22](https://wiki.jamtronix.com/d4/menu-map/index.md#S22)) |
+| W9 | 0x558F | test mode | D4 DIAGNOSTICS, TESTING RAM..., ERROR IN RAM, ALL RAM OK, TESTING EPROM..., ERROR IN EPROM, EPROM OK | the self test's first steps ([K1](#K1)) |
+| W10 | 0x5603 | test mode | LED TEST, MIDI IN/OUT TEST, MIDI I/O ERROR, MIDI IN/OUT OK, DAC OFFSET CAL, CHECK LEVELS, TESTING TRIG x, ERROR IN TRIG x, TEST MAIN LEFT … TEST AUX RIGHT | the rest of the self test ([K1](#K1)) |
+| W11 | 0x56BF | voices | Standard Stuff, Articulation, Classic Hex, The Ballad Set, Scratch/House … Tribal Stuff, Chromatic #2, Demo Set 1 to 3 | the factory drum set names, 14 characters each ([H1](#H1)) |
+| W12 | 0x8002 | voices | Big "O", Stomp!, Industry, Spiked, Spike RM, Spike HL, Pillow … | the sound names, kick drums first (inferred from the names) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

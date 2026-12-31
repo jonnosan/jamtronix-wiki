@@ -25,6 +25,31 @@ The packet layout Waldorf never described, as decoded from the 2.33 file. The de
 | F4 | Groups | two groups. Group A (tag 5), sent first: exactly 5 packets of 200 bytes, 1,000 bytes, a 68k download and flash-loader stub that runs from RAM; it begins `c0 de 31 fc`. Group B: 643 packets of 200 bytes, the 128,600-byte OS overlay for 0x100000; it begins `c0 de 00 00`. Each group's first decoded bytes are a `c0 de` magic, with an entry pointer at bytes 8–11 | code |
 | F5 | Entry | the OS group's `c0 de` header, near 0x100100 in the OS bank, gives the entry point 0x1001A8 | code |
 
+## Interesting strings
+
+From two images: the Microwave II/XT/XTk OS 2.33 overlay ([B2](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read)), rows W1–W7, at
+its CPU addresses (file offset + 0x100000); and the Microwave I OS 2.0, the two EPROMs interleaved
+([B6](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read)), rows W8–W12, at its own addresses (it runs at 0). Curated, not every string.
+In the 2.33 demo song the text lines are events inside the song data, each led by an 0xF0 byte and a position
+byte; the umlauts are the display's character codes 0xF5 and 0xEF, shown here as ü and ö (inferred, from the names).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x100012, 0x100036 | version | Waldorf Microwave 2 Version  2.33; compiled  Fri Jan 28 19:03:03 GMT 2000 | the banner at the start of the OS bank ([V5](#V5)); a second copy at 0x119422 gives 19:17:37 |
+| W2 | 0x100082 | credit | Don't disassemble, mail questions to stenz@waldorf-gmbh.de | a note to anyone reading the image, after the banner |
+| W3 | 0x100ECB | errors | CRASH! V:__ SR:____ PC:________-> Please report to bugs@waldorf-gmbh.de | a crash screen; the blanks are filled with the vector, status register and program counter (inferred) |
+| W4 | 0x103FE8 | updater | * Check our Website for System Updates ** www.waldorf-gmbh.de/mw2/system.html  * | the text of a `[System]` page |
+| W5 | 0x104C5F | test mode | Waldorf XT Frontpanel Test, please / turn all dials one by one. … Test LEDs one by one … Thank you, there have been --- Errors | the Frontpanel Test's prompts ([K2](#K2), [X2](https://wiki.jamtronix.com/microwave/midi-undocumented/index.md#X2)) |
+| W6 | 0x10609A | test mode | --Main out Test--, --Sub out Test--, --Analog in Test-- | the Frontpanel Test's audio pages ([K2](#K2)) |
+| W7 | 0x11864C, 0x118897 | credit | Waldorf Microwave 2/XT/XTk Demo Song    by Holger "Dzingh" Steinbrink; ( Special Thanks to ... Wolfram Franke, Thomas Kircher, Niels A. Moseley, Dr. Georg Müller, Wolfgang Düren, Palm, Stefan Stenzel, Oliver Rockstedt, Geoff Farr, Frank Schneider, Jonathan Carroll, Philipp Dahlhausen, Martin Neideck, Jürgen Fornoff, Birger Degen, Kurt "Lu" Wangard, Hubi,Evi,Sigi,Beate, Bonni Bonneberg, Achim Lenzgen, Holger Bahr, Jörg Hüttner; Have I forgot to mention someone ? | the demo song's title and its scrolling thanks list, shown while it plays (inferred); how the demo is started: entry not found |
+| W8 | 0x1092D | version | Welcome to the  MicroWave V2.0 | Microwave I: the welcome message at power-on ([B1](#B1), [V6](#V6)) |
+| W9 | 0x11836 | test mode | ----WARNING!---- Entering this mode will destroy all stored data! … To enter Service mode, press the -OK- button. | Microwave I: the service mode's warning ([K1](#K1), [K4](#K4)) |
+| W10 | 0x11918 | test mode | Memory Init&Test, Keyboard Test, Led Test, Midi Test, Voice Test, Filter Freq. Adj, System Runtime: | Microwave I: the service mode's items, each padded to 16 characters ([K1](#K1), [K4](#K4)) |
+| W11 | 0x12A1E, 0x126FD | debug | MicroWave System Monitor V ; List of available commands: load / lo … go … gsub / gs … dump / du … help / he | Microwave I: the serial System Monitor's banner and help ([CF4](#CF4)) |
+| W12 | 0x120E1 | loader | Ready for code transfer...; Kermit protocol not supported yet.; Transfer complete. | Microwave I: the monitor's code-transfer loader ([CF4](#CF4), [Q7](#Q7)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

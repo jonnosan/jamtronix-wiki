@@ -28,6 +28,28 @@ image**, so everything on this site about its MIDI and SysEx comes from Oberheim
 ([midi-documented.md](https://wiki.jamtronix.com/dmx/midi-documented/index.md)). Each program image starts with its version banner at `0x0003`:
 `DMX 2.21 (C)1982 OBERHEIM` and `DMX 1.00 (C)1981 OBERHEIM` (code).
 
+## Interesting strings
+
+From the 2.21 image ([R1](https://wiki.jamtronix.com/dmx/sources/index.md#R1)) and the diagnostic EPROM ([R3](https://wiki.jamtronix.com/dmx/sources/index.md#R3)); curated, not every string.
+Addresses are the Z80's own (each image runs at `0x0000`); rows from the diagnostic EPROM say so. Display messages
+are 16-character fields, padded with spaces.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x0003 | version, credit | DMX 2.21 (C)1982 OBERHEIM | the banner reset jumps over ([J6](#J6)); 1.00 ([R2](https://wiki.jamtronix.com/dmx/sources/index.md#R2)) has `DMX 1.00 (C)1981 OBERHEIM` in the same place |
+| W2 | 0x1C2E | menu | SELECT SEQ, RECORD SEQ, PLAY SEQ, ERASE SEQ, SELECT SONG, COPY FROM SEQ, APPEND TO SEQ | the sequencer's main screens ([B4](#B4)) |
+| W3 | 0x1CA9 | parameters | BEATS/BAR=, BEAT VALUE=1/, CLICK VALUE=1/, QUANTIZE= 1/, QUANTIZE= OFF, % SWING | the timing settings |
+| W4 | 0x1D81 | errors | ! MEMORY EMPTY !, !NO MEMORY LEFT!, !MEM. PROTECTED!, WRONG QUANT | warnings; the third is the rear Memory Protect switch |
+| W5 | 0x1DDA | status | CHECKING DATA, PLAYING DATA, RECORDING DATA, ! ERROR IN DATA!, DATA COMPLETED, CASSETTE MODE | the cassette messages |
+| W6 | 0x0D16 (diagnostic) | version | DMX TEST VER.E | the diagnostic program's name |
+| W7 | 0x07B6 (diagnostic) | test mode | 3:METRONOME TEST, SELECT TEST 0-8, 1: MEMORY TEST, 2:SWITCHBD. TEST, 7: CASSETTE TEST, 8: SYNC TO TAPE | the test selector and its menu names ([K4](#K4), [E0](#E0)) |
+| W8 | 0x0B48 (diagnostic) | test mode | BEEEEEEEP!, END BEEP TEST | the beep test's screens ([E6](#E6)) |
+| W9 | 0x0BA5 (diagnostic) | test mode | 5:BATTERY CHECK, TO WRITE: RECORD, TO TEST: COPY, OK: NOW TURN OFF POWER,WAIT 10SEC, BATTERY GOOD, BATTERY ERROR | the battery check's prompts ([E5](#E5)) |
+| W10 | 0x0C56 (diagnostic) | test mode | EXT. BASS TRIG. … EXT. PERC2 TRIG., START FOOTSWITCH, NEXT FOOTSWITCH, SYNC FROM TAPE | the switch test's names for the rear inputs ([E2](#E2)) |
+| W11 | 0x0C28, 0x0D07 (diagnostic) | test mode | BOTCH ART 1, BOTCH ART 2 | two labels whose use has not been traced |
+
 ## Boot sequence
 
 | ID | Step | Tag |

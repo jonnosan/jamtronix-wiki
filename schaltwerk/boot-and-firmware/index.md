@@ -24,6 +24,29 @@ the dates and chip types are the Schaltwerk's own (documented).
 The V1.30 text on the download page is the same as the Regelwerk's V1.10 entry (documented: compare the
 [Regelwerk download page](https://doepfer.de/pub/regelwrk/regelwerkdownload.htm)), so the sync code is probably shared (inferred).
 
+## Interesting strings
+
+From V1.30 ([R2](https://wiki.jamtronix.com/schaltwerk/sources/index.md#R2)); curated, not every string. Addresses are the image's own (it runs from 0, [J2](#J2)).
+The display texts are 16-character fields, one per display line, with `___` where a value is filled in; they are
+reached through pointer tables ([J6](#J6)). The page's other table already uses W, so rows here are X.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| X1 | 0x0100 | credit, version, date | SCHALTWERK ** VERSION 1.30 ** VOM 26.07.99 ** PROGRAMMED BY DIPL.ING.CHRISTIAN ASSALL ** FOR DOEPFER MUSIKELEKTRONIK (C)1996 | the banner: version, date ("vom" is German for "of"), programmer and maker ([J1](#J1)) |
+| X2 | 0xD6F1 | version | SCHALTWERK V1.22, DOEPFER(c)260799 | very likely the start-up screen's two lines ([B2](#B2); inferred); the version reads 1.22 although the file is V1.30 ([W5](#W5)) |
+| X3 | 0xD704 | test mode | SCHALTWERK-TEST | the test mode's title ([B5](#B5)); entry not found |
+| X4 | 0xE4CB | test mode | TASTER-___GEDRKT, taster-___prellt | German for "key ___ pressed" and "key ___ bounces": very likely the test mode's key check (inferred; entry not found) |
+| X5 | 0xE50F | menu | INITMENUE! <OK>, FORMAT PRESETRAM, Format total Ram, Init Part:___, Init Song:___ | the power-on init menu ([K1](#K1)) |
+| X6 | 0xD772 | parameters | MidiEvent, MidiChannel, EndStep, StartStep, EventNr, MainVel, StepTim, GateTim, DelayTi, MastClk(bpm) … Panorama | the edit parameters |
+| X7 | 0xD8D7 | menu | Arpeggiator, Record-Step, Overdub-Rec, Transpose, Chord-Trig. | what a track does with MIDI input |
+| X8 | 0xD9BF | menu | Midi-Assign-Menu, PatternChan, SongChannel, -->PrgChange, ArpHoldCtrl, ChordHoldCtr | the MIDI assignment menu: the program-change table and the hold controllers ([W2](#W2)) |
+| X9 | 0xDA47 | status | not implemented!, SysEx Track=  NO | a menu item without code; a track SysEx transfer's result reads NO where pattern and song read OK (inferred: tracks are not sent alone) |
+| X10 | 0xE36E | parameters | Intern, Ext.Mcl1, Ext.Mcl2, ExtDinSync, Start; Cont, Start=Cont, no Mcl-Out, Mcl1 & Mcl2 | the sync choices: internal, MIDI clock from IN 1 or 2, DIN sync, and the clock outputs |
+| X11 | 0xE0FB | parameters | Up 1 Oct. … Down-5 Oct. … Alt. 1 Oct. … Pend.5 Oct. | the arpeggiator's octave modes |
+| X12 | 0xD726 | errors | MidiReceiveError, >  SysEx-Dump  < | a MIDI receive error, and the dump in progress |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -13,6 +13,29 @@
 Alesis published no image and no version list for the QSR. The dump has each 16-bit word's two bytes the wrong way
 round for the big-endian H8/510; swapping every byte pair gives the image the CPU sees (code; [J1](#J1)).
 
+## Interesting strings
+
+From QSR 1.02 after the byte swap ([R2](https://wiki.jamtronix.com/qsr/sources/index.md#R2), [J1](#J1)); curated, not every string. Addresses are the
+CPU's, which equal offsets in the swapped image (it runs at `000000`). Labels sit back to back in fixed-width fields,
+16 characters for display lines, 6 to 14 for value names, so the lists below are split on that width.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x9ECA | version, date | QSR V1.02 April 22, 1997 | the version and build date, shown by both CURSOR keys ([V4](#V4), [K2](#K2)) |
+| W2 | 0x1A5AA | test mode | 0:TEST EPROM, 1:TEST SRAM, 2:TEST MIDI I/O, 3:TEST PC I/O, 4:TEST FX DRAM, 5:TEST SOUND ROM, 6:TEST SWITCHES, 7:TEST Encdr/LED, 8:TEST Display, 9:TEST AUDIO, (Press STORE) | the self-test menu ([K4](#K4)) |
+| W3 | 0x1AE7F | test mode | PC IN/OUT, EPROM CHECKSUM, PROCESSOR SRAM, EFFECTS DRAM..., MIDI IN/OUT, SOUND ROM 1, SWITCH TEST, AUDIO TEST | the self-test's result screens ([K4](#K4)) |
+| W4 | 0x7F5D | errors | INVALID INTERUPT, INVALID INSTRCTN, DIVIDE-0 ERROR, TRAP/VS INSTRCTN, ADDRESS ERROR | messages for the CPU's exceptions (inferred) |
+| W5 | 0xB799 | status | Play Autodemo 1 <STORE>, PLAYING DEMO....<MIX>=STOP | the demo ([menu-map S7](https://wiki.jamtronix.com/qsr/menu-map/index.md#S7)) |
+| W6 | 0xC34B | errors | NO CARD A IN SLOT, CRDA BANK IS ROMONLY. CANT STR, CARD A IS WRITE PROTECTED., NOT QS BANK., CARD A IS FLASH MEM. CANT STR. | card messages: a Flash card can't be stored to from the panel ([U3](#U3)) |
+| W7 | 0xF022 | parameters | MIDI, MAC 1MHz, PC 38.4Kbd, PC31.25Kbd | the I/O Mode choices ([menu-map S19](https://wiki.jamtronix.com/qsr/menu-map/index.md#S19)) |
+| W8 | 0x92D8 | voices | Piano, Chrmtc, Organ, Guitar, Bass, String, Brass, Wdwind, Synth, Wave, Noise, Voice, Ethnic, Drums, Percus, SndFX, … Kick, Snare, Toms, Cymbal | the sound categories, 6 characters each |
+| W9 | 0x10004 | voices | GrndPianoR, … VibesWave, NylonGuitr, … Flute, … Hat Beat 1, … TunePipeHi | the sample names, 10 characters each |
+| W10 | 0xF12B | algorithms | 1 REVERB, 2 REVRBS, LEZLIE+REVERB, 1 REVERB + EQ, OVERDRIVE+LZLY, CONFIG 5 … CONFIG 8 | the effects configurations, four named and four spare |
+| W11 | 0xF319 | algorithms | PLATE 1, PLATE 2, ROOM, HALL, LARGE, GATE, REVERSE, SPARE 1, SPARE 2 | the reverb types |
+| W12 | 0x94E4 | menu | :VOICE, :LEVEL, :PITCH, :FILTER, … :PITCH LFO, :TRACK GEN, then :CONFIG, :EQ, :MOD, :LEZLIE, :PITCH, :DELAY, :REVERB, :OVERDRV, :MIX | the program and effects edit pages' titles |
+
 ## Boot sequence
 
 | ID | Step | Tag |

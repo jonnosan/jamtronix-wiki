@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C17 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C16 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pyramid/panel.json) | Top panel drawing, measured from a photo of a unit |
 | C15 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md), [file-formats.md](https://wiki.jamtronix.com/pyramid/file-formats/index.md), [hardware.md](https://wiki.jamtronix.com/pyramid/hardware/index.md) | Tag line on single-source tables |
 | C14 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/pyramid/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md#F3) | Current build pyram0d (4.03-M6); boot-loader strings |

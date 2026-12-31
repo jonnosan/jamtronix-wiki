@@ -16,6 +16,27 @@ documented unless a row says otherwise.
 Neither [altstrument](https://altstrument.org/) nor the [awesome list](https://github.com/Lapin/awesome-music-gear-firmware)
 lists the MKS-80 (searched 28 Dec 2026), and no custom firmware or emulator for it was found.
 
+## Interesting strings
+
+From PROM A 5 ([R1](https://wiki.jamtronix.com/mks-80/sources/index.md#R1)), rows W1 and W3–W9, and PROM B 3 ([R3](https://wiki.jamtronix.com/mks-80/sources/index.md#R3)), row W2; curated, not
+every string. Addresses are the file offsets, which are the 8051's code addresses ([J3](#J3)). The display texts are
+fixed 16-character fields, parameter labels 7 characters and value words 4,
+each block back to back with no terminator. No credit or date was found in either PROM.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x02FA | version | MKS-80 ver 5.0 | PROM A's version text, shown by AUTO TUNE + WRITE at power-on ([K1](#K1)) |
+| W2 | 0x0002 | version | MKS-80 Module Controller  ver 1.0 | PROM B's banner, right after its reset jump ([J6](#J6)); it reads `ver 1.0` in both B 3 and B 2 ([R4](https://wiki.jamtronix.com/mks-80/sources/index.md#R4)) |
+| W3 | 0x1A60 | status | MKS-80 | the handshake message body, between SysEx framing bytes ([midi-undocumented R3](https://wiki.jamtronix.com/mks-80/midi-undocumented/index.md#R3)) |
+| W4 | 0x1AAE | test mode | D/A offset, VCF freq, VCO pw, VCO linearity, VCO cross mod, VCO check-f, VCO check-w, D/A check, VCA offset, VCA level, VCF resonance, AUTO  TUNE | the adjustment-mode list, one 16-character field each ([T1](#T1)); the last is also the AUTO TUNE display at start-up ([B1](#B1)) |
+| W5 | 0x1B6E | status | MEMORY PROTECTED, WRITE   PATCH **, INSERT CARTRIDGE, FUNCTION ERROR, SAVE    COMPLETE … LOADING, ABORT, REJECTED | memory, cartridge and write messages |
+| W6 | 0x1C4E | status | DATA ERROR, SAVE   all banks, LOAD   all banks | cartridge and bulk save and load messages |
+| W7 | 0x1C7E | parameters | EDIT PATCH  No; MODE, SPLIT-P, BALANCE, TONE, OCTAVE, ASSIGN, DETUNE, HOLD, GLIDE, BENDER, VCO-1, VCO-2, TOUCH, SELECT, RATE | the patch edit header and its 7-character parameter labels |
+| W8 | 0x1D51 | parameters | DUAL, SPL1, SPL2, WHOL, -2, -1, NORM, +1, +2, SOLO, UNI1, UNI2, PLY1, PLY2, OFF, ON … | 4-character value words: key modes, octave shift, assign modes |
+| W9 | 0x1DB1, 0x1E21 | parameters | EDIT TONE   No; LFO, VCO, PW, PWM, XMOD, VCO1, VCO2, MIXE, HPF, VCF, VCA, DYN, EG, REG1, EG2 … RATE, DLY, WF | the tone edit header and its 4-character section and parameter labels |
+
 ## Boot sequence
 
 | ID | Step | Tag |

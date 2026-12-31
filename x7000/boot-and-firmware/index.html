@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Akai X7000 and S700: Boot and firmware", "url": "https://wiki.jamtronix.com/x7000/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Akai X7000 and S700: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Akai X7000 and S700: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/x7000/boot-and-firmware/"><meta property="og:description" content="Akai X7000 and S700: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/x7000.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Akai X7000 and S700: Boot and firmware", "url": "https://wiki.jamtronix.com/x7000/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Akai X7000 and S700: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Akai X7000 and S700: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/x7000/boot-and-firmware/"><meta property="og:description" content="Akai X7000 and S700: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/x7000.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#hidden-ram-test">Hidden RAM test</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">X7000 and S700 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/x7000/">X7000 and S700</a> › Boot and firmware · last changed 30 Dec 2026 (f64c178) · <a id="report" data-title="X7000 and S700 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/x7000/boot-and-firmware.md">GitHub</a> · <a href="/x7000/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai X7000 and S700: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/x7000/boot-and-firmware/ (last changed 30 Dec 2026, f64c178). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/x7000/" >Overview</a><a href="/x7000/midi-documented/" >Documented MIDI</a><a href="/x7000/midi-undocumented/" >Undocumented MIDI</a><a href="/x7000/hardware/" >Hardware</a><a href="/x7000/boot-and-firmware/" class="on">Boot and firmware</a><a href="/x7000/file-formats/" >File formats</a><a href="/x7000/menu-map/" >Menu map</a><a href="/x7000/sources/" >Sources</a><a href="/x7000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-x7000-and-s700-boot-and-firmware">Akai X7000 and S700: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#hidden-ram-test">Hidden RAM test</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">X7000 and S700 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/x7000/">X7000 and S700</a> › Boot and firmware · last changed 31 Dec 2026 (0bd651a) · <a id="report" data-title="X7000 and S700 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/x7000/boot-and-firmware.md">GitHub</a> · <a href="/x7000/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai X7000 and S700: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/x7000/boot-and-firmware/ (last changed 31 Dec 2026, 0bd651a). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/x7000/" >Overview</a><a href="/x7000/midi-documented/" >Documented MIDI</a><a href="/x7000/midi-undocumented/" >Undocumented MIDI</a><a href="/x7000/hardware/" >Hardware</a><a href="/x7000/boot-and-firmware/" class="on">Boot and firmware</a><a href="/x7000/file-formats/" >File formats</a><a href="/x7000/menu-map/" >Menu map</a><a href="/x7000/sources/" >Sources</a><a href="/x7000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-x7000-and-s700-boot-and-firmware">Akai X7000 and S700: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>One 16 KB EPROM holds the OS; the X7000 adds a mask-programmed keyboard processor (<span class="t t-reported">reported</span>:
 <a href="https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp">MAME</a>). X7000 1.2 and 1.6 and S700 1.6 and 2.1 were read
@@ -90,6 +90,94 @@ processor's ROM was not, as no dump exists.</p>
 </table></div>
 <p>Later versions added crossfade looping (<span class="t t-reported">reported</span>: <a href="https://en.wikipedia.org/wiki/Akai_X7000">Wikipedia</a>); which
 version is not stated. No release dates are known.</p>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From X7000 1.2 (<a href="/x7000/sources/#R1">R1</a>); curated, not every string. Addresses are CPU addresses (the ROM runs at 0,
+<a href="#J2">J2</a>). Screen text is kept in 16-character fields, one display line each; a backslash in them very likely marks
+where a digit or value is drawn (<span class="t t-inferred">inferred</span>).</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x215F</td>
+<td>version</td>
+<td>** Akai X7000 **</td>
+<td>the name shown at power-on (<a href="#B1">B1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0x3EFD</td>
+<td>test mode</td>
+<td>RAM test V1.2, Testing RAM, S\D-1 to -4 bad, D0 to 3  bad, D4 to 7  bad</td>
+<td>the hidden sample-RAM test's prompt and results (<a href="#T2">T2</a>, <a href="#T4">T4</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0x3F45</td>
+<td>debug</td>
+<td>RDBC4, WABM4, LADR4, MODBY4, DSTOP5, RDBC5, WABM5, LADR5, MODBY5, RAMSK1</td>
+<td>six-character names each followed by a few bytes at the end of the ROM, very likely left-over assembler symbols (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0xEDB</td>
+<td>loader</td>
+<td>S700 FORMAT 0.00</td>
+<td>a disk format label, the S700's (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0x1CEB</td>
+<td>errors</td>
+<td>Bad data on disk, Disk not mounted, Verify error, Write protected, Recording done</td>
+<td>the disk and sampling messages</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0x1D7B</td>
+<td>menu</td>
+<td>SET TO LOAD S\, SET TO LOAD P\, LOADING S\: P\, SET TO SAVE S\, … SET TO VRFY P\, VRFYING S\: P\, Verification OK</td>
+<td>the disk load, save and verify prompts for samples (S) and programs (P)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0x1C9B</td>
+<td>parameters</td>
+<td>Pressure sens= 0, TRIGG=, NOTE =, END =, LFO DELAY=, LFO DEPTH=, LFO SPEED=, LOOP =, FILTER =, … MASTER TUNE=+100</td>
+<td>the parameter pages</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0x1DBB</td>
+<td>parameters</td>
+<td>MIDI rcv ch  =, MIDI trans ch=, Multi program, Special mono, Prog change off, Pitch wheel  7</td>
+<td>the MIDI pages and modes (<a href="/x7000/midi-documented/#N5">midi-documented N5</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0x2E12</td>
+<td>status</td>
+<td>Receiving smpl \, Sending sample \</td>
+<td>a sample going in or out over MIDI</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0x745</td>
+<td>status</td>
+<td>Crunching......</td>
+<td>a busy message; for what it is shown was not traced</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -262,8 +350,8 @@ out between 1.2 and 1.6 (<span class="t t-code">code</span>: absent by search; t
 <td>When the hidden RAM test's check runs (power-on or a play state), and which panel octave the six notes are</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">X7000 and S700 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/x7000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/x7000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/x7000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/x7000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/x7000/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/x7000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/x7000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/x7000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">X7000 and S700 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/x7000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/x7000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/x7000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/x7000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/x7000/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/x7000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/x7000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/x7000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

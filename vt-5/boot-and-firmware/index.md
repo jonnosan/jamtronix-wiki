@@ -13,6 +13,27 @@ by the person who read them (inferred). The software was written in 68008 assemb
 [Holmes](https://ghservices.com/gregh/fairligh/voicetra.htm)); "rev 8" implies at least seven earlier revisions
 (inferred). The two images' SHA-256 will go in [sources.md](https://wiki.jamtronix.com/vt-5/sources/index.md) when they are read.
 
+## Interesting strings
+
+From rev 8.0, `vt5r1` and `vt5r2` joined ([B3](https://wiki.jamtronix.com/vt-5/sources/index.md#B3)); curated, not every string. Addresses are CPU addresses
+(the joined image runs at 0, [J1](#J1), [J3](#J3)), given for the text itself: many screen lines follow two bytes that
+very likely place them on the monitor (inferred).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x23E | version | V O I C E T R A C K E R, Press any key to start | the title screen |
+| W2 | 0x1E8 | version | Version 3 | the version the screen shows for rev 8.0 |
+| W3 | 0x11E | status | WARNING: POSSIBLE PRESET CORRUPTION, KEY 9 TO CONTINUE | shown at start-up when the presets in RAM fail their check ([B3](#B3), inferred) |
+| W4 | 0xC16E | credit | THE CREDITS, Surprise, The Voicetracker was first devised by David Warrender, Andrew Henderson, Andrew Tolmie, Wayne Connolly and Michael Topic developed it. … We hope it serves you well. | the hidden credits screen ([README F10](https://wiki.jamtronix.com/vt-5/index.md#F10)); how it is reached: entry not found |
+| W5 | 0xC068 | menu | Total reset, 1 Self destruct, 5 RESET ALL | the Utilities page's total reset; "Self destruct" is very likely the way to the credits screen, which follows it (inferred) |
+| W6 | 0xBADC | menu | No soft return beyond this point; Restore Factory System Presets, … Restore Factory Internal Synth Voices | the reset index and its restores ([Power-on keys](#power-on-keys)) |
+| W7 | 0x5FEA | debug | ADDRESS ERROR, TRACE, TRAP0, DIVIDE BY ZERO, ILLEGAL INSTR, VT5 EXCEPTION HANDLER, Current P.C. >, !!! DONT PANIC !!! | the CPU exception screen ([Power-on keys](#power-on-keys)) |
+| W8 | 0x620E | menu | VOICETRACKER  MENU INDEX PAGE, 0 Synth Parameters, 1 System Presets, 2 Internal Synth, 3 Metronome, 4 Utilities, 5 Trigger Options, 6 Correlation, 7 Gate Threshold, 8 Harmony, 9 Tracking Optimisation | the monitor menu's index ([menu-map S6](https://wiki.jamtronix.com/vt-5/menu-map/index.md#S6)) |
+| W9 | 0x6A35 | parameters | Roland Super Jupiter, Roland Juno 106, Fairlight CMI, Ensoniq Mirage, Ensoniq ESQ-1, Roland Alpha Juno 1, Oberheim Xpander, Oberheim Matrix 6, EMu Emulator II | pitch-bend maps for these synths, each with its bend range |
+| W10 | 0xC9E6 | menu | Screen Dumps, H/P Laserjet, Epson FX 80/FX 100, Okidata 93, … Screen goes blank for a while. STAY CALM. | printing the monitor screen through the serial port |
+
 ## Boot sequence
 
 | ID | Step | Tag |

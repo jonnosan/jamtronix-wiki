@@ -28,6 +28,29 @@ All dates as Doepfer gives them. Doepfer's page lists the changes; they are rest
 The manual's PDF edition (13 Oct 2000) calls itself user manual V1.0 for Regelwerk software V1.2 (documented); no later
 version than V1.70/V1.71 is listed. Doepfer planned a paid V2 on the larger board (documented: [mailing-list summary](https://doepfer.de/faq/rw_faq.htm)); no sign that it was released was found.
 
+## Interesting strings
+
+From V1.70 ([R1](https://wiki.jamtronix.com/regelwerk/sources/index.md#R1)); curated, not every string. Addresses are the image's own (it runs at 0, as in
+[J3](#J3)). Screen texts are 16-character display lines, each ended by a zero byte; `___` marks where a number is
+written in.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| X1 | 0x0100 | credit, version, date | REGELWERK ** VERSION 1.70 * VOM 30.07.99 ** PROGRAMMED BY DIPL.ING.CHRISTIAN ASSALL ** FOR DOEPFER MUSIKELEKTRONIK (C)1997 | the banner near the start of the image: version, build date (30 Jul 1999), programmer and copyright |
+| X2 | 0xF547, 0xF569 | version, date | REGELWERK  V1.70, DOEPFER(c)300799 | the two start-up lines ([B2](#B2)) |
+| X3 | 0xF558 | test mode | REGELWERK -TEST | the test mode's title ([B6](#B6)); its entry not found |
+| X4 | 0xF6EC | test mode | NoteNr(___):___, Veloc.(___):___, TASTER-___LOS | screens next to the test title; `TASTER … LOS` is German for "key … released", very probably a key check (inferred) |
+| X5 | 0xFF29 | menu | INITMENUE! <OK>, FORMAT PRESETRAM, Format total Ram, Format RAM:___ | the power-on format screens ([K1](#K1)) |
+| X6 | 0xF763 | errors | MidiReceiveError, >  SysEx-Dump  <, Sorry !!TO BIG!!, !!! RAM FULL !!! | dump receive messages ([midi-documented D5, D6](https://wiki.jamtronix.com/regelwerk/midi-documented/index.md#D5)) |
+| X7 | 0xF57A | parameters | MidiEvent, MidiChannel, LowerVal., UpperValue, Threshold, Actmode … Slave/Master, MuteValue, DemuteValue, StepTim, GateTim | the fader and sequencer edit lines |
+| X8 | 0xFA38 | parameters | FaderEvt KeyOnEvt KeyOfEvt FaderStr KeyOnStr KeyOfStr | the kinds of event or string an assignment can hold (8-character names) |
+| X9 | 0xFAEA | parameters | NoteOf NoteEv PolAft Contrl PrgChn MonAft PitBen String | the MIDI event types (6-character names) |
+| X10 | 0xFC8F | menu | Immediat, Relative, Catch | the fader actuation modes ([file-formats P6](https://wiki.jamtronix.com/regelwerk/file-formats/index.md#P6)) |
+| X11 | 0xFD73 | menu | Intern, Ext.Mcl1, Ext.Mcl2, ExtDinSync | the sync sources |
+| X12 | 0xF8C6 | status | not implemented! | shown for a function that was never written (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

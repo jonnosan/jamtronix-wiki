@@ -18,6 +18,30 @@ Neither [altstrument](https://altstrument.org/) nor the [awesome list](https://g
 lists the Matrix-6 or 6R (searched 28 Dec 2026); altstrument's [Matrix-1000 page](https://altstrument.org/devices/oberheim-matrix-1000/)
 mentions Tauntek's Matrix-6 firmware.
 
+## Interesting strings
+
+From OS 2.13 ([B1](https://wiki.jamtronix.com/matrix-6r/sources/index.md#firmware-builds-read)); curated, not every string. Addresses are CPU addresses, file
+offset + `0x8000` ([J3](#J3)). Messages are 16-character fields, one display's width ([P5](https://wiki.jamtronix.com/matrix-6r/hardware/index.md#P5)); parameter
+names are 10-character fields, each followed by bytes of its own, and value words are packed 4 to 6 characters to a
+field with no separator.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0xCE88 | credit | OBERHEIM / MATRIX-6 / SOFTWARE BY / JAMES S. LETTS / CHRIS PETTUS / HI MOM | six screens shown in turn by the routine at `0xCF58`, which the version entry of the master parameter table (W4) points to ([B2](#B2)) |
+| W2 | 0xCEE8 | credit | OBERHEIM / MATRIX-6 R / RACK MOUNT UNIT / SOFTWARE BY / JAMES S. LETTS / CHRIS PETTUS / HI DAD | the same routine's seven screens when a flag at `0x3B0E` is set, very likely the rack's (inferred) |
+| W3 | 0xFFE0 | credit | BY PAUL J. WHITE& | just below the 6809 vectors; no reference to it found (inferred: a signature) |
+| W4 | 0xEBD6 | version, menu | RECALL EDT, INIT PATCH, CALIBRATE, SET DISP, VERS 2.13, MASTR TUNE, STEREO, SQUICK | the misc master parameters 50 to 57; "VERS 2.13" is parameter 54, the version ([B2](#B2), [S21](https://wiki.jamtronix.com/matrix-6r/menu-map/index.md#S21)) |
+| W5 | 0xEC40 | debug | DUMP ROM 1 | an entry after SQUICK in the master parameter table, whose handler `0x83D9` sets up the ACIA and reads from `0x6000`, where the empty ROM0 socket can be banked in ([A11](https://wiki.jamtronix.com/matrix-6r/hardware/index.md#A11)); very likely sends that memory out over MIDI (inferred); entry not found |
+| W6 | 0xE3BC | parameters | DCO1 FREQ, DC1F/LF1, DCO1 SYNC, DCO1 PW … VCF RES, ENV1 ATK, TRAK PT1, RAMP1 SPD, LFO1 SPD, LF1 RETRG … LEFT LIM, VOICE ZON | the patch and split parameter names, modulation amounts written as destination/source |
+| W7 | 0xE9F4 | parameters | BASIC CHAN, OMNI MODE, CONTROLER, PATCHES, SYSTEMX, LOCAL CTL … SEND PATCH, MIDI ECHO, SPILLOVER, ACT SENSE, PATCH MAP … SAVE CASS, CHECK CASS, LOAD CASS | the MIDI and cassette master parameters ([S21](https://wiki.jamtronix.com/matrix-6r/menu-map/index.md#S21)) |
+| W8 | 0xEC53 | parameters | PULSE WAVE BOTH NOISE; STRIG SRESET MTRIG MRESET XTRIG XRESET …; REASGN ROTATE UNISON REAROB; TRI UPSAW DNSAW SQUAR RANDM NOISE SAMPL | value words: wave shapes, envelope trigger modes, keyboard modes, LFO waves |
+| W9 | 0xED5A | parameters | DCO1F DCO1P DCO1W DCO2F … VCFFM VCFFQ VCFRS VCA1 VCA2 E1DEL …; ENV1 ENV2 ENV3 LFO1 LFO2 VIB RMP1 RMP2 KEYB PORT TRAK GATE VEL RVEL PRES PED1 PED2 LEV1 LEV2 LEV3 | the matrix modulation's destinations, then (at `0xEE00`) its sources |
+| W10 | 0xBC72 | status | TUNING, CALIBRATING | shown during the autotune and the calibration ([T1](#T1), [T2](#T2)) |
+| W11 | 0xC9D3 | status | SENDING PATCHES, SENDING SPLITS, SENDING MASTER | shown while a dump goes out over MIDI |
+| W12 | 0xF246 | status, errors | READY ?, SAVING DATA, LOADING DATA, CHECKING DATA; CASS ERROR at `0xF4CB`; PATCH PROTECTED, MEMORY PROTECTED at `0xF97D` | the cassette pages ([cassette](https://wiki.jamtronix.com/matrix-6r/file-formats/index.md#cassette)) and the memory-protect refusals |
+
 ## Boot sequence
 
 | ID | Step | Tag |

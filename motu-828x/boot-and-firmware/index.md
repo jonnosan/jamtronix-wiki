@@ -8,6 +8,28 @@
 | B2 | Image read | the v1.03 update, `828x.bin`, 1,231,644 bytes ([sources.md](https://wiki.jamtronix.com/motu-828x/sources/index.md)) | code |
 | B3 | Later releases | whether a build after v1.03 exists was not checked | — |
 
+## Interesting strings
+
+From the v1.03 update `828x.bin` ([B1](https://wiki.jamtronix.com/motu-828x/sources/index.md#B1)), its ARM application only; curated, not every string.
+Addresses are the application's CPU addresses, file offset − `0x34` + `0x4000` ([J1](#J1)). Display texts are
+16-character fields, padded with spaces, with four zero bytes between them.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x3754C | version | MOTU 828x | the product name (inferred: the start-up screen) |
+| W2 | 0x38284, 0x382AC | date | Compile Date = ; Compile time = ; Jun  6 2014; 16:30:46 | the application's build date and time, 6 June 2014, shown on a debug-menu page (inferred) |
+| W3 | 0x381AC | test mode | DEBUG MENU; Front Panel Test; Reset DSP; Reset LCD PWM; Reset DCM; Reload DSP; Force Rst TBT; Start Up with; TEST PANEL | the debug menu's first pages; its entry was not traced ([menu-map TC2](https://wiki.jamtronix.com/motu-828x/menu-map/index.md#TC2), [Q3](https://wiki.jamtronix.com/motu-828x/menu-map/index.md#Q3)) |
+| W4 | 0x38488 | debug | LNK RST CFG PCIe; Not PCIe Mode; Meter Debug:; VerifyCrawlFlash; Save Test; Format CrlFlash; Bypass DSP; Load DSP | further debug pages, among them the flash format ([menu-map TC2](https://wiki.jamtronix.com/motu-828x/menu-map/index.md#TC2)) |
+| W5 | 0x38740 | menu | Allow Debug Menu; Enabled | the panel setting that gates the debug menu (inferred, from its name; [menu-map Q3](https://wiki.jamtronix.com/motu-828x/menu-map/index.md#Q3)) |
+| W6 | 0x385EC | menu | Load Preset; Factory Defaults; All Notes Off; Interface Mode: ; ThunderBolt; USB Cable; Must Disconnect Computer; LCD Contrast: | the setup menu, with the choice of host connection |
+| W7 | 0x37558 | status | Skipping Restore from Flash...; Machine Info not present; Using Special Test GUID 10001; Defaulting TBT Mode... | start-up messages, as on the 828mk3 (inferred) |
+| W8 | 0x376F8 | status | ThunderBolt; USB Detected; Please Wait...; TBT Detected | the host connection found at start-up |
+| W9 | 0x37E98 | debug | V1HD; UNKNOWN DEBUG CMD | the vendor-HID debug port's name and its reply to an unknown command ([midi-undocumented Q2](https://wiki.jamtronix.com/motu-828x/midi-undocumented/index.md#Q2)) |
+| W10 | 0x387EC | loader | No Flash; Bad Spartan File; Please Update Firmware; Cnfg NOT done; Error: Bad CS; Bad DSP file; DSP Extra Bytes | the FPGA and DSP loads and their failures |
+| W11 | 0x38CB0 | debug | Error creating TApplication task!!; SSAppArm7task; USBtask; TIMECODEtask; Audiotask; Error creating PCIeServices task!!; InterfaceServicestask | the kernel's task names, with a PCIe service task, likely for Thunderbolt (inferred) |
+
 ## Boot sequence
 
 Not traced. The ARM loads the FPGA configuration and boots the DSP from the serial flash with a TI boot script, as

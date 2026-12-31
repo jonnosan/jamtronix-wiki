@@ -11,6 +11,22 @@
 
 Clavia never published an OS file for these models. The 2X OS 1.00 was read for this folder ([sources.md](https://wiki.jamtronix.com/nord-rack-2/sources/index.md#firmware-builds-read)); the Nord Lead 2 and Rack 2's OS was not, so the boot sequence below and the 2X rows of the update table are for the 2X only.
 
+## Interesting strings
+
+From the Nord Lead 2X and Rack 2X OS 1.00 ROM ([B1](https://wiki.jamtronix.com/nord-rack-2/sources/index.md#B1)); curated, not every string. Addresses are ROM
+addresses (file offsets; the ROM is at `0x000000`, [J3](#J3)). W1, W2 and W4 lie in the slice the reset code copies to
+RAM ([B3](#B3)), where they run at the ROM address − `0x1001` + `0x100000`. The image holds little text: apart from
+these rows it is code, DSP programs and demo-song data.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x01325F | version | 1.00, nr2, nL2 | the version string and the two-model signature ([V2](#V2)) |
+| W2 | 0x0189AF | status | PLaying demo song.  Press Up for next song or Shift to stop. | the demo-song player's message (`PLaying` is spelled so); how the demo is started was not traced here |
+| W3 | 0x01B000 | demo songs | MThd … Track 12; untitled, Nord Lead 2  1; untitled, Nord Lead 3; Track 15; Track 1 | seven demo songs stored as Standard MIDI Files (at `0x01B000`, `0x01B7AE`, `0x023336`, `0x026A68`, `0x02A199`, `0x02E086`, `0x0310AD`), with the track names and text events they were saved with |
+| W4 | 0x018835 | status | %s.Pc, %s.Pr, P%d, %d.P%d, Per | display formats for program and performance numbers on the LED display (inferred) |
+
 ## Boot sequence
 
 Nord Lead 2X OS 1.00.

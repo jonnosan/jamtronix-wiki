@@ -18,6 +18,27 @@ payload, destination, decompressed size). The payload is **Okumura LZSS** (4096-
 `0xFEE`). The byte-sums verify, and the LZSS round-trips, for all three compressed modules in v1.61 [code]. A
 bootloader occupies the start of the flash below the updater.
 
+## Interesting strings
+
+From v1.61 ([B1](https://wiki.jamtronix.com/tr-8/sources/index.md#B1)); curated, not every string. Addresses are run addresses in the decompressed main
+application ([B2](https://wiki.jamtronix.com/tr-8/sources/index.md#B2)), unless a row says it is the second processor's module ([B3](https://wiki.jamtronix.com/tr-8/sources/index.md#B3));
+both run at `0x60000000` ([J3](#J3)). The display has four 7-segment digits, so its words are short, zero-terminated
+strings padded to four characters.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x6005EF10 | version | TR-8:Appli, TR-8:Updater, ESC9 | 16-character module names, the application's and the updater's, then a chip name; very likely what the version page reads its entries by ([B3](#B3); inferred) |
+| W2 | 0x6001E758 | version | BSSESC2:Appli, BSSESC2:Updater, ESC9 | the same names in the second processor's module ([F3](#F3)) |
+| W3 | 0x6007D644 | version | TR-8VER2 | a tag beside the flash user-data area's bounds check; a format marker for the stored data (inferred) |
+| W4 | 0x60034D28 | status | Roland, Storage, No.1 | the USB mass-storage identity, for USB backup and restore (inferred; [B2](#B2)) |
+| W5 | 0x6007D408 | test mode | ERR1, ERR2, SCAT, OK, NG, SW1, SW2, SW3, SCAL, M-%d, 16PD, AUDO | the test pages' display words ([B1](#B1); [menu-map S37, S39, S42](https://wiki.jamtronix.com/tr-8/menu-map/index.md#S37)) |
+| W6 | 0x6007D4B0 | test mode | o_, oo_, ooo_, Midi, USb, NG %d, End, ----, rSt | the memory/MIDI/USB self-test's progress marks and results, and the factory-reset page ([menu-map S36, S43](https://wiki.jamtronix.com/tr-8/menu-map/index.md#S36)) |
+| W7 | 0x6001D0F0 | debug | Debug Val 1 … Debug Val 5 | the first five parameters of the test mode's own parameter database, `"HMI PrmDB Testmode"` at 0x6007D850 ([B1](#B1)) |
+| W8 | 0x6007D6F8 | parameters | SEFB, CCDC, HCDC, RCDC, BDDC, … CCTU, HCTU, … ACLV, SELV, GRLV, EXLV | 4-character parameter codes: instrument (BD, SD, CC, HC…) plus DC decay, TU tune, LV level (inferred from the names) |
+| W9 | 0x6000212C | debug | `driver\dev_test.cpp`, `hmi\parameter\hmi_prm_testmode.cpp`, `dsp_firm\dsp_efx\dsp_test0.cpp` | source paths left by the debug build's asserts, naming the test code ([J6](#J6)) |
+
 ## Boot sequence
 
 - The bootloader selects which module to run: normally the application; if a specific power-on input is set it runs

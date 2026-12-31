@@ -8,6 +8,29 @@
 | V2 | an earlier revision, letter not readable | IC3 | `Yam_spx990_xm249_B.BIN`, 131,072 bytes, in `Yamaha SPX990.zip` (31,172 bytes, SHA-1 `3e146b0fec11ae3aed297fa3b278cdfc0ef7a9ed`) in the Internet Archive's [vintage-synth-firmware-collection](https://archive.org/details/vintage-synth-firmware-collection), filed as revision B. **A partial dump**: `0x10000`–`0x1FFFF` is all `FF`, so the kernel, the vectors, the SysEx receiver, the DSP loader and every name and version string are missing; the low 64 KB, the data and effect bank, differs from F's in about 12 % of its bytes | reported (the file); code (its content) |
 | V3 | revision F, 1.4 of 25 Feb 1994 | IC3, an HN27C301AG (DIP-32) labelled XM249 [F] SPX99 | `yamaha_spx990_mx249f.bin`, 131,072 bytes, in `yamaha_spx990.zip` (385,255 bytes, SHA-1 `15bc02e2c6a16e3e9df2c5113a1f1769f2e80006`), with a chip photo and a note, in the same collection; **complete**, and the image these pages read ([B2](https://wiki.jamtronix.com/spx990/sources/index.md#firmware-builds-read)) | reported (the file); code (complete) |
 
+## Interesting strings
+
+From revision F, 1.4 ([B2](https://wiki.jamtronix.com/spx990/sources/index.md#B2)); curated, not every string. Addresses are file offsets in the 128 KB
+image; the kernel (`0x18000`–`0x1FFFF`) runs at `$8000`–`$FFFF` ([J3](#J3)), so a kernel row also gives its CPU
+address, and the rest is seen through the `$6000` window one page at a time. Labels sit in fixed-width fields: LCD
+lines are 24 characters, effect names 7, controller names 6, program names 16.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x1B989 (`$B989`) | version, date, credit | YAMAHA Version 1.4 SPX990 94.02.25 Copyright 1993,1994 YAMAHA | the start-up screen: version 1.4 of 25 February 1994 ([V3](#V3)) |
+| W2 | 0x1B9E9 (`$B9E9`) | status, errors | USER MEMORY INITIALIZED, MEMORY NO., MEMORY DATA ERROR | after a RAM initialise, and the lost-memory messages ([K2](#K2), [B3](#B3)) |
+| W3 | 0x1C582 (`$C582`) | errors | ** NO DATA **, ** DATA ERROR **, Read Only Memory !, User Protected !, No Memory Card !, Card Protected !, Wrong ID Card ! | memory and card messages |
+| W4 | 0x2036 | menu | Page1 Effect Parameter PreFx MainFx PostFx, Page2 … Naming Assign, Page3 MIDI Function PGMtbl ExCTRL Bulk, Page4 Memory Card Format Save Load, Page5 System Input FootSw Protect | the five edit pages and their items |
+| W5 | 0x41F4 | algorithms | Reverb, FiltRev, St.Rev, TmpEch, 4Ech, Room, ThinER, FatER … Freeze, AutoPan, TrigPan … Cho&Rev, Sym&Rev … TmpEch2 | the main-effect names |
+| W6 | 0xC000 | voices | AMBIENCE, STEREO HALL, DRUM CHAMBER, PLATE HALL … ROGER ON THE 12 … FOREVERVERB, SILVERHEART | the preset programs' names, each at the head of its program record ([hardware K1](https://wiki.jamtronix.com/spx990/hardware/index.md#K1)) |
+| W7 | 0x1D7FE (`$D7FE`) | parameters | MOD WH, BREATH, FOOT C, PORT T, DATA E, VOLUME, SUST S, PORT S, SUST P, SOFT P | the MIDI controller names (shortened) |
+| W8 | 0x1D8CD (`$D8CD`) | menu | ** Bulk Out All, ** Bulk Out System, ** Bulk Out Memory, ** Bulk Out Bank, ** Bulk Out Scale | the bulk dump choices |
+| W9 | 0xF3DE | test mode | TEST PAGE, TEST ACIA, TEST BATTERY | the service test's automatic checks: ROM paging, the ACIA, the battery ([K1](#K1)) |
+| W10 | 0xFC06 | test mode | DIAG. V1.0, TEST INITIAL, TEST LCD, TEST LED, TEST SWITCH … TEST D-RAM, TEST PORT, TEST POWER | the service test's name table, PORT and POWER after the 15 documented tests ([K1](#K1)) |
+| W11 | 0xF561 | test mode | S1 S2 S3 S4 S5 S6 INC DEC MEM STO EDT BYP TG BP | the key names of the key test (inferred) ([K1](#K1)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

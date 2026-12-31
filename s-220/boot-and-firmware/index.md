@@ -15,6 +15,29 @@ an update; the builds below are those MAME carries.
 The S-220's MIDI implementation is version 1.00, dated 30 Apr 1987 (documented); how that relates to the
 program's 1.04 is not stated.
 
+## Interesting strings
+
+From the S-220 1.04 ROM ([R1](https://wiki.jamtronix.com/s-220/sources/index.md#R1)); curated, not every string. Addresses are the image's own (it runs at
+0, [J3](#J3)). Screen texts are mostly 16-character display lines; many are ended by a carriage return byte, and some
+lists are run together with no separator.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x0031 | version | `  S-220   1.04  ` | the 16-character model and version, very probably what the version request returns ([V4](#V4); inferred) |
+| W2 | 0x0139 | status | Roland S-220 | the start-up message ([B1](#B1)) |
+| W3 | 0x030B, 0x47D3 | status | Mem. Initialized, Initializing | memory initialisation messages |
+| W4 | 0x88CD, 0xED70 | test mode | TESTING BIT-, ROM VERSION, OK !, ERROR !! | the factory test's bit test and ROM version screens ([B5](#B5)); entry not found |
+| W5 | 0xF475 | test mode | Connect IN-OUT !, End of Test mode, Please Power Off | the test's MIDI loop step and its end ([B5](#B5)) |
+| W6 | 0x43FD | menu | Model/Version is, Status Line Mode, Address Display, Delay Mode … Decimal, Hexadecimal | a settings page's items (inferred) |
+| W7 | 0x2B42 | parameters | PFM:VIBRATO, PFM:PITCH BENDER, PFM:ARPEGGIO, PFM:VELOCITY MIX, PFM:VELOCITY SW, PFM:DETUNE MODE, PFM:DELAY MODE, PFM:EXT TRIGGER | the performance parameter pages |
+| W8 | 0x5831 | menu | Dual Tone, Velo-Mix, Velo-Switch, Detune, Delay, MULTI- | the structure types, 11 characters each (inferred) |
+| W9 | 0x3499 | parameters | SMP CLK, REC KEY, BANK TUNE, LOOP TUNE1 … ENV RATE1 … A-BEND DPTH | the wave parameters |
+| W10 | 0x9431 | errors | Wrong QD, Illegal QD, Write protected, I/O Error 1 … 4, Verify Error | Quick Disk messages |
+| W11 | 0x91E8 | status | Roland S10 | a name the Quick Disk code uses, very probably the disk format's (inferred) |
+| W12 | 0xEC53 | menu | Sample Data Xmt, Sample Data Rcv, One way  mode, Handshake mode, Wait for Data | the sample transfer pages ([midi-documented X4](https://wiki.jamtronix.com/s-220/midi-documented/index.md#X4)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

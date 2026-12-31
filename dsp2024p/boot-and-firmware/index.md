@@ -10,6 +10,28 @@
 | F4 | On-chip format | plain 8051 code **once data bits 3 and 4 are un-crossed** (the board swaps them; see [hardware.md](https://wiki.jamtronix.com/dsp2024p/hardware/index.md)); no checksum, header or compression | code |
 | F5 | Version | 1.01 by the dump's label; the unit itself shows `V 1.0` (B2 below) | reported; code |
 
+## Interesting strings
+
+From version 1.01 with data bits 3 and 4 swapped back ([B2](https://wiki.jamtronix.com/dsp2024p/sources/index.md#firmware-builds-read)); curated, not every
+string. Addresses are in bank 0, the 8051 code (the same as file offsets). The display has four characters, and
+nearly every word is stored inline in the code, four bytes straight after a call to the print routine at `0x1B87` or
+`0x1B9F`; the address given is the text's, three bytes after the call. Each effect's routine starts with its
+four-letter name, then its parameter labels (`PRED`, `DECA`, `DAMP`, `BASS`, `TREB` …).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x095A | menu | CHAN OMNI PRGM CONT STOR DUMP DREN; BOTH RECV SEND; STER MONO; EXTN INTN; SER1 SER2 PARA | the SETUP pages and their values ([menu-map S4](https://wiki.jamtronix.com/dsp2024p/menu-map/index.md#S4) to [S15](https://wiki.jamtronix.com/dsp2024p/menu-map/index.md#S15)) |
+| W2 | 0x0B49 | status | DONE | shown when a dump has been sent ([menu-map S13](https://wiki.jamtronix.com/dsp2024p/menu-map/index.md#S13)) |
+| W3 | 0x1065 | status | INIT | the factory reset's first screen ([B1](#B1)) |
+| W4 | 0x17C6 | errors | ERR9 | the delay-memory test failed; the unit stops ([J5](#J5)) |
+| W5 | 0x3CEA | algorithms | CATH ROOM PLAT AMBI HALL CONC STUD STAG SPRG EARL | the reverb effects, each at the head of its routine |
+| W6 | 0x55E7 | algorithms | DLAY ECHO PING CHOR FLAN PHAS LESL PITC VIBR TREM | delays, modulation and pitch |
+| W7 | 0x8246 | algorithms | SAMP: RECO STOP PLAY STRT | the sampler effect and its controls ([hardware X6](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#X6)) |
+| W8 | 0x85A1 on | algorithms | COMP EXPD GATE LMTR ULTR ENHA EXCI BINA VOCL DIST TUBE FUZZ RING BITS VINY VOCO RESO | dynamics, enhancers, distortion, lo-fi and the vocoder |
+| W9 | 0xDEE0, 0xDFAF | algorithms | DL/R; MONO STER PING TAPE | a delay with reverb (inferred), and its four delay types, stored as one 16-byte block |
+
 ## Boot sequence
 
 Reset goes through `0x0044`, which selects EPROM bank 0, to the initialiser at `0x179D`, which [code]:

@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis D4 and DM5: Boot and firmware", "url": "https://wiki.jamtronix.com/d4/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Alesis D4 and DM5: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Alesis D4 and DM5: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/d4/boot-and-firmware/"><meta property="og:description" content="Alesis D4 and DM5: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/d4.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis D4 and DM5: Boot and firmware", "url": "https://wiki.jamtronix.com/d4/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Alesis D4 and DM5: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Alesis D4 and DM5: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/d4/boot-and-firmware/"><meta property="og:description" content="Alesis D4 and DM5: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/d4.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#software-history">Software history</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">D4 and DM5 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/d4/">D4 and DM5</a> › Boot and firmware · last changed 30 Dec 2026 (1a560e5) · <a id="report" data-title="D4 and DM5 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/d4/boot-and-firmware.md">GitHub</a> · <a href="/d4/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Alesis D4 and DM5: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/d4/boot-and-firmware/ (last changed 30 Dec 2026, 1a560e5). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/d4/" >Overview</a><a href="/d4/midi-documented/" >Documented MIDI</a><a href="/d4/midi-undocumented/" >Undocumented MIDI</a><a href="/d4/hardware/" >Hardware</a><a href="/d4/boot-and-firmware/" class="on">Boot and firmware</a><a href="/d4/file-formats/" >File formats</a><a href="/d4/menu-map/" >Menu map</a><a href="/d4/sources/" >Sources</a><a href="/d4/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="alesis-d4-and-dm5-boot-and-firmware">Alesis D4 and DM5: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#software-history">Software history</a></li></ul><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">D4 and DM5 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/d4/">D4 and DM5</a> › Boot and firmware · last changed 31 Dec 2026 (eb47529) · <a id="report" data-title="D4 and DM5 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/d4/boot-and-firmware.md">GitHub</a> · <a href="/d4/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Alesis D4 and DM5: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/d4/boot-and-firmware/ (last changed 31 Dec 2026, eb47529). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/d4/" >Overview</a><a href="/d4/midi-documented/" >Documented MIDI</a><a href="/d4/midi-undocumented/" >Undocumented MIDI</a><a href="/d4/hardware/" >Hardware</a><a href="/d4/boot-and-firmware/" class="on">Boot and firmware</a><a href="/d4/file-formats/" >File formats</a><a href="/d4/menu-map/" >Menu map</a><a href="/d4/sources/" >Sources</a><a href="/d4/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="alesis-d4-and-dm5-boot-and-firmware">Alesis D4 and DM5: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -110,6 +110,109 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>22 Sep 1995</td>
 <td>first production release</td>
 <td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From the D4's 1.04 image (<a href="/d4/sources/#R1">R1</a>); curated, not every string. Addresses are the image's own (8051 code
+space from <code>0x0000</code>, <a href="#J3">J3</a>). The display has two lines of 16 characters and the screens are stored both lines
+back to back, padded with spaces; a / here marks the line break. Run-time fields are held as letters (<code>v.rr</code>, <code>xx</code>,
+<code>nn</code>). The sound names are 8-character fields, each after two other bytes.</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x0004, 0x0015, 0x001E</td>
+<td>credit</td>
+<td>Alesis, MILLER, DAVID</td>
+<td>three words in the unused gaps of the 8051 interrupt vectors, very probably the maker's and the programmer's names as a signature (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0x3C62</td>
+<td>credit</td>
+<td>(C) 1991 ALESIS / CORPORATION</td>
+<td>the copyright screen (<a href="#J5">J5</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0x3C82</td>
+<td>version</td>
+<td>SOFTWARE VERSION / NUMBER: v.rr</td>
+<td>the version screen (<a href="#B5">B5</a>); the digits are filled at run time (<a href="#V1">V1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0x4574</td>
+<td>status</td>
+<td>ALESIS D4, DRUM, MODULE</td>
+<td>very probably the start-up screen, with custom characters near it (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0x3CA3</td>
+<td>errors</td>
+<td>SOFTWARE ERROR / NUMBER: xx, MIDI BUFFER / OVERFLOW!</td>
+<td>a software fault, and the overflow message fixed in 1.04 (<a href="#H4">H4</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0x3FE3</td>
+<td>status</td>
+<td>SYSEX BACKUP:, RECEIVING SYSEX / DATA FROM MIDI.., SYSEX DATA / ERROR!, SENDING SYSEX / DATA OUT MIDI..</td>
+<td>the SysEx backup screens (<a href="#U2">U2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0x0D00</td>
+<td>menu</td>
+<td>SYSTEM (ALL), EDIT BUFFER, TRIGGER SETUP, PROGRAM TABLE</td>
+<td>what a SysEx backup can send (<a href="#U2">U2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0x3D82, 0x3DE3</td>
+<td>menu</td>
+<td>RECALL ALL 21 / ALESIS DRUMSETS; PLAYING ALESIS / DEMO SONG</td>
+<td>the factory recall (<a href="/d4/menu-map/#S20">menu-map S20</a>) and the demo (<a href="/d4/menu-map/#S22">menu-map S22</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0x558F</td>
+<td>test mode</td>
+<td>D4 DIAGNOSTICS, TESTING RAM..., ERROR IN RAM, ALL RAM OK, TESTING EPROM..., ERROR IN EPROM, EPROM OK</td>
+<td>the self test's first steps (<a href="#K1">K1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0x5603</td>
+<td>test mode</td>
+<td>LED TEST, MIDI IN/OUT TEST, MIDI I/O ERROR, MIDI IN/OUT OK, DAC OFFSET CAL, CHECK LEVELS, TESTING TRIG x, ERROR IN TRIG x, TEST MAIN LEFT … TEST AUX RIGHT</td>
+<td>the rest of the self test (<a href="#K1">K1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>0x56BF</td>
+<td>voices</td>
+<td>Standard Stuff, Articulation, Classic Hex, The Ballad Set, Scratch/House … Tribal Stuff, Chromatic #2, Demo Set 1 to 3</td>
+<td>the factory drum set names, 14 characters each (<a href="#H1">H1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W12" href="#W12">W12</a></td>
+<td>0x8002</td>
+<td>voices</td>
+<td>Big "O", Stomp!, Industry, Spiked, Spike RM, Spike HL, Pillow …</td>
+<td>the sound names, kick drums first (<span class="t t-inferred">inferred</span> from the names)</td>
 </tr>
 </tbody>
 </table></div>
@@ -296,8 +399,8 @@ at once) (<span class="t t-documented">documented</span>). Not at power-on: DRUM
 <td>Which latch drives what: the code writes most often to <code>0x5000</code>, also to <code>0x1000</code>–<code>0x6000</code>; which one is the LCD, the trigger select and the ROM address bits is not pinned</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">D4 and DM5 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/d4/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/d4/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/d4/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/d4/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/d4/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/d4/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/d4/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/d4/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">D4 and DM5 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/d4/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/d4/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/d4/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/d4/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/d4/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/d4/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/d4/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/d4/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

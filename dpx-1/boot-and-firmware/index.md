@@ -28,6 +28,27 @@ The addendum says 2.1 includes much of 1.3, 1.4 and 1.5, so a unit updated from 
 | F4 | Markings | `(C)1988,ECC DEVELOPMENT` at `0x4000cc`; no symbols, file names or assertion texts (849 strings in all), so the program is read by its structure | code |
 | F5 | Integrity check | none found on the program itself: no checksum or signature test of the EPROMs | inferred (none seen in the read) |
 
+## Interesting strings
+
+From software 2.2 ([B1](https://wiki.jamtronix.com/dpx-1/sources/index.md#firmware-builds-read)), the two EPROMs interleaved; curated, not every string.
+Addresses are the 68000's, at base `0x400000`. The display has two characters, so its words are not stored as text;
+these are the image's few readable strings. Some are stored a second time with every character doubled
+(`((CC))11998888…`), which reads as plain text in either EPROM on its own (inferred).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x4000CC | credit, date | (C)1988,ECC DEVELOPMENT, LOS ANGELES CA, USA | the copyright line, just after the start-up table ([F4](#F4)) |
+| W2 | 0x4000F8 | credit | YO-HO! YO-HO!(A PIRATE'S LIFE FOR ME) | a joke line before the credits |
+| W3 | 0x40011D | credit | DPX-1 SOFTWARE BY: JIM LETTS, CAROL NAKAHARA, CHRIS PETTUS, RANDY PICOLET AND KEN YAPKOWITZ. | the software credits |
+| W4 | 0x400179 | credit | DPX-1 HARDWARE BY: MARTIN CHANEY, IRA FRANK, JIM LETTS AND TO | the hardware credits; the text stops at two zero bytes, then `OBERHEIM.HI, MOM!` follows |
+| W5 | 0x4087F8 | credit, date | Author: Wizard Ken -- 1986 | a routine's author line, with a doubled copy |
+| W6 | 0x40874E | other | EQUENTIAL1985 | a fragment, perhaps of a Sequential 1985 marker (inferred) |
+| W7 | 0x4123D6, 0x4152A6 | version | (c)1987 Oberheim/ECC, (c)1987 Oberheim/ECC DPX-1 | the second is the text an Oberheim-format disk must carry in its first sector ([file-formats G10](https://wiki.jamtronix.com/dpx-1/file-formats/index.md#G10)) |
+| W8 | 0x400815 | errors | ---Undefined Routine--- | shown when an unused vector is taken (inferred) |
+| W9 | 0x400887 | errors | !!! WATCHDOG TIMED OUT !!! | a watchdog fault message |
+
 ## Boot sequence
 
 | ID | Step | Tag |

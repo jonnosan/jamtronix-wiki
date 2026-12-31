@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C17 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C16 | 31 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/vf-1/panel.json) | Front-panel drawing from the owner's manual |
 | C15 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/vf-1/hardware/index.md) | Tag line on single-source tables |
 | C14 | 30 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/vf-1/midi-undocumented/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md) | Screen copy address; empty table removed |

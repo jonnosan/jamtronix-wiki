@@ -31,6 +31,30 @@ The ELF payload is ELF32, little-endian, `ET_EXEC`, machine ARM, entry `0x840000
 application, the C66x DSP image, the PowerVR GPU image and the Lattice FPGA bitstream as named sections (the full map
 is in [hardware.md](https://wiki.jamtronix.com/motu-828-2024/hardware/index.md#memory-map)). [code]
 
+## Interesting strings
+
+From the v1.1.8+2458f7dace00 update ([B1](https://wiki.jamtronix.com/motu-828-2024/sources/index.md#B1)); curated, not every string. Addresses are file offsets in
+the `.update` file, as in the container table above; the ELF payload starts at `0x40` ([K8](#K8)). The firmware logs
+in plain C strings with `INFO:`, `DEBUG:` and `ERROR:` prefixes; where they go (a USB serial console is likely) is
+inferred.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x584A89 | version | GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009 | the compiler that built the payload ([hardware H2](https://wiki.jamtronix.com/motu-828-2024/hardware/index.md#H2)) |
+| W2 | 0xC5D0 | version | %lu.%lu.%lu+%c%c%c%c%c%c%c%c%c%c%c%c | the version format: three numbers, then the 12-character build hash, as in `1.1.8+2458f7dace00` ([K5](#K5)) (inferred) |
+| W3 | 0xC5F8 | test mode | INFO: Factory Test Mode; INFO: Normal Run Mode; INFO: Erasing all settings | the run modes named at start-up; entry not determined ([S5](#S5)) |
+| W4 | 0xCA7C | loader | INFO: Booting Into Recovery Mode... | the recovery path; entry not determined ([S5](#S5), [U4](#U4)) |
+| W5 | 0xCDA0 | loader | INFO: Programming FPGA; ERROR: FPGA MISO not high before programming; ERROR: FPGA CDONE not high after programming | the iCE40 load and its checks ([S3](#S3)) |
+| W6 | 0xC538 | loader | DEBUG: Start a SW force wakeup for DSP … DEBUG: Enable DSP Clock; DEBUG: DSP Loaded | the C66x DSP start-up ([S4](#S4)) |
+| W7 | 0xC648 | menu | Sample Rate, Clock Source, Word Clock, Optical Expander Mode … Meter View, Display, Factory Reset, Confirm, Cancel, Device name:, Serial number:, Firmware version: | the front-panel settings menu |
+| W8 | 0xCCFC | status | INFO: Factory Reset... | logged when the settings are erased ([menu-map TC2](https://wiki.jamtronix.com/motu-828-2024/menu-map/index.md#TC2)) |
+| W9 | 0xD754 | test mode | INFO: Test Front panel | a front-panel test; entry not found (inferred) |
+| W10 | 0xD854 | debug | mdio read, mdio write, recovery, factory, backlight, contrast, brightness, saturation, detach, attach; INFO: Command Not Recognized | command words of the diagnostic shell, each beside its log line (inferred); how the shell is reached was not determined ([menu-map TC2](https://wiki.jamtronix.com/motu-828-2024/menu-map/index.md#TC2)) |
+| W11 | 0xDAFC | status | INFO: Got SysEx Property Set (key: %u, idx: %u len: %u) | the host SysEx property set ([README F6](https://wiki.jamtronix.com/motu-828-2024/index.md#F6)) |
+| W12 | 0xDA38 | errors | No Error, Unrecoverable Error, Hard Fault, Memory Fault, Bus Fault, Usage Fault, MMU Fault, Imprecise Fault | fault names, printed after `DSP: %s` or `IPU: %s` (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Detail | Tag |

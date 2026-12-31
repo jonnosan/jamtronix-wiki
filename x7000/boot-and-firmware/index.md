@@ -18,6 +18,27 @@ processor's ROM was not, as no dump exists.
 Later versions added crossfade looping (reported: [Wikipedia](https://en.wikipedia.org/wiki/Akai_X7000)); which
 version is not stated. No release dates are known.
 
+## Interesting strings
+
+From X7000 1.2 ([R1](https://wiki.jamtronix.com/x7000/sources/index.md#R1)); curated, not every string. Addresses are CPU addresses (the ROM runs at 0,
+[J2](#J2)). Screen text is kept in 16-character fields, one display line each; a backslash in them very likely marks
+where a digit or value is drawn (inferred).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x215F | version | ** Akai X7000 ** | the name shown at power-on ([B1](#B1)) |
+| W2 | 0x3EFD | test mode | RAM test V1.2, Testing RAM, S\D-1 to -4 bad, D0 to 3  bad, D4 to 7  bad | the hidden sample-RAM test's prompt and results ([T2](#T2), [T4](#T4)) |
+| W3 | 0x3F45 | debug | RDBC4, WABM4, LADR4, MODBY4, DSTOP5, RDBC5, WABM5, LADR5, MODBY5, RAMSK1 | six-character names each followed by a few bytes at the end of the ROM, very likely left-over assembler symbols (inferred) |
+| W4 | 0xEDB | loader | S700 FORMAT 0.00 | a disk format label, the S700's (inferred) |
+| W5 | 0x1CEB | errors | Bad data on disk, Disk not mounted, Verify error, Write protected, Recording done | the disk and sampling messages |
+| W6 | 0x1D7B | menu | SET TO LOAD S\, SET TO LOAD P\\, LOADING S\: P\\, SET TO SAVE S\, … SET TO VRFY P\\, VRFYING S\: P\\, Verification OK | the disk load, save and verify prompts for samples (S) and programs (P) |
+| W7 | 0x1C9B | parameters | Pressure sens= 0, TRIGG=, NOTE =, END =, LFO DELAY=, LFO DEPTH=, LFO SPEED=, LOOP =, FILTER =, … MASTER TUNE=+100 | the parameter pages |
+| W8 | 0x1DBB | parameters | MIDI rcv ch  =, MIDI trans ch=, Multi program, Special mono, Prog change off, Pitch wheel  7 | the MIDI pages and modes ([midi-documented N5](https://wiki.jamtronix.com/x7000/midi-documented/index.md#N5)) |
+| W9 | 0x2E12 | status | Receiving smpl \, Sending sample \ | a sample going in or out over MIDI |
+| W10 | 0x745 | status | Crunching...... | a busy message; for what it is shown was not traced |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -19,6 +19,29 @@ DigiTech published no image. The two program builds were read; the microcode was
 | D3 | adds the strings `IVL Technologies Ltd` and `Copyright 1991` | code |
 | D4 | the SysEx frame, commands and dump format are unchanged | code |
 
+## Interesting strings
+
+From program 1.02 ([B1](https://wiki.jamtronix.com/vhm5/sources/index.md#B1)) unless a row says 1.09 ([B2](https://wiki.jamtronix.com/vhm5/sources/index.md#B2)); curated, not every string.
+Addresses are code-space addresses (the image runs at 0, unbanked: [J3](#J3)). Screen text is kept as 20-character
+lines padded with spaces, the width of the display; some short value names are 4-character fields.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0xA613 | version | Digitech   VHM-5, --- Vocalist --- | the unit's name screen (inferred: shown at start-up) |
+| W2 | 0xA894 | version | Version 1.02 | the Software Version page ([menu-map S15](https://wiki.jamtronix.com/vhm5/menu-map/index.md#S15)) |
+| W3 | 1.09: 0xA6E9 | credit | Copyright 1991, IVL Technologies Ltd | the designers' credit, new in 1.09 ([D3](#D3)) |
+| W4 | 1.09: 0xC61E | menu | Anti-Feedback | the function 1.09 adds ([D2](#D2)) |
+| W5 | 0xBD02 | menu | Detune   (cents), Vibrato Speed, … Load New Harmony, Edit Titles, Harmony Mute, Harmony Edit, … Restore Factory, "ess" Sensitivity, … MIDI Dump Menu, CC Assignments | the edit and Utility menu titles ([menu-map S4](https://wiki.jamtronix.com/vhm5/menu-map/index.md#S4) to [S24](https://wiki.jamtronix.com/vhm5/menu-map/index.md#S24)) |
+| W6 | 0x5948 | algorithms | Factory Scale, Factory Chord, Custom Scale, Custom Chord, Vocoder, Pitch Correct | the harmony types |
+| W7 | 0x6E06 | parameters | Chrm Maj Min Blue Whol Dim maj maj7 min min7 dom7 m7b5 dim7 aug7 Voc1 Voc2 Voc4 PCor | short names for scales, chords, vocoder voicings and pitch correction, 4-character fields |
+| W8 | 0x60A4 | parameters | 1 Above, 1 Below, 1 Above Open, 1 Below open, 2 Above, 1 Above 1 Below … 3 Above | the harmony voicings, in 20-character fields |
+| W9 | 0x7345 | status | Caution: Read manual before adjusting, Caution: Loading New Harmonies | the warnings before the "ess" sub-menu and before a new harmony is loaded ([menu-map K2](https://wiki.jamtronix.com/vhm5/menu-map/index.md#K2)) |
+| W10 | 0x99DA | errors | Can't copy hardware Bypass Program #256 | a store refused for the bypass program ([menu-map C8](https://wiki.jamtronix.com/vhm5/menu-map/index.md#C8)) |
+| W11 | 0x8208 | errors | MEMORY FULL, Cannot save Harmony | storing a harmony with no room left |
+| W12 | 0x9C6B, 0xA467 | status | --- Restoring --- in Progress, Receiving Sysex | the factory restore and a SysEx load under way |
+
 ## Boot sequence
 
 | ID | Step | Tag |

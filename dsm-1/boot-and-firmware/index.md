@@ -12,6 +12,27 @@
 
 No image is published or linked: Korg never issued one for download. The build read is listed with its sizes and hashes in [sources.md](https://wiki.jamtronix.com/dsm-1/sources/index.md#firmware-builds-read).
 
+## Interesting strings
+
+From Version 13 ([R1, R2](https://wiki.jamtronix.com/dsm-1/sources/index.md#firmware-builds-read)); curated, not every string. Addresses are file offsets in
+the named chip's image (base 0), as elsewhere in this folder. Most texts end with a zero byte; a few lead with a
+display control byte, left out here.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | IC45 0xDBF3 | version, date | '87. 8.21 ver.13 : TEST | the TEST overlay's banner: version 13, 21 August 1987 ([V2](#V2)) |
+| W2 | IC44 0x10D3, 0x10EC, 0x13B5 | status | `**  DIGITAL SAMPLING  **`, `**` … `DSM-1     **`, `** SYNTHESIZER MODULE **` | banner lines; the DSM-1 line has four user-defined characters before the name, a logo (inferred); likely the power-on banner ([B1](#B1), inferred) |
+| W3 | IC44 0x181 to 0x3A3 | menu | SINGLE, SPLIT-2, LAYER-2, SPLIT-4, LAYER-4, SP-LAYER, MULTI, TESTMODE | the mode table's names, one per `0x4E`-byte record; TESTMODE is the factory test menu ([K1](#K1)) |
+| W4 | IC44 0x3C54, 0x6640 | menu | F2 Save SYSTEM, F3 Get DSS-1 SYSTEM:A, DSS-1 Format Disk | System mode's functions, with the DSS-1 disk reader ([menu-map T2](https://wiki.jamtronix.com/dsm-1/menu-map/index.md#T2)) |
+| W5 | IC44 0x636C | errors | Disk Type Error, Protect Tab Set, Protected Disk, Too Many Files, Duplicate Name, Disk Data Error, Disk Not Ready | the disk error messages |
+| W6 | IC45 0xCE81 | status | Ready to Sample, Sample Start[Force/Trig], Now Sampling..., Sampling Aborted | the sampling screens: a forced start or an audio trigger |
+| W7 | IC45 0xD57F | test mode | Panel Sw & LED Test, Foot Switch Test, Data Entry Test, Input Level Test, Output Jack Test, MIDI Test, HSI Test, FDD 2HD Test(Single), WAVE RAM Test, TRIGGER LEVEL TEST | the TEST menu's screens ([T1](#T1) to [T10](#T10)) |
+| W8 | IC45 0xD9AD | test mode | VCF CUTOFF ADJUST VR1, VCA LEVEL ADJUST VR2, OFFSET--ADJUST VR3, NOW ALL VOICES ON | the trim-pot adjustment screens ([T11](#T11)) |
+| W9 | IC45 0xB8CC | test mode | Recover Memory | the TEST menu's last item ([T13](#T13)) |
+| W10 | IC45 0xB121 | debug | View&Edit … DATA … ADDR=000000 DATA= | an address-and-data view and edit screen; what it reaches, and its entry, not found (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -14,6 +14,28 @@ combinations.
 
 The synth's **sound-file formats** (`.op6All`, `.op6lib`, `.op6favs`) and the factory sound bundle are in [file-formats.md](https://wiki.jamtronix.com/opsix/file-formats/index.md).
 
+## Interesting strings
+
+From the synth program `Operator6` in OS 3.1.2 ([B2](https://wiki.jamtronix.com/opsix/sources/index.md#B2)); curated, not every string. Addresses are as
+Ghidra shows them with its default image base, the file offset + `0x100000`, as in the rest of this folder ([J6](#J6)).
+The three panel MCU images ([F4](#F4)) hold no readable text.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x00e2b020 | version, build | 826db8f63b730d18f0e1f7a9bfb7b803fe408d67, 3.1.2, …, 826db8f | the build's source revision hash and version (the build host and user follow), as `--version` prints them (W3) |
+| W2 | 0x00eb3870 | credit | KORG Inc. | the maker's name |
+| W3 | 0x00e29e30 | loader | Usage : [options] %s [MIDI port(default:omni)] [API port number], --version [hash\|short-hash\|short\|builder-user\|builder-host, --flash-firmware, --no-flash-firmware, --no-reset-mcus | the program's command-line help; `--flash-firmware` forces the MCU reflash ([B3](#B3)) |
+| W4 | 0x00e2a010 | loader | CPU ID = %s, Cannot read the CPU ID. Aborting., Kernel verification passed!, Kernel verification failed! | start-up checks of the CPU's ID and the kernel (what is compared was not traced) |
+| W5 | 0x00e2a158 | loader | App version %s, Startup Mode %d, MCU %s: status %d, version %s - %s, App started in USB Boot Mode. Restarting Panel MCU 0 and resuming as a normal startup., MCU firmware version check or startup mode request failed. attempting to update. | the MCU query and start-up mode at boot ([B3](#B3), [B4](#B4), [K1](#K1)) |
+| W6 | 0x00e31be8 | test mode | Sweep through full range, Return to minimum, Return to center, PITCH WHEEL, MOD WHEEL, AFTERTOUCH, Factory Test, Validation | the calibration page and the titles of Factory Test and Service Validation ([K2](#K2), [K4](#K4), [menu-map S57](https://wiki.jamtronix.com/opsix/menu-map/index.md#S57)) |
+| W7 | 0x00e44170 | test mode | Model And Version, ERROR: MCU problem, ERROR: Invalid CPU ID, MIDI Loopback:, … to power off | KIS Test pages ([K3](#K3), [menu-map S58](https://wiki.jamtronix.com/opsix/menu-map/index.md#S58)) |
+| W8 | 0x00e36348 | debug | Build Info, Debug Settings\|Test Signal Generator, Test Signal, Diagnostics, Show Controller Values, Turn On All Leds, Version, Average Total CPU Usage, CPU Temperature, Voice Stealing | the four UTILITY pages ([menu-map S51–S54](https://wiki.jamtronix.com/opsix/menu-map/index.md#S51)) |
+| W9 | 0x00e30f38, 0x00e35ad0 | menu | A:Mutate B:Rate C:Auto; Speed:, Points: | the cell-grid page and the snake game ([menu-map S55, S56](https://wiki.jamtronix.com/opsix/menu-map/index.md#S55)) |
+| W10 | 0x00e2e500 | menu | Factory Reset Completed, Factory Reset | the power-on reset ([K6](#K6)) |
+| W11 | 0x00f16fc8, 0x00f1ad60 | version | 3.31.1, 2020-01-27 19:55:54 3bfa9cc97da1… | the version and source ID of the SQLite library built in (inferred from the form of the text) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

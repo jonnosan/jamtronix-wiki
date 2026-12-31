@@ -14,6 +14,26 @@ Two kinds: ROMs on the board that start the machine and run the panel, and the o
 
 MAME's source gives each ROM's CRC and SHA-1 for checking a copy; the sizes and SHA-256 of the images read are in [sources.md](https://wiki.jamtronix.com/emulator-ii/sources/index.md#firmware-builds-read); no image is linked here.
 
+## Interesting strings
+
+From the board ROMs ([R1–R6](https://wiki.jamtronix.com/emulator-ii/sources/index.md#firmware-builds-read)); curated, not every string. Addresses are each ROM's
+own (each runs at 0); the Address column names the image.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x0116 (R5) | version, date, credit | Emulator 2 Main CPU Debuggin Monitor; Version 0.00 - August 4, 1984; CRT Interface and ROM work (obviously) | the debug ROM's sign-on, spelling as in the image ([V2](#V2)) |
+| W2 | 0x0181 (R5) | test mode | Checking static RAM, Static RAM error:, … Static RAM OK - Type "HE" for help | its start-up RAM check, then the prompt ([D2](#D2)) |
+| W3 | 0x03F1 (R5) | debug | Set Display Fill Move CP(compare) Input Output; CAll REturn Putdisk Getdisk Test Exercise | its command list; capitals mark the letters typed ([X1](#X1)–[X11](#X11)) |
+| W4 | 0x08CF (R5) | test mode | Test SYSTEM where SYSTEM is: Memory [SEGMENT], Disk DRIVE [#PASSES], Burst DRIVE, Compat DRIVE | the tests ([D5](#D5), [X9](#X9)) |
+| W5 | 0x0E7D (R5) | test mode | CRC: CR1: WT: WT1: XFR:, Fatal Disk Error:, Burst Timing This Disk = | the disk test's counters and results ([D5](#D5), [D6](#D6)) |
+| W6 | 0x09BE (R5) | debug | No help message written yet | the help for a command that has none |
+| W7 | 0x09EC (R1), 0x0CB4 (R2) | loader | Insert Diskette | the main boot's prompt for a disk ([B1](#B1)) |
+| W8 | 0x0BAB (R1), 0x0E73 (R2) | errors | Drive not ready, Write Protected, OverlayLoadError, DiskFormat Error, … NotEnufPreMemory, NotEnufVceMemory | the main boot's disk and memory errors ([V1](#V1); overlay load errors, [U5](#U5)) |
+| W9 | 0x0750 (R3), 0x075B (R4) | loader | \*\*\*Emulator 2\*\*\*, Boot in Progress | the scanner ROM's start-up texts ([V3](#V3)) |
+| W10 | 0x1FDD (R6) | credit | COPYRIGHT 1983 ADAPTEC INC. | the hard-disk/SCSI board ROM is Adaptec's (inferred: the controller's own firmware) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -13,6 +13,28 @@
 | V5 | Vailixi 3.50 | as V2, fitted in place of Akai's | third party, EPROMs only; the version on the boot screen, more system information, sample editing while playing, more timing-correct and swing values, MIDI clock and MTC on all four outputs, a rewritten SCSI engine with a disk copier and low-level format, full use of 32 MB; fixes to MIDI input, long recordings and disk noise. The product page names Mansell Labs | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp), [mpcstuff.com](https://mpcstuff.com/vailixi-upgraded-3-50-os-eprom-chip-set-akai-mpc3000)) |
 | V6 | panel 1.0 | one 27C256, 32,768 bytes | the µPD78C10's program | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp)) |
 
+## Interesting strings
+
+From OS 3.12 ([R1](https://wiki.jamtronix.com/mpc3000/sources/index.md#R1)), the two EPROM halves interleaved; curated, not every string. Addresses are
+physical, with the image loaded at `0x80000` (file offset + `0x80000`), as in [J3](#J3). Most text is
+zero-terminated; the drum names in W8 are 11-character fields padded with spaces.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0xA118C | version, credit | Akai MPC3000, Copyright 1987-1996, Akai Electric Co., LTD, Version 3.12 ( | the start-up banner and version ([V4](#V4)) |
+| W2 | 0xA067C | date | 03/24/97 | a date with no label beside it, very likely the build date of 3.12 (inferred) |
+| W3 | 0xFB005 | credit | COPYRIGHT (C) 1983 KADAK PRODUCTS LTD. | the real-time kernel's copyright, twice in the image; the OS runs on KADAK's AMX kernel, as the [MPC60's](https://wiki.jamtronix.com/mpc60/boot-and-firmware/index.md#B9) does (inferred from this text and an `AMX timer` line) |
+| W4 | 0xA11D3 | loader | Searching floppy for startup files..., Searching SCSI for hard disk... <Cancel>, Loading files ..., STARTUP ???????? | the power-on loading ([B2](#B2), [B3](#B3)) |
+| W5 | 0xF8125 | loader | MPC-3000 BIOS 03/23/96 | a start-up line naming the low-level code and its date; it ends in a carriage return and line feed, as text for a terminal would (inferred); where it is sent was not traced |
+| W6 | 0xF99C1 | errors | ============= System Error ============= Sorry, but a software bug of type … caused all memory to be lost. | the crash screen ([README F9](https://wiki.jamtronix.com/mpc3000/index.md#F9)) |
+| W7 | 0xA2427 | menu | 1.A sequence, 2.All seqs & songs, 3.A sound, 4.A program, 5.All programs, 6.System parameters, 7.Load,erase,rename, 8.Load S3000 disk, 9.Copy,format,other, 0.Select disk | the disk menu's items |
+| W8 | 0xA0C21 | voices | ACOUS BASS, BASS DRUM 1, SIDE STICK, ACOUS SNARE, HAND CLAP … LO WOOD BLK, MUTE CUICA, OPEN CUICA | the General MIDI drum names, used for note names (inferred) |
+| W9 | 0xA0A2D | voices | HIHT, SNR1, SNR2, BASS, TOM1 … TOM4, RID1, RID2, CRS1, CRS2, PRC1 … PRC4 | 4-letter pad sound names |
+| W10 | 0xA3E9C | loader | Load MPC60 SET or ST1 File, Load MPC60 SEQ File, Load MPC60 ALL File | loading the MPC60's files; their sounds are converted on loading |
+| W11 | 0xA5945 | menu | <Init PAR><Rec 16 Chs><Version>, Initialize Parameter File Data | soft keys on the screen with the foot switch and free memory settings; one shows the version |
+
 ## Boot sequence
 
 | ID | Step | Tag |

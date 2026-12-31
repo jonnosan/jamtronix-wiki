@@ -14,6 +14,29 @@ Each image holds the instrument data of its sound sets beside the program, so a 
 (documented: a sound set is samples plus instrument data in the program ROMs). E-mu never published an image; the
 dumps others work from are owners' reads. The images read here are listed in [sources.md](https://wiki.jamtronix.com/proteus/sources/index.md#firmware-builds-read).
 
+## Interesting strings
+
+From the Proteus/1 2.05 image ([B1](https://wiki.jamtronix.com/proteus/sources/index.md#B1)); curated, not every string. Addresses are the CPU's, which equal
+offsets in the joined image (it runs at 0). Screen texts are 32-character templates, the two 16-character lines of
+the display one after the other; preset and instrument names are 12-character fields.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x5DBF | version, date | 1992 E-mu v2.05 | the copyright year, maker and version |
+| W2 | 0x0C5A | credit | SOFTWARE ~Joshua Jeffe, HARDWARE ~Byron Sheppard, VLSI ~Dave Rossum, MECHANICAL ~John Rossum, SOUNDS ~Dan Borba, SOUNDS ~Kevin Monahan, PRESETS ~Gerry Bassermann, PRESETS ~Bob Bliss, PRESETS ~Janis Chaffin, PRESETS ~David Frost, MANAGER ~Penny Kleinhans, MANAGER Chuck Rudd | the team, twelve screens in the menu-page layout; how the unit shows them: entry not found (inferred) |
+| W3 | 0x297E | test mode | 1 Auto Cycle, 2 Auto Test, 3 Panel, … 12 Audio Return, 13 Initialize | the diagnostics menu ([K1](#K1), [R2](#R2)) |
+| W4 | 0x1F0C0 | test mode | DIAGNOSTICS, AUTO CYCLE Time:, PANEL TEST Data: Vol:, CALIBRATE VOLUME Min:, SOUND ROM Bank A Bank B, Pattern in Ram., Testing..., Passed., FAILED! | the diagnostics' screens and results ([K1](#K1)) |
+| W5 | 0x1F10D, 0x1F1BC | test mode | DESTROYS PRESETS, INITIALIZE RAM Initializing... | the warning and screen of Initialize ([K1](#K1)) |
+| W6 | 0x532A | errors | * SYSTEM ERROR * pc= | the crash screen, with the program counter ([R4](#R4), [menu-map S18](https://wiki.jamtronix.com/proteus/menu-map/index.md#S18)) |
+| W7 | 0x1F271 | status | RECEIVING DATA.., Bad Checksum!, SAVING PRESET..., SENDING DATA... | SysEx and save messages |
+| W8 | 0x03C6 | menu | TRANSPOSE, GLOBAL BEND, GLOBAL VEL CURVE, MIX OUTPUT, … USER KEY TUNING, DEMO SEQUENCE, INSTRUMENT pri, … KEYBOARD TUNING | the Master and Edit pages' templates ([menu-map](https://wiki.jamtronix.com/proteus/menu-map/index.md)) |
+| W9 | 0x150C | menu | User Presets, Factory Presets, Tuning Table, Prog/Preset Map, Master Settings | the choices of Send MIDI Data ([menu-map S3](https://wiki.jamtronix.com/proteus/menu-map/index.md#S3)), wider than the user presets alone |
+| W10 | 0x1776 | parameters | Equal, Just C, Vallotti, 19-Tone, Gamelan, User | the tuning tables ([menu-map S13](https://wiki.jamtronix.com/proteus/menu-map/index.md#S13)) |
+| W11 | 0x8802 | voices | Stereo Piano, Hall Strings, InChoirIrie, BigCityBrass, … MiniMoogBass, B3 Mod->Lesl, … Rock Drums 1 | the factory presets, part of the sound set's data in the program EPROMs |
+| W12 | 0x1267C | voices | Piano, Piano Pad, … Oct 1 Sine, … Metlphone 1, … Alto Sax, … Funk Slap, … Standard 1 | the instruments: sampled sounds and single-cycle waves |
+
 ## Boot sequence
 
 ### Proteus/1 2.05

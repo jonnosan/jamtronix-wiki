@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Proteus/1, /2, /3 and XR: Boot and firmware", "url": "https://wiki.jamtronix.com/proteus/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-29", "description": "E-mu Systems Proteus/1, /2, /3 and XR: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Proteus/1, /2, /3 and XR: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/proteus/boot-and-firmware/"><meta property="og:description" content="E-mu Systems Proteus/1, /2, /3 and XR: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/proteus.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Proteus/1, /2, /3 and XR: Boot and firmware", "url": "https://wiki.jamtronix.com/proteus/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "E-mu Systems Proteus/1, /2, /3 and XR: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Proteus/1, /2, /3 and XR: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/proteus/boot-and-firmware/"><meta property="og:description" content="E-mu Systems Proteus/1, /2, /3 and XR: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/proteus.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#proteus1-205">Proteus/1 2.05</a></li><li><a href="#proteus1-xr-200">Proteus/1 XR 2.00</a></li><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#a-serial-monitor-in-the-proteus1-xr-200">A serial monitor in the Proteus/1 XR 2.00</a></li><ul><li><a href="#monitor-commands">Monitor commands</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#custom-firmware-feasibility">Custom firmware: feasibility</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Proteus/1, /2, /3 and XR pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/proteus/">Proteus/1, /2, /3 and XR</a> › Boot and firmware · last changed 29 Dec 2026 (1a2b4c0) · <a id="report" data-title="Proteus/1, /2, /3 and XR Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/proteus/boot-and-firmware.md">GitHub</a> · <a href="/proteus/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Proteus/1, /2, /3 and XR: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/proteus/boot-and-firmware/ (last changed 29 Dec 2026, 1a2b4c0). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/proteus/" >Overview</a><a href="/proteus/midi-documented/" >Documented MIDI</a><a href="/proteus/midi-undocumented/" >Undocumented MIDI</a><a href="/proteus/hardware/" >Hardware</a><a href="/proteus/boot-and-firmware/" class="on">Boot and firmware</a><a href="/proteus/file-formats/" >File formats</a><a href="/proteus/menu-map/" >Menu map</a><a href="/proteus/sources/" >Sources</a><a href="/proteus/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="e-mu-proteus-boot-and-firmware">E-mu Proteus: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#proteus1-205">Proteus/1 2.05</a></li><li><a href="#proteus1-xr-200">Proteus/1 XR 2.00</a></li><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#a-serial-monitor-in-the-proteus1-xr-200">A serial monitor in the Proteus/1 XR 2.00</a></li><ul><li><a href="#monitor-commands">Monitor commands</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#custom-firmware-feasibility">Custom firmware: feasibility</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Proteus/1, /2, /3 and XR pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/proteus/">Proteus/1, /2, /3 and XR</a> › Boot and firmware · last changed 31 Dec 2026 (35d3edc) · <a id="report" data-title="Proteus/1, /2, /3 and XR Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/proteus/boot-and-firmware.md">GitHub</a> · <a href="/proteus/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Proteus/1, /2, /3 and XR: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/proteus/boot-and-firmware/ (last changed 31 Dec 2026, 35d3edc). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/proteus/" >Overview</a><a href="/proteus/midi-documented/" >Documented MIDI</a><a href="/proteus/midi-undocumented/" >Undocumented MIDI</a><a href="/proteus/hardware/" >Hardware</a><a href="/proteus/boot-and-firmware/" class="on">Boot and firmware</a><a href="/proteus/file-formats/" >File formats</a><a href="/proteus/menu-map/" >Menu map</a><a href="/proteus/sources/" >Sources</a><a href="/proteus/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="e-mu-proteus-boot-and-firmware">E-mu Proteus: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -87,6 +87,108 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <p>Each image holds the instrument data of its sound sets beside the program, so a unit's EPROMs must match its sound ROMs
 (<span class="t t-documented">documented</span>: a sound set is samples plus instrument data in the program ROMs). E-mu never published an image; the
 dumps others work from are owners' reads. The images read here are listed in <a href="/proteus/sources/#firmware-builds-read">Sources</a>.</p>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From the Proteus/1 2.05 image (<a href="/proteus/sources/#B1">B1</a>); curated, not every string. Addresses are the CPU's, which equal
+offsets in the joined image (it runs at 0). Screen texts are 32-character templates, the two 16-character lines of
+the display one after the other; preset and instrument names are 12-character fields.</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x5DBF</td>
+<td>version, date</td>
+<td>1992 E-mu v2.05</td>
+<td>the copyright year, maker and version</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0x0C5A</td>
+<td>credit</td>
+<td>SOFTWARE ~Joshua Jeffe, HARDWARE ~Byron Sheppard, VLSI ~Dave Rossum, MECHANICAL ~John Rossum, SOUNDS ~Dan Borba, SOUNDS ~Kevin Monahan, PRESETS ~Gerry Bassermann, PRESETS ~Bob Bliss, PRESETS ~Janis Chaffin, PRESETS ~David Frost, MANAGER ~Penny Kleinhans, MANAGER Chuck Rudd</td>
+<td>the team, twelve screens in the menu-page layout; how the unit shows them: entry not found (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0x297E</td>
+<td>test mode</td>
+<td>1 Auto Cycle, 2 Auto Test, 3 Panel, … 12 Audio Return, 13 Initialize</td>
+<td>the diagnostics menu (<a href="#K1">K1</a>, <a href="#R2">R2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0x1F0C0</td>
+<td>test mode</td>
+<td>DIAGNOSTICS, AUTO CYCLE Time:, PANEL TEST Data: Vol:, CALIBRATE VOLUME Min:, SOUND ROM Bank A Bank B, Pattern in Ram., Testing..., Passed., FAILED!</td>
+<td>the diagnostics' screens and results (<a href="#K1">K1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0x1F10D, 0x1F1BC</td>
+<td>test mode</td>
+<td>DESTROYS PRESETS, INITIALIZE RAM Initializing...</td>
+<td>the warning and screen of Initialize (<a href="#K1">K1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0x532A</td>
+<td>errors</td>
+<td>* SYSTEM ERROR * pc=</td>
+<td>the crash screen, with the program counter (<a href="#R4">R4</a>, <a href="/proteus/menu-map/#S18">menu-map S18</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0x1F271</td>
+<td>status</td>
+<td>RECEIVING DATA.., Bad Checksum!, SAVING PRESET..., SENDING DATA...</td>
+<td>SysEx and save messages</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0x03C6</td>
+<td>menu</td>
+<td>TRANSPOSE, GLOBAL BEND, GLOBAL VEL CURVE, MIX OUTPUT, … USER KEY TUNING, DEMO SEQUENCE, INSTRUMENT pri, … KEYBOARD TUNING</td>
+<td>the Master and Edit pages' templates (<a href="/proteus/menu-map/">menu-map</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0x150C</td>
+<td>menu</td>
+<td>User Presets, Factory Presets, Tuning Table, Prog/Preset Map, Master Settings</td>
+<td>the choices of Send MIDI Data (<a href="/proteus/menu-map/#S3">menu-map S3</a>), wider than the user presets alone</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0x1776</td>
+<td>parameters</td>
+<td>Equal, Just C, Vallotti, 19-Tone, Gamelan, User</td>
+<td>the tuning tables (<a href="/proteus/menu-map/#S13">menu-map S13</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>0x8802</td>
+<td>voices</td>
+<td>Stereo Piano, Hall Strings, InChoirIrie, BigCityBrass, … MiniMoogBass, B3 Mod-&gt;Lesl, … Rock Drums 1</td>
+<td>the factory presets, part of the sound set's data in the program EPROMs</td>
+</tr>
+<tr>
+<td><a class="rid" id="W12" href="#W12">W12</a></td>
+<td>0x1267C</td>
+<td>voices</td>
+<td>Piano, Piano Pad, … Oct 1 Sine, … Metlphone 1, … Alto Sax, … Funk Slap, … Standard 1</td>
+<td>the instruments: sampled sounds and single-cycle waves</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="boot-sequence">Boot sequence</h2>
 <h3 id="proteus1-205">Proteus/1 2.05</h3>
 <p>From the code of 2.05:</p>
@@ -451,8 +553,8 @@ monitor among them), loaded by <a href="https://github.com/jonnosan/jtx-undocume
 <td>Whether the firmware checksums its own program EPROMs at boot</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">Proteus/1, /2, /3 and XR pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/proteus/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/proteus/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/proteus/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/proteus/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/proteus/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/proteus/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/proteus/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/proteus/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">Proteus/1, /2, /3 and XR pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/proteus/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/proteus/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/proteus/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/proteus/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/proteus/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/proteus/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/proteus/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/proteus/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

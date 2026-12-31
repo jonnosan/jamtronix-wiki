@@ -10,6 +10,25 @@
 | F4 | **No checksum or signature**: the header holds names, lengths, a type and an address only; the updater checks only the `Mooer_TAG` text; the application never reads its own flash except to copy its vector table. A file with one byte changed installed like the stock one | code; measured 24 Dec 2026 |
 | F5 | The image carries "Copyright 2016 Mooer Audio Corporation" and CmBacktrace fault reporting | code |
 
+## Interesting strings
+
+From the V1.2.0 application image ([B3](https://wiki.jamtronix.com/ave-100/sources/index.md#B3)); curated, not every string. Addresses are where the text
+sits in flash, the image at `0x60010000` ([J2](#J2)), not the ITCM address the code runs from ([J6](#J6)). The
+image holds little text: the panel has no display, and the initialised data is compressed ([J3](#J3)), so text kept
+there reads only in pieces.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x60034A19 | credit | Copyright 2016 Mooer Audio Corporation. All …s reserved | the copyright line ([F5](#F5)), inside the compressed data, so broken by the compression |
+| W2 | 0x6002BF94, 0x6002F62C | status | test task, main task, audio task, scan task, Timer10ms; start task | the RTOS task names ([B1](#B1)); the test task is the test mode's ([B3](#B3)) |
+| W3 | 0x600318AC | status | Tmr Svc | the name FreeRTOS gives its timer task, so the RTOS is very probably FreeRTOS (inferred) |
+| W4 | 0x60033F99 | version | Firmware name: %s, hardware version: %s, software version: %s | the header of a fault report ([F5](#F5)); the values are filled at run time and were not found as plain text |
+| W5 | 0x6002808C | debug | Fault on thread %s, Fault on interrupt or bare metal(no OS) environment, Hard fault is caused by failed vector fetch | CmBacktrace's fault report ([F5](#F5)); it very probably goes to the TX pin of the debug header ([hardware C4](https://wiki.jamtronix.com/ave-100/hardware/index.md#C4)) (inferred) |
+| W6 | 0x6002B1AC | debug | Show more call stack info by run: addr2line -e %s%s -a -f %s | CmBacktrace's advice to a developer reading the report |
+| W7 | 0x60033A62 | debug | (%s) has assert failed at %s. | an assertion message |
+
 ## Boot sequence
 
 | ID | Point | Tag |

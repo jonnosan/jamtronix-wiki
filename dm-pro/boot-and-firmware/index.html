@@ -34,7 +34,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#test-menu">Test menu</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">DM Pro pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/dm-pro/">DM Pro</a> › Boot and firmware · last changed 31 Dec 2026 (64030f7) · <a id="report" data-title="DM Pro Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dm-pro/boot-and-firmware.md">GitHub</a> · <a href="/dm-pro/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Alesis DM Pro: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/dm-pro/boot-and-firmware/ (last changed 31 Dec 2026, 64030f7). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dm-pro/" >Overview</a><a href="/dm-pro/midi-documented/" >Documented MIDI</a><a href="/dm-pro/midi-undocumented/" >Undocumented MIDI</a><a href="/dm-pro/hardware/" >Hardware</a><a href="/dm-pro/boot-and-firmware/" class="on">Boot and firmware</a><a href="/dm-pro/file-formats/" >File formats</a><a href="/dm-pro/menu-map/" >Menu map</a><a href="/dm-pro/sources/" >Sources</a><a href="/dm-pro/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="alesis-dm-pro-boot-and-firmware">Alesis DM Pro: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#test-menu">Test menu</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">DM Pro pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/dm-pro/">DM Pro</a> › Boot and firmware · last changed 31 Dec 2026 (fdeb836) · <a id="report" data-title="DM Pro Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dm-pro/boot-and-firmware.md">GitHub</a> · <a href="/dm-pro/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Alesis DM Pro: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/dm-pro/boot-and-firmware/ (last changed 31 Dec 2026, fdeb836). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dm-pro/" >Overview</a><a href="/dm-pro/midi-documented/" >Documented MIDI</a><a href="/dm-pro/midi-undocumented/" >Undocumented MIDI</a><a href="/dm-pro/hardware/" >Hardware</a><a href="/dm-pro/boot-and-firmware/" class="on">Boot and firmware</a><a href="/dm-pro/file-formats/" >File formats</a><a href="/dm-pro/menu-map/" >Menu map</a><a href="/dm-pro/sources/" >Sources</a><a href="/dm-pro/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="alesis-dm-pro-boot-and-firmware">Alesis DM Pro: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -57,6 +57,101 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tbody>
 </table></div>
 <p>Alesis published no image or update file.</p>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From the 2.00 main image (<a href="/dm-pro/sources/#R1">R1</a>); curated, not every string. Addresses are offsets in the main image
+with each 16-bit word's bytes swapped, as elsewhere on this page. Most labels are fixed-width fields packed end to
+end (6, 7, 10, 14 or 16 characters); the lists below split them.</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x779D</td>
+<td>errors</td>
+<td>INVALID INTERUPT, INVALID INSTRCTN, DIVIDE-0 ERROR, TRAP/V INSTRCTN, ADDRESS ERROR</td>
+<td>processor fault screens, shown if the code traps (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0x859E</td>
+<td>voices</td>
+<td>AcKick ElKick AcSnar ElSnar Tom Hi Hat Cymbal AcPrc1 AcPrc2 ElPerc SndEfx Reverb Chrmtc … CART 1 … CRT D6</td>
+<td>the sound groups, then card groups; the gaps are filled GRP 13 … GRP 63</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0xF001</td>
+<td>parameters</td>
+<td>Linear Exp 1 … Exp 5 Log 1 Log 2 Offst1 Offst2 JCurv1 JCurv2 Invert Max Fixed</td>
+<td>velocity curve names (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0xF0CF, 0xF0F0</td>
+<td>parameters</td>
+<td>Int48kHz Int44.1k Ext48kHz Ext44.1k; MIDI, MAC 1MHz, PC 38.4Kbd, PC31.25Kbd</td>
+<td>a sample clock choice and a MIDI or computer port speed; neither is described on this site (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0xF1F9</td>
+<td>algorithms</td>
+<td>1 REVERB, 2 REVRBS, LEZLIE+REVERB, 1 REVERB + EQ, OVERDRIVE+LZLY, CONFIG 5 … CONFIG 8</td>
+<td>the effect configurations; 5 to 8 look like unused slots (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0xF419</td>
+<td>algorithms</td>
+<td>PLATE 1 PLATE 2 ROOM HALL LARGE GATE REVERSE SPARE 1 SPARE 2</td>
+<td>the reverb types, two of them spare</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0xAD23</td>
+<td>errors</td>
+<td>NO CARD IN SLOT!, CARD BANK IS ROMONLY. CANT STR, CARD IS FLASH MEM. CANT STR., NOT DM BANK.</td>
+<td>card messages: no card, a read-only card, a card of another format</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0x95FB, 0x979B, 0x16F84</td>
+<td>status</td>
+<td>Play Autodemo 1 <STORE>, PLAYING DEMO....<KIT>=STOP, LOADING DEMO...</td>
+<td>a built-in demo player; entry not found (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0x12ECE</td>
+<td>menu</td>
+<td>Load USER from Factory? (STR), Load TRIGS from Factory? (STR)</td>
+<td>the Store functions that restore the factory set (<a href="/dm-pro/menu-map/#T4">menu-map T4</a>, <a href="#K2">K2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0x161F3</td>
+<td>test mode</td>
+<td>0:TEST EPROM … 8:TEST AUDIO (Press STORE)</td>
+<td>the test menu's items, 16 characters each (<a href="#T0">T0</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>0x16A91</td>
+<td>test mode</td>
+<td>EPROM CHECKSUM, PROCESSOR SRAM, EFFECTS DRAM..., MIDI IN/OUT, SOUND ROM TEST, SWITCH TEST, AUDIO TEST</td>
+<td>the test menu's result screens</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -206,7 +301,7 @@ and AUDIO TEST (<span class="t t-code">code</span>).</p>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">DM Pro pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dm-pro/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dm-pro/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dm-pro/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/dm-pro/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dm-pro/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dm-pro/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dm-pro/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dm-pro/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

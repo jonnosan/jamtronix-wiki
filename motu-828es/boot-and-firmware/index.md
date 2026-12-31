@@ -8,6 +8,25 @@
 | B2 | Image read | the MOTU AVB 1.3.4+157 update for 828ES/8PreES, 15,139,200 bytes ([sources.md](https://wiki.jamtronix.com/motu-828es/sources/index.md)) | code |
 | B3 | Shared image | one update serves the 828ES, 8PreES and UltraLite AVB (ES); all three model strings are in the root filesystem | code |
 
+## Interesting strings
+
+From the MOTU AVB 1.3.4+157 update ([B1](https://wiki.jamtronix.com/motu-828es/sources/index.md#B1)); curated, not every string. Addresses are file offsets in the
+`.update` file. Only the header, the U-Boot environment and the kernel's decompressor are plain text in the file; the
+kernel proper and the root filesystem are compressed, and their strings are not listed here.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x100 | version | 828ES,8PreES,V:1.3.4+157 | the models and version the update is for, in the header block, padded with commas ([U2](#U2)) |
+| W2 | 0x184 | loader | kernel_offset=bf0000, fpga_array_offset=5c0000, splash_offset=5a0000, rootfs_offset=dd0000 | U-Boot variables: where each part sits in the flash ([B1](#B1)) |
+| W3 | 0x2B8 | loader | init_lcd=sf probe 1:0 && sf read 0xc0700000 ${splash_offset} 0xA400 && sslcd d 1 && sslcd i … | U-Boot reads a splash image from the flash and shows it on the display before Linux starts, with a command of MOTU's own, `sslcd` (inferred, from its name and use) |
+| W4 | 0x366 | loader | spi_flash_args=setenv bootargs mem=55M console=ttyS0,115200n8 root=/dev/ram0 … mtdparts=s25fl256s:5963776(Boot),8519680(Linux),8388608(RootFs),-(User_Data) | the normal boot's kernel arguments and the flash partitions ([S1](#S1), [S2](#S2), [B1](#B1)) |
+| W5 | 0x4A5 | debug | nfs_args=setenv bootargs console=ttyS0,115200n8 noinitrd rw root=/dev/nfs nfsroot=${serverip}:${rootpath} … | a development boot with the root filesystem over the network ([S2](#S2), [U3](#U3)) |
+| W6 | 0x626 | updater | fwup=ssmac i && dhcp && tftp 0xc0700000 avb_828es/update_script.img && source 0xc0700000 | the U-Boot network update path ([U3](#U3)); how it is triggered was not determined |
+| W7 | 0x6401A0 | version | Linux-2.6.32-rc8 | the kernel `uImage`'s name ([U2](#U2)) |
+| W8 | 0x643382 | loader | Uncompressing Linux... done, booting the kernel. | the kernel decompressor's messages, on the serial console ([H9](https://wiki.jamtronix.com/motu-828es/hardware/index.md#H9)) |
+
 ## Boot sequence
 
 | ID | Step | Detail | Tag |

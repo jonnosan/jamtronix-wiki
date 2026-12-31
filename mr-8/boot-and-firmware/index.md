@@ -7,6 +7,28 @@
 | G1 | v1.21 ships as one file, `mr08_mv1.21`: Motorola S-records (S3), header text `rtest   mot`, entry `0x80000000`. It loads 0x84000 bytes of program to `0x80000000`–`0x80083FFF`, plus 24 bytes to `0xA00FC000`. The build stamp `05/07/20 V1.21` (20 Jul 2005) is in the image at `0x80044720` | code |
 | G2 | The flash copy is **not** run in place. A boot copy relocates the program into SDRAM at `0x8C400000` and runs it there, which is why every internal pointer is a `0x8C4xxxxx` address. The decoded program image and its SHA-256 are listed in [sources.md](https://wiki.jamtronix.com/mr-8/sources/index.md) | code |
 
+## Interesting strings
+
+From v1.21, the program decoded from the S-records ([F2](https://wiki.jamtronix.com/mr-8/sources/index.md#F2)); curated, not every string. Addresses are
+where the program runs after the boot copy, in SDRAM at `0x8C400000` (file offset + `0x8C400000`), as in the rest of
+this folder; the flash copy of each byte is `0x0C400000` lower ([G2](#G2)).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x8C444720 | date, version | 05/07/20 V1.21 | the build stamp, 20 Jul 2005 ([G1](#G1); at `0x80044720` in flash) |
+| W2 | 0x8C443E3B | credit | "FOSTEX CO." | the maker's name, written as the originator in each song's edit list ([file-formats L2](https://wiki.jamtronix.com/mr-8/file-formats/index.md#L2)) |
+| W3 | 0x8C444344 | loader | Initial.., Beta Version! | the start-up splash and its beta-build banner ([B3](#B3)) |
+| W4 | 0x8C447444, 0x8C445588 | updater | -- Version Up --, Are You Sure?, Yes~ RECORD+YES Key, Power OFF & ON, No Ver Up File! | the card update's screens ([U1](#U1)) |
+| W5 | 0x8C447690, 0x8C443CBC | errors | Flash Erase ERR!, Flash Write ERR!, Flash Verify ERR!, Can't open mot file, Illegal mot data! | update errors: the flash write, and reading the S-record (`mot`) file ([U1](#U1)) |
+| W6 | 0x8C446E3C | menu | CrdFormat, Pre Roll, Post Roll, DelayType, Midi Sync, MTC Frame, Reso, Click Lvl, Init Mem … Version, CardInfo | the setup menu's short item names; the long ones (`Midi Sync Out =` …) follow at `0x8C446FA0` ([menu-map S2–S8](https://wiki.jamtronix.com/mr-8/menu-map/index.md#S2)) |
+| W7 | 0x8C4455A8 | test mode | KEY PCB TEST, RED LED, GREEN LED, KEY:, Press ENTER Key! | the factory key and LED test, present but not reachable in v1.21 ([B2](#B2)) |
+| W8 | 0x8C442E30 | test mode | Test Mode 1 | the factory test screen's title ([B2](#B2)) |
+| W9 | 0x8C4430A8, 0x8C4442BC | debug | CF Dump  Sect:, Min, Ave, Max, General_Config = … Total_Num_Sectors_H =, A:\CF_Sct_____, CF_Acc_data.csv, A:\DrvInfo.txt | a card diagnostic: a sector dump, access times, and the card's identify data written to files on the card (inferred; entry not found) |
+| W10 | 0x8C442C48, 0x8C4448DA | errors | ** ADDRESS ERROR (READ) **, ** ADDRESS ERROR (WRITE) **, ** ILLEGAL CORD **, ** ILLEGAL SLOT **, PANIC: unexpected cold start error | CPU exception and kernel failure messages (`CORD` is spelled so) |
+| W11 | 0x8C446108, 0x8C480141 | debug | test.wav, mr80000.wav, test.mot | file names with no screen text beside them; their use was not traced |
+
 ## Boot sequence
 
 | ID | Step | Tag |

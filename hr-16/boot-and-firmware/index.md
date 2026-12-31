@@ -47,6 +47,28 @@ All rows: documented (the service manual's software history), unless a row says 
 The version can be read from a dump: five ASCII bytes at offset `0E7`, the first a space (HR-16) or `B` (HR-16B), then
 the number, such as `2.00` (documented: [service manual](https://www.manualsdir.com/manuals/46570/alesis-hr-16.html?page=30)).
 
+## Interesting strings
+
+From 1.07, descrambled ([R1](https://wiki.jamtronix.com/hr-16/sources/index.md#R1), [X2](#X2)); curated, not every string. Addresses are CODE addresses in
+the descrambled image (the folder's convention, [J3](#J3)); the raw chip read has no readable text. Screens are
+32-byte records, two 16-character lines of the LCD; lists are fixed-width fields padded with spaces.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x1987 | version | * ALESIS HR-16 ** VERSION 1.07 * | the version screen, first of the screen text ([X3](#X3), [J5](#J5)) |
+| W2 | 0x21E7 | credit | SOFTWARE BY MARCUS RYLE | a credit screen ([Q2](#Q2)) |
+| W3 | 0x2327 | credit | HARDWARE BY KEITH BARR | a credit screen ([Q2](#Q2)) |
+| W4 | 0x2367 | credit | SAMPLES BY ALLEN WALD; SOFTWARE BY FASTFORWARD DESIGNS | two more credit screens; 2.03 took the names out ([H13](#H13)) |
+| W5 | 0x23A7 | errors | SOFTWARE ERROR NUMBER:, BUMMER, DUDE! | an internal-error screen and its second line or a companion screen (inferred); how it is reached is not traced |
+| W6 | 0x1EC7 | menu | 1 SET MIDI CHANNEL, 2 RECEIVE MIDI DRUM NOTES, 3 TRANSMIT MIDI DRUM NOTES … 13 PAD DYNAMICS, 14 SONG LOOP ENABLE | the MIDI/UTIL pages ([J5](#J5)) |
+| W7 | 0x1DC7 | menu | SAVE ALL PATTS & SONGS TO TAPE, CHECK TAPE DATA FOR ERRORS, LOAD ONE PATT FROM TAPE … SEND ALL PATTS & SONGS OUT MIDI | the tape and dump pages |
+| W8 | 0x2147 | errors | CAN'T READ THIS VERSION TAPE, THIS IS NOT AN HR-16 TAPE, TAPE SPEED IS TOO SLOW, TAPE SPEED IS TOO FAST | tape load errors |
+| W9 | 0x5025 | test mode | HR16 DIAGNOSTICS, TESTING RAM..., ERROR IN EPROM, LED TEST, TAPE IN/OUT TEST, MIDI I/O ERROR, DAC OFFSET CAL | the self test's screens ([K1](#K1), [K3](#K3), [Q3](#Q3)) |
+| W10 | 0x438A | voices | 24" POWER KICK, 22" DEEP KICK … 8x14" WOOD SNARE … TAMBOURINE, HAND CLAPS, FINGER SNAP, DRUM STICKS | the 49 sound names, 16-character fields |
+| W11 | 0x538B | parameters | MIDI & INTERNAL, INTERNAL ONLY, TAPE SYNC IN; SOFT RESPONSE … FIXED VOLUME 8 (0x5414) | the clock-source and pad-dynamics choices, 16-character fields |
+
 ## Boot sequence
 
 | ID | Step | Tag |

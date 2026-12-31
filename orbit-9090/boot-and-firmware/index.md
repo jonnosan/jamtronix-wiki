@@ -11,6 +11,29 @@
 | F5 | Builds | V1 (the original 9090 firmware, 1996) and V2.00 (the 9095 upgrade kit, 1997). Only V2.00 was read | documented; code |
 | F6 | Layout | code 0x100–0x107FF (hand-written assembly, then C from about 0xC7CC) and 0x4E000–0x50B4D (the C-compiled Beats and Song code); between them the screen templates (from 0x8000), the parameter descriptors (0x9528) and value types (0xA560), instrument and sample tables, the ROM presets (0x26AA0, 132 bytes each), tempo tables, and the ROM beats (a linked list from 0x3E100); the factory Songs at 0x506EE | code |
 
+## Interesting strings
+
+From OS V2.00, the two EPROMs interleaved ([R3](https://wiki.jamtronix.com/orbit-9090/sources/index.md#R3)); curated, not every string. Addresses are the image's
+own (it runs at 0). Screen text is laid out for the 2 × 16 LCD: the credit screens are 36-byte entries, the top line,
+a `~` that splits the lines, then the bottom line.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x148 | version | 1997 E-mu v2.00 | the version string in the header ([F2](#F2)) |
+| W2 | 0x91F0 | credit | ORBIT V2 ~Development Team; PRODUCT MANAGER ~Sean Wilhelmsen; V2 SOFTWARE ~Tony Dean; V1 SOFTWARE ~Scott Ruda; SOUNDS SCULPTOR ~Janis Chaffin; FOOTWORK ~Dan Skweir; SOUNDS MANAGER ~Tim Swartz; SOUNDS ~Sam Ward, Mark Camp, Andy Schlesinger, Eric Cunningham, Jay Dittamo, Ed Dickie, Jeremy Goody, Chris Lang, Rob Lodes, Jason Miles, David Ritch, Robert Semrow, Michael Struble, Chris Vrenna; ALUMNUS ~Niel Warren | the credit screens, one per person (each SOUNDS name is a screen of its own); how they are shown was not traced (entry not found) |
+| W3 | 0x9508 | credit, date | E-mu Systems Inc    MCMXCVII | the closing credit screen: the maker and 1997 in Roman numerals |
+| W4 | 0xDEB4 | version | Orbit V2, The Dance Planet | the model's name and tagline, very likely the start-up screen (inferred) |
+| W5 | 0x2CC2 | errors | * SYSTEM ERROR *     pc= | the crash screen ([B4](#B4)) |
+| W6 | 0xC7C0, 0x5DD0 | test mode | DIAGNOSTICS; 1 Auto Cycle, 2 Auto Test, 3 Panel, 4 LCD, 5 NV RAM, 6 Program ROM, 7 G/H/Sound ROM, 8 NV Glitch, 9 MIDI, 10 Freq Response, 11 Channel Test, 12 Audio Return, 13 Initialize | the diagnostics menu, held cursors at power-on ([B2](#B2), [G1](#G1)–[G8](#G8), [menu-map S83](https://wiki.jamtronix.com/orbit-9090/menu-map/index.md#S83)) |
+| W7 | 0x6152 | test mode | RAM TEST, data bus short, msb (even byte), lsb (odd byte), +address short, -address short | the RAM test's fault messages |
+| W8 | 0xCE60, 0xCEE8 | test mode | DESTROYS PRESETS Enter = OK; PANEL TEST Data: Vol:; CALIBRATE VOLUME Min: Max: | the NV RAM test's warning ([G5](#G5)), the panel test, and a volume-knob calibration beside it (inferred: part of the panel test) |
+| W9 | 0xD212 | test mode | G-Chip Test, H-Chip Test, SOUND ROM, Bank A, Bank B | the sound-chip and sample-ROM tests ([G2](#G2), [hardware C6, C7](https://wiki.jamtronix.com/orbit-9090/hardware/index.md#C6)) |
+| W10 | 0x2110 | menu | DEMO SEQ  1  2  ENTER=Stop >=Nxt | the demo screen ([menu-map S81](https://wiki.jamtronix.com/orbit-9090/menu-map/index.md#S81)) |
+| W11 | 0x9DA2, 0xA16C | menu | User Presets, Factory Presets, Tuning Table, Prog/Preset Map, Master Settings, User Beat Data; Equal, Just C, Vallotti, 19-Tone, Gamelan, User | names of the unit's data sets; the tuning choices |
+| W12 | 0xDFD2, 0xE0D6 | errors | Fatal Error!, bad currentmenu | internal error messages |
+
 ## Boot sequence
 
 | ID | Step | What happens | Tag |

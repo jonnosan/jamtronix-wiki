@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland S-220, MKS-100 and S-10: Boot and firmware", "url": "https://wiki.jamtronix.com/s-220/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-29", "description": "Roland S-220, MKS-100 and S-10: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland S-220, MKS-100 and S-10: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/s-220/boot-and-firmware/"><meta property="og:description" content="Roland S-220, MKS-100 and S-10: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/s-220.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland S-220, MKS-100 and S-10: Boot and firmware", "url": "https://wiki.jamtronix.com/s-220/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Roland S-220, MKS-100 and S-10: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland S-220, MKS-100 and S-10: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/s-220/boot-and-firmware/"><meta property="og:description" content="Roland S-220, MKS-100 and S-10: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/s-220.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#keys-held-at-power-on">Keys held at power-on</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S-220, MKS-100 and S-10 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/s-220/">S-220, MKS-100 and S-10</a> › Boot and firmware · last changed 29 Dec 2026 (5134cd6) · <a id="report" data-title="S-220, MKS-100 and S-10 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s-220/boot-and-firmware.md">GitHub</a> · <a href="/s-220/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland S-220, MKS-100 and S-10: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/s-220/boot-and-firmware/ (last changed 29 Dec 2026, 5134cd6). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s-220/" >Overview</a><a href="/s-220/midi-documented/" >Documented MIDI</a><a href="/s-220/midi-undocumented/" >Undocumented MIDI</a><a href="/s-220/hardware/" >Hardware</a><a href="/s-220/boot-and-firmware/" class="on">Boot and firmware</a><a href="/s-220/file-formats/" >File formats</a><a href="/s-220/menu-map/" >Menu map</a><a href="/s-220/sources/" >Sources</a><a href="/s-220/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-s-220-mks-100-and-s-10-boot-and-firmware">Roland S-220, MKS-100 and S-10: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#keys-held-at-power-on">Keys held at power-on</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S-220, MKS-100 and S-10 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/s-220/">S-220, MKS-100 and S-10</a> › Boot and firmware · last changed 31 Dec 2026 (24d6363) · <a id="report" data-title="S-220, MKS-100 and S-10 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s-220/boot-and-firmware.md">GitHub</a> · <a href="/s-220/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland S-220, MKS-100 and S-10: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/s-220/boot-and-firmware/ (last changed 31 Dec 2026, 24d6363). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s-220/" >Overview</a><a href="/s-220/midi-documented/" >Documented MIDI</a><a href="/s-220/midi-undocumented/" >Undocumented MIDI</a><a href="/s-220/hardware/" >Hardware</a><a href="/s-220/boot-and-firmware/" class="on">Boot and firmware</a><a href="/s-220/file-formats/" >File formats</a><a href="/s-220/menu-map/" >Menu map</a><a href="/s-220/sources/" >Sources</a><a href="/s-220/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-s-220-mks-100-and-s-10-boot-and-firmware">Roland S-220, MKS-100 and S-10: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>The program is in one ROM on the main board; nothing is loaded from disk. No Roland document names a version or
 an update; the builds below are those MAME carries.</p>
@@ -76,6 +76,108 @@ an update; the builds below are those MAME carries.</p>
 </table></div>
 <p>The S-220's MIDI implementation is version 1.00, dated 30 Apr 1987 (<span class="t t-documented">documented</span>); how that relates to the
 program's 1.04 is not stated.</p>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From the S-220 1.04 ROM (<a href="/s-220/sources/#R1">R1</a>); curated, not every string. Addresses are the image's own (it runs at
+0, <a href="#J3">J3</a>). Screen texts are mostly 16-character display lines; many are ended by a carriage return byte, and some
+lists are run together with no separator.</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x0031</td>
+<td>version</td>
+<td><code>S-220   1.04</code></td>
+<td>the 16-character model and version, very probably what the version request returns (<a href="#V4">V4</a>; inferred)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0x0139</td>
+<td>status</td>
+<td>Roland S-220</td>
+<td>the start-up message (<a href="#B1">B1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0x030B, 0x47D3</td>
+<td>status</td>
+<td>Mem. Initialized, Initializing</td>
+<td>memory initialisation messages</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0x88CD, 0xED70</td>
+<td>test mode</td>
+<td>TESTING BIT-, ROM VERSION, OK !, ERROR !!</td>
+<td>the factory test's bit test and ROM version screens (<a href="#B5">B5</a>); entry not found</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0xF475</td>
+<td>test mode</td>
+<td>Connect IN-OUT !, End of Test mode, Please Power Off</td>
+<td>the test's MIDI loop step and its end (<a href="#B5">B5</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0x43FD</td>
+<td>menu</td>
+<td>Model/Version is, Status Line Mode, Address Display, Delay Mode … Decimal, Hexadecimal</td>
+<td>a settings page's items (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0x2B42</td>
+<td>parameters</td>
+<td>PFM:VIBRATO, PFM:PITCH BENDER, PFM:ARPEGGIO, PFM:VELOCITY MIX, PFM:VELOCITY SW, PFM:DETUNE MODE, PFM:DELAY MODE, PFM:EXT TRIGGER</td>
+<td>the performance parameter pages</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0x5831</td>
+<td>menu</td>
+<td>Dual Tone, Velo-Mix, Velo-Switch, Detune, Delay, MULTI-</td>
+<td>the structure types, 11 characters each (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0x3499</td>
+<td>parameters</td>
+<td>SMP CLK, REC KEY, BANK TUNE, LOOP TUNE1 … ENV RATE1 … A-BEND DPTH</td>
+<td>the wave parameters</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0x9431</td>
+<td>errors</td>
+<td>Wrong QD, Illegal QD, Write protected, I/O Error 1 … 4, Verify Error</td>
+<td>Quick Disk messages</td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>0x91E8</td>
+<td>status</td>
+<td>Roland S10</td>
+<td>a name the Quick Disk code uses, very probably the disk format's (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W12" href="#W12">W12</a></td>
+<td>0xEC53</td>
+<td>menu</td>
+<td>Sample Data Xmt, Sample Data Rcv, One way  mode, Handshake mode, Wait for Data</td>
+<td>the sample transfer pages (<a href="/s-220/midi-documented/#X4">midi-documented X4</a>)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -245,8 +347,8 @@ reported.</p>
 <td>Whether the sample memory is kept through power-off as the settings are; MAME battery-backs only the 8 KB RAM</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">S-220, MKS-100 and S-10 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s-220/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s-220/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s-220/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s-220/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s-220/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s-220/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s-220/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s-220/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">S-220, MKS-100 and S-10 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s-220/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s-220/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s-220/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s-220/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s-220/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s-220/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s-220/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s-220/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

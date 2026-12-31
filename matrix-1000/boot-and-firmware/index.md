@@ -30,6 +30,26 @@ Vectors on 1.11: RESET 8003, IRQ 85E3 (the system tick), FIRQ 84B4 (MIDI), the r
 Matrix-1000; the [awesome list](https://github.com/Lapin/awesome-music-gear-firmware) has no Oberheim heading
 (both searched 28 Dec 2026).
 
+## Interesting strings
+
+From Oberheim 1.11 ([R1](https://wiki.jamtronix.com/matrix-1000/sources/index.md#R1)); curated, not every string. Addresses are CPU addresses, file offset +
+`0x8000` ([J3](#J3)). There is no string table ([J6](#J6)): the display's words sit as short upper-case fields right
+after the routine that shows them, two or three characters to a field, and the 3-digit display draws some as lower
+case (`0db`, `tst`).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| X1 | 0xC338 | test mode | TST, GO, CAL | the test page's words: `tst`, then `CAL` while test 0 calibrates ([S13](https://wiki.jamtronix.com/matrix-1000/menu-map/index.md#S13), [T1](#T1)) |
+| X2 | 0xB1C4 | test mode | BAD OSC, BAD VCF, BAD RES, BAD WAVE | the voice self-test's failure messages, 16-character fields ([T4](#T4)) |
+| X3 | 0xC07B | menu | DB, DO, DA, DR, GO | the dump page's words: `0db`, `1do`, `2dA` ([S5](https://wiki.jamtronix.com/matrix-1000/menu-map/index.md#S5)); DR and GO are not among the documented choices (inferred: a further step, entry not found) |
+| X4 | 0xC1EF | menu | OF, ON | the endings of `Uon`/`Uof`, `Eon`/`Eof`, `ion`/`iof`, `Pon`/`Pof` ([S6](https://wiki.jamtronix.com/matrix-1000/menu-map/index.md#S6), [S8](https://wiki.jamtronix.com/matrix-1000/menu-map/index.md#S8), [S9](https://wiki.jamtronix.com/matrix-1000/menu-map/index.md#S9), [S12](https://wiki.jamtronix.com/matrix-1000/menu-map/index.md#S12)) |
+| X5 | 0xBE7B, 0xBFCE | menu | ON, G; OFF | omni `on` and the mono groups `G1`–`G9` on the channel page ([S2](https://wiki.jamtronix.com/matrix-1000/menu-map/index.md#S2)); `off` on the units page ([S4](https://wiki.jamtronix.com/matrix-1000/menu-map/index.md#S4)) |
+| X6 | 0xC380, 0xC428 | menu | PED, BND | the pedal and bend-range pages ([S10](https://wiki.jamtronix.com/matrix-1000/menu-map/index.md#S10), [S14](https://wiki.jamtronix.com/matrix-1000/menu-map/index.md#S14)) |
+| X7 | 0xBD8D | menu | STO, PRO | two three-character words shown by one routine; very likely "store" and "protect" (inferred) |
+| X8 | 0xDB3F | menu | CALIBRATE, FINE TUNE, NUMB UNITS, PATCH NUM, BASIC CHAN, DATA DUMP, EXT FUNCT | seven 10-character function names, each followed by its number 0–6 and read by the code at `0xDA77`; the 3-digit display can't show them, and where they go was not traced (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -27,6 +27,28 @@ emulator projects give them.
 | X3 | Boot area | `0x78000`–`0x7FFFF`; the reset vector at `0x7FFF0` jumps to `FC00:0400`. In 1.20 the bytes there are `EA 00 04 00 FC`, a far jump to physical `0xFC400` (file offset `0x7C400`) | reported ([dariuszchynek/mpc2000xl-emulator](https://github.com/dariuszchynek/mpc2000xl-emulator)); code (1.20 bytes) |
 | X4 | Start | the boot code copies the OS into RAM and sets up the V53's paging itself | reported ([dariuszchynek/mpc2000xl-emulator](https://github.com/dariuszchynek/mpc2000xl-emulator)) |
 
+## Interesting strings
+
+From MPC2000XL OS 1.20 ([R1](https://wiki.jamtronix.com/mpc2000/sources/index.md#R1)); curated, not every string. Addresses are physical, with the image
+loaded at `8000:0000` (file offset + `0x80000`), as in [J3](#J3). Screen labels are zero-terminated; on the test
+pages each is preceded by its screen position.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x80461 | version | MPC2000XL | the model banner near the start of the image ([V7](#V7)) |
+| W2 | 0xD4E58 | credit | MPC2000XL Development Team | the image's only credit line; no names |
+| W3 | 0x904B5 | loader | This is MPC2000XL System program file $----TEST-------- | a file identification line; where it is checked was not traced |
+| W4 | 0x82037 | loader | JP20 Change P-ROM ==> F-ROM, GO | a boot-area prompt to move jumper JP20 from the programmable ROM to the flash ROM (inferred: a factory programming step; its use was not traced) |
+| W5 | 0x8129A, 0x82080 | updater | Boot ROM:, FROM Boot write complete !!, Flash block 1-7 erase !, … Boot block erase !, Flash memory write 100% | the flash writer's progress messages ([U4](#U4)) |
+| W6 | 0x91282, 0x91435 | errors | F-ROM erase error !!, Boot ROM Not found !!, Boot ROM erase error !!, … VPP error !!, … command error !! | the flash writer's errors ([U4](#U4)) |
+| W7 | 0x9163F | errors | OS version too old !! | an update refused because the file is older (inferred from the text) |
+| W8 | 0x9E8A5, 0x9EA70 | updater | This writes OS to Flash memory., MPC2KXL.EXE, MPC2KXL.SYS, MPC2KXL.BIN | the update screen and the file names it loads ([U2](#U2)) |
+| W9 | 0xB0E15 | test mode | VER., Operating system:, INIT, [ PAD TEST ], Velocty, After touch, [ CPU Memory Test ], Memory test OK !, Memory test NG !, [ JOG TEST ] | the 1.20 test menu's pages ([B6](#B6)); `Velocty` is spelled so in the image |
+| W10 | 0xDE59C | test mode | DETECT, CHECK, PADCHK, RETURN, Wave memory size: Mwords, Wave memory check:, test 1, test 2, test 3 | the wave memory check in three passes ([B6](#B6)) |
+| W11 | 0xDE64C | debug | CREATE, IDsort, RE-ID, VER, MEMCHK, RETURN, WPTR:, SIZE:, LOOPX:, LOOPY:, snds:, free: | a further page on sample memory: sound IDs, pointers, loop points and free space (inferred: a developer page; entry not found) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

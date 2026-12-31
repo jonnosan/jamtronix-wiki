@@ -49,6 +49,27 @@ number of file 16 is `0` [documented; reported; code]. Roland Germany's own read
 [documented]. So flash block 15 (`0x0F0000`–`0x0FFFFF`) is never sent by an update, and the 1.13 program never
 refers to it (F12) [code]: the gap is real, not a lost file. What a factory-programmed chip holds there is not known.
 
+## Interesting strings
+
+From the 1.13 flash image assembled from the update files ([B16](https://wiki.jamtronix.com/vf-1/sources/index.md#B16)); curated, not every string.
+Addresses here are CPU addresses (the image runs at 0, [J2](#J2)), not SysEx addresses.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x8A5BC | version, date | VF-1 Ver 1.13, Aug 24 1999, 11:44:20 | the version screen ([K3](#K3)) and a compile date and time beside it; the date is earlier than 1.10's April 2000 documents, so it is very likely the date of that one source file, not of the build (inferred) |
+| W2 | 0x85FF6 | version | BUILD#0030 | the build number 1.13 adds to the version screen ([K3](#K3)) |
+| W3 | 0x5AA3 | loader | FLASH ERR  VERIFY, … ERASE, READ_ID, ADRS, Flash Erase Err!, Flash Write Err!, Flash Chksum Err, Now, initializing!, Run short of data!, ver. up from start., MIDI ChkSum Err!, Flash Update(FAST), Flash Verify | the loader's screens and errors in block 0 ([L7](#L7), [L8](#L8), [K2](#K2), [K6](#K6), [K7](#K7)) |
+| W4 | 0x7F836 | updater | VF-1USER-AREA-DATA, VF-1USER-AREA-NEW | the markers around the user area's initialisation ([L8](#L8)) |
+| W5 | 0x85F22 | test mode | TEST MODE, TEST LOOP, PROGRAM Dump(FAST)..., PROGRAM Dump..., now sending. [  /15], Factory Reset All Data., UserArea is damaged. | the start-mode screens: program dump ([K8](#K8)), factory reset ([K9](#K9)); TEST LOOP very likely belongs to the endless-loop mode ([K12](#K12), inferred) |
+| W6 | 0x8A654 | test mode | Rewrite, JIG  MODE, VF-1 Hard Check, FLASH CHECK, FLASH CLEAR, Eeprom R/W, PROGRAM DUMP  ALL, FLASH LOAD, ICE<>ROM CHK | the Hard Check menu ([K11](#K11)); JIG MODE and ICE<>ROM CHK (comparing with an in-circuit emulator) point to factory use: their entry not found (inferred) |
+| W7 | 0x8C07C | test mode | ** TEST MODE ***, ** TEST MODE2 **, DSP CHECK, IRAM0 CHECKING.., GRAM VERIFY ERR, DRAM CHECKING.. | the test menu's headings and its DSP memory checks ([K10](#K10)) |
+| W8 | 0x8C222 | test mode | 0:AUTO Check, MEMORY Check, ESP Check, LCD Check, SW Check, ENCODER Check, EXPEDAL Check, MIDI Check, THRU Check, AUDIO Check | the ten test items ([K10](#K10)) |
+| W9 | 0x8C40D | test mode | Return fm eepTest, SRAM NG, EEPROM NG, SRAM & EEP NG, Err:Check NG!, Please, RESET! | the memory test's results |
+| W10 | 0x81AE6 | errors | MIDI RX ERROR!, MIDI TX ERROR!, MIDI RXBUF ERR!, MIDI TXBUF ERR!, CHECK SUM ERROR!, MIDI FORMAT ERR! | the MIDI error messages |
+| W11 | 0x8020 | algorithms | GUITAR, MULTI 1, MULTI 2, ACOUSTIC, KEYBOARD, ROTARY, VOCAL, VOCODER, … TAPE ECHO 201, MIC SIMULATOR, … HUM CANCELER, SPEAKER MODELING | the algorithm names as word parts, joined on screen |
+
 ## Boot sequence
 
 At reset (`0x43C0`) the program scans the keys, turns the ones held into a code and the code into a start mode

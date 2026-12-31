@@ -14,6 +14,30 @@
 | F8 | V2 application format | a length word (`0x56124`), a checksum word ([F9](#F9)), then a standard **BF53x boot stream**: 1,214 blocks of 10-byte headers (address, count, flags), ending in a FINAL block exactly at the stated length. Its load addresses are the runtime map ([hardware.md](https://wiki.jamtronix.com/deq2496/hardware/index.md)) | code |
 | F9 | Application checksum | taken after the text key of F6 is removed, over the 32-bit words that follow the 8-byte header, as many as the length word covers (rounded up): the sum, modulo 2^32, of each word XOR'd with a running value. That value starts as the letters `REGB` (a little-endian word, `0x42474552`) and is rotated right by one bit before each word. The stored word of both 2.5 and 1.4 agrees with it, and the boot loader refuses an application whose sum is wrong ([L3](#L3)) | code |
 
+## Interesting strings
+
+From the 2.5 application, decoded ([B2](https://wiki.jamtronix.com/deq2496/sources/index.md#B2)), and the V2.2 boot loader ([B5](https://wiki.jamtronix.com/deq2496/sources/index.md#B5)); curated,
+not every string. Application addresses are the running ones, the folder's convention: its boot stream loaded
+block by block as the Ghidra quick start says ([J1](#J1), [J3](#J3)). Rows marked "boot loader" give offsets in the
+boot loader's 16 KB flash image instead. Text is zero-terminated, some of it as `printf` formats.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x6AB18 | credit | \*ORIGINAL BEHRINGER DEQ2496 STUFF\*TZ'02\* | a maker's marker in the application, with the `TZ` initials of the update keys ([F5](#F5), [F6](#F6)); its use was not traced |
+| W2 | 0x2C94 (boot loader) | version | DEQ2496V2 BOOTLOADER V2.2 | the boot loader's name, shown in update mode ([K1](#K1)) |
+| W3 | 0x30A6, 0x310E (boot loader) | loader | WAITING FOR UPDATE...; FIRMWARE DATA NOT FOUND, PLEASE UPDATE! | update mode, and the start with no good application ([K1](#K1), [L4](#L4)) |
+| W4 | 0x30BE (boot loader) | errors | UNSUPPORTED FLASH MEMORY TYPE!, WRITE MAY NOT WORK!, PRESS ANY KEY TO CONTINUE | the flash chip check ([L8](#L8)) |
+| W5 | 0x3002 (boot loader) | loader | asiudf8we7634iu jh iduftz87tr3ouz4oaiuzfg oa87 t87zt iu | one of the two 56-byte strings behind the text key: XOR'd with the 56 bytes that follow it, at `0x303A`, it gives the key of [F6](#F6) ([L11](#L11)) |
+| W6 | 0x6AAC0 | updater | SYSEX SEQUENCE ERROR, UPDATING BLOCK %i %c, FLASH ERASE FAILED, FLASH WRITE FAILED | the running application's update messages ([U2](#U2), [U5](#U5)) |
+| W7 | 0x64D74 | test mode | ADJUST VR1 FOR BEST READABILITY, CHECK ALL BUTTONS/KNOBS, TURN CONTROLS LEFT / RIGHT, ALL HW TESTS PASSED, PRESS OK TO START AUDIO TESTS | the factory test's first steps ([K4](#K4), [menu-map S45](https://wiki.jamtronix.com/deq2496/menu-map/index.md#S45)); CHECK THE LEDS is at `0x61E84` |
+| W8 | 0x61D58 | test mode | MIDI I/O, DSP ACCESS, DSP MEMORY, DSP DMA, CLOCK 48k/96k, WORD CLOCK 96k; CLOCK 44.1k/88.2k (`0x64B94`) | the factory test's self-tests ([K4](#K4)) |
+| W9 | 0x64BCC | test mode | NO. AUDIOTEST (ALL OUTS), # 1 DIGITAL ZERO NOISE FLOOR … # 4 SINE@1kHz RELAY BYPASS OUT … # 9 PHANTOM POWER -> USE TEST ADAPTER | the audio tests ([K5](#K5)) |
+| W10 | 0x64BA8 | test mode | CLEAR ALL PRESETS, ARE YOU SURE? | the question after the audio tests, and of COMPARE + MEMORY ([K5](#K5), [K3](#K3)) |
+| W11 | 0x695AC | menu | PASSWORD:, MODULE LOCK (`0x6963C`), ENTER PASSWORD, ENTER NEW PASSWORD, WRONG PASSWORD! | the module lock, on a UTILITY page the manual does not show ([menu-map S22](https://wiki.jamtronix.com/deq2496/menu-map/index.md#S22), [S23](https://wiki.jamtronix.com/deq2496/menu-map/index.md#S23)) |
+| W12 | 0x61D3C | errors | STACK FAULT, SYSTEM HALTED!; START TASK #0 FAILED (`0x41540`); FATAL ERROR -> RESET DEVICE! (`0x64E58`); DSP ERROR! CHECK WDCLK SIGNAL (`0x64E78`) | fatal errors; the boot loader has the first two as well |
+
 ## Boot sequence
 
 The boot loader copies and decrypts the application, then runs it from `0xFFA0_8000` [reported; code]. The

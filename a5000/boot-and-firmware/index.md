@@ -30,6 +30,30 @@ From the readme in Yamaha's 1.50 download (Japanese), restated.
 | W4 | Safer saving, quick format, saves across several floppies, AIFF export; disks to 8 GB in partitions of 1 GB at most | reported ([Sound On Sound](https://www.soundonsound.com/reviews/yamaha-a3000-v2)) |
 | W5 | Roland sample import, better Akai import | reported ([Sound On Sound](https://www.soundonsound.com/reviews/yamaha-a3000-v2), [Wikipedia](https://en.wikipedia.org/wiki/Yamaha_A3000)) |
 
+## Interesting strings
+
+From the OS 1.50 master image, decoded ([R3](https://wiki.jamtronix.com/a5000/sources/index.md#R3)); curated, not every string. Addresses are the CPU's:
+the decoded image loaded at `0x040000` ([J3](#J3)). Most text is zero-terminated; the effect names sit in 8-byte
+fields (seven characters and a zero), and the test program's input and output names in 8-character fields with no
+terminator.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| X1 | 0x1986B8 | credit | YAMAHA PROFESSIONAL SAMPLER, Copyright 1999 YAMAHA Corporation | the OS's own name and copyright line |
+| X2 | 0x1A8D44, 0x1CE6DC | credit, date | MDU by ooshima (Last Released: Sep 13 2000); VDM by ooshima (Last Released: Nov 27 1999) | two modules signed by their programmer, with release dates; what MDU and VDM stand for is not known |
+| X3 | 0x1AA32B, 0x1C95AC, 0x1C9DFC, 0x1CA57C, 0x1C9ED4 | version, date | DDM/DDS Version 0.33f Oct/13/1995; SPE Version 2.53a Oct/18/1995; AKA Version 0.03b Nov/06/1995; CDF Version 0.10d Nov/06/1995; EMU Version 2.00 Apr/06/1999 | version lines of internal libraries; most date from 1995, before the A4000/A5000, so very probably carried over from earlier Yamaha samplers (inferred) |
+| X4 | 0x041718 | credit | Copyright 1993 Hitachi,Ltd., HI-SH7(HS0700ITCN1SM)V1.2 1996 | Hitachi's SH C compiler and its run-time library (inferred) |
+| X5 | 0x197ADC | version | MST:V%.1s.%.3s SLV:V%.1s.%.3s  BOOT:%.11s | the boot log's first line: master, second-CPU and boot-block versions ([B6](#B6)) |
+| X6 | 0x1A1B98 | updater | 0475MST1.PGM, 0475SLV1.PGM, 0475BOT1.PGM | the three OS file names LOAD OS takes: master, second CPU, boot ([V3](#V3)) |
+| X7 | 0x1CA364 | updater | MONITOR OS FILE, SUB OS FILE, MAIN OS FILE, Load OK. Upgrade OS? | the OS file types and the question after loading one ([U3](#U3)); the monitor type is the third, boot or monitor file ([V3](#V3)) |
+| X8 | 0x1A0EF0 | errors | OS Load ERROR!, OS will not be upgraded. | LOAD OS failing, and the answer NO ([U3](#U3)) |
+| X9 | 0x1A8E94 | test mode, version | A5000 TEST PROGRAM V1.02, A4000 TEST PROGRAM V1.02 | the factory test program's title for each model ([midi-undocumented U2](https://wiki.jamtronix.com/a5000/midi-undocumented/index.md#U2)) |
+| X10 | 0x1A8EDC | test mode | TEST MODE = MIDI, TEST MODE = MANUAL, NOW TESTING!! | the test program's two modes, as stored by the test-entry routine ([midi-undocumented U1](https://wiki.jamtronix.com/a5000/midi-undocumented/index.md#U1)) |
+| X11 | 0x1A8DA8 | test mode | MLAN, L OUT, R OUT, IND1 OUT … IND6 OUT, L IN, R IN, IND1 IN … IND6 IN, MIDI OUT, MIDI IN | the inputs and outputs the test program checks (inferred); MLAN very probably the optional mLAN8E board, which has its own test message (inferred) |
+| X12 | 0x1AFA38 | algorithms | Through Celeste Flanger X-Delay T-Flang Rot2Way Tremolo AutoPan … LPFiltr HPFiltr BPFiltr Chorus2 Isolatr | effect type names |
+
 ## Boot sequence
 
 A4000/A5000, as the [A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md) project traced it in emulation.

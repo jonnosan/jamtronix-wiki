@@ -48,6 +48,30 @@ The first version shipped is not stated by Roland. [jjjadeRRR/404Lab](https://gi
 | W19 | SP-404 | 1.04 | exported WAV files had the wrong length | documented |
 | W20 | A | 1.08 | a factory build on at least one SP-404A, never published by Roland; no copy is public | reported ([jeromeboivin/404next](https://github.com/jeromeboivin/404next/blob/main/docs/adr/0003-accept-downgrading-the-sp-404a-from-1.08.md)) |
 
+## Interesting strings
+
+From the MKII 5.52 `SP404MKII_APP1.bin` ([R3](https://wiki.jamtronix.com/sp-404/sources/index.md#R3)); curated, not every string. Addresses are
+`0x60080000` + file offset, the page's convention ([J3](#J3)); the code reaches many strings at other run-time
+addresses ([J6](#J6)). APP0 is encrypted apart from its header and banner ([V3](#V3)). The page's other tables
+already use W, so rows here are X.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| X1 | 0x602DEC28 | date, version | 2026/06/12, 8:42, 5.52, bb58d79 | the build date and time, the version and very likely a source-control revision (inferred) ([V7](#V7)) |
+| X2 | 0x600A0141 | version | micro T-Kernel Version 2.00.44 | the real-time kernel's banner ([hardware H1](https://wiki.jamtronix.com/sp-404/hardware/index.md#H1)) |
+| X3 | 0x602E2791 | credit | We design the future!, This is a sample program., Copyright(C)2007 Roland, Fantom-X Audio Track Expansion | sample texts beside a set of drawing routines' names; very likely left from older Roland display code (inferred) |
+| X4 | 0x602DF995 | status | Audio BPM :, Smpl Engine Build :, Detect Mode :, Routing :, PON Level : | very likely labels of an information screen (inferred), among them the sample engine's build ([V7](#V7)) |
+| X5 | 0x601CCCEC | updater | Update Menu, PAD 1: BMC, PAD 2: IMX | the update screen's choice of the two processors' programs ([V3](#V3), [B3](#B3)) |
+| X6 | 0x601C63DC | loader | FCTRY DATA : COPY, Put FACTORY*.SVD in SDCARD; FCTRY DATA : ERROR, EXEC, FOUND, NONE | the factory-data loader ([B17](#B17)) |
+| X7 | 0x60116088 | test mode | TEST MENU  [Ent] | the factory test menu's title ([B17](#B17)); entry not found |
+| X8 | 0x601AEFBC | test mode | Press [>]: NEXT, Contrast Check Low, Press [ENTER], LCD Check … CONTROLED VIA MIDI, Press [REMAIN] … %d. TEST SET MODE | test pages: the display check and the MIDI-controlled test ([B17](#B17)) |
+| X9 | 0x601D9AEC | test mode | [DEL] MUTE ON/OFF, [REC] ATT  ON/OFF, NOW TEST MODE, RemoveJack: NEXT, MstVol=%3d,SP=%s | an audio test page's keys and prompts ([B17](#B17)) |
+| X10 | 0x601E4590 | debug | i.MX ReBoot Menu, ENC:SelectMode, ENT:iMX Reboot, MODE:eFuse, MODE:Debug, MODE:StandAlone | a menu that restarts the main processor in a chosen mode ([B17](#B17), [hardware H1](https://wiki.jamtronix.com/sp-404/hardware/index.md#H1)); entry not found |
+| X11 | 0x602E28A1 | debug | Debug FuruWork1, Debug Edit1 … Debug LCD, Debug LED, Debug 7SEG … Debug TestMode … Debug iMXReboot, Debug WavImport, Debug File List | the names of some 30 developer debug pages (inferred); entry not found |
+| X12 | 0x60161DED | debug | SYSEX_SERATO_STUDIO_GOODBYE, SYSEX_SERATO_STUDIO_HELLO_FROM_HIDDEN, SYSEX_SERATO_HELLO | log names of the Serato SysEx handshake ([midi-undocumented U7](https://wiki.jamtronix.com/sp-404/midi-undocumented/index.md#U7)) |
+
 ## Boot sequence
 
 | ID | Model | Step or key | What happens | Tag |

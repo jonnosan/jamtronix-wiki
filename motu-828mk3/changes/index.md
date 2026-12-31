@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C34 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C33 | 30 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/motu-828mk3/menu-map/index.md#panel), [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/motu-828mk3/panel.json) | Front panel drawing from a photo of a unit |
 | C32 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md) | Tag line on single-source tables |
 | C31 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/motu-828mk3/index.md), [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md), [menu-map.md](https://wiki.jamtronix.com/motu-828mk3/menu-map/index.md) | Study level, flash map, DSP load, MIDI thru, states |

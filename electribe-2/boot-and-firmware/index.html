@@ -34,7 +34,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#the-update-file-header">The update file header</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#alternative-firmware-and-tools">Alternative firmware and tools</a></li></ul><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">electribe 2 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/electribe-2/">electribe 2</a> › Boot and firmware · last changed 31 Dec 2026 (05662d5) · <a id="report" data-title="electribe 2 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/electribe-2/boot-and-firmware.md">GitHub</a> · <a href="/electribe-2/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Korg electribe 2: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/electribe-2/boot-and-firmware/ (last changed 31 Dec 2026, 05662d5). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/electribe-2/" >Overview</a><a href="/electribe-2/midi-documented/" >Documented MIDI</a><a href="/electribe-2/midi-undocumented/" >Undocumented MIDI</a><a href="/electribe-2/hardware/" >Hardware</a><a href="/electribe-2/boot-and-firmware/" class="on">Boot and firmware</a><a href="/electribe-2/file-formats/" >File formats</a><a href="/electribe-2/menu-map/" >Menu map</a><a href="/electribe-2/sources/" >Sources</a><a href="/electribe-2/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="korg-electribe-2-boot-and-firmware">Korg electribe 2: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#the-update-file-header">The update file header</a></li></ul><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#alternative-firmware-and-tools">Alternative firmware and tools</a></li></ul><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">electribe 2 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/electribe-2/">electribe 2</a> › Boot and firmware · last changed 31 Dec 2026 (f241e1a) · <a id="report" data-title="electribe 2 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/electribe-2/boot-and-firmware.md">GitHub</a> · <a href="/electribe-2/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Korg electribe 2: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/electribe-2/boot-and-firmware/ (last changed 31 Dec 2026, f241e1a). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/electribe-2/" >Overview</a><a href="/electribe-2/midi-documented/" >Documented MIDI</a><a href="/electribe-2/midi-undocumented/" >Undocumented MIDI</a><a href="/electribe-2/hardware/" >Hardware</a><a href="/electribe-2/boot-and-firmware/" class="on">Boot and firmware</a><a href="/electribe-2/file-formats/" >File formats</a><a href="/electribe-2/menu-map/" >Menu map</a><a href="/electribe-2/sources/" >Sources</a><a href="/electribe-2/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="korg-electribe-2-boot-and-firmware">Korg electribe 2: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -147,6 +147,107 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>the application's last 16 bytes</td>
 <td><code>KORG</code>, <code>02 02</code>, zeros, then <code>7e 24</code></td>
 <td>trailer: the version again, and a final word that makes the 16-bit little-endian word sum of the whole 0x200000-byte application zero (the sum is code; that the updater checks it is not known)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From the synth's OS 2.02 <code>SYSTEM.VSB</code> (<a href="/electribe-2/sources/#R1">R1</a>); curated, not every string. Addresses are offsets in
+the <code>SYSTEM.VSB</code> file, as everywhere in this folder (the application starts at 0x100).</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x00000000</td>
+<td>updater</td>
+<td>KORG SYSTEM FILE, E2</td>
+<td>the update file's magic and product tag (<a href="#FH1">FH1</a>, <a href="#FH2">FH2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0x0008F799</td>
+<td>loader</td>
+<td>/BOOT.VSB</td>
+<td>the boot-script backup's file name (<a href="#B7">B7</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0x00090E95</td>
+<td>updater</td>
+<td>Updating..., Panel Update, PCM Update, … OK. Please Reboot., Update Error., Now Version :, Next Version :, UserData Update</td>
+<td>the updater's words; the panel and the PCM data have updates of their own (<span class="t t-inferred">inferred</span>) (<a href="#U1">U1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0x00090A88</td>
+<td>menu</td>
+<td>EXPORT CHAIN AUDIO, CARD FORMAT, FACTORY RESET, SOFTWARE UPDATE, EXPORT CHAIN, … DATA UTILITY</td>
+<td>data utility pages (<a href="/electribe-2/menu-map/#S12">menu-map S12</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0x00090D5E</td>
+<td>menu</td>
+<td>TRIGGER MODE, CLOCK MODE, GLOBAL MIDI CH., MIDI RECEIVE FILTER, … TEMPO LOCK, PTN. CHANGE LOCK, XY CALIBRATION</td>
+<td>the global parameters (<a href="/electribe-2/menu-map/#S11">menu-map S11</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0x0008F90D</td>
+<td>status</td>
+<td><code>&lt;Ableton MajorVersion="4" MinorVersion="8.1_226" … Creator="KORG electribe2"&gt;</code></td>
+<td>the template of the Ableton Live set written with an audio export (<a href="/electribe-2/file-formats/#F5">file-formats F5</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0x00091141</td>
+<td>test mode</td>
+<td>Test Mode!, Trg Test Mode</td>
+<td>the factory test mode's banners (<a href="#K4">K4</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0x00091318</td>
+<td>test mode</td>
+<td>Switch &amp; LED Check, Lcd Check, Knob Check, Encoder &amp; LED Check, XYPad Check, TriggerPad Check, Battery Check, Power Measurement</td>
+<td>the panel checks (<a href="#K5">K5</a>, <a href="/electribe-2/menu-map/#S14">menu-map S14</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0x0009158A</td>
+<td>test mode</td>
+<td>DSP SDRAM&amp;I/F Check, DDR2SDRAM Check, FlashROM Check, MIDI Loop back Check, … Card Access Check</td>
+<td>the board checks (<a href="#K5">K5</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0x000914FD</td>
+<td>test mode</td>
+<td>Diagnostics, Panel:%2d.%03d</td>
+<td>the versions page (<a href="#K5">K5</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>0x0008F052</td>
+<td>debug</td>
+<td>AudioInThru (0|1:off/on), DebugCount, FxIfDump, CvOutTest, MemoryDump Start,End[,L…|W…|B…], DspMemDump, DspThru, WatchDog, FxDebug (0:off|1:on), Help, UART</td>
+<td>a debug command shell with memory and DSP dumps, very likely on a serial port; entry not found (<span class="t t-inferred">inferred</span>) (<a href="#Q3">Q3</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W12" href="#W12">W12</a></td>
+<td>0x0008E11C</td>
+<td>debug</td>
+<td>././src/sdcard/SDCardDriver.cpp, ././src/task/CentralServiceTask/CsTask.cpp, … UiTask.cpp</td>
+<td>the firmware's source file names, left in for error reports (<span class="t t-inferred">inferred</span>)</td>
 </tr>
 </tbody>
 </table></div>
@@ -303,7 +404,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">electribe 2 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/electribe-2/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/electribe-2/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/electribe-2/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/electribe-2/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/electribe-2/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/electribe-2/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/electribe-2/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/electribe-2/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

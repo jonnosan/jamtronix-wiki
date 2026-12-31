@@ -30,6 +30,28 @@ puts a call number in RAM `0x40` and calls it; it flips port 6 bit 3, so the oth
 entry with that number in that half's jump table, flips the bit back and returns (code; the names `XROM_CALL` and
 `XROM_VEC` are [raybellis/TX81Z](https://github.com/raybellis/TX81Z)'s, reported).
 
+## Interesting strings
+
+From 1.6 ([R1](https://wiki.jamtronix.com/tx81z/sources/index.md#R1)); curated, not every string. Both 32 KB halves run at `0x8000`–`0xFFFF`, so each address
+is written as the half (low: the first 32 KB of the file; high: the second) and its CPU address ([J1](#J1),
+[J3](#J3)). Some strings end in a control byte that picks a value display ([J6](#J6)); those bytes are left out here.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | high:0xF041 | version, date | V1.6  03-Feb-88 | the version and date shown by the power-on key check ([K1](#K1), [K4](#K4)) |
+| W2 | high:0xC6A8 | version | * YAMAHA TX81Z * | the unit's name screen |
+| W3 | low:0x80BF, high:0x80BF | status | INIT VOICE, Memory Protected, <Good morning!!> | the same block in both halves: the initial voice name, the protect warning and the greeting shown by one of the other key pairs ([K5](#K5)) |
+| W4 | low:0xABFD | test mode | Test entry? | the test program's prompt ([K1](#K1), [K2](#K2)) |
+| W5 | low:0x963C | test mode | HP(L), HP(R), Check LVL, IC   is NG !, ERROR MIDI!, ERROR CASS.!, Check MIDI THRU, Check LED1-4, Push Switch | the self-test's stages: output levels, a chip fault, MIDI and cassette loops, LEDs, switches ([K2](#K2), [K4](#K4)) |
+| W6 | high:0xD897 | status, errors | Midi Received, Midi CSUM Error, Transmitting!!, Midi Buffer Full, Midi Data Error! | the bulk-dump messages |
+| W7 | high:0xE3E1 | parameters | LM  8976PE, LM  MCRTE0, LM  MCRTE1, LM  8976S0 … LM  8976S2 | the ASCII headers of the `7E` dump formats, kept for sending and checking ([midi-documented V5](https://wiki.jamtronix.com/tx81z/midi-documented/index.md#V5), [B4 to B9](https://wiki.jamtronix.com/tx81z/midi-documented/index.md#B4)) |
+| W8 | low:0x8F1D | menu | :ready?, Verify, Save, Verify Tape, Tape to INT, … Search Tape, Load Completed, PGMCNG, SYSTEM, EFFECT, MICTUN | the cassette pages and what they save |
+| W9 | low:0xA849 | menu | Mem Str ?, EG Copy OP  OP ?, Feedback(OP4), LFO? … Micro Tune?, Octave ?, … Reverb Rate | the edit and utility prompts, one block |
+| W10 | low:0xAEE6 | parameters | Equal, Pure(major), Pure(minor), Mean tone, Pythagorean, Werckmeister, Kirnberger, Vallotti&young, 1/4 Shift eql, 1/4 Tone, 1/8 Tone | the built-in micro-tuning scales |
+| W11 | low:0xD1F9 | voices | GrandPiano, Uprt piano, Deep Grd, HonkeyTonk … Snare 2, Hand Drum, Synballs, Efem Toms | the factory voice names, 10-character fields inside the voice data the test loads into memory ([K2](#K2)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

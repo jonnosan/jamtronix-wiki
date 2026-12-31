@@ -31,6 +31,25 @@ is the same as a continuous LSB-first stream of 7-bit groups with each decoded 1
 [code]. The receiver checks the version bytes and the block number on every message, each block's sum, and the
 total at the end [code].
 
+## Interesting strings
+
+From OS 2.1.02 ([R3](https://wiki.jamtronix.com/a-station/sources/index.md#R3)); curated, not every string. Addresses are the image's own (it runs at 0). The
+display has two 7-segment digits, so apart from W1 the words are two-letter immediates in the code, one per digit
+pair; the address is the instruction that loads the first one. The display draws some letters as lower case (`nu`,
+`tn`, `oF`).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x110 | version | NOVATION A STATION | the image's name in its descriptor, checked at boot before an updated OS is used ([F5](#F5), [B3](#B3)) |
+| W2 | 0x396 | loader | FA OS | shown when the boot falls back to the factory OS ([B3](#B3)) |
+| W3 | 0x1372, 0x139C, 0x21E | updater | NU OS, SE ND, TN OF | receive a new OS, send the file, done ([K1](#K1)) |
+| W4 | 0x1348 | updater | SU RE | the factory-restore prompt ([K2](#K2)) |
+| W5 | 0x1794 | errors | PA ER, CS ER | an update's bad block and bad total ([menu-map S116, S117](https://wiki.jamtronix.com/a-station/menu-map/index.md#S116)) |
+| W6 | 0x4E6C | updater | UP, UD | shown while programs are converted on the first start of a new OS ([hardware M8](https://wiki.jamtronix.com/a-station/hardware/index.md#M8)) |
+| W7 | 0x2A48 | status | RS, RG | a sound, or the globals, arrived over MIDI ([menu-map N11](https://wiki.jamtronix.com/a-station/menu-map/index.md#N11)) |
+
 ## Boot sequence
 
 | ID | Step | Detail | Tag |

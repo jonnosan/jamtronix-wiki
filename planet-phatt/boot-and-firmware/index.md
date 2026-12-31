@@ -11,6 +11,29 @@
 E-mu published no images. No other versions were found. The version shows in the reply to `F0 18 0A dd 0A F7`
 (documented).
 
+## Interesting strings
+
+From Planet Phatt 1.01 ([R1](https://wiki.jamtronix.com/planet-phatt/sources/index.md#R1)) and, where a row says so, Carnaval 1.00 ([R2](https://wiki.jamtronix.com/planet-phatt/sources/index.md#R2)); curated, not
+every string. Addresses are each image's own (it runs at 0). As on the [Orbit](https://wiki.jamtronix.com/orbit-9090/boot-and-firmware/index.md#interesting-strings),
+screen text is laid out for the 2 × 16 LCD: the credit screens are 36-byte entries, the top line, a `~` that splits
+the lines, then the bottom line, here written as "role: name".
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x148 | version | 1997 E-mu v1.01 (Carnaval: 1997 E-mu v1.00) | the version string after the checksum block ([B3](#B3)) |
+| W2 | 0x91F0 | credit | PLANET PHATT: Development Team; DIRECTED BY: Sean Wilhelmsen; PRODUCED BY: Janis Chaffin; SCREENPLAY: Tony Dean; CONTINUITY: Scott Ruda; KEY GRIP: Kevin Moore; DOLLY GRIP: Whitney Preston; BEST BOY: Ed Rudnick; ILLUSTRATION: Riley Smith; FINANCE CONSULT: Jeff Sumida; BOOM OPERATOR: Steve Spirn; GAFFER: Michael LaBauve; SET DESIGN: Steve Thompson; ENTOMOLOGIST 1: Conrad Praetzel; ENTOMOLOGIST 2: Frank Preuss; AUDIO PRO: Ron E. Beck; SOUNDS: Sam Ward, Doug Grigsby, Fred Z., G.LOW.O.r?m., Andy Schlesinger, Mark Blasquez, Eric Cunningham, Clark Salisbury, Jason Miles, Jay Dittamo, Chris Lang, David Ritch, Robert Semrow, Michael Struble, Rob Lodes; ALUMNUS: Josh Jeffe; EXEC PRODUCER: Tim Swartz | the credit screens, written as film credits; how they are shown was not traced (entry not found) |
+| W3 | 0x9694 | credit, date | E-mu Systems Inc    MCMXCVII | the closing credit screen: the maker and 1997 in Roman numerals (Carnaval: at `0x96E0`) |
+| W4 | 0x9260 (Carnaval) | credit | CARNAVAL: The Cast; DIRECTOR: Mike Barnes; PRODUCER: Kevin Moore; SCREENPLAY: Tony Dean; SALSA GODDESS: Rebeca Mauleon; MAMBO KING: Bosco el Gitano; DR. GROOVE: Ron E. Beck; TV REPAIR MAN: Scott Ruda; CAPTAIN KEYS: Kenny Campbell; KING CARACAS: Julio d'Escrivan; SPIN DOCTOR: Chuy Varela; SLICK STICKS: Peter Michael; SPEEDY SONICS: Andy Schlesinger; WIZARD WAVES: Ed Dickie; KILLER HERTZ: Mike Von Struble; MISTER MIC: Tim Prince; DR. DEMO: Dan Walker; SLY TROMBONE: Wayne Wallace; THE VOICE: Javier Muniz; BABY BASS: Phillip Retamoza; STUNT MAN: Frank Preuss; STUNT DOUBLE: Conrad Praetzel; STUNT DIRECTOR: Ed Rudnick; KEY GRIP: Rick Walker; BEST BOY: Michael Spiro; MAKEUP: Steve Thompson; MANUAL LABOR: Riley Smith; ORIGINAL STORY: Sean Wilhelmsen; STUDIO: Sonic Images; SPECIAL THANKS: The BIAS Team; EXEC PRODUCER: Tim Swartz; ON LOCATION IN: Santa Cruz, CA | the Carnaval's credit screens, in the same form |
+| W5 | 0xE116 (Carnaval) | version | Carnaval, Jugando, con Fuego | the model's name and tagline, very likely its start-up screen (inferred) |
+| W6 | 0x2CC2 | errors | * SYSTEM ERROR *     pc=, BUS, ADR, ILL, DVZ, CHN, ASN, PRV, TRa, TRf, GEN, ROT | the crash screen and short codes for the fault, very likely the 68000 exceptions: bus and address error, illegal instruction, divide by zero, privilege violation and others (inferred) |
+| W7 | 0xC948, 0x5DD0 | test mode | DIAGNOSTICS; 1 Auto Cycle, 2 Auto Test, 3 Panel, 4 LCD, 5 NV RAM, 6 Program ROM, 7 G/H/Sound ROM, 8 NV Glitch, 9 MIDI, 10 Freq Response, 11 Channel Test, 12 Audio Return, 13 Initialize | the diagnostics menu ([B2](#B2), [K1](#K1)); in the Carnaval at `0xC998` and `0x5E40` |
+| W8 | 0x6152, 0xCFE8 | test mode | RAM TEST, data bus short, msb (even byte) …; DESTROYS PRESETS Enter = OK | the RAM test's faults and the warning before a test that replaces the user presets ([K1](#K1)) |
+| W9 | 0xD39A | test mode | G-Chip Test, H-Chip Test, SOUND ROM, Bank A | the sound-chip and sample-ROM tests ([B2](#B2)) |
+| W10 | 0x8A58 | menu | DEMO SEQUENCE   Start | the Master page that starts the demo, as on the [Orbit](https://wiki.jamtronix.com/orbit-9090/menu-map/index.md#S27) |
+| W11 | 0x24DB8 | voices | sbs:Downeo, bas:EPlace, led:Bizz TTT, gtr:Ur Kiss, org:Filteree, syn:Phat Pad, pad:Angelica, hit:DanceOn … | the ROM preset names, 12 characters in 132-byte records; each begins with a category (`bts`, `bas`, `led`, `prc`, `syn`, `cmp`, `hit`, `gtr`, `scr`, `sfx`, `org`, `brs`, `sbs`, `pad`, `vox`, `rif`, `epo`, `dbs`) |
+
 ## Boot sequence
 
 Read only as far as the diagnostics test. On the [Orbit](https://wiki.jamtronix.com/orbit-9090/boot-and-firmware/index.md), the boot probes RAM, checks

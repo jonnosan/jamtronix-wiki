@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha RX5: Boot and firmware", "url": "https://wiki.jamtronix.com/rx5/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Yamaha RX5: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha RX5: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/rx5/boot-and-firmware/"><meta property="og:description" content="Yamaha RX5: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/rx5.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha RX5: Boot and firmware", "url": "https://wiki.jamtronix.com/rx5/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Yamaha RX5: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha RX5: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/rx5/boot-and-firmware/"><meta property="og:description" content="Yamaha RX5: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/rx5.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#the-two-programs">The two programs</a></li><li><a href="#how-the-two-roms-call-each-other">How the two ROMs call each other</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#service-tests">Service tests</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">RX5 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/rx5/">RX5</a> › Boot and firmware · last changed 30 Dec 2026 (7c7449b) · <a id="report" data-title="RX5 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rx5/boot-and-firmware.md">GitHub</a> · <a href="/rx5/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha RX5: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/rx5/boot-and-firmware/ (last changed 30 Dec 2026, 7c7449b). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/rx5/" >Overview</a><a href="/rx5/midi-documented/" >Documented MIDI</a><a href="/rx5/midi-undocumented/" >Undocumented MIDI</a><a href="/rx5/hardware/" >Hardware</a><a href="/rx5/boot-and-firmware/" class="on">Boot and firmware</a><a href="/rx5/file-formats/" >File formats</a><a href="/rx5/menu-map/" >Menu map</a><a href="/rx5/sources/" >Sources</a><a href="/rx5/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-rx5-boot-and-firmware">Yamaha RX5: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#the-two-programs">The two programs</a></li><li><a href="#how-the-two-roms-call-each-other">How the two ROMs call each other</a></li></ul><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#service-tests">Service tests</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">RX5 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/rx5/">RX5</a> › Boot and firmware · last changed 31 Dec 2026 (24d6363) · <a id="report" data-title="RX5 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rx5/boot-and-firmware.md">GitHub</a> · <a href="/rx5/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha RX5: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/rx5/boot-and-firmware/ (last changed 31 Dec 2026, 24d6363). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/rx5/" >Overview</a><a href="/rx5/midi-documented/" >Documented MIDI</a><a href="/rx5/midi-undocumented/" >Undocumented MIDI</a><a href="/rx5/hardware/" >Hardware</a><a href="/rx5/boot-and-firmware/" class="on">Boot and firmware</a><a href="/rx5/file-formats/" >File formats</a><a href="/rx5/menu-map/" >Menu map</a><a href="/rx5/sources/" >Sources</a><a href="/rx5/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-rx5-boot-and-firmware">Yamaha RX5: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>The program is on two EPROMs, labelled 512AV100 (IC21, ROM #1) and 512BV100 (IC77, ROM #2). Both are mapped at
 <code>0x8000</code>–<code>0xFFFF</code>, one at a time: the ROMS line picks ROM #1 when it is 1 or at reset and ROM #2 when it is 0, and
@@ -136,6 +136,108 @@ the other ROM (<span class="t t-code">code</span>).</p>
 <td>IC77 → IC21 call</td>
 <td>IC77 calls <code>0x8019</code> (13 call sites); IC21 continues at <code>0x8029</code> and jumps through its own task table at <code>0x8033</code>; IC21's return gate is at <code>0x801B</code></td>
 <td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From V1.12, both EPROMs (<a href="/rx5/sources/#firmware-builds-read">R1, R2</a>); curated, not every string. Addresses are the CPU's,
+with each image at <code>0x8000</code> (<a href="#J3">J3</a>), prefixed by the chip they are in. Screen texts fill the LCD's 16-character
+lines, so most are 16 or 32 characters; voice names are 6 characters, each in a 32-byte voice record.</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>IC77 0xF094</td>
+<td>version, date, test mode</td>
+<td>V1.12  20.Dec.86 test entry Y/N?</td>
+<td>the version and build date, on the service-test prompt (<a href="#V1">V1</a>, <a href="#K4">K4</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>IC21 0xEF36</td>
+<td>status</td>
+<td>*DIGITAL RHYTHM**PROGRAMMER RX5*</td>
+<td>the product's name as a two-line screen, very probably the start screen (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>IC77 0xAA51</td>
+<td>test mode</td>
+<td>DM Sheet Test   Program   V1.0</td>
+<td>the factory test's banner (<a href="#K3">K3</a>, <a href="/rx5/midi-undocumented/#U3">midi-undocumented U3</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>IC77 0xE920</td>
+<td>test mode</td>
+<td>Test 1 ROM &amp; RAM, Test 4 LED, Test 5 Switch, Test 6 A/D … Test13 Click, Test end !!</td>
+<td>the service tests' names (<a href="#S1">S1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>IC77 0xEA40</td>
+<td>test mode</td>
+<td>Test 2 Battery, ERROR, .  volt, ERROR  IC#   ,</td>
+<td>the battery test and a test's fault report naming a chip</td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td>IC77 0xF0B5</td>
+<td>test mode</td>
+<td>Input test #01</td>
+<td>a screen beside the test-entry prompt; what it checks not traced (<span class="t t-inferred">inferred</span>: an input test)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td>IC77 0xF0D6</td>
+<td>menu</td>
+<td>Load DEMO data ?, Load Demo data     Yes or No  ?</td>
+<td>the demo-load prompt (<a href="#K5">K5</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td>IC77 0x8193</td>
+<td>errors</td>
+<td>Please change   your  Battery!!, ! No Battery !!! Please change.</td>
+<td>the two battery levels at boot (<a href="#B4">B4</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X9" href="#X9">X9</a></td>
+<td>IC21 0x86A5</td>
+<td>status</td>
+<td>Different Crt!!Init Crt Voice ?, Wave cartridge check sum error!</td>
+<td>a changed or faulty wave cartridge at boot (<a href="#B7">B7</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X10" href="#X10">X10</a></td>
+<td>IC77 0x84FA</td>
+<td>voices</td>
+<td>BD 1, BD 2, SD 1, SD 2, Rim 1, Rim 2, Tom 1, E.Tom1 … HHclos, HHopen, Cup, Edge, Crash, China, Claps, Tambrn, Cowbel, Shaker</td>
+<td>the 24 internal voices</td>
+</tr>
+<tr>
+<td><a class="rid" id="X11" href="#X11">X11</a></td>
+<td>IC77 0xDAC3</td>
+<td>voices</td>
+<td>SD 3, BD 3, CgaHMT, CgaHOP … Cuica, Timpn, GlsCsh, Gun, FMprc1, EbassH, DXorch, DXmrmb, DXclav, Hey, Wao, Ooo</td>
+<td>28 more voice names, very probably the standard wave cartridge's (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X12" href="#X12">X12</a></td>
+<td>IC21 0xFB69</td>
+<td>errors</td>
+<td>MIDI BUFFER FULL, MIDI DATA ERROR!, Bulk Received !, checksum error!, wrong signature! (0xF2BE)</td>
+<td>MIDI and bulk-receive messages</td>
 </tr>
 </tbody>
 </table></div>
@@ -380,8 +482,8 @@ I/O page and the work RAM. Our read used radare2; both ways are given.</p>
 <td>What K2 leaves behind, and whether ACCENT 1 restores the internal voices' edits</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">RX5 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/rx5/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/rx5/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/rx5/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/rx5/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/rx5/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/rx5/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/rx5/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/rx5/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">RX5 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/rx5/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/rx5/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/rx5/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/rx5/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/rx5/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/rx5/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/rx5/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/rx5/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

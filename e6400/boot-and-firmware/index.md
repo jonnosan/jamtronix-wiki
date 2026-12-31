@@ -42,6 +42,30 @@ for m68k: the double-precision soft-float is libgcc's `lb1sf68.S` instruction fo
 is GCC's (arguments on the stack, result in d0, d0–d1/a0–a1 scratch), so modern `m68k-elf-gcc -m68020` code can call
 EOS and be called by it.
 
+## Interesting strings
+
+From the full flash dump of boot v2.0a and EOS 4.62 ([R4](https://wiki.jamtronix.com/e6400/sources/index.md#R4)); curated, not every string. Addresses are
+flash addresses, which are the CPU's (the boot block at 0, the OS from `0x10000`; in the OS floppy image
+[R2](https://wiki.jamtronix.com/e6400/sources/index.md#R2) subtract `0x10000`). Texts are C strings; the credits screen draws its names through a table of
+pointers, so which heading each name sits under is read from the storage order (inferred).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x217A | version, loader | E-mu boot v, 2.0a; Try to boot from FLASH?; Boot Failed | the boot block's name and its fallback prompts ([B1](#B1), [B7](#B7)) |
+| W2 | 0x2714 | loader | [ENTER] = YES   [EXIT] = NO; Scanner, Serial, Jack Detect, Floppy; Error during startup: %s Test; Continue with boot? | the boot self-tests and their prompt ([B3](#B3)) |
+| W3 | 0x2A93 | updater | Checking floppy...; Software found on floppy:; Update FLASH from floppy?; Erasing FLASH...; Updating FLASH...; Prog err %x at %x...; Erase error %x, aborting...; Floppy read err at sector %d | the floppy update ([B4](#B4), [U1](#U1), [U5](#U5)) |
+| W4 | 0x3227 | loader | Checking FLASH...; Verifying checksum...; System found in FLASH...; Booting system from FLASH | the boot from flash ([B5](#B5)) |
+| W5 | 0x23B3, 0x0FFC | debug | [debugging @%d.%1.1dkb...]; Valid monitor commands are: r REG [=value] … z addr1[..addr2] Display sound memory between addr1 and addr2 | the debug monitor's banner and help text ([K1](#K1), [D2](#D2)) |
+| W6 | 0x16A0, 0x1BCA, 0x2EE7 | debug | E01-malformed read memory command, E02-malformed write memory command, E03-bus error; Updating label...; Inv magic code found in label! | the GDB stub's error replies ([D1](#D1)) and the download's header rebuild ([D4](#D4), inferred) |
+| W7 | 0x10004 | version | EOS v4.62 | the OS image's build name ([M2](#M2)) |
+| W8 | 0x688A8 | version, credit, date | Emulator Operating System; SW version: %s; © 2001 E-mu Systems, Inc.; Scotts Valley, California, USA | the About screen ([menu-map S24](https://wiki.jamtronix.com/e6400/menu-map/index.md#S24)) |
+| W9 | 0x69138 | credit | SOFTWARE/DESIGN Bob Bliss, Rob Boyer; HARDWARE/DESIGN Dan Freeman; MECHANICAL/DESIGN Steve Thompson; VLSI Scott Fuller, Dave Rossum; ADDITIONAL SOFTWARE John Mirassou, Brian Clark, Kevin Monahan; MARKETING Rob Faulkner, Matt Ward; DOCUMENTATION Riley Smith; MANAGEMENT Penny Kleinhans, Mike Price; TESTING/QUALITY Ed Rudnick, Peter Block, Janis Chaffin, Lenny Collins, Terry Grame, Alan Grattan, Doug Hoss, Kevin Moore, Renee O'Regan, Mike Osterhoudt, Tim Prince; TECHNICAL Danny Gross, Brian Hess, Jim Lawton, Chuck Pagano, Dan Skweir, Steve Spirn; EXPANSION HARDWARE Tony Dean, Mike Irwin | the Credits screen, first part ([menu-map S27](https://wiki.jamtronix.com/e6400/menu-map/index.md#S27)) |
+| W10 | 0x6948E | credit | MARKETING/DESIGN Dave Bristow; FINANCE Jeff Sumida; QUALITY Whitney Preston; SOUND DEVELOPMENT Tim Swartz, Michael Barnes, Ed Dickie, Mike Struble, Van Krueger; TECHNICAL STAFF Michael LaBauve; TESTING Robert Eckert, Geoff Stradling; DISTINGUISHED ALUMNI; SPECIAL THANKS Steve Hoge, Derick Joy, Sean Wilhelmsen; EXTRA SPECIAL THANKS Tom & Don, Everyone at E-mu; SOUNDS Peter Elsea, Conrad Praetzel (`0x6981C`) | the Credits screen, the rest |
+| W11 | 0x63FE2, 0x453D9 | test mode | 1358, Diagnostics password:; Test Tones, Recalibrate, Diagnostics, Panel Test, Cpu/Sound RAM Test, Jack Detection Test, Auto Test, Serial Test, Test FX RAM, Initialize EEprom | the diagnostics password, stored as plain text, and the test names ([menu-map S54](https://wiki.jamtronix.com/e6400/menu-map/index.md#S54), [S56](https://wiki.jamtronix.com/e6400/menu-map/index.md#S56)) |
+| W12 | 0x139E2C | other | E-mu    ESi-32  Sampler | in the initialised data copied to RAM at reset: 8- and 16-character fields after the bytes `03 00 02 02`, the layout of a SCSI INQUIRY reply for a processor device, so very likely the identity EOS gives as a SCSI target, under the name of the older ESi-32 (inferred); its revision is filled in by the code ([eos-4.63 V4](https://wiki.jamtronix.com/e6400/eos-4.63/index.md#V4)) |
+
 ## Boot sequence
 
 The boot block v2.0a was read in full: 305 functions, of which a conservative walk from reset reaches 190; the

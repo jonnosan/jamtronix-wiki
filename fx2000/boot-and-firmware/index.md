@@ -37,7 +37,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 
 | ID | Address | Kind | Text | What it is |
 |---|---|---|---|---|
-| W1 | 0x080000E0 | credit, date | FX2000 JOINT DEV BY BEHRINGER SOFTWARE CN AND SOFTWARE GLOB. … 2009.Sept | who wrote it, with the programmers' initials, and the build date ([F3](#F3)) |
+| W1 | 0x080000E0 | credit, date | FX2000 JOINT DEV BY BEHRINGER SOFTWARE CN AND SOFTWARE GLOB. PROGRAMMER: TZ, JW, LRN, ZTZ. 2009.Sept | who wrote it: two Behringer software groups and four programmers by their initials; built September 2009 ([F3](#F3)) |
 | W2 | 0x08000DA2 | updater | UPDT, SUCC, FAIL | the loader's display words ([B3](#B3)) |
 | W3 | 0x080283AD | menu | CHAN OMNI CONT PRGM STOR DUMP DR.EN | the SETUP items; their values follow: OFF, C-01 to C-16; OFF, ON; OFF, RECV, SEND, BOTH; MONO, STER; EXTN, INTN; SER.1, SER.2, PARA |
 | W4 | 0x080295A8 | algorithms | CATH PLAT HALL ROOM CONC STUD STAG SPRG AMBI EARL … VOCO VOIC RESO | the effect names, reverbs first, then delays, modulation, dynamics, enhancers, filters, amp and lo-fi, vocoder |

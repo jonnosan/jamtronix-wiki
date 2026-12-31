@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha QX5FD: Boot and firmware", "url": "https://wiki.jamtronix.com/qx5fd/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Yamaha QX5FD: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha QX5FD: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/qx5fd/boot-and-firmware/"><meta property="og:description" content="Yamaha QX5FD: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/qx5fd.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha QX5FD: Boot and firmware", "url": "https://wiki.jamtronix.com/qx5fd/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Yamaha QX5FD: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha QX5FD: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/qx5fd/boot-and-firmware/"><meta property="og:description" content="Yamaha QX5FD: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/qx5fd.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">QX5FD pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/qx5fd/">QX5FD</a> › Boot and firmware · last changed 30 Dec 2026 (feaa393) · <a id="report" data-title="QX5FD Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qx5fd/boot-and-firmware.md">GitHub</a> · <a href="/qx5fd/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha QX5FD: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/qx5fd/boot-and-firmware/ (last changed 30 Dec 2026, feaa393). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/qx5fd/" >Overview</a><a href="/qx5fd/midi-documented/" >Documented MIDI</a><a href="/qx5fd/midi-undocumented/" >Undocumented MIDI</a><a href="/qx5fd/hardware/" >Hardware</a><a href="/qx5fd/boot-and-firmware/" class="on">Boot and firmware</a><a href="/qx5fd/file-formats/" >File formats</a><a href="/qx5fd/menu-map/" >Menu map</a><a href="/qx5fd/sources/" >Sources</a><a href="/qx5fd/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-qx5fd-boot-and-firmware">Yamaha QX5FD: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">QX5FD pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/qx5fd/">QX5FD</a> › Boot and firmware · last changed 31 Dec 2026 (35d3edc) · <a id="report" data-title="QX5FD Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qx5fd/boot-and-firmware.md">GitHub</a> · <a href="/qx5fd/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha QX5FD: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/qx5fd/boot-and-firmware/ (last changed 31 Dec 2026, 35d3edc). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/qx5fd/" >Overview</a><a href="/qx5fd/midi-documented/" >Documented MIDI</a><a href="/qx5fd/midi-undocumented/" >Undocumented MIDI</a><a href="/qx5fd/hardware/" >Hardware</a><a href="/qx5fd/boot-and-firmware/" class="on">Boot and firmware</a><a href="/qx5fd/file-formats/" >File formats</a><a href="/qx5fd/menu-map/" >Menu map</a><a href="/qx5fd/sources/" >Sources</a><a href="/qx5fd/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-qx5fd-boot-and-firmware">Yamaha QX5FD: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -57,6 +57,108 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tbody>
 </table></div>
 <p>No image is linked here; Yamaha never published one. MAME has no QX5FD driver to name builds (<a href="https://github.com/mamedev/mame/tree/master/src/mame/yamaha">MAME's Yamaha folder</a>, 28 Dec 2026).</p>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From the XE724B0 ROM, firmware V1.00 (<a href="/qx5fd/sources/#R1">R1</a>); curated, not every string. Addresses are offsets in the
+flat 64 KB image (<a href="#J3">J3</a>): from <code>0x8000</code> up they are also run-time addresses; below <code>0x8000</code> (the paged half)
+they are only offsets. Most texts follow the call that prints them in the code, so the byte before each is code.</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x86BF</td>
+<td>test mode, date, version</td>
+<td>* TEST PROGRAM *1988.06.08 V1.00</td>
+<td>the self-test's banner, which dates the build (<a href="#B1">B1</a>, <a href="#J5">J5</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0x88AE</td>
+<td>test mode</td>
+<td>2&gt; ROM, 3&gt; RAM1, 4&gt; RAM2, 5&gt; BANK SELECT, 6&gt; FIRQ, 7&gt; IRQ, 8&gt; FSK CLOCK, 10&gt; LED, 11&gt; SW.TEMPO … 24&gt; SW.START, 25&gt; DIAL, 26&gt; MIDI, 27&gt; FOOT SWITCH, 28&gt; CLICK, 29&gt; TAPE, 30&gt; DISK</td>
+<td>the self-test's steps: memory, interrupts, tape clock, LEDs, each panel key, the dial, the jacks and the drive (<a href="#J5">J5</a>); which keys start it is open (<a href="#Q2">Q2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0x96BA</td>
+<td>errors</td>
+<td>* ERROR * Clock too fast, Out of sync, MIDI buffer over, MIDI data error, Memory full, TR1 not ready, Memory error, Illegal format, Invalid data, Disk full, Disk protected, Bad disk, Illegal changed, No disk, Undefined error</td>
+<td>the error screens (<a href="#J5">J5</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0x9853</td>
+<td>errors</td>
+<td>* WARNING * Memory near full</td>
+<td>the one warning</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0xD0FD</td>
+<td>status</td>
+<td>LM  NSEQ1, LM  NSEQ</td>
+<td>the names in the sequence bulk dump's header (<a href="/qx5fd/file-formats/#K5">file-formats K5</a>, <a href="/qx5fd/midi-documented/#S1">midi-documented S1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0x9C06</td>
+<td>status</td>
+<td>* TRANSMIT *, * RECEIVE *</td>
+<td>the bulk dump screens (<a href="/qx5fd/menu-map/#S34">menu-map S34</a>, <a href="/qx5fd/menu-map/#S35">S35</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0xB07A</td>
+<td>menu</td>
+<td>* INSERT *, * DELETE *, * REPLACE *, * INCLUDE *, * CAN'T RECALL *</td>
+<td>event-edit actions</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0x247B</td>
+<td>menu</td>
+<td>1&gt; COPY, 2&gt; DELETE, 3&gt; REMOVE, 4&gt; SHIFT, 5&gt; QUANTIZE, 6&gt; TRANSPOSE, 7&gt; VELOCITY, 8&gt; GATE TIME, 9&gt; CRESCENDO, 10&gt; CREATE, 11&gt; REVERSE</td>
+<td>the measure-edit jobs (<a href="/qx5fd/menu-map/#S7">menu-map S7</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0x3303</td>
+<td>menu</td>
+<td>1&gt; EXCHANGE, 2&gt; COPY, 3&gt; TR.DOWN, 4&gt; CLEAR, 5&gt; CUT, 6&gt; INSERT, 7&gt; EXTRACT, 8&gt; CLOCK MOV, 9&gt; THIN OUT, 10&gt; SHIFT, 11&gt; EXPAND, 12&gt; RECALL</td>
+<td>the track-edit jobs (<a href="/qx5fd/menu-map/#S17">menu-map S17</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0x52AE</td>
+<td>menu</td>
+<td>1&gt; BEAT/MEASURE, 2&gt; CLICK, 3&gt; REPEAT, 4&gt; EDIT CONFIRM, 5&gt; FOOT SWITCH, 6&gt; LOCATE DELAY, 7&gt; TRACK LABEL</td>
+<td>the setup jobs (<a href="/qx5fd/menu-map/#S36">menu-map S36</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>0x5605</td>
+<td>menu</td>
+<td>1&gt; REMOTE IN, 2&gt; REMOTE OUT, 3&gt; ECHO, 4&gt; DEVICE NUMBER; 1&gt; INPUT ASSIGN, 2&gt; OUTPUT ASSIGN, … 7&gt; SYS.EXCLUSIVE</td>
+<td>the MIDI 1 and MIDI 2 jobs</td>
+</tr>
+<tr>
+<td><a class="rid" id="W12" href="#W12">W12</a></td>
+<td>0xAD3D</td>
+<td>menu</td>
+<td>CLOCK IN= Tape Midi Int, CLOCK OUT=</td>
+<td>the clock page (<a href="/qx5fd/menu-map/#S4">menu-map S4</a>)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -189,8 +291,8 @@ image. The labels file is <a href="https://github.com/jonnosan/jtx-undocumented-
 <td>Whether the sequence memory is battery-backed</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">QX5FD pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/qx5fd/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/qx5fd/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/qx5fd/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/qx5fd/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/qx5fd/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/qx5fd/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/qx5fd/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/qx5fd/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">QX5FD pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/qx5fd/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/qx5fd/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/qx5fd/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/qx5fd/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/qx5fd/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/qx5fd/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/qx5fd/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/qx5fd/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C11 | 31 Dec 2026 | [panel-hd.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mr-8mk2/panel-hd.json) | MR-8HD top panel drawn from a listing photo |
 | C10 | 31 Dec 2026 | [panel-mk2.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mr-8mk2/panel-mk2.json) | MR-8mkII top panel drawn from a listing photo |
 | C9 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/mr-8mk2/hardware/index.md) | Tag line on single-source tables |

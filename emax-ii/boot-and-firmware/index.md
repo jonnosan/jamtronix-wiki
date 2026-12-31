@@ -12,6 +12,28 @@ The OS on a floppy is kept apart from the bank data: [emx](https://synth-diy.org
 copies it to and from a PC file (`.emx`) on its own (reported). Part of every formatted floppy is taken by the OS, which
 is why a floppy holds about 0.5 MB of samples (reported: [Sound On Sound, Jul 1998](https://www.soundonsound.com/reviews/emu-systems-emax-ii-retrozone)).
 
+## Interesting strings
+
+From the boot ROM, IP43A and IP43B joined ([R3](https://wiki.jamtronix.com/emax-ii/sources/index.md#R3)); curated, not every string. Addresses are offsets in
+the joined image, which are also the CPU's addresses (the ROM sits at 0, [memory map A1](https://wiki.jamtronix.com/emax-ii/hardware/index.md#A1)). The
+monitor's RAM-test menu is a block of 8-character fields.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x0463 | credit | E-mu Systems Inc | the maker's name, shown with the loader's texts (inferred) |
+| W2 | 0x0474, 0x0496 | loader | Checking Floppy, Loading Software | the floppy boot ([B1](#B1), [B2](#B2), [X1](#X1)) |
+| W3 | 0x1CE9, 0x1E07 | loader | Checking SCSI, Boot from SCSI | the hard disk boot ([B3](#B3), [B4](#B4)) |
+| W4 | 0x04A8 | errors | This is not / an EMAX II disk! | a disk that is not an Emax II disk is refused ([X1](#X1)) |
+| W5 | 0x0588 | errors | Disk Error!, Timeout Error!, Read Error!, Disk Not / Formatted!, Seek Error!, Please / Insert Disk! | the floppy errors and the prompt for a disk ([X1](#X1), [B3](#B3)) |
+| W6 | 0x15E1 | debug | GMX Monitor 0.0 | the debug monitor's banner; entry not found ([X2](#X2)) |
+| W7 | 0x0B5A | debug | huzybqvmtafdlpcrwxisg | its one-letter commands, as one string ([X2](#X2)) |
+| W8 | 0x10C4, 0x101A | debug | CNL ADDR INCR VOL START LAST; CNL b-s a-s ltgi rtgi ftgi flg | the headings of its voice-channel dumps ([X3](#X3)) |
+| W9 | 0x1259, 0x133A | test mode | ram begins:, ram ends:, test ends:; parity, addr ->, addr <-, doubles, e. words, e. bytes | its RAM test: the range, then the test kinds, by words or bytes, up or down ([X4](#X4)) |
+| W10 | 0x1544 | test mode | Failure(=addr=xor=test=mem) | the RAM test's failure line ([X4](#X4)) |
+| W11 | 0x15F3 | debug | NVI NMI ABT FPU ILL SVC DVZ FLG BPT TRC UND | the NS32000 trap names the monitor reports ([X5](#X5)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

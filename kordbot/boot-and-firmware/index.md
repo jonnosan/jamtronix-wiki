@@ -11,6 +11,26 @@
 | B5 | The firmware version is shown in Setup > About | documented |
 | B6 | The flash isn't read protected: the whole of it can be read out in update mode | measured 25 Dec 2026 (one unit) |
 
+## Interesting strings
+
+From `kordbot-combo.bin` of 5 Oct 2026 ([B1](https://wiki.jamtronix.com/kordbot/sources/index.md#B1)); curated, not every string (the image also holds the
+LVGL graphics library's file names and checks). Addresses are flash addresses, the file at `0x08000000` ([J3](#J3)):
+below `0x08008000` is the boot loader, above it the application.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x08093E18 | date | Oct  5 2026 22:18:52 | the build's date and time stamp, the day of the release ([B2](#B2)) |
+| W2 | 0x080AAC34 | version, credit | KordBot Plus, Firmware %.*s, islaelectronics.com, Additional chord presets courtesy of Musician Paradise, included with permission. More chord packs at | the About page ([B5](#B5), [menu-map S21](https://wiki.jamtronix.com/kordbot/menu-map/index.md#S21)) |
+| W3 | 0x08005D8B | loader | Kordbot Bootloader, [BOOT] check_for_update() returned %d, forced=%d, [BOOT] jump to application..., [BOOT] Main application invalid, Please try to upgrade (MSP=0x%08x) | the boot loader's messages on its serial port ([K5](#K5), [K6](#K6)) |
+| W4 | 0x08005B0A | updater | [ISLA Kordbot v1 update], bad CRC!, bad image tag!, update contains %d blocks, refusing to erase a sector used by the bootloader | the card update's reader: the tag is very likely the header of a `.upf` once unscrambled, and the CRC is on the update file, not on the application (inferred; [Q3](#Q3)) |
+| W5 | 0x08005D17 | loader | [sdc ] no card, [sdc ] size %8d name %s FORCED!, [sdc ] no update files | the boot loader's look on the card for an update ([K5](#K5), [S3](#S3)); FORCED marks a forced update; what forces one is not traced (inferred) |
+| W6 | 0x080AD305 | status | Mounting SD card..., If this hangs, the card or controller is stuck., Mount FAILED | the application's own card mount screen; the black screen at power-on is in the boot loader ([S3](#S3)) |
+| W7 | 0x080A71E4 | test mode | HW TEST (X to exit), KEY: none, STRIP: --, BLE: %s, PAD TEST (X to exit) | the Hardware Test and Pad Test screens ([K4](#K4), [menu-map S16](https://wiki.jamtronix.com/kordbot/menu-map/index.md#S16)) |
+| W8 | 0x080AB88F | parameters | Style Extension, Style Color, Style Spread, Style Bass, Style Smooth, Style Vary, Style Articulation, Style Key, Style Explore | labels of the dropped Styles mode, with "Style Pack" at 0x080A7559 ([L1](#L1)) |
+| W9 | 0x080B01FB | status | ISLAINST, KordBot SD, 1.00 | the vendor, product and revision the SD card shows as a USB drive ([menu-map S20](https://wiki.jamtronix.com/kordbot/menu-map/index.md#S20)) |
+
 ## Boot sequence
 
 | ID | Point | Tag |

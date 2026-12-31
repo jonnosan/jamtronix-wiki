@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland MC-50 and MC-50mkII: Boot and firmware", "url": "https://wiki.jamtronix.com/mc-50/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Roland MC-50 and MC-50mkII: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland MC-50 and MC-50mkII: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/mc-50/boot-and-firmware/"><meta property="og:description" content="Roland MC-50 and MC-50mkII: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/mc-50.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland MC-50 and MC-50mkII: Boot and firmware", "url": "https://wiki.jamtronix.com/mc-50/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Roland MC-50 and MC-50mkII: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland MC-50 and MC-50mkII: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/mc-50/boot-and-firmware/"><meta property="og:description" content="Roland MC-50 and MC-50mkII: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/mc-50.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#what-has-been-read">What has been read</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#test-program">Test program</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">MC-50 and MC-50mkII pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/mc-50/">MC-50 and MC-50mkII</a> › Boot and firmware · last changed 30 Dec 2026 (ec284c8) · <a id="report" data-title="MC-50 and MC-50mkII Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mc-50/boot-and-firmware.md">GitHub</a> · <a href="/mc-50/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland MC-50 and MC-50mkII: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/mc-50/boot-and-firmware/ (last changed 30 Dec 2026, ec284c8). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mc-50/" >Overview</a><a href="/mc-50/midi-documented/" >Documented MIDI</a><a href="/mc-50/midi-undocumented/" >Undocumented MIDI</a><a href="/mc-50/hardware/" >Hardware</a><a href="/mc-50/boot-and-firmware/" class="on">Boot and firmware</a><a href="/mc-50/file-formats/" >File formats</a><a href="/mc-50/menu-map/" >Menu map</a><a href="/mc-50/sources/" >Sources</a><a href="/mc-50/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-mc-50-and-mc-50mkii-boot-and-firmware">Roland MC-50 and MC-50mkII: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#what-has-been-read">What has been read</a></li></ul><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#test-program">Test program</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">MC-50 and MC-50mkII pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/mc-50/">MC-50 and MC-50mkII</a> › Boot and firmware · last changed 31 Dec 2026 (be74093) · <a id="report" data-title="MC-50 and MC-50mkII Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mc-50/boot-and-firmware.md">GitHub</a> · <a href="/mc-50/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland MC-50 and MC-50mkII: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/mc-50/boot-and-firmware/ (last changed 31 Dec 2026, be74093). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mc-50/" >Overview</a><a href="/mc-50/midi-documented/" >Documented MIDI</a><a href="/mc-50/midi-undocumented/" >Undocumented MIDI</a><a href="/mc-50/hardware/" >Hardware</a><a href="/mc-50/boot-and-firmware/" class="on">Boot and firmware</a><a href="/mc-50/file-formats/" >File formats</a><a href="/mc-50/menu-map/" >Menu map</a><a href="/mc-50/sources/" >Sources</a><a href="/mc-50/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-mc-50-and-mc-50mkii-boot-and-firmware">Roland MC-50 and MC-50mkII: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -114,6 +114,110 @@ power-on (<span class="t t-reported">reported</span>: <a href="https://www.muzin
 <a href="https://www.muzines.co.uk/articles/roland-mc500-microcomposer/246">Music Technology, Feb 1987</a> for the MC-500). In
 <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_mc50.cpp">MAME</a> the MC-300 has only an 8 KB boot ROM, versions 1.01
 and 1.02 (<span class="t t-reported">reported</span>).</p>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From the mkII's 0060 (<a href="/mc-50/sources/#R2">R2</a>); curated, not every string. Addresses are file offsets in that image, as
+elsewhere on this page; below <code>2000</code> they are also the CPU's (<a href="#J3">J3</a>). The start-up, test and BIOS texts read
+forwards; most of Super-MRC's screen text is stored backwards (<a href="#J6">J6</a>): for those rows (marked "reversed") the text
+is given the right way round and the address is where the stored run starts, at its last character. Screen texts are
+20-character fields, one line of the display; the test program's are 40, both lines.</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0100</td>
+<td>credit</td>
+<td>Copyright (C)    1990 by Roland</td>
+<td>the copyright just after the reset code; the MC-50's image has the same at <code>0100</code> (<a href="/mc-50/sources/#R1">R1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0501</td>
+<td>version</td>
+<td>ROM Version, 0060 93/06/10 16:55</td>
+<td>the version screen of the power-on keys (<a href="#K3">K3</a>); the MC-50's reads <code>0017 90/05/27 12:38</code> at the same place (<a href="#K2">K2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>4010</td>
+<td>version</td>
+<td>MC-50    BIOS TYPE-D    1992/10/01 18:15</td>
+<td>the second BIOS's banner (<a href="#R2">R2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>7E53E</td>
+<td>version</td>
+<td>OVERLAY SYSTEM    VER 2.00 1990/01/08</td>
+<td>the overlay loader's banner, in the BIOS area (<a href="#Q6">Q6</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>7AFC8, 1AFC8</td>
+<td>version</td>
+<td>Mask-MRC   Ver 2.00 (C)1988 Roland Corp.; SUPER-MRP  Ver 2.00 (C)1988 Roland Corp. (reversed)</td>
+<td>the banners of the two programs in the ROM, the sequencer calling itself "Mask-MRC" (<a href="#V1">V1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0798</td>
+<td>loader</td>
+<td>Loading System      Please Wait</td>
+<td>shown while a system disk loads (<a href="#B3">B3</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>46B4</td>
+<td>errors</td>
+<td>Error 3 DISK I/O, Not MC's SYSTEM DISK, See owner's manual!, Insert System DISK  and Press ENTER, Error 5 ILLEGAL OPEN</td>
+<td>the system-disk loader's messages (<a href="#B5">B5</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>04A6</td>
+<td>errors</td>
+<td>Error 1 RAM CHECK, RAM ACCESS ERROR !, SEE IC1</td>
+<td>the start-up RAM test's failures; the last names a chip on the board (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>2781</td>
+<td>test mode</td>
+<td>MC-50 TEST PROGRAM  Ver 1.02    ROM, Now RAM checking..., RAM CHECK OK !, TEST PROGRAM DONE.</td>
+<td>the built-in test program (<a href="#K3">K3</a>, <a href="#B7">B7</a>, <a href="#B8">B8</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>23D1</td>
+<td>test mode</td>
+<td>RAM, METRO, SWITCH, LED, LCD, MIDI, FSK, DISK</td>
+<td>the tests' names, 6-character fields (<a href="#B8">B8</a> to <a href="#B15">B15</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>3845</td>
+<td>test mode</td>
+<td>MIDI CHECK  CONNECT OUT 1 TO IN., OUT PILOT TONE, OUT FSK, WAITING FSK … RECEIVED!; at <code>300F</code>: DISK CHECK OK !, DISK READY SIGNAL   NOT RECEIVED !, TRACK 00 SIGNAL     NOT RECEIVED !, WRITE PROTECT SIGNALNOT RECEIVED !</td>
+<td>the MIDI, FSK and disk tests' prompts and results (<a href="#B13">B13</a>, <a href="#B14">B14</a>, <a href="#B15">B15</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W12" href="#W12">W12</a></td>
+<td>C9C5</td>
+<td>menu</td>
+<td>MODE 1 PLAY, MODE 2 CONFIG, MODE 3 UTILITY, Attn! NO SEQUENCE, OVER 32 SONGS/BANK, OVER INTERNAL MEMORY (reversed)</td>
+<td>Super-MRP's mode list and refusals (<span class="t t-inferred">inferred</span>: it sits in the same 128 KB block as Super-MRP's banner)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -370,8 +474,8 @@ moves to the next; the cursor keys jump to one; SHIFT + STOP goes back to the fi
 <td>How the MC-50 ROM's four-item check menu is reached, and whether the test disk's program uses it</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">MC-50 and MC-50mkII pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/mc-50/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/mc-50/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/mc-50/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/mc-50/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/mc-50/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/mc-50/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/mc-50/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/mc-50/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">MC-50 and MC-50mkII pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/mc-50/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/mc-50/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/mc-50/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/mc-50/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/mc-50/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/mc-50/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/mc-50/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/mc-50/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

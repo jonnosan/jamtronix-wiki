@@ -30,6 +30,28 @@ All rows: code (checked on the 2.02 bytes), unless a row says otherwise.
 | FH7 | 0x42 to 0xFF | `FF` | blank |
 | FH8 | the application's last 16 bytes | `KORG`, `02 02`, zeros, then `7e 24` | trailer: the version again, and a final word that makes the 16-bit little-endian word sum of the whole 0x200000-byte application zero (the sum is code; that the updater checks it is not known) |
 
+## Interesting strings
+
+From the synth's OS 2.02 `SYSTEM.VSB` ([R1](https://wiki.jamtronix.com/electribe-2/sources/index.md#R1)); curated, not every string. Addresses are offsets in
+the `SYSTEM.VSB` file, as everywhere in this folder (the application starts at 0x100).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x00000000 | updater | KORG SYSTEM FILE, E2 | the update file's magic and product tag ([FH1](#FH1), [FH2](#FH2)) |
+| W2 | 0x0008F799 | loader | /BOOT.VSB | the boot-script backup's file name ([B7](#B7)) |
+| W3 | 0x00090E95 | updater | Updating..., Panel Update, PCM Update, … OK. Please Reboot., Update Error., Now Version :, Next Version :, UserData Update | the updater's words; the panel and the PCM data have updates of their own (inferred) ([U1](#U1)) |
+| W4 | 0x00090A88 | menu | EXPORT CHAIN AUDIO, CARD FORMAT, FACTORY RESET, SOFTWARE UPDATE, EXPORT CHAIN, … DATA UTILITY | data utility pages ([menu-map S12](https://wiki.jamtronix.com/electribe-2/menu-map/index.md#S12)) |
+| W5 | 0x00090D5E | menu | TRIGGER MODE, CLOCK MODE, GLOBAL MIDI CH., MIDI RECEIVE FILTER, … TEMPO LOCK, PTN. CHANGE LOCK, XY CALIBRATION | the global parameters ([menu-map S11](https://wiki.jamtronix.com/electribe-2/menu-map/index.md#S11)) |
+| W6 | 0x0008F90D | status | `<Ableton MajorVersion="4" MinorVersion="8.1_226" … Creator="KORG electribe2">` | the template of the Ableton Live set written with an audio export ([file-formats F5](https://wiki.jamtronix.com/electribe-2/file-formats/index.md#F5)) |
+| W7 | 0x00091141 | test mode | Test Mode!, Trg Test Mode | the factory test mode's banners ([K4](#K4)) |
+| W8 | 0x00091318 | test mode | Switch & LED Check, Lcd Check, Knob Check, Encoder & LED Check, XYPad Check, TriggerPad Check, Battery Check, Power Measurement | the panel checks ([K5](#K5), [menu-map S14](https://wiki.jamtronix.com/electribe-2/menu-map/index.md#S14)) |
+| W9 | 0x0009158A | test mode | DSP SDRAM&I/F Check, DDR2SDRAM Check, FlashROM Check, MIDI Loop back Check, … Card Access Check | the board checks ([K5](#K5)) |
+| W10 | 0x000914FD | test mode | Diagnostics, Panel:%2d.%03d | the versions page ([K5](#K5)) |
+| W11 | 0x0008F052 | debug | AudioInThru (0\|1:off/on), DebugCount, FxIfDump, CvOutTest, MemoryDump Start,End[,L…\|W…\|B…], DspMemDump, DspThru, WatchDog, FxDebug (0:off\|1:on), Help, UART | a debug command shell with memory and DSP dumps, very likely on a serial port; entry not found (inferred) ([Q3](#Q3)) |
+| W12 | 0x0008E11C | debug | ././src/sdcard/SDCardDriver.cpp, ././src/task/CentralServiceTask/CsTask.cpp, … UiTask.cpp | the firmware's source file names, left in for error reports (inferred) |
+
 ## Boot sequence
 
 | ID | Point | Tag |

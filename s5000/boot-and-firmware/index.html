@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Akai S5000 and S6000: Boot and firmware", "url": "https://wiki.jamtronix.com/s5000/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Akai S5000 and S6000: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Akai S5000 and S6000: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/s5000/boot-and-firmware/"><meta property="og:description" content="Akai S5000 and S6000: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/s5000.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Akai S5000 and S6000: Boot and firmware", "url": "https://wiki.jamtronix.com/s5000/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Akai S5000 and S6000: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Akai S5000 and S6000: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/s5000/boot-and-firmware/"><meta property="og:description" content="Akai S5000 and S6000: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/s5000.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#the-os-v214-image">The OS v2.14 image</a></li><li><a href="#tasks-in-the-os">Tasks in the OS</a></li><li><a href="#test-surface-in-the-image">Test surface in the image</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#custom-builds">Custom builds</a></li></ul><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S5000 and S6000 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s5000/">S5000 and S6000</a> › Boot and firmware · last changed 30 Dec 2026 (45d9687) · <a id="report" data-title="S5000 and S6000 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s5000/boot-and-firmware.md">GitHub</a> · <a href="/s5000/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S5000 and S6000: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/s5000/boot-and-firmware/ (last changed 30 Dec 2026, 45d9687). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s5000/" >Overview</a><a href="/s5000/midi-documented/" >Documented MIDI</a><a href="/s5000/midi-undocumented/" >Undocumented MIDI</a><a href="/s5000/hardware/" >Hardware</a><a href="/s5000/boot-and-firmware/" class="on">Boot and firmware</a><a href="/s5000/file-formats/" >File formats</a><a href="/s5000/menu-map/" >Menu map</a><a href="/s5000/sources/" >Sources</a><a href="/s5000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s5000-and-s6000-boot-and-firmware">Akai S5000 and S6000: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#the-os-v214-image">The OS v2.14 image</a></li><li><a href="#tasks-in-the-os">Tasks in the OS</a></li><li><a href="#test-surface-in-the-image">Test surface in the image</a></li></ul><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#custom-builds">Custom builds</a></li></ul><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S5000 and S6000 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s5000/">S5000 and S6000</a> › Boot and firmware · last changed 31 Dec 2026 (24d6363) · <a id="report" data-title="S5000 and S6000 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s5000/boot-and-firmware.md">GitHub</a> · <a href="/s5000/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S5000 and S6000: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/s5000/boot-and-firmware/ (last changed 31 Dec 2026, 24d6363). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s5000/" >Overview</a><a href="/s5000/midi-documented/" >Documented MIDI</a><a href="/s5000/midi-undocumented/" >Undocumented MIDI</a><a href="/s5000/hardware/" >Hardware</a><a href="/s5000/boot-and-firmware/" class="on">Boot and firmware</a><a href="/s5000/file-formats/" >File formats</a><a href="/s5000/menu-map/" >Menu map</a><a href="/s5000/sources/" >Sources</a><a href="/s5000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s5000-and-s6000-boot-and-firmware">Akai S5000 and S6000: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>OS v2.14 was read off line (<a href="/s5000/sources/#firmware-builds-read">Sources</a>); addresses in this folder are file offsets
 in the v2.14 image, read as relative code structure (<a href="#L7">L7</a>). The other versions below are known from documents and reports.</p>
@@ -255,6 +255,108 @@ says so.</p>
 <p>The memory test and test tone are user pages reached from the menus, not a gated service mode. There is no hidden
 service mode: no key held at power-on and no service SysEx was found. The handlers behind these pages and monitors
 were not traced.</p>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From OS v2.14 (<a href="/s5000/sources/#R1">R1</a>); curated, not every string. Addresses are file offsets in the image, as in the
+rest of this folder (<a href="#L7">L7</a>). Screen texts are each preceded by a few bytes that very probably place them on the
+LCD (<span class="t t-inferred">inferred</span>); the address given is the text's first character.</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x0010</td>
+<td>loader</td>
+<td>Self-loading MSDOS-compatible AKAI S4000/S6000 recovery disk.</td>
+<td>the image's banner (<a href="#L1">L1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0xF0C04</td>
+<td>loader, credit</td>
+<td>This is an AKAI S4000/S6000 recovery disk. Richard Special. This message is at the start of sector 0. …</td>
+<td>the recovery-disk message (<a href="#B4">B4</a>); "Richard Special" very probably names its author (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0xD5900</td>
+<td>version</td>
+<td>2.14</td>
+<td>the version text, alone in a zero-filled field (<a href="#V7">V7</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0xF07ED, 0xF0EAC</td>
+<td>version, credit</td>
+<td>AKAI S56K, S56k Settings; AKAI Professional M.I. Corp, AKAI S5000 Midi Stereo Digital Sampler</td>
+<td>the codename and product names (<a href="#L6">L6</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0xC6A5F, 0xC6EBA</td>
+<td>updater</td>
+<td>Write Flash OS ?, Flash programming complete, Please re-start your machine</td>
+<td>writing a floppy-booted OS to flash (<a href="#B2">B2</a>, <a href="#U1">U1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0xC68EB</td>
+<td>updater</td>
+<td>Write Boot block ?, Set JP26 to BOOT BLOCK UNLOCK, Set JP27 to FLASH, Press YES to write boot block</td>
+<td>a prompt to rewrite the boot block, guarded by a jumper; how it is reached not traced (<span class="t t-inferred">inferred</span>; <a href="#Q2">Q2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0xDE14D</td>
+<td>updater</td>
+<td>Erasing boot block..., Writing boot block, Verifying boot block; Boot block write is complete, Set JP26 to BOOT BLOCK LOCK, Press YES to write O/S as well (0xC6DCE)</td>
+<td>the boot-block write's progress, then an offer to write the OS too</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0xC6FDA</td>
+<td>errors</td>
+<td>Cannot write boot block, Check that JP26 is set to BOOT BLOCK UNLOCK</td>
+<td>the boot-block write refused with the jumper locked (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0xBE723</td>
+<td>test mode</td>
+<td>TEST TONE, DISK UTILS, MEMORY TEST; Testing SIMM memory slots... (0xC4292)</td>
+<td>menu items and the memory test (<a href="#T1">T1</a>, <a href="#T2">T2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0xF02D1</td>
+<td>debug</td>
+<td>Debug exception, **DebugSegment** (0xF2214)</td>
+<td>debug-build markers (<a href="#L5">L5</a>, <a href="#T3">T3</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>0xB1985</td>
+<td>status</td>
+<td>AUX,CLOCK$,COM1,COM2,COM3,COM4,CON, LPT1,LPT2,LPT3,LST,NUL,RPN.</td>
+<td>the DOS device names, very probably shown as names a file may not take (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W12" href="#W12">W12</a></td>
+<td>0xAF189</td>
+<td>status</td>
+<td>NOTE: This folder may contain non-Akai files and data which you may not want to delete, PLEASE PROCEED WITH CAUTIION !</td>
+<td>a warning before deleting a DOS folder (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -443,8 +545,8 @@ is intact (<span class="t t-inferred">inferred</span>). Whether Write Flash OS o
 <td>The handlers behind the memory test, the test tone and the debug surface (T1 to T3)</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">S5000 and S6000 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s5000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s5000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s5000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s5000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s5000/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s5000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s5000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s5000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">S5000 and S6000 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s5000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s5000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s5000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s5000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s5000/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s5000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s5000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s5000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

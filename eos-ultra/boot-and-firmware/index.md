@@ -41,6 +41,28 @@ raw image ([R2](https://wiki.jamtronix.com/eos-ultra/sources/index.md#R2)). All 
 | V8 | Ultra FLASH Prep v1.0 | installs the Ultra boot loader; E-mu's writer `FLASHPRP.EXE` ([Wayback capture](http://web.archive.org/web/20010622011552id_/http://www.emu.com:80/download/FLASHPRP.EXE)) | code in [e6400](https://wiki.jamtronix.com/e6400/sources/index.md#firmware-builds-read) |
 | V9 | Primary Loader 01f05 | an Ultra boot loader; it decompresses the floppy image, checks the checksum in RAM and writes flash | code in [e6400](https://wiki.jamtronix.com/e6400/sources/index.md#firmware-builds-read); reported ([rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta/blob/main/docs/TECHNICAL.md)) |
 
+## Interesting strings
+
+From EOS 4.70, unpacked ([R2](https://wiki.jamtronix.com/eos-ultra/sources/index.md#R2)); curated, not every string. Addresses are 4.70 CPU addresses (raw-image
+offset + 0x20000), as everywhere in this folder.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x0C41B4 | version, credit, date | Emulator Operating System; SW version: %s; © 2001 E-mu Systems, Inc.; Scotts Valley, California, USA | the about page ([V6](#V6)); its buttons Cancel, Config, Sounds, Credits sit just before |
+| W2 | 0x0C3DF4 | credit | EOS 4.6 / 4.7: Bob Bliss, Eduardo Trama, Steve Hoge; RFX-32 / EOS 4.5: Tony Dean, Sean Wilhelmsen, Brent Elder, Linda Haas, David Fitzpatrick, Riley Smith | the Credits page's first groups, by release ([V4](#V4)–[V6](#V6)) |
+| W3 | 0x0C3E9C | credit | \* \* E4 Ultra \* \*: SOFTWARE Brian Clark, Colin Clark, John Mirassou, Niel Warren; HARDWARE Andrei Veltchev; MECHANICAL Steve Thompson, John Fertig; MARKETING Kevin Monahan; MANAGEMENT Aime McNamara, Mike Price; FINANCE Darragh Lawrence; QUALITY ASSURANCE Ed Rudnick; ENGINEERING STAFF Jeannie Morgan, Whitney Preston, Danny Gross, Brian Hess, Steve Spirn; MANUFACTURING STAFF Tom Hendricks, Joe Stachula; DOCUMENTATION; SOUNDS Tim Swartz; SPECIAL GUEST Jean LaRoche; TESTING Kevin Moore, David Frost, Terry Grame, Noah Katz, Conrad Praetzel, Rob Pratt, Stuart Ponder, Peter Elsea; ALUMNI Rob Boyer, Dave Bristow, Dan Freeman, Scott Fuller, Dave Rossum; SPECIAL THANKS Everyone at E-mu | the Ultra team on the same page; no name follows the DOCUMENTATION heading in the run |
+| W4 | 0x0C4220 | status | Hardware Configuration: Channels: %d, Sample RAM: %dMb, CPU RAM: %dMb, CPU FLASH: %dMb, Effects: %s, Digital I/O: %s, MIDI option: %s, Analog Options: %s | the Config page: what is fitted |
+| W5 | 0x02AE3C | status | 128 Channel Card Installed, 64 Channel Card Installed, PC-AT Keyboard Enabled, Sound FLASH Installed., E4X Ultra Turbo, E4X Ultra | the start-up hardware detection and the model name ([B4](#B4)) |
+| W6 | 0x02CFB0 | updater | Flash not initted, Code Flash Not Found, Snd Flash Not Found, Flash Partition Err, Flash Protect Error, Flash Program Error, Flash Prog Timeout | the flash writer's errors, for code and sound flash |
+| W7 | 0x0C1B34 | test mode | Internal Use Only; 1358; Diagnostics password: | the diagnostics password prompt with the password beside it (Diagnostics, under Boot sequence) |
+| W8 | 0x0A515C | test mode | Diagnostics, Tests, Disk Diagnostics, Hard Disk Diagnostics, Floppy Disk Diagnostics, Test FX RAM, Panel Test, Cpu/Sound RAM Test, Jack Detection Test, Auto Test, Serial Test | the diagnostics' test list (Diagnostics, above; [emulator-iv D1–D7](https://wiki.jamtronix.com/emulator-iv/boot-and-firmware/index.md#D1)) |
+| W9 | 0x0C1FF4 | test mode | Serial Diagnostics, X-MIDI, … no RS232 to test!!  (;-O) | the serial test, with the Ultra's second MIDI port and E-mu's joke when there is no RS-232 to test (inferred) |
+| W10 | 0x0C2330 | test mode | Copying sound ROM to FLASH..., Duplicate ROM->FLASH, compare SIMMs, or verify device 9 or 10 checksum | the sound SIMM utilities ([emulator-iv D7](https://wiki.jamtronix.com/emulator-iv/boot-and-firmware/index.md#D7)) |
+| W11 | 0x0EF43C | test mode | Memory Line Tests BAD!, Memory LineTests OK, Bit Test FAILED!, Addrline Test FAILED!, Dataline Test FAILED! | the RAM test's line checks |
+| W12 | 0x0208B3 | errors | Fatal: Debug Interrupt, Fatal:Memory Test Failed | fatal stops; the first very likely an unexpected debug exception (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -59,6 +59,29 @@ The memory test and test tone are user pages reached from the menus, not a gated
 service mode: no key held at power-on and no service SysEx was found. The handlers behind these pages and monitors
 were not traced.
 
+## Interesting strings
+
+From OS v2.14 ([R1](https://wiki.jamtronix.com/s5000/sources/index.md#R1)); curated, not every string. Addresses are file offsets in the image, as in the
+rest of this folder ([L7](#L7)). Screen texts are each preceded by a few bytes that very probably place them on the
+LCD (inferred); the address given is the text's first character.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x0010 | loader | Self-loading MSDOS-compatible AKAI S4000/S6000 recovery disk. | the image's banner ([L1](#L1)) |
+| W2 | 0xF0C04 | loader, credit | This is an AKAI S4000/S6000 recovery disk. Richard Special. This message is at the start of sector 0. … | the recovery-disk message ([B4](#B4)); "Richard Special" very probably names its author (inferred) |
+| W3 | 0xD5900 | version | 2.14 | the version text, alone in a zero-filled field ([V7](#V7)) |
+| W4 | 0xF07ED, 0xF0EAC | version, credit | AKAI S56K, S56k Settings; AKAI Professional M.I. Corp, AKAI S5000 Midi Stereo Digital Sampler | the codename and product names ([L6](#L6)) |
+| W5 | 0xC6A5F, 0xC6EBA | updater | Write Flash OS ?, Flash programming complete, Please re-start your machine | writing a floppy-booted OS to flash ([B2](#B2), [U1](#U1)) |
+| W6 | 0xC68EB | updater | Write Boot block ?, Set JP26 to BOOT BLOCK UNLOCK, Set JP27 to FLASH, Press YES to write boot block | a prompt to rewrite the boot block, guarded by a jumper; how it is reached not traced (inferred; [Q2](#Q2)) |
+| W7 | 0xDE14D | updater | Erasing boot block..., Writing boot block, Verifying boot block; Boot block write is complete, Set JP26 to BOOT BLOCK LOCK, Press YES to write O/S as well (0xC6DCE) | the boot-block write's progress, then an offer to write the OS too |
+| W8 | 0xC6FDA | errors | Cannot write boot block, Check that JP26 is set to BOOT BLOCK UNLOCK | the boot-block write refused with the jumper locked (inferred) |
+| W9 | 0xBE723 | test mode | TEST TONE, DISK UTILS, MEMORY TEST; Testing SIMM memory slots... (0xC4292) | menu items and the memory test ([T1](#T1), [T2](#T2)) |
+| W10 | 0xF02D1 | debug | Debug exception, \*\*DebugSegment\*\* (0xF2214) | debug-build markers ([L5](#L5), [T3](#T3)) |
+| W11 | 0xB1985 | status | AUX,CLOCK$,COM1,COM2,COM3,COM4,CON, LPT1,LPT2,LPT3,LST,NUL,RPN. | the DOS device names, very probably shown as names a file may not take (inferred) |
+| W12 | 0xAF189 | status | NOTE: This folder may contain non-Akai files and data which you may not want to delete, PLEASE PROCEED WITH CAUTIION ! | a warning before deleting a DOS folder (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

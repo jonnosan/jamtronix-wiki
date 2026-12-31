@@ -34,6 +34,29 @@ the other ROM (code).
 | G3 | IC77 → IC21 return | each IC77 task ends by branching to `0x8001`, which switches back to IC21, whose copy ends with `RTS` to the original caller | code |
 | G4 | IC77 → IC21 call | IC77 calls `0x8019` (13 call sites); IC21 continues at `0x8029` and jumps through its own task table at `0x8033`; IC21's return gate is at `0x801B` | code |
 
+## Interesting strings
+
+From V1.12, both EPROMs ([R1, R2](https://wiki.jamtronix.com/rx5/sources/index.md#firmware-builds-read)); curated, not every string. Addresses are the CPU's,
+with each image at `0x8000` ([J3](#J3)), prefixed by the chip they are in. Screen texts fill the LCD's 16-character
+lines, so most are 16 or 32 characters; voice names are 6 characters, each in a 32-byte voice record.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| X1 | IC77 0xF094 | version, date, test mode | V1.12  20.Dec.86 test entry Y/N? | the version and build date, on the service-test prompt ([V1](#V1), [K4](#K4)) |
+| X2 | IC21 0xEF36 | status | \*DIGITAL RHYTHM\*\*PROGRAMMER RX5\* | the product's name as a two-line screen, very probably the start screen (inferred) |
+| X3 | IC77 0xAA51 | test mode | DM Sheet Test   Program   V1.0 | the factory test's banner ([K3](#K3), [midi-undocumented U3](https://wiki.jamtronix.com/rx5/midi-undocumented/index.md#U3)) |
+| X4 | IC77 0xE920 | test mode | Test 1 ROM & RAM, Test 4 LED, Test 5 Switch, Test 6 A/D … Test13 Click, Test end !! | the service tests' names ([S1](#S1)) |
+| X5 | IC77 0xEA40 | test mode | Test 2 Battery, ERROR, .  volt, ERROR  IC#   , | the battery test and a test's fault report naming a chip |
+| X6 | IC77 0xF0B5 | test mode | Input test #01 | a screen beside the test-entry prompt; what it checks not traced (inferred: an input test) |
+| X7 | IC77 0xF0D6 | menu | Load DEMO data ?, Load Demo data     Yes or No  ? | the demo-load prompt ([K5](#K5)) |
+| X8 | IC77 0x8193 | errors | Please change   your  Battery!!, ! No Battery !!! Please change. | the two battery levels at boot ([B4](#B4)) |
+| X9 | IC21 0x86A5 | status | Different Crt!!Init Crt Voice ?, Wave cartridge check sum error! | a changed or faulty wave cartridge at boot ([B7](#B7)) |
+| X10 | IC77 0x84FA | voices | BD 1, BD 2, SD 1, SD 2, Rim 1, Rim 2, Tom 1, E.Tom1 … HHclos, HHopen, Cup, Edge, Crash, China, Claps, Tambrn, Cowbel, Shaker | the 24 internal voices |
+| X11 | IC77 0xDAC3 | voices | SD 3, BD 3, CgaHMT, CgaHOP … Cuica, Timpn, GlsCsh, Gun, FMprc1, EbassH, DXorch, DXmrmb, DXclav, Hey, Wao, Ooo | 28 more voice names, very probably the standard wave cartridge's (inferred) |
+| X12 | IC21 0xFB69 | errors | MIDI BUFFER FULL, MIDI DATA ERROR!, Bulk Received !, checksum error!, wrong signature! (0xF2BE) | MIDI and bulk-receive messages |
+
 ## Boot sequence
 
 | ID | Step | Tag |

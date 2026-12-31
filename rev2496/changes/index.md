@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C16 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C15 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rev2496/panel.json) | Front panel drawing added from the user manual's photo |
 | C14 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md), [midi-documented.md](https://wiki.jamtronix.com/rev2496/midi-documented/index.md) | Tag line on single-source tables |
 | C13 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/rev2496/index.md) | Owner report on NRPNs; tags for rate, year |

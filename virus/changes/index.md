@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C15 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/virus/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C14 | 31 Dec 2026 | [panel-c.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/virus/panel-c.json) | Virus C desktop drawn from a listing photo |
 | C13 | 31 Dec 2026 | [panel-rack.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/virus/panel-rack.json) | Virus Rack front panel drawn from listing photos |
 | C12 | 31 Dec 2026 | [panel-a.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/virus/panel-a.json) | Virus A desktop drawn from listing photos |

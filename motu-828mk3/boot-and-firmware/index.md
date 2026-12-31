@@ -9,6 +9,31 @@
 | B3 | Images read | the Hybrid's v1.01 (`828mk3Hybrid.bin`, 998,296 bytes) and the FireWire 828mk3's v1.06 (`828mk3.bin`, 693,612 bytes) — see [sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md) | code |
 | B4 | FireWire v1.06 layout | three sections, all byte-sum checks matching: the ARM application (245,760 bytes, to internal flash from `0x4000`); the FireWire FPGA bitstream (283,776 bytes, an XC3S500E configuration, to the serial flash); the DSP program (163,680 bytes, to the serial flash). **No USB FPGA section** — the FireWire-only model carries a single FPGA configuration, where the Hybrid carries two | code |
 
+## Interesting strings
+
+From the FireWire 828mk3's v1.06 file ([B2](https://wiki.jamtronix.com/motu-828mk3/sources/index.md#B2)), its ARM application only; curated, not every string.
+Addresses are the application's CPU addresses, file offset − `0x34` + `0x4000` ([J1](#J1)). The boot loader's own
+messages ([K3](#K3), [K4](#K4)) are not in the file. Display texts are 16-character fields, one line of the panel's
+two-line display, padded with spaces and four zero bytes between them. No version or date text was found: the
+version is held as numbers in the file header ([U3](#U3)).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x32614 | version | MOTU 828mk3 | the product name, centred in a 16-character field (inferred: the start-up screen) |
+| W2 | 0x32358 | menu | 828mk3 SETUP; Load Preset; LCD Contrast:; All Notes Off; Factory Defaults; Are you sure? | the SETUP menu; Factory Defaults is also where the debug menu is opened ([menu-map S3](https://wiki.jamtronix.com/motu-828mk3/menu-map/index.md#S3)) |
+| W3 | 0x31E1C | test mode | DEBUG MENU; [RESET]; Front Panel Test; Reset DSP; Reset LCD PWM; Reset DCM; Reload DSP; Bus Reset | the debug menu's first pages ([midi-undocumented G1](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md#G1), [G2](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md#G2)) |
+| W4 | 0x31FA0 | test mode | Start Up with; TEST PANEL; Normal; Bypass (Manual); Anl 1-8->Adat A; Adat A->Dac 1-8; Mic -> Adat A … FW Anl <-> Anl | the start-up choice and the fixed audio routings for testing ([midi-undocumented G3](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md#G3)) |
+| W5 | 0x3229C | debug | VerifyCrawlFlash; Save Test; Format CrlFlash; Bypass DSP; Load DSP; Preset Info:; Sample Rate Test | debug pages, among them the two that write the saved settings ([midi-undocumented G3](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md#G3)) |
+| W6 | 0x32180 | debug | FW PB Fifo Stat; Trigger PB Buf; PLL Rate; DDS FS DSP Timer; DCM Status [VAL]; Meter Debug:; Phy Read Reg:; FW Enumerate: | status and probe pages of the debug menu (inferred, from their place beside W3–W5) |
+| W7 | 0x32444 | menu | Allow Debug Menu; Enabled; Disabled | a setting of that name; where it is shown and what it gates: entry not found (inferred) |
+| W8 | 0x32628 | status | Skipping Restore from Flash...; Machine Info not present; Using Special Test GUID 10001 | start-up messages: PAGE held, missing machine information, and the test FireWire GUID (PAGE and VALUE held) ([midi-undocumented G4](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md#G4)) |
+| W9 | 0x327A8 | loader | Bad load DSP; Press PAGE; to skip; DSPLoaded | the DSP load ([L4](#L4), [hardware DS16](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#DS16)) |
+| W10 | 0x328B8 | loader | No Flash; Bad Spartan File; Please Update Firmware; Cnfg NOT done; Error: Bad CS; Bad Spartan CS 0x%x should be 0x%x | the FPGA load and its failures ([L1](#L1), [L2](#L2)) |
+| W11 | 0x31B64 | debug | UNKNOWN DEBUG CMD; ERROR | replies of the USB debug port ([midi-undocumented D2](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md#D2)) |
+| W12 | 0x325C4, 0x32E28 | debug | TV1HD::TV1HD; TV1HD::Init; Start of V1HD task; Start of FirewireTask task; Start of USB task; Start of TIMECODETask task; Start of AUDIOTask task | the main task's class name, V1HD, which the debug port's handshake answers with ([midi-undocumented D3](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md#D3)), and the kernel's tasks ([hardware AP1](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#AP1)) |
+
 ## Boot sequence
 
 | ID | Item | Value | Tag |

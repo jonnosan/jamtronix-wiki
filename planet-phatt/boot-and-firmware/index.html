@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Planet Phatt and Carnaval: Boot and firmware", "url": "https://wiki.jamtronix.com/planet-phatt/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-29", "description": "E-mu Systems Planet Phatt and Carnaval: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Planet Phatt and Carnaval: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/planet-phatt/boot-and-firmware/"><meta property="og:description" content="E-mu Systems Planet Phatt and Carnaval: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/planet-phatt.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Planet Phatt and Carnaval: Boot and firmware", "url": "https://wiki.jamtronix.com/planet-phatt/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "E-mu Systems Planet Phatt and Carnaval: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Planet Phatt and Carnaval: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/planet-phatt/boot-and-firmware/"><meta property="og:description" content="E-mu Systems Planet Phatt and Carnaval: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/planet-phatt.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Planet Phatt and Carnaval pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/planet-phatt/">Planet Phatt and Carnaval</a> › Boot and firmware · last changed 29 Dec 2026 (ec30528) · <a id="report" data-title="Planet Phatt and Carnaval Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/planet-phatt/boot-and-firmware.md">GitHub</a> · <a href="/planet-phatt/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Planet Phatt and Carnaval: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/planet-phatt/boot-and-firmware/ (last changed 29 Dec 2026, ec30528). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/planet-phatt/" >Overview</a><a href="/planet-phatt/midi-documented/" >Documented MIDI</a><a href="/planet-phatt/midi-undocumented/" >Undocumented MIDI</a><a href="/planet-phatt/hardware/" >Hardware</a><a href="/planet-phatt/boot-and-firmware/" class="on">Boot and firmware</a><a href="/planet-phatt/file-formats/" >File formats</a><a href="/planet-phatt/menu-map/" >Menu map</a><a href="/planet-phatt/sources/" >Sources</a><a href="/planet-phatt/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="e-mu-planet-phatt-and-carnaval-boot-and-firmware">E-mu Planet Phatt and Carnaval: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Planet Phatt and Carnaval pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/planet-phatt/">Planet Phatt and Carnaval</a> › Boot and firmware · last changed 31 Dec 2026 (d9cf907) · <a id="report" data-title="Planet Phatt and Carnaval Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/planet-phatt/boot-and-firmware.md">GitHub</a> · <a href="/planet-phatt/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Planet Phatt and Carnaval: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/planet-phatt/boot-and-firmware/ (last changed 31 Dec 2026, d9cf907). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/planet-phatt/" >Overview</a><a href="/planet-phatt/midi-documented/" >Documented MIDI</a><a href="/planet-phatt/midi-undocumented/" >Undocumented MIDI</a><a href="/planet-phatt/hardware/" >Hardware</a><a href="/planet-phatt/boot-and-firmware/" class="on">Boot and firmware</a><a href="/planet-phatt/file-formats/" >File formats</a><a href="/planet-phatt/menu-map/" >Menu map</a><a href="/planet-phatt/sources/" >Sources</a><a href="/planet-phatt/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="e-mu-planet-phatt-and-carnaval-boot-and-firmware">E-mu Planet Phatt and Carnaval: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -72,6 +72,102 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </table></div>
 <p>E-mu published no images. No other versions were found. The version shows in the reply to <code>F0 18 0A dd 0A F7</code>
 (<span class="t t-documented">documented</span>).</p>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From Planet Phatt 1.01 (<a href="/planet-phatt/sources/#R1">R1</a>) and, where a row says so, Carnaval 1.00 (<a href="/planet-phatt/sources/#R2">R2</a>); curated, not
+every string. Addresses are each image's own (it runs at 0). As on the <a href="/orbit-9090/boot-and-firmware/#interesting-strings">Orbit</a>,
+screen text is laid out for the 2 × 16 LCD: the credit screens are 36-byte entries, the top line, a <code>~</code> that splits
+the lines, then the bottom line, here written as "role: name".</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x148</td>
+<td>version</td>
+<td>1997 E-mu v1.01 (Carnaval: 1997 E-mu v1.00)</td>
+<td>the version string after the checksum block (<a href="#B3">B3</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0x91F0</td>
+<td>credit</td>
+<td>PLANET PHATT: Development Team; DIRECTED BY: Sean Wilhelmsen; PRODUCED BY: Janis Chaffin; SCREENPLAY: Tony Dean; CONTINUITY: Scott Ruda; KEY GRIP: Kevin Moore; DOLLY GRIP: Whitney Preston; BEST BOY: Ed Rudnick; ILLUSTRATION: Riley Smith; FINANCE CONSULT: Jeff Sumida; BOOM OPERATOR: Steve Spirn; GAFFER: Michael LaBauve; SET DESIGN: Steve Thompson; ENTOMOLOGIST 1: Conrad Praetzel; ENTOMOLOGIST 2: Frank Preuss; AUDIO PRO: Ron E. Beck; SOUNDS: Sam Ward, Doug Grigsby, Fred Z., G.LOW.O.r?m., Andy Schlesinger, Mark Blasquez, Eric Cunningham, Clark Salisbury, Jason Miles, Jay Dittamo, Chris Lang, David Ritch, Robert Semrow, Michael Struble, Rob Lodes; ALUMNUS: Josh Jeffe; EXEC PRODUCER: Tim Swartz</td>
+<td>the credit screens, written as film credits; how they are shown was not traced (entry not found)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0x9694</td>
+<td>credit, date</td>
+<td>E-mu Systems Inc    MCMXCVII</td>
+<td>the closing credit screen: the maker and 1997 in Roman numerals (Carnaval: at <code>0x96E0</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0x9260 (Carnaval)</td>
+<td>credit</td>
+<td>CARNAVAL: The Cast; DIRECTOR: Mike Barnes; PRODUCER: Kevin Moore; SCREENPLAY: Tony Dean; SALSA GODDESS: Rebeca Mauleon; MAMBO KING: Bosco el Gitano; DR. GROOVE: Ron E. Beck; TV REPAIR MAN: Scott Ruda; CAPTAIN KEYS: Kenny Campbell; KING CARACAS: Julio d'Escrivan; SPIN DOCTOR: Chuy Varela; SLICK STICKS: Peter Michael; SPEEDY SONICS: Andy Schlesinger; WIZARD WAVES: Ed Dickie; KILLER HERTZ: Mike Von Struble; MISTER MIC: Tim Prince; DR. DEMO: Dan Walker; SLY TROMBONE: Wayne Wallace; THE VOICE: Javier Muniz; BABY BASS: Phillip Retamoza; STUNT MAN: Frank Preuss; STUNT DOUBLE: Conrad Praetzel; STUNT DIRECTOR: Ed Rudnick; KEY GRIP: Rick Walker; BEST BOY: Michael Spiro; MAKEUP: Steve Thompson; MANUAL LABOR: Riley Smith; ORIGINAL STORY: Sean Wilhelmsen; STUDIO: Sonic Images; SPECIAL THANKS: The BIAS Team; EXEC PRODUCER: Tim Swartz; ON LOCATION IN: Santa Cruz, CA</td>
+<td>the Carnaval's credit screens, in the same form</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0xE116 (Carnaval)</td>
+<td>version</td>
+<td>Carnaval, Jugando, con Fuego</td>
+<td>the model's name and tagline, very likely its start-up screen (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0x2CC2</td>
+<td>errors</td>
+<td>* SYSTEM ERROR *     pc=, BUS, ADR, ILL, DVZ, CHN, ASN, PRV, TRa, TRf, GEN, ROT</td>
+<td>the crash screen and short codes for the fault, very likely the 68000 exceptions: bus and address error, illegal instruction, divide by zero, privilege violation and others (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0xC948, 0x5DD0</td>
+<td>test mode</td>
+<td>DIAGNOSTICS; 1 Auto Cycle, 2 Auto Test, 3 Panel, 4 LCD, 5 NV RAM, 6 Program ROM, 7 G/H/Sound ROM, 8 NV Glitch, 9 MIDI, 10 Freq Response, 11 Channel Test, 12 Audio Return, 13 Initialize</td>
+<td>the diagnostics menu (<a href="#B2">B2</a>, <a href="#K1">K1</a>); in the Carnaval at <code>0xC998</code> and <code>0x5E40</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0x6152, 0xCFE8</td>
+<td>test mode</td>
+<td>RAM TEST, data bus short, msb (even byte) …; DESTROYS PRESETS Enter = OK</td>
+<td>the RAM test's faults and the warning before a test that replaces the user presets (<a href="#K1">K1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0xD39A</td>
+<td>test mode</td>
+<td>G-Chip Test, H-Chip Test, SOUND ROM, Bank A</td>
+<td>the sound-chip and sample-ROM tests (<a href="#B2">B2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0x8A58</td>
+<td>menu</td>
+<td>DEMO SEQUENCE   Start</td>
+<td>the Master page that starts the demo, as on the <a href="/orbit-9090/menu-map/#S27">Orbit</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>0x24DB8</td>
+<td>voices</td>
+<td>sbs:Downeo, bas:EPlace, led:Bizz TTT, gtr:Ur Kiss, org:Filteree, syn:Phat Pad, pad:Angelica, hit:DanceOn …</td>
+<td>the ROM preset names, 12 characters in 132-byte records; each begins with a category (<code>bts</code>, <code>bas</code>, <code>led</code>, <code>prc</code>, <code>syn</code>, <code>cmp</code>, <code>hit</code>, <code>gtr</code>, <code>scr</code>, <code>sfx</code>, <code>org</code>, <code>brs</code>, <code>sbs</code>, <code>pad</code>, <code>vox</code>, <code>rif</code>, <code>epo</code>, <code>dbs</code>)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="boot-sequence">Boot sequence</h2>
 <p>Read only as far as the diagnostics test. On the <a href="/orbit-9090/boot-and-firmware/">Orbit</a>, the boot probes RAM, checks
 the settings' checksum (a mismatch resets settings and Songs), and loads the LCD's characters; the same is likely here
@@ -225,8 +321,8 @@ first-pass files that name the anchors below, loaded by <a href="https://github.
 <td>How far the Planet Phatt and Carnaval code differs from the Orbit's V2.00</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">Planet Phatt and Carnaval pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/planet-phatt/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/planet-phatt/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/planet-phatt/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/planet-phatt/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/planet-phatt/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/planet-phatt/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/planet-phatt/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/planet-phatt/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">Planet Phatt and Carnaval pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/planet-phatt/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/planet-phatt/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/planet-phatt/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/planet-phatt/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/planet-phatt/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/planet-phatt/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/planet-phatt/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/planet-phatt/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

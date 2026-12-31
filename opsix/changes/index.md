@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C15 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C14 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/opsix/panel.json) | Front panel drawing measured from photos of a unit |
 | C13 | 30 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/opsix/file-formats/index.md), [hardware.md](https://wiki.jamtronix.com/opsix/hardware/index.md) | Tag line on single-source tables |
 | C12 | 30 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/opsix/midi-undocumented/index.md#X2), [hardware.md](https://wiki.jamtronix.com/opsix/hardware/index.md), [file-formats.md](https://wiki.jamtronix.com/opsix/file-formats/index.md#C3) | Test SysEx, panel buses, library files decoded |

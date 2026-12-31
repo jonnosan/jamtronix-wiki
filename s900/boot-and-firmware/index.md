@@ -15,6 +15,28 @@ and [sources.md](https://wiki.jamtronix.com/s900/sources/index.md#firmware-build
 
 No release dates are known for any version. Size and SHA-256 of the 1.2a set read are in [sources.md](https://wiki.jamtronix.com/s900/sources/index.md#firmware-builds-read).
 
+## Interesting strings
+
+From ROM 1.2a, the joined image ([R3](https://wiki.jamtronix.com/s900/sources/index.md#R3)); curated, not every string. Addresses are offsets in the
+joined image, which is also where the OS runs (`0000:0000`, [J3](#J3)). Screen texts are stored as fixed-width
+runs, one 40-character display line after another, with `*` before each field the cursor can stop on.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x04E5 | debug | DIVIDE ERROR. | shown on a divide fault, after which the code breaks (INT 3) into the trap monitor ([D1](#D1)) |
+| W2 | 0x1015 | test mode | RAM OK, Bad RAM bit DK00, RAM test | the RAM test's messages; that they belong to the trap monitor's RAM test is inferred ([D2](#D2)) |
+| W3 | 0x026D | menu | PROGRAMS. Scroll with knob. Select with single key … Select with two digits | the program list's help line ([menu-map S1](https://wiki.jamtronix.com/s900/menu-map/index.md#S1)) |
+| W4 | 0x29C8 | menu | *01 Clear memory and load entire disk (ENT) … *08 DISK FORMAT. … *09 Load drum settings (ENT) | the DISK pages ([menu-map S50](https://wiki.jamtronix.com/s900/menu-map/index.md#S50)) |
+| W5 | 0x3C8E | menu | Name of sample to be recorded … SAMPLE TYPE: Normal (1), Velocity crossfade … START WITH: any key(1), footswitch(2), audio level(3) | the recording steps ([menu-map S3](https://wiki.jamtronix.com/s900/menu-map/index.md#S3)) |
+| W6 | 0x4813 | parameters | *01 … PROGRAM … *09 ENV … *11 WARP … *12 LFO. … *16 OUTPUT | the EDIT PROGRAM pages ([menu-map S25](https://wiki.jamtronix.com/s900/menu-map/index.md#S25)) |
+| W7 | 0x578E | parameters | *01 … SAMPLE … *04 REPLAY MODE One shot(1), Looping(2), Alternating(3) … *12 SPLICE ORDER | the EDIT SAMPLE pages ([menu-map S12](https://wiki.jamtronix.com/s900/menu-map/index.md#S12)) |
+| W8 | 0x6E78 | parameters | *01 Basic MIDI channel … *02 MIDI … TEST … *05 Control by MIDI(1) RS232(2) … RS232 Baud rate 9600 ACTUAL: | the MIDI pages; TEST is the test note ([menu-map S41](https://wiki.jamtronix.com/s900/menu-map/index.md#S41), [S42](https://wiki.jamtronix.com/s900/menu-map/index.md#S42), [S45](https://wiki.jamtronix.com/s900/menu-map/index.md#S45)) |
+| W9 | 0x267E | status | Receiving sample 0123456789 over MIDI., Sending sample … over MIDI. | shown during a sample dump |
+| W10 | 0x79A5 | errors | OOPS! Too many samples in memory. … OOPS! Disk is write-protected. … ENOUGH ALREADY! | the error messages |
+| W11 | 0x3103 | status | FIXUPS | a disk file's default name, very likely the "fixup" file type (inferred; [file-formats E14](https://wiki.jamtronix.com/s900/file-formats/index.md#E14)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -35,6 +35,31 @@ power-on (reported: [Music Technology, Jan 1991](https://www.muzines.co.uk/artic
 [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_mc50.cpp) the MC-300 has only an 8 KB boot ROM, versions 1.01
 and 1.02 (reported).
 
+## Interesting strings
+
+From the mkII's 0060 ([R2](https://wiki.jamtronix.com/mc-50/sources/index.md#R2)); curated, not every string. Addresses are file offsets in that image, as
+elsewhere on this page; below `2000` they are also the CPU's ([J3](#J3)). The start-up, test and BIOS texts read
+forwards; most of Super-MRC's screen text is stored backwards ([J6](#J6)): for those rows (marked "reversed") the text
+is given the right way round and the address is where the stored run starts, at its last character. Screen texts are
+20-character fields, one line of the display; the test program's are 40, both lines.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0100 | credit | Copyright (C)    1990 by Roland | the copyright just after the reset code; the MC-50's image has the same at `0100` ([R1](https://wiki.jamtronix.com/mc-50/sources/index.md#R1)) |
+| W2 | 0501 | version | ROM Version, 0060 93/06/10 16:55 | the version screen of the power-on keys ([K3](#K3)); the MC-50's reads `0017 90/05/27 12:38` at the same place ([K2](#K2)) |
+| W3 | 4010 | version | MC-50    BIOS TYPE-D    1992/10/01 18:15 | the second BIOS's banner ([R2](#R2)) |
+| W4 | 7E53E | version | OVERLAY SYSTEM    VER 2.00 1990/01/08 | the overlay loader's banner, in the BIOS area ([Q6](#Q6)) |
+| W5 | 7AFC8, 1AFC8 | version | Mask-MRC   Ver 2.00 (C)1988 Roland Corp.; SUPER-MRP  Ver 2.00 (C)1988 Roland Corp. (reversed) | the banners of the two programs in the ROM, the sequencer calling itself "Mask-MRC" ([V1](#V1)) |
+| W6 | 0798 | loader | Loading System      Please Wait | shown while a system disk loads ([B3](#B3)) |
+| W7 | 46B4 | errors | Error 3 DISK I/O, Not MC's SYSTEM DISK, See owner's manual!, Insert System DISK  and Press ENTER, Error 5 ILLEGAL OPEN | the system-disk loader's messages ([B5](#B5)) |
+| W8 | 04A6 | errors | Error 1 RAM CHECK, RAM ACCESS ERROR !, SEE IC1 | the start-up RAM test's failures; the last names a chip on the board (inferred) |
+| W9 | 2781 | test mode | MC-50 TEST PROGRAM  Ver 1.02    ROM, Now RAM checking..., RAM CHECK OK !, TEST PROGRAM DONE. | the built-in test program ([K3](#K3), [B7](#B7), [B8](#B8)) |
+| W10 | 23D1 | test mode | RAM, METRO, SWITCH, LED, LCD, MIDI, FSK, DISK | the tests' names, 6-character fields ([B8](#B8) to [B15](#B15)) |
+| W11 | 3845 | test mode | MIDI CHECK  CONNECT OUT 1 TO IN., OUT PILOT TONE, OUT FSK, WAITING FSK … RECEIVED!; at `300F`: DISK CHECK OK !, DISK READY SIGNAL   NOT RECEIVED !, TRACK 00 SIGNAL     NOT RECEIVED !, WRITE PROTECT SIGNALNOT RECEIVED ! | the MIDI, FSK and disk tests' prompts and results ([B13](#B13), [B14](#B14), [B15](#B15)) |
+| W12 | C9C5 | menu | MODE 1 PLAY, MODE 2 CONFIG, MODE 3 UTILITY, Attn! NO SEQUENCE, OVER 32 SONGS/BANK, OVER INTERNAL MEMORY (reversed) | Super-MRP's mode list and refusals (inferred: it sits in the same 128 KB block as Super-MRP's banner) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C15 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C14 | 30 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/sr18/menu-map/index.md#panel), [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/panel.json) | Front panel drawing above the Panel table |
 | C13 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md), [file-formats.md](https://wiki.jamtronix.com/sr18/file-formats/index.md), [firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md), [hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md), [midi-documented.md](https://wiki.jamtronix.com/sr18/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md), [sound-rom.md](https://wiki.jamtronix.com/sr18/sound-rom/index.md) | Tag line on single-source tables |
 | C12 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md), [menu-map.md](https://wiki.jamtronix.com/sr18/menu-map/index.md#C13a) | Empty user slot plays a factory pattern |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/mpc2000/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C11 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mpc2000/panel.json) | Front panel drawing of the XL added |
 | C10 | 30 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/mpc2000/menu-map/index.md#panel) | Panel rows for tap tempo, undo, erase, knobs |
 | C9 | 30 Dec 2026 | [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mpc2000/ghidra-labels.csv) | Ghidra labels for the 1.20 read added |

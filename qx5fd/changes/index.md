@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/qx5fd/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C9 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qx5fd/panel.json) | SHIFT named; three unlabelled lights described |
 | C8 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qx5fd/panel.json) | Top panel drawing added |
 | C7 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/qx5fd/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qx5fd/ghidra-labels.csv) | Ghidra kit: more labels (bank, LCD, vectors, service menu) |

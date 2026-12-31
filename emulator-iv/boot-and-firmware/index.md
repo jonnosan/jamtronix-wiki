@@ -51,6 +51,24 @@ MIDI and Output option cards, Code and Sound Flash Not Found, and the "…mb of 
 | V10 | 3.2 | needs the Flash Prep disk to install, and 2 MB of OS flash with boot ROM 2.0h (1 MB on an E-Synth with boot 1.0h) | documented (update checklist) |
 | V11 | 4.01, 4.10 and later | the Classic EOS 4: see [e6400](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md) | documented |
 
+## Interesting strings
+
+From EOS 3.00b ([R1](https://wiki.jamtronix.com/emulator-iv/sources/index.md#R1)); curated, not every string. Addresses are 3.00b CPU addresses (payload offset +
+0x10000), as everywhere in this folder.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x0D4DCE | version, credit | Emulator Operating System; SW version: %s; © 1997 E-mu Systems, Inc.; Scotts Valley, California, USA | the about page; its buttons Cancel, Config, Sounds, Credits are at 0x0D4C52 |
+| W2 | 0x0D53DC | credit | SOFTWARE/DESIGN Bob Bliss, Rob Boyer; HARDWARE/DESIGN Dan Freeman; MECHANICAL/DESIGN Steve Thompson; VLSI Scott Fuller, Dave Rossum; ADDITIONAL SOFTWARE John Mirassou, Brian Clark, Kevin Monahan | the first groups of the Credits page; more groups and names follow |
+| W3 | 0x0D4F7C | status | Channels: %d, Sample RAM: %dMb, CPU RAM: %dMb, CPU FLASH: %dMb, Effects: %s, Digital I/O: %s, MIDI option: %s, Output option: %s | the Config page: what is fitted |
+| W4 | 0x023D26 | status | 128 Channel Card Installed, 64 Channel Card Installed, Effects Installed, MIDI Option Card Installed, Output Option Card Installed, %dmb of Sound Memory Installed. | the start-up hardware detection (see "Hardware detection" above) |
+| W5 | 0x0434FA | updater | Flash Prog Timeout, Flash Program Error, Flash Protect Error, Flash Partition Err, Snd Flash Not Found, Code Flash Not Found, Flash not initted | the flash writer's errors, for code and sound flash |
+| W6 | 0x0B545A | menu | Master Utils: Assignable Keys, Channel Volume, Test Tones, Recalibrate, Initialize EEprom | the Master utilities ([U4](#U4), [D7](#D7)) |
+| W7 | 0x04341C | errors | Incorrect Password | a wrong password; which page asks for it in 3.00b is open ([Q5](#Q5)) |
+| W8 | 0x0FABD0 | status | E-mu    ESi-32  Sampler | an ESi-32 name field, very likely for reading that sampler's disks (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

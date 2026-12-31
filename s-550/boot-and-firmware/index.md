@@ -19,6 +19,24 @@ tool: [S-550 System Utility 1.13](https://www.roland.com/us/support/by_product/a
 [S-550 CD-5 CD-ROM Utility](https://www.roland.com/us/support/by_product/all/general_apps_tools/9092ce79-0bb9-4e68-bc01-e11c8ef34ab8/)
 and [S-550 HD5-IF Hard Disk Utility](https://www.roland.com/us/support/by_product/all/general_apps_tools/1e0d8e01-1b9f-4206-bdd0-ccac84a597b8/) (documented).
 
+## Interesting strings
+
+From the S-550 boot ROM 2.0.0 ([R1](https://wiki.jamtronix.com/s-550/sources/index.md#R1)); curated, not every string. Addresses are the image's own (it
+sits at `0x0000`, [J3](#J3)). Screen texts are padded to 32 characters and ended by a `0xFE` byte; the monitor's banner
+is wrapped in terminal escape codes (bold on, bold off), as it goes out on the serial port. The system program loads
+from disk and is not in this image ([J6](#J6)).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x3880 | version, date | MT25 ROM. Ver. 2.00  11 SEP/87 | the boot ROM's version and date ([V1](#V1)) |
+| W2 | 0x3820 | version, credit, date | S-550 System   Ver. 1.00, Copyright   Roland, S-550  SYS. Ver-1.00  01 SEP/87 | a system version and copyright screen kept in the ROM; how it is used not traced (inferred: a start-up screen) |
+| W3 | 0x3804 | loader | S550 MT25B | a short name ahead of the screen texts; MT25 is the ROM's own name for the board or project (inferred) |
+| W4 | 0x2287 | debug | i8096 MT MONITER  Ver 0.2   [ ON LINE ] | the serial monitor's banner, naming the CPU ([B10](#B10), [midi-undocumented M1](https://wiki.jamtronix.com/s-550/midi-undocumented/index.md#M1)) |
+| W5 | 0x2E33 | loader | Please Insert System Disk, Please Insert  S-550 Disk, Insert SYS DISK, Insert 550 DISK | the disk prompts at boot ([B11](#B11), [menu-map S1](https://wiki.jamtronix.com/s-550/menu-map/index.md#S1)) |
+| W6 | 0x2C28 | errors | Disk Load Error..., Disk Load Error | a failed load of the system |
+
 ## Boot sequence
 
 | ID | Step | Tag |

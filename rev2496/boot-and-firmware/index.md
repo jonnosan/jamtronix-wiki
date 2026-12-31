@@ -13,6 +13,30 @@
 | F7 | What reaches flash | the application, XOR'd with **two keys held in the boot loader, 56 and 60 bytes long**. Over the first 56 bytes their combination equals the DEQ2496 V1's key, Behringer's text `- ORIGINAL BEHRINGER CODE - COPYRIGHT 2002 - BGER/TZ - ` and a NUL; after that it differs. With both removed, it starts with a length word (`0x4BA1C`), a check word, then an **ARM exception vector table** (`ea00001b`, then `eafffffe` five times): byte for byte the opening of the DEQ2496 V1 1.4 application | code |
 | F8 | Fidelity | the 76 decoded 4 KB blocks (`0x02000`–`0x4DFFF`) are **identical to the same range of the flash read from a 1.2 unit** | code |
 
+## Interesting strings
+
+From the 1.2 flash image ([B2](https://wiki.jamtronix.com/rev2496/sources/index.md#B2)); curated, not every string. Boot-loader rows give flash offsets, as
+the rest of this folder does; the application's text is only readable once decrypted ([F7](#F7)), so its rows give
+controller addresses in SDRAM, where the decrypted application runs ([J3](#J3)), its data from `0xC0200000`.
+Parameter names are 6-character display fields, padded with spaces; a back-quote stands for a narrow gap.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | flash 0x0618 | loader | REV2496 BOOTLOADER V1.1 | the boot loader's name and version |
+| W2 | flash 0x0630, 0x087C | loader | WAITING..., PRESS OK/TAP | update mode waiting for data ([K2](#K2)); a prompt (inferred: after a flash-type warning) |
+| W3 | flash 0x0850 | loader | UNSUPPORTED FLASH TYPE!, WRITE MAY NOT WORK!, FIRMWARE DATA NOT FOUND, PLEASE UPDATE! | the boot loader's warnings |
+| W4 | flash 0x1AF8 | loader | TZ'03REV2496 | the update's XOR key ([F5](#F5)), kept as text |
+| W5 | 0xC0200788 | version | REV2496 V 1.2 | the application's version, shown on the start screen |
+| W6 | 0xC0011238 | updater | SEQUENCE ERROR, FIRMWARE UPDATE, FAILED, FLASH ERASE, FLASH WRITE | the running application's own update screens (inferred: it takes update blocks too) |
+| W7 | 0xC0001EB4 | menu | ARE YOU SURE?, INIT ALL PRESETS, USER BANK!, INITIALIZING | the factory-preset reset ([K1](#K1)) |
+| W8 | 0xC0001D78 | test mode | MIDI I/O, DSP ACCESS, DSP MEMORY, CLOCK 48/96k, CLOCK 44.1/88.2k, WORD CLOCK 96k, CHECK LEDS, CHECK ALL BUTTONS/KNOBS, ADJUST VR1, ALL HW TESTS PASSED | a factory hardware test; entry not found (inferred) |
+| W9 | 0xC0002654 | test mode | NO. AUDIOTEST: DIGIT. ZERO (NOISE FLOOR), SINE@1kHz (LEVEL THD+N), INPUT@96kHz SR (ALL), DIGIN XLR, DIGIN OPT., DONE -> RESTART DEVICE | the factory audio test's six steps, started from W8's end (`PRESS OK TO START AUDIOTEST`); entry not found (inferred) |
+| W10 | 0xC0011D34 | algorithms | V-VERB, CONCERT HALL, CATHEDRAL, THEATER, GOLD PLATE, AMBIENCE, GATED REVERB, REVERSE REV., DELAY, XOVER DELAY, CHORUS/FLAN., PHASER, TREMOLO, COMPRESSOR | the 14 algorithm names ([hardware BB4](https://wiki.jamtronix.com/rev2496/hardware/index.md#BB4)) |
+| W11 | 0xC00143A4 | parameters | ERSIZE ERDIFF ERTYPE PREDLY … CHURCH CHAPEL CATHDR CASTLE | a reverb's parameters and its early-reflection types |
+| W12 | 0xC000CC14 | menu | PROGR. CONTR. SYSEX PGM+SX PGM+CC CC+SX ALL ON | the MIDI receive filter choices (inferred) |
+
 ## Boot sequence
 
 The controller starts from the boot loader at the bottom of flash, which decrypts the application into SDRAM, checks

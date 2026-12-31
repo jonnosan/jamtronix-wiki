@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C24 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C23 | 30 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/a-station/menu-map/index.md#panel), [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a-station/panel.json) | Front panel drawing from our web panel's layout |
 | C22 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) | Dead links replaced |
 | C21 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md), [midi-documented.md](https://wiki.jamtronix.com/a-station/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/a-station/midi-undocumented/index.md) | Tag line on single-source tables |

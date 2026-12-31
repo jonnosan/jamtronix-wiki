@@ -13,6 +13,30 @@ Each image holds one factory patch and the tables that descramble cards; the U-2
 come back by SysEx (reported: [Helge666/ostrich220](https://github.com/Helge666/ostrich220/blob/main/analysis/U220-HARDWARE.md)).
 The U-110's program EPROM also holds its factory patch set in its top 8 KB (reported).
 
+## Interesting strings
+
+From U-220 1.02 ([R1](https://wiki.jamtronix.com/u-220/sources/index.md#R1)); curated, not every string. Addresses are file offsets, which are also CPU
+addresses up to `0xFFFF`; text from `0x10000` up is reached through the window ([J3](#J3), [J6](#J6)). One credit is
+stored with each letter one code higher, and one block of MIDI words is stored back to front: both are shown here as
+they read once decoded.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x2845 | version, date | U220 V1.02 90/02/16 1002 | the version text, dated 16 Feb 1990 ([V4](#V4)) |
+| W2 | 0x20A0 | credit | Ijsplj Tbupi   Tjiojdij Tbjupi; one code lower: Hiroki Satoh   Sihnichi Saitoh | a developer credit, hidden by shifting each letter; where it is shown was not found ([Q5](#Q5)) |
+| W3 | 0x10140, 0x13CA0 | status | HIGHLANDER, U MIGHT BE THE 1 | the titles of the two ROM Play demo songs ([Q5](#Q5), [menu-map S10](https://wiki.jamtronix.com/u-220/menu-map/index.md#S10)) |
+| W4 | 0x1B4A2 | version | RS-PCM Sound Module | the unit's name screen |
+| W5 | 0x1B2AA | loader | Roland, RolandU-110 N, Roland U-20 E, Patch CARD, Demo CARD, SysEx Demo CARD | card header texts it recognises (inferred; [file-formats C2](https://wiki.jamtronix.com/u-220/file-formats/index.md#C2), [B4](#B4)) |
+| W6 | 0x1C9A2 | status | This is ROM PLAY Card., Formated for ROM PLAY. | card messages for ROM Play data (inferred) |
+| W7 | 0x1C221 | test mode | ==< U-220 TEST MODE >===, 1. LCD Cont. & LED Test, 2. RAM Test … 10. Effect Test | the test mode's title and items ([T1](#T1) to [T9](#T9), [K2](#K2)) |
+| W8 | 0x1C63D | test mode | 11. Memory Initialize, Press [ENTER] to Execute | the memory clear inside test mode ([K3](#K3)) |
+| W9 | 0x1B800 | errors | Key Scanner Error!, Internal Battery Low!, Illegal PCM Card!, Please, take it out., MIDI Buffer Full!, Internal Memory Error!, SysEx Check Sum Error!, SysEx Data Length Error!, MIDI Off Line! | the message table |
+| W10 | 0xEF68 | status | MIDI 1 RCV CHANNEL, MIDI 2 RCV STATUS, MIDI 3 XMT CONDITION (stored back to front) | very likely the MIDI Monitor's pages (inferred; [menu-map S9](https://wiki.jamtronix.com/u-220/menu-map/index.md#S9)) |
+| W11 | 0x1D05E | menu | Edit, Setup, Patch, Timbre, Rythm … Edit/Setup/M.Tune, Edit/Patch/Effect/Chorus … Data/Util/ROM Play | the menu words and the page titles, written as paths |
+| W12 | 0x1BA01 | algorithms | Room1, Room2, Room3, Hall1, Hall2, Gate, Delay, CrossDelay | the reverb types, 10-character fields padded with spaces |
+
 ## Boot sequence
 
 | ID | Step | Tag |

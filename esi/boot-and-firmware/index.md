@@ -27,6 +27,28 @@ The images read are listed with their hashes in [sources.md](https://wiki.jamtro
 | F3 | No boot ROM | the unit runs straight from the OS EPROM pair; the dump sets hold only the two OS EPROMs for each version | code (vectors; the per-chip dumps) |
 | F4 | One binary, two models | at a given version the ESI-32 and ESI-4000 run the same image (2.10 and 3.02 compared). At 3.0 and 3.02 the model is chosen at run time: the 3.02 image holds an "ESi-32" banner at `0x1D37F`, an "ESi-4000" banner at `0x1D39E`, and a "SOFTWARE VERSION ~ Unknown Hardware" fallback at `0x1D3A9`. 2.10 holds neither the "ESi-4000" banner nor the "Unknown Hardware" string: it is one model-agnostic image, with no per-model banner, so it needs no run-time choice to serve both models | code (the per-chip dumps); strings |
 
+## Interesting strings
+
+From OS 3.02 ([R4](https://wiki.jamtronix.com/esi/sources/index.md#firmware-builds-read)); curated, not every string. Addresses are 3.02 CPU addresses,
+which are offsets in the joined image (it runs at 0), as everywhere in this folder. The about and credits texts are
+20-character display lines; the display's control bytes between them are left out here.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x1D36A | version, date | SOFTWARE VERSION ~ ESi-32; … ESi-4000; … Unknown Hardware; © 1997 E-mu Systems | the version page, one line per model, chosen at run time ([F4](#F4), [B2](#B2)) |
+| W2 | 0x1D132 | credit | Bob Bliss, Colin Clark, Danny Gross, Ed Rudnick, John Mirassou, Kevin Monahan, Rob Boyer, Riley Smith, Terrilynn Williams, Steve Spirn, Steve Hoge, Steve Thompson, Tony Dean, Sean Wilhelmsen, Penny Kleinhans, Aime McNamara, Jeff Sumida, Michael LaBauve, Chuck Pagano, Whitney Preston, Paul Grove, Robert Eckert, Peter Elsea, Terry Grame, Kevin Moore, Conrad Praetzel, Everyone at E-mu | the design team listed after the version ([B2](#B2)) |
+| W3 | 0x1D3E7 | credit | SOFTWARE, HARDWARE, MECHANICAL, MARKETING, MANAGEMENT, FINANCE, QUALITY | the team's group headings (inferred: shown with the names) |
+| W4 | 0x65C00 | version | Version 3.02 | the version text |
+| W5 | 0x2FDE6 | menu | REMOTE LOAD | the Program-Change bank load ([E2](#E2)) |
+| W6 | 0x40A70 | test mode | Enter MagicCode: | the diagnostics code prompt; the answer is 1358 ([K1](#K1), [G1](#G1)) |
+| W7 | 0x4FD2E | test mode | Disk Diagnostics, AutoTest, Sinewave Test, EEprom Tests, Effects Ram Test, Jack DetectionTest, Serial Test, Ram Test, Panel/Kybd Test, Diagnostics | the diagnostics menu's items, stored last first ([G3](#G3)–[G11](#G11)) |
+| W8 | 0x42499 | test mode | RAM TEST, Memory LineTests OK, Memory LineTests BAD, CPU RAM TEST, SoundRam Fixed Test, SoundRam Random Test | the RAM test's pages ([G4](#G4)) |
+| W9 | 0x43B15 | test mode | Autotest SCSI, Autotest CPU RAM, Autotest SoundRam, Autotest Effects RAM, Autotest Floppy, Autotest PASSED., EEprom test FAILED!!, Autotest aborted!!!! | the AutoTest steps and results ([G10](#G10)) |
+| W10 | 0x64104 | debug | Valid monitor commands are: r REG [=value], m[bwla] addr[..addr], c [addr], s [addr], x n, y n, z addr1[..addr2] | the dormant debug monitor's help: registers, memory, continue, step, the H-chip and G-chip registers, sound memory ([midi-undocumented D1](https://wiki.jamtronix.com/esi/midi-undocumented/index.md#D1)) |
+| W11 | 0x6959E | status | E-mu    ESi-32  Sampler, E-mu    ESi-4000 Sampler | the two models' name fields, very likely written to their disks (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

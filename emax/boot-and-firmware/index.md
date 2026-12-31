@@ -48,6 +48,21 @@ the names are our own, and the I/O addresses are [MAME](https://github.com/mamed
 | J5 | Where to start | reset `0x000000`, the start-up routine `0x69D`, the floppy load and the hand-off at `0x2D7`, and the LCD texts from `0x30F`; 31 functions in all | code |
 | J6 | Traps | the second 2 KB is the same code again: work in the first. The module gives no p-code for the instruction at `0x2D7` (a known limitation of the module), so the decompiler stops there; a linear listing from MAME's NS32000 disassembler shows a register-indirect jump (`JUMP R4`). There is no MIDI code to find: it is in the OS on disk | code |
 
+## Interesting strings
+
+From boot ROM v2 ([R1](https://wiki.jamtronix.com/emax/sources/index.md#R1)); curated, though this small ROM has little more. Addresses are the ROM's
+own (it runs at 0); every text is stored twice, the second copy 0x800 higher ([BR1](#BR1)).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x2FE | credit | E-mu Systems Inc | the maker's name, just before the display texts; whether it is shown was not traced |
+| W2 | 0x30F | loader | Loading Software | shown while the OS loads from floppy ([BR5](#BR5), [BR6](#BR6), [B2](#B2)) |
+| W3 | 0x42B, 0x432 | loader | Please, Insert Disk! | the prompt for a disk, very likely one text per line ([BR6](#BR6)) |
+| W4 | 0x407, 0x410 | errors | Disk Not, Formatted! | the disk can't be read as an Emax disk ([BR6](#BR6)) |
+| W5 | 0x3DA | errors | Disk Error!, Timeout Error!, Read Error!, Seek Error! | the floppy controller's failures ([BR6](#BR6); very likely also the case where the Analog Processing LED stays lit, [L7](#L7), inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

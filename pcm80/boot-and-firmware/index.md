@@ -14,6 +14,29 @@ manual; they are also in the code, and were not tried on a unit.**
 | F4 | Distribution | Lexicon issued no public host-ROM download; the images read here came from a community EPROM-dump source. The image is **never redistributed in this repo** — only its version, size and SHA-256 are given (see [sources.md](https://wiki.jamtronix.com/pcm80/sources/index.md)) | reported |
 | F5 | PCMCIA / SIMM | the card slot takes PCMCIA Type I SRAM cards (64 KB–1 MB) and optional preset ROM cards; a card is also the route for the DSP-side software updates Lexicon later shipped as algorithm cards. SIMM expansion adds delay memory only | documented |
 
+## Interesting strings
+
+From host ROM V1.10 ([B1](https://wiki.jamtronix.com/pcm80/sources/index.md#B1)); curated, not every string. Addresses are 20-bit physical addresses in the
+ROM window (file offset + `0xC0000`), as in [J3](#J3); for the `segment:offset` form, see [J6](#J6). In display
+text, `|` splits the two lines of the display.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0xE6670 | date | Aug 10 1995, 09:59:46 | the build date and time ([F3](#F3)) |
+| W2 | 0xE6688 | version | %c%c    Version %u.%02u, Lexicon PCM 80, Standard Memory, %5uK SIMM Memory | the version and memory screen (inferred: shown at start-up) |
+| W3 | 0xD752E, 0xD7A02 | credit | (C) Lexicon 1993 V1, (C) Lexicon 1994 V1.1 | copyright marks ([F3](#F3)) |
+| W4 | 0xF14D6, 0xF2C53 | credit, version | Copyright 1994 by Lexicon Inc; Copyright 1990 Lexicon IncV#X2.00 | the second tags the embedded `V#X2.00` microcode ([F2](#F2)) |
+| W5 | 0xD0216 | test mode | Stack Failure, Insert Diagnostic, DIAGNOSTIC, FAILURE OCCURRED, DO NOT CONTINUE, Memory Tests, Extended DRAM Test, Watchdog Timer Test | the power-on diagnostics' screens ([B3](#B3), [B5](#B5), [K2](#K2), [K4](#K4), [K6](#K6)) |
+| W6 | 0xD033D | test mode | WARNING! Press STORE, to clear the SRAM, SRAM Cleared press, any button to cont., SRAM Clear, cancelled | the factory initialisation ([K7](#K7)) |
+| W7 | 0xD056B, 0xF16F0 | errors | Non Maskable Intrpt!, Unexpected Intrpt!, Panic Code x%04x, Unexpected Int %-4u! | fault screens |
+| W8 | 0xF3ECB | debug | Z80 is dead, Queue size %d, count %d, max %d, Glide stack count %d …, APRand: Run host says %d, z80 says %d …, FlyTap: …, * * * Z80 Request during 'disable' time * * * | debug prints about the Z80 side of the sound chip ([F3](#F3)) |
+| W9 | 0xFEF50 | debug | %s PCM80:  UP - next level   ? - short help   HE - full help, I forgot..., What is %s?, Built at %s %s, See BuildDate, [segoff [cnt], Extension Table | the text monitor reached over SysEx ([midi-undocumented R14](https://wiki.jamtronix.com/pcm80/midi-undocumented/index.md#R14)) |
+| W10 | 0xF40F9 | loader | ERROR LOADING LEXI | a failure loading the LexiChip microcode ([B4](#B4); inferred from the text) |
+| W11 | 0xD3956 | errors | Need algorithm card, Card removed early, … is not a\|Lexicon card, Checksum error on\|new samples, Write-protected\|or ROM card | card messages ([F5](#F5)) |
+| W12 | 0xE6722 | voices | Prime Blue (Efx/Rvb X), EkoChorus, Wet Chorus … ChorusToRvb, Round 147, RotorCabinet … DemonDescent, NonLinear 1, Deep Space | preset records in the ROM, each a 12-character name and a 9-character label (`Efx/Rvb X`, `FX Mix`, `LFO Rate` …), very likely its soft knob's (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

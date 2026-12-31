@@ -12,6 +12,28 @@
 Nothing was downloaded for these pages. Eventide's notes say a release updates the operating system and the factory
 presets together (documented).
 
+## Interesting strings
+
+From V4.01's `system.exe` ([B4](https://wiki.jamtronix.com/eclipse/sources/index.md#B4)); curated, not every string. Addresses are program-memory word
+addresses (P:), as in [J5](#J5). Text is stored one character per 24-bit word, in the word's low byte.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | P:0x03C7AE, P:0x03C970 | credit | deflate 1.1.3 Copyright 1995-1998 Jean-loup Gailly; inflate 1.1.3 Copyright 1995-1998 Mark Adler | the zlib library's own credits, built in for compressing programs and files |
+| W2 | P:0x03B094 | date | Thu Oct 15 12:00:00 2009 | a build date, very likely V4.01's (inferred) |
+| W3 | P:0x038E05, P:0x037E5A | errors | Rom Integrity Error! Contact Eventide.; Cannot boot DSP #%d. Error: %d | the ROM check and the DSP boot failing ([B5](#B5)) |
+| W4 | P:0x038D24 | menu | New software - clear setup ?, Return to factory defaults ?, Internal ram is new - clear and format it?, Discard current Program and load MUTE ?, … Clear internal memory ? | the power-on prompts ([B4](#B4), [K1](#K1)–[K3](#K3)) |
+| W5 | P:0x038E2C | status | Pratas Signon Text | a sign-on text's label; "Pratas" is very likely an internal project name (inferred) |
+| W6 | P:0x036B7E | loader | Loader: program uses too many dsps; Loader: invalid short address: 0x%x at 0x%x | the algorithm loader's errors (inferred: it loads a program's DSP code) |
+| W7 | P:0x03C534 | updater | unknown flash command, Flash Not Open Error, Erasing flash card, Flash Write Error, receiving flash files, flash checksum error | the flash updater's messages, very likely the serial route's ([U2](#U2); inferred) |
+| W8 | P:0x03BA9C | version | `<?xml version="1.0" encoding="UTF-8"?> <sysexml …>`, BootVersion, AppVersion, CgVersion, AlgVersion, PresetsVersion, MIDIVersion, DownloadProtocols | the XML identity reply's keys ([midi-undocumented U3](https://wiki.jamtronix.com/eclipse/midi-undocumented/index.md#U3)) |
+| W9 | P:0x03B251 | test mode | A:\TEST.BIN, CardTest, FlashTest, RamTest, NVRamTest, TestInLevel … SpkrTest | the self-test suite's tests ([ST1](#ST1)) |
+| W10 | P:0x03B90C | test mode | Test All NL, Test Ram ALL, Test All, Test Audio All, Test All w/Card | its run-all entries ([ST1](#ST1)) |
+| W11 | P:0x03C219 | test mode | Turn off power to exit test., Doing front panel test., Hit SELECT to end test | the front-panel test's prompts; entry not found ([ST3](#ST3)) |
+| W12 | P:0x038E65 | errors | ** %s test failure #%d **, ..contact Service Dept. | a failed test's report ([ST2](#ST2)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

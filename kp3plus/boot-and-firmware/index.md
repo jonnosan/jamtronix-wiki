@@ -11,6 +11,27 @@ function writes its payload to the on-chip flash.
 | B2 | Header | the magic `KORG SYSTEM FILE`, a product name, `SYSTEM`, a version field (`00 00 01 04` for 1.04) and the three-byte model ID `00 01 1A` (the same bytes as the SysEx header) | code |
 | B3 | Payload | 256 KB — the H8S on-chip flash, vectors at offset 0, code from `0x210`; **not encrypted or compressed** | code (entropy ≈ 6.9 bits/byte) |
 
+## Interesting strings
+
+From System Updater 1.04 ([FW1](https://wiki.jamtronix.com/kp3plus/sources/index.md#FW1)); curated, not every string. Addresses are the payload's own, which
+is the on-chip flash at 0 ([J3](#J3)). The display words are four-character fields, most followed by a flag byte whose
+low bits put a dot after a character ([hardware](https://wiki.jamtronix.com/kp3plus/hardware/index.md)); the longer words are the text that scrolls over the pad.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x200 | version | KORG, then the bytes `01 04` | a tag just before the reset code at `0x210`; the two bytes match version 1.04 (inferred) |
+| W2 | 0x255F0 | status | GENERIC KORG KP3 R/W    0010 | fixed-width vendor, product and revision fields of the kind a USB storage device answers with (inferred) |
+| W3 | 0x25F7A | menu | USb, CtrL, SurE, SAVE, End | display words for the USB and control modes and the card's save and done pages |
+| W4 | 0x25F9E | menu | Card Info?, Free Area?, Format?, Prog Memory, Global Data, ALL Data, SoundFile ->A … ->D | the card menu's items as they scroll over the pad ([J5](#J5)) |
+| W5 | 0x26015 | parameters | Clock, Program Chg, Control Chg, Note, System Ex, Glob MIDIch, SampleBank-A … Level Slider, [MUTE], [HOLD], Program Name, Illumination, Scroll Speed, Looper Type, USB Mode, Ext.Ctrl Mode | the setup items' scrolled names; "Looper Type" is the PAD LED page the knob can't reach ([menu-map](https://wiki.jamtronix.com/kp3plus/menu-map/index.md)) |
+| W6 | 0x267D2 | algorithms | FLt1 … FL20, Eq 1, Mod1, LFO1, dLY1, rEV1, Grn1, LoP1, SMp1, CrS1, drM1, Syn1, Voc1 … Voc5 | the programs' display names, five bytes each: four characters and the dot flags ([hardware](https://wiki.jamtronix.com/kp3plus/hardware/index.md)) |
+| W7 | 0x27F13 | algorithms | MorphFilt, 72dB LPF, LPF&Delay, VowelFilt, PhoneFilt, Isolator, VinylBreak, DigiTalk, Decimator, PitchShift, Slicer … | the programs' longer names that run over the pad, each at the start of its program's record |
+| W8 | 0x26ACD | menu | oFF, on, no, YES, DiS, EnA, InFo, FrEE, ForM, CLOC, notE, SYSE, GLCh, ILLu, Scrl, LooP, tYP1 … tYP8, SLow, FASt, rdY, buSY | the four-character words of the setup and card pages; "DiS" and "EnA" are the auto power-off choice ([menu-map S30](https://wiki.jamtronix.com/kp3plus/menu-map/index.md#S30)) |
+| W9 | 0x26C30 | test mode | C C#D D#E F F#G G#A A#B, wrt, ShFt, Pwr, Encd, PG-1 …, tAP, Auto, PADM, MUtE, SMPL, HoLD, SB-A … SB-D, FxdP, SLdr | the factory test's names for the buttons and controls to press or move ([menu-map F7, F9](https://wiki.jamtronix.com/kp3plus/menu-map/index.md#F7)) |
+| W10 | 0x27D60 | test mode | PASS, Err, Poff, Cins, Cpul, Upul, DIRE, SEND, CAL1 … CAL4 | factory test and calibration words: the card and USB steps, the CONNECTION switch's two positions ([menu-map S35, S38, F5, F6](https://wiki.jamtronix.com/kp3plus/menu-map/index.md#S35)) |
+
 ## Boot sequence
 
 From reset (`0x210`) the startup code writes the on-chip I/O registers, configures the bus controller (a write to

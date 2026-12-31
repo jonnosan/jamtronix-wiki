@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/eos-ultra/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C12 | 31 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/eos-ultra/panel.json) | Panel drawing, from the parts list and E6400 layout |
 | C11 | 31 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/eos-ultra/menu-map/index.md#panel) | Panel rows for page keys, volume, floppy |
 | C10 | 31 Dec 2026 | [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/eos-ultra/ghidra-labels.csv) | Labels file for EOS 4.70 |

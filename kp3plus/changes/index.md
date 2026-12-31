@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C27 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C26 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/panel.json) | Top panel drawing, from photos of a unit |
 | C25 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md) | Tag line on single-source tables |
 | C24 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md), [dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md) | CPU tag; beat repeat tried on a unit |

@@ -18,6 +18,28 @@ Two images, read in Ghidra and by byte search (hashes in [sources.md](https://wi
 | R1 | DDD-1 program | 32,768 bytes; the top 16 bytes are `FF` | disassembled from the reset and interrupt vectors; the DATA TRANSFER code (`10DC`–`1700`) disassembled by hand | code |
 | R2 | DDD-5 program | 65,536 bytes | searched and compared with R1: reset jumps to `2449`, the Korg SysEx templates sit at `155A` with model byte `16`, there is no sampling code or text, and its start-up has three banners (PROGRAMMABLE, PRESET, TEST MODE); not disassembled | code |
 
+## Interesting strings
+
+From the DDD-1 program EPROM ([R1](https://wiki.jamtronix.com/ddd-1/sources/index.md#R1)); curated, not every string; W10 is from the DDD-5 image ([R2](https://wiki.jamtronix.com/ddd-1/sources/index.md#R2)). Addresses are the image's own (it
+runs at `0000`, [J3](#J3)), written as the folder writes them, four hex digits. The display has two lines of 16
+characters and most screens are stored both lines back to back, padded with spaces; a / here marks the line break.
+The instrument names are 8-character fields in 16-byte records.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 31A8 | status | KORG  DDD-1 / SYSTEM SET UP!! | the start-up banner the start-up loads into the display buffer ([B3](#B3)); MEMORY PROTECT!! sits just before it, at `3198` |
+| W2 | 7685 | status | KORG  DDD-1 / SYSTEM RESET!! | the system reset screen ([K1](#K1)); it lies in the default data that the reset path copies to `85FD`, so it lands in the display buffer at `86C2`, just after the `1234` signature word at `86C0` ([B3](#B3)) |
+| W3 | 15A2 | menu | DATA TRANSFER / Select Medium, *TAPE*, TAPE SAVE, TAPE VERIFY, TAPE LOAD, *RAM*, RAM CARD SAVE … *MIDI*, MIDI SAVE, MIDI LOAD | the DATA TRANSFER screens ([J5](#J5)) |
+| W4 | 35F0, 6F0C | menu | ROM CARD CHECK / Ready?; CARD1; Check Now … CARD4; Check Now, No Card, Error., OK! | the card test of DATA TRANSFER f-8 ([menu-map S39](https://wiki.jamtronix.com/ddd-1/menu-map/index.md#S39)) |
+| W5 | 31C8 | menu | PTN SELECT, PTN PLAY, REAL RECORD, STEP RECORD, TIME SIGNATURE, NUMBER OF BARS, RESOLUTION, ROLL, FLAM, TEMPO | the pattern pages; the screens carry run-time fields as letters (`I:nPpp-bb`) |
+| W6 | 33F7 | parameters | TOUCH SENSE, TOTAL TUNE, TOTAL DECAY, OUTPUT LEVEL, OUTPUT ASSIGN, INST ASSIGN, METRONOME, TRIGGER ASSIGN, MIDI RECEIVE, MIDI TRANSMIT, AVAILABLE MEMORY | the system and MIDI settings |
+| W7 | 633E | menu | SAMPLING SET / BLOCKn ;(x)T=ttt Ready; SAMPLE1, SAMPLE2 (`72BF`) | the DSB-1 sampling page ([menu-map S35](https://wiki.jamtronix.com/ddd-1/menu-map/index.md#S35)) and the sampled instruments |
+| W8 | 3198, 1CBE, 2C97, 48DC, 488D | errors | MEMORY PROTECT!!, MEMORY FULL !!, BAR MEMORY FULL!, MEMORY SHORTAGE!, Parameter Error! | memory and edit errors |
+| W9 | 73B2 | voices | CLICK, TOM 1, TOM 2, TOM 3, RIDE, CRASH, CLAPS, TAMBRNE, BASS 1, BASS 2, SNARE 1 … OP HH 2, COWBELL, CABASA | the internal instrument names |
+| W10 | 254E (DDD-5 image) | test mode | KORG DDD-5 / PROGRAMMABLE, KORG DDD-5 / PRESET, KORG DDD-5 / TEST MODE | the DDD-5's three start-up banners ([R2](#R2), [K2](#K2)); what its test mode does is not traced |
+
 ## Boot sequence
 
 | ID | Step | Tag |

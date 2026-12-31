@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha QY70: Boot and firmware", "url": "https://wiki.jamtronix.com/qy70/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Yamaha QY70: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha QY70: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/qy70/boot-and-firmware/"><meta property="og:description" content="Yamaha QY70: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/qy70.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha QY70: Boot and firmware", "url": "https://wiki.jamtronix.com/qy70/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Yamaha QY70: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha QY70: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/qy70/boot-and-firmware/"><meta property="og:description" content="Yamaha QY70: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/qy70.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#factory-test-mode">Factory test mode</a></li><li><a href="#two-ways-into-test-mode">Two ways into test mode</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#what-a-replacement-main-rom-has-to-satisfy">What a replacement main ROM has to satisfy</a></li></ul><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Yamaha QY70 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/qy70/">Yamaha QY70</a> › Boot and firmware · last changed 30 Dec 2026 (57f24cd) · <a id="report" data-title="Yamaha QY70 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qy70/boot-and-firmware.md">GitHub</a> · <a href="/qy70/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha QY70: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/qy70/boot-and-firmware/ (last changed 30 Dec 2026, 57f24cd). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/qy70/" >Overview</a><a href="/qy70/midi-documented/" >Documented MIDI</a><a href="/qy70/midi-undocumented/" >Undocumented MIDI</a><a href="/qy70/hardware/" >Hardware</a><a href="/qy70/boot-and-firmware/" class="on">Boot and firmware</a><a href="/qy70/file-formats/" >File formats</a><a href="/qy70/menu-map/" >Menu map</a><a href="/qy70/sources/" >Sources</a><a href="/qy70/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-qy70-boot-and-firmware">Yamaha QY70: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#factory-test-mode">Factory test mode</a></li><li><a href="#two-ways-into-test-mode">Two ways into test mode</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#what-a-replacement-main-rom-has-to-satisfy">What a replacement main ROM has to satisfy</a></li></ul><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Yamaha QY70 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/qy70/">Yamaha QY70</a> › Boot and firmware · last changed 31 Dec 2026 (35d3edc) · <a id="report" data-title="Yamaha QY70 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qy70/boot-and-firmware.md">GitHub</a> · <a href="/qy70/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha QY70: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/qy70/boot-and-firmware/ (last changed 31 Dec 2026, 35d3edc). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/qy70/" >Overview</a><a href="/qy70/midi-documented/" >Documented MIDI</a><a href="/qy70/midi-undocumented/" >Undocumented MIDI</a><a href="/qy70/hardware/" >Hardware</a><a href="/qy70/boot-and-firmware/" class="on">Boot and firmware</a><a href="/qy70/file-formats/" >File formats</a><a href="/qy70/menu-map/" >Menu map</a><a href="/qy70/sources/" >Sources</a><a href="/qy70/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-qy70-boot-and-firmware">Yamaha QY70: boot and firmware</h1>
 <p>From the Ver 1.10 main-CPU ROM and <a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">reported service-manual facts</a>. The QY70's main program is a <strong>mask ROM</strong>: it
 cannot be reflashed, so there is no in-field firmware path. <strong>Nothing here has been tried on a unit</strong>, including
 the key combination.</p>
@@ -78,6 +78,101 @@ the key combination.</p>
 <td>Version studied</td>
 <td>the image's version string and test-mode text read <strong>MAIN ROM Ver 1.10, 29 May 1997</strong>. The sub CPU reports its own version when asked (<a href="/qy70/hardware/">hardware</a>, K5)</td>
 <td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From the Ver 1.10 main ROM (<a href="/qy70/sources/#B1">B1</a>); curated, not every string. Addresses are the CPU's, which equal
+offsets in the image (it runs at <code>0x000000</code>, bytes in CPU order). Names are fixed-width fields, 8 characters for
+voices and effects, 20 for the jobs.</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x00101e</td>
+<td>credit, date</td>
+<td>HI8-3H V2.1 (c) Hitachi, Ltd. 1995.</td>
+<td>the real-time kernel's version and copyright (<a href="#B1">B1</a>, <a href="/qy70/hardware/#H1">hardware H1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0x0066c6</td>
+<td>version, date</td>
+<td>LM  0341SQ, MAIN ROM Ver=1.10 '97.05.29 QY70 Copyright (c) YAMAHA 1997</td>
+<td>the version text (<a href="#F5">F5</a>), after a Yamaha bulk-dump header naming <code>0341SQ</code> (<span class="t t-inferred">inferred</span>: a block that carries the version)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0x0d34bc</td>
+<td>test mode</td>
+<td><code>**QY70 TEST**</code> AUTO, MANUAL, MIDI; [F1]:AUTO, [F2]:MANUAL, [F3]:Factory Set, [NO] or [YES] ?</td>
+<td>the test mode's headings and its main menu (<a href="#E1">E1</a>, <a href="#E2">E2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0x0d358c</td>
+<td>test mode</td>
+<td>01: RAM R/W, 02: RAM Battery, … 13: Factory Set, 14: Exit</td>
+<td>the test list (<a href="#L1">L1</a>–<a href="#L14">L14</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0x0d369f</td>
+<td>test mode</td>
+<td>SUB  CPU Ver=, OK, NG, [+1]:Next, [SONG], [PATTERN], … [OCT DOWN], [OCT UP]</td>
+<td>the sub CPU's version line (<a href="/qy70/hardware/#K5">hardware K5</a>), results and the key names of the panel test</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0x0d393c</td>
+<td>test mode</td>
+<td>Select Mac, Select PC_1, Select PC_2, Select MIDI</td>
+<td>the HOST SELECT test's settings (<a href="#L8">L8</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0x0b330e</td>
+<td>debug</td>
+<td>testtesttest, display number xxx, cursor number  xxx, Error xxx</td>
+<td>words that look like a developer's screen test; entry not found (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0x0c9c4f</td>
+<td>voices</td>
+<td>Silence, GrandPno, BritePno, El.Grand, HnkyTonk, E.Piano1, … Celesta, Glocken, MusicBox, … DrawOrgn, PercOrg</td>
+<td>the voice names, 8 characters each</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0x0bb298</td>
+<td>algorithms</td>
+<td>NO EFECT, HALL 1, HALL 2, ROOM 1, … STAGE 1, PLATE, WHITE RM, TUNNEL, CANYON, … CHORUS 1, CELESTE3, FLANGER2, SYMPHNIC, … DISTORT, AMP SIM, 2BAND EQ</td>
+<td>the effect types, 8 characters each (spelling <code>EFECT</code> as in the image)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0x0c0802</td>
+<td>menu</td>
+<td>ModifyVelocity, Crescendo, Shift Clock, Chord Separate, Erase Event, CreateContinuousData, … Clear Song, … Undo Impossible!</td>
+<td>the jobs</td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>0x00c610</td>
+<td>parameters</td>
+<td>24Quantize, 12Quantize, 06Quantize, 24 Drunk, 16AcidJazz, 16Batucada, 16 HipHop, … 12 Ashanti, … 08JzBallad</td>
+<td>the play-effect groove templates (<span class="t t-inferred">inferred</span>), named with their grid (24, 16, 12, 08)</td>
 </tr>
 </tbody>
 </table></div>
@@ -385,8 +480,8 @@ checks and the memory map), loaded by <a href="https://github.com/jonnosan/jtx-u
 <td>Does a <code>27C160</code>-class part holding an unmodified image start a unit, and then one holding a changed image (X1 to X5)?</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">Yamaha QY70 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/qy70/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/qy70/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/qy70/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/qy70/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/qy70/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/qy70/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/qy70/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/qy70/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">Yamaha QY70 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/qy70/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/qy70/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/qy70/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/qy70/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/qy70/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/qy70/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/qy70/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/qy70/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -8,6 +8,30 @@
 
 DigiTech never published an image. The 2.00 EPROMs shipped with the PPC-200 card gave the card its name.
 
+## Interesting strings
+
+From 2.30 ([R1](https://wiki.jamtronix.com/tsr-24s/sources/index.md#R1)); curated, not every string. Addresses below 0x9000 are logical addresses in the fixed
+common area (the same as the file offset); text in the banked part of the ROM is given as its physical address (file
+offset) with the bank and logical address the code would use, as in the test menu's own description. The effect-module
+names are 15-character fields padded with spaces.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | physical 0x338AA (bank 0x2A: 0x98AA) | credit | Who are those guys ? / Ron Baker - Smoke me a Kipper I'll be back for breakfast / Jim Pennock - ASIC Guru / Mark Greenhalgh - DSP Dude / Jason Lamb - elf helper | a credits screen naming four of the team, just before the sales lines and the test menu; how it is shown: entry not found (inferred) |
+| W2 | 0x830E | credit | DigiTech Crew | a second credit word, among the reset and transfer screens (W5) |
+| W3 | 0x7679 | version | PPC Installed, Missing PPC-200, DigiTech Ver %c.%01X%01X%c 20MHz, DigiTech Ver %c.%01X%01X%c 10MHz | the power-on screens: the expansion card's check and the version with its measured clock ([B1](#B1), [B6](#B6)) |
+| W4 | physical 0x33946 (bank 0x2A: 0x9946) | status | Digitech 24S, 1-Dream them up, 2-Lay them down, 94dB S/N Ratio, … Tap into the capabilities of parallel processing with the PPC-200 expansion board | the sales-banner lines ([B2](#B2), [menu-map S7](https://wiki.jamtronix.com/tsr-24s/menu-map/index.md#S7)) |
+| W5 | 0x8301 | loader | Resetting..., … LOADING 1.., Xfer Prgs/Algs, ... INITING ..., Enter Prg:, Xfer Prgs, Xfer Algs | the hard reset's screen ([K1](#K1)) and transfer screens beside it; what the transfer words are for: inferred, a factory loading step |
+| W6 | physical 0x33ADE (bank 0x2A: 0x9ADE) | test mode | 0 SDISC Test, 1 TBL SET=0xFF … 17 MC symbols, 18 NEW Program | the test menu's items ([T0](#T0) to [T18](#T18)) |
+| W7 | 0x83E3 | test mode | Enter Test:, Enter Value:, Press … to Exit, SCAN= %02Xh %d | the test menu's prompts and its key-scan display ([test menu](#test-menu)) |
+| W8 | 0x7BD6 | test mode | Select module to TEST, No Test Available | a per-module test prompt in the algorithm editor; entry not found (inferred) |
+| W9 | 0x834A | debug | PI%06lX,%06lX, AI%06lX,%06lX, PR Loop,SD0, den=-1 | debug print-outs of program and algorithm table addresses (inferred) |
+| W10 | 0x81FA | errors | Out of DRAM1, Out of SAMPLES1, Out of ZRAM1, Out of ZREGS1, Out of DRAM2 … Out of ZREGS2 | the DSP resource errors, one set per S-DISC |
+| W11 | physical 0x33F4A (bank 0x2A: 0x9F4A) | errors | Whoa MIDI !!!, Recvd bad sysx, Wrong Version, Ignoring data | MIDI receive errors, one for a dump from another version |
+| W12 | physical 0x40AB9 | algorithms | 4 Phase Chorus, Mono Chorus, … 2Tap Delay 0.5, … Progrmbl Whammy, … GigaVerb, VeraVerb, ExaVerb, Sampler 1.0 Sec … S-DISC Silencer | the effect-module names |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MOTU 828mk3: Boot and firmware", "url": "https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-29", "description": "MOTU 828mk3: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="MOTU 828mk3: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/"><meta property="og:description" content="MOTU 828mk3: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/motu-828mk3.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MOTU 828mk3: Boot and firmware", "url": "https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "MOTU 828mk3: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="MOTU 828mk3: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/"><meta property="og:description" content="MOTU 828mk3: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/motu-828mk3.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#usb-boot-loader-and-its-flash-protocol">USB boot loader and its flash protocol</a></li><li><a href="#inside-the-boot-loader">Inside the boot loader</a></li><li><a href="#how-the-application-loads-the-fpga-and-dsp-firewire-v106">How the application loads the FPGA and DSP (FireWire v1.06)</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">828mk3 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/motu/">MOTU</a> › <a href="/motu-828mk3/">828mk3</a> › Boot and firmware · last changed 29 Dec 2026 (1a2b4c0) · <a id="report" data-title="828mk3 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/motu-828mk3/boot-and-firmware.md">GitHub</a> · <a href="/motu-828mk3/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="MOTU 828mk3: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/ (last changed 29 Dec 2026, 1a2b4c0). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/motu-828mk3/" >Overview</a><a href="/motu-828mk3/midi-documented/" >Documented MIDI</a><a href="/motu-828mk3/midi-undocumented/" >Undocumented MIDI</a><a href="/motu-828mk3/hardware/" >Hardware</a><a href="/motu-828mk3/boot-and-firmware/" class="on">Boot and firmware</a><a href="/motu-828mk3/file-formats/" >File formats</a><a href="/motu-828mk3/menu-map/" >Menu map</a><a href="/motu-828mk3/sources/" >Sources</a><a href="/motu-828mk3/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="motu-828mk3-boot-and-firmware">MOTU 828mk3: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#usb-boot-loader-and-its-flash-protocol">USB boot loader and its flash protocol</a></li><li><a href="#inside-the-boot-loader">Inside the boot loader</a></li><li><a href="#how-the-application-loads-the-fpga-and-dsp-firewire-v106">How the application loads the FPGA and DSP (FireWire v1.06)</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">828mk3 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/motu/">MOTU</a> › <a href="/motu-828mk3/">828mk3</a> › Boot and firmware · last changed 31 Dec 2026 (5ad20c0) · <a id="report" data-title="828mk3 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/motu-828mk3/boot-and-firmware.md">GitHub</a> · <a href="/motu-828mk3/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="MOTU 828mk3: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/ (last changed 31 Dec 2026, 5ad20c0). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/motu-828mk3/" >Overview</a><a href="/motu-828mk3/midi-documented/" >Documented MIDI</a><a href="/motu-828mk3/midi-undocumented/" >Undocumented MIDI</a><a href="/motu-828mk3/hardware/" >Hardware</a><a href="/motu-828mk3/boot-and-firmware/" class="on">Boot and firmware</a><a href="/motu-828mk3/file-formats/" >File formats</a><a href="/motu-828mk3/menu-map/" >Menu map</a><a href="/motu-828mk3/sources/" >Sources</a><a href="/motu-828mk3/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="motu-828mk3-boot-and-firmware">MOTU 828mk3: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -69,6 +69,110 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>FireWire v1.06 layout</td>
 <td>three sections, all byte-sum checks matching: the ARM application (245,760 bytes, to internal flash from <code>0x4000</code>); the FireWire FPGA bitstream (283,776 bytes, an XC3S500E configuration, to the serial flash); the DSP program (163,680 bytes, to the serial flash). <strong>No USB FPGA section</strong> — the FireWire-only model carries a single FPGA configuration, where the Hybrid carries two</td>
 <td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From the FireWire 828mk3's v1.06 file (<a href="/motu-828mk3/sources/#B2">B2</a>), its ARM application only; curated, not every string.
+Addresses are the application's CPU addresses, file offset − <code>0x34</code> + <code>0x4000</code> (<a href="#J1">J1</a>). The boot loader's own
+messages (<a href="#K3">K3</a>, <a href="#K4">K4</a>) are not in the file. Display texts are 16-character fields, one line of the panel's
+two-line display, padded with spaces and four zero bytes between them. No version or date text was found: the
+version is held as numbers in the file header (<a href="#U3">U3</a>).</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x32614</td>
+<td>version</td>
+<td>MOTU 828mk3</td>
+<td>the product name, centred in a 16-character field (<span class="t t-inferred">inferred</span>: the start-up screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0x32358</td>
+<td>menu</td>
+<td>828mk3 SETUP; Load Preset; LCD Contrast:; All Notes Off; Factory Defaults; Are you sure?</td>
+<td>the SETUP menu; Factory Defaults is also where the debug menu is opened (<a href="/motu-828mk3/menu-map/#S3">menu-map S3</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0x31E1C</td>
+<td>test mode</td>
+<td>DEBUG MENU; [RESET]; Front Panel Test; Reset DSP; Reset LCD PWM; Reset DCM; Reload DSP; Bus Reset</td>
+<td>the debug menu's first pages (<a href="/motu-828mk3/midi-undocumented/#G1">midi-undocumented G1</a>, <a href="/motu-828mk3/midi-undocumented/#G2">G2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0x31FA0</td>
+<td>test mode</td>
+<td>Start Up with; TEST PANEL; Normal; Bypass (Manual); Anl 1-8-&gt;Adat A; Adat A-&gt;Dac 1-8; Mic -&gt; Adat A … FW Anl &lt;-&gt; Anl</td>
+<td>the start-up choice and the fixed audio routings for testing (<a href="/motu-828mk3/midi-undocumented/#G3">midi-undocumented G3</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0x3229C</td>
+<td>debug</td>
+<td>VerifyCrawlFlash; Save Test; Format CrlFlash; Bypass DSP; Load DSP; Preset Info:; Sample Rate Test</td>
+<td>debug pages, among them the two that write the saved settings (<a href="/motu-828mk3/midi-undocumented/#G3">midi-undocumented G3</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0x32180</td>
+<td>debug</td>
+<td>FW PB Fifo Stat; Trigger PB Buf; PLL Rate; DDS FS DSP Timer; DCM Status [VAL]; Meter Debug:; Phy Read Reg:; FW Enumerate:</td>
+<td>status and probe pages of the debug menu (<span class="t t-inferred">inferred</span>, from their place beside W3–W5)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0x32444</td>
+<td>menu</td>
+<td>Allow Debug Menu; Enabled; Disabled</td>
+<td>a setting of that name; where it is shown and what it gates: entry not found (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0x32628</td>
+<td>status</td>
+<td>Skipping Restore from Flash...; Machine Info not present; Using Special Test GUID 10001</td>
+<td>start-up messages: PAGE held, missing machine information, and the test FireWire GUID (PAGE and VALUE held) (<a href="/motu-828mk3/midi-undocumented/#G4">midi-undocumented G4</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0x327A8</td>
+<td>loader</td>
+<td>Bad load DSP; Press PAGE; to skip; DSPLoaded</td>
+<td>the DSP load (<a href="#L4">L4</a>, <a href="/motu-828mk3/hardware/#DS16">hardware DS16</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0x328B8</td>
+<td>loader</td>
+<td>No Flash; Bad Spartan File; Please Update Firmware; Cnfg NOT done; Error: Bad CS; Bad Spartan CS 0x%x should be 0x%x</td>
+<td>the FPGA load and its failures (<a href="#L1">L1</a>, <a href="#L2">L2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>0x31B64</td>
+<td>debug</td>
+<td>UNKNOWN DEBUG CMD; ERROR</td>
+<td>replies of the USB debug port (<a href="/motu-828mk3/midi-undocumented/#D2">midi-undocumented D2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W12" href="#W12">W12</a></td>
+<td>0x325C4, 0x32E28</td>
+<td>debug</td>
+<td>TV1HD::TV1HD; TV1HD::Init; Start of V1HD task; Start of FirewireTask task; Start of USB task; Start of TIMECODETask task; Start of AUDIOTask task</td>
+<td>the main task's class name, V1HD, which the debug port's handshake answers with (<a href="/motu-828mk3/midi-undocumented/#D3">midi-undocumented D3</a>), and the kernel's tasks (<a href="/motu-828mk3/hardware/#AP1">hardware AP1</a>)</td>
 </tr>
 </tbody>
 </table></div>
@@ -436,8 +540,8 @@ their own, <code>FPGA::</code>), loaded by <a href="https://github.com/jonnosan/
 <td>Whether opcodes 0xA and 0xC answer when given a page count</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">828mk3 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/motu-828mk3/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/motu-828mk3/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/motu-828mk3/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/motu-828mk3/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/motu-828mk3/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/motu-828mk3/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/motu-828mk3/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/motu-828mk3/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">828mk3 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/motu-828mk3/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/motu-828mk3/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/motu-828mk3/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/motu-828mk3/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/motu-828mk3/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/motu-828mk3/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/motu-828mk3/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/motu-828mk3/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

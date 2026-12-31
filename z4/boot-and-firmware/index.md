@@ -32,6 +32,27 @@ CPU board the Z8 shares with the MPC4000; the same board runs either product's O
 
 No third-party OS or patch for the Z4 or Z8 was found.
 
+## Interesting strings
+
+From OS 1.45 ([B1](https://wiki.jamtronix.com/z4/sources/index.md#B1)); curated, not every string. Addresses are CPU addresses at base `0x0`, the same as
+file offsets ([J2](#J2)).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x20 | version | Z48 Operating System | the image's own name, `z48` the platform's ([V6](#V6)) |
+| W2 | 0x3C1C, 0x1C3670 | version | AKAI Professional M.I. Corp, AKAI Z4/8 Sampler, Z4 Sampler, Z8 Sampler | the maker and the model names one image carries ([V7](#V7)) |
+| W3 | 0x3A1F | debug | %s:%u: failed assertion `%s', startup/main.c | the assertion format of the debug build and the one source path left as text ([V8](#V8)) |
+| W4 | 0x3A68 | loader | Boot block error, Boot block exception, FlashLoader Invoked (%lx / %lx)!, Flash ROM failure: ROM code is invalid!, Please reload system via USB OSLoader., System Verification Failed (%lx / %lx)! | the start-up checks and the recovery path ([B5](#B5), [B6](#B6)) |
+| W5 | 0x1B75E0 | updater | Z48 Operating System, MPC4000 Operating System, Validating the OS File, Do you want to upgrade the Flash to OS Version %s, Erasing Flash Memory %lu%%, Writing OS to Flash Memory %lu%% | the OS updater, which also names the MPC4000's OS: very likely code shared with that model (inferred) |
+| W6 | 0x1B73F8 | errors | Fatal Error! "%s", Please pass this info to Akai support:, [FSR: %08lX, FAR: %08lX], Processor halt in abort | the crash screen, with the CPU's fault status and address |
+| W7 | 0x19F2DC | debug | Debug - General, Debug Enable :, This is a place where we can display wee heap info1 … info4, MEM(FREE:TOTAL), Debug - Tasks | debug pages with placeholder text for heap figures; how they are reached: entry not found (inferred) |
+| W8 | 0x19F4FC | test mode | Memory Test, Processing..., The memory is OK, Memory test failed | the Memory Test page ([T1](#T1), [menu-map S25](https://wiki.jamtronix.com/z4/menu-map/index.md#S25)) |
+| W9 | 0x1C4BB4 | test mode | THIS IS A TEST PAGE, MsgBox, Sysex Param:, Invert Screen:, Copy OS to FLASH !!, Do not touch !!, You pressed YES, You pressed NO | the developer test page and the words beside it ([T2](#T2)) |
+| W10 | 0x1FD4F0 | menu | TEST+WRITE, TEST ONLY | the CD writer's simulated-burn modes ([T3](#T3), [menu-map S27](https://wiki.jamtronix.com/z4/menu-map/index.md#S27)) |
+| W11 | 0x19EEB0 | menu | OS Version =, akSys Name =, Sampler Name, … Memory Fitted =, Wave Memory Free = | the Utilities system pages ([midi-undocumented U5](https://wiki.jamtronix.com/z4/midi-undocumented/index.md#U5)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

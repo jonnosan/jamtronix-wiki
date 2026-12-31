@@ -13,6 +13,26 @@
 
 MAME's source gives the boot PROMs' CRC and SHA-1 for checking a copy; no image is linked here.
 
+## Interesting strings
+
+From boot ROM 2.0, the two chips joined ([R3](https://wiki.jamtronix.com/emulator-iii/sources/index.md#R3)); curated, not every string. Addresses are offsets in
+the joined image, which are also the CPU's addresses (the ROM sits at 0, [memory map A1](https://wiki.jamtronix.com/emulator-iii/hardware/index.md#A1)). The
+floppy messages are 20-character fields, one display line each (inferred); the monitor's RAM-test menu is a block of
+8-character fields.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x0F00 | version, credit, date | EMULATOR; 1988 E-mu Systems; Firmware: v2.00 | the boot banner ([X2](#X2)) |
+| W2 | 0x0F8C | loader | Checking Floppy..., Checking SCSI ..., Booting from Floppy, Booting from SCSI | the boot's search for a system disk ([X2](#X2)) |
+| W3 | 0x11B7 | errors | Insert Unlocked FD!, Insert a Floppy Disk, Floppy Not Formatted, Floppy Seek Error!, FD Data Lost Error!, Floppy Disk Failure!, FD Data CRC Error!, FD Data Save Error! | the floppy errors ([X2](#X2)) |
+| W4 | 0x1F9A | debug | EMX Monitor | the debug monitor's banner, reached with the Debug/Extender board's NMI button ([E1](#E1), [X3](#X3)) |
+| W5 | 0x06FB | debug | bqvmtafdlpcrwxisg | its one-letter commands, as one string ([X3](#X3)) |
+| W6 | 0x0B1B, 0x0BFC | test mode | ram begins:, ram ends:, test ends:; parity, addr ->, addr <-, doubles, e. words, e. bytes | its RAM test: the range, then the test kinds ([X3](#X3)) |
+| W7 | 0x0E06 | test mode | Failure(=addr=xor=test=mem) | the RAM test's failure line ([X3](#X3)) |
+| W8 | 0x0E87 | debug | NVI NMI ABT FPU ILL SVC DVZ FLG BPT TRC UND | the NS32000 trap names the monitor reports ([X3](#X3)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/matrix-1000/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C5 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/matrix-1000/panel.json) | Front panel drawing added |
 | C4 | 30 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/matrix-1000/file-formats/index.md) | Tag line on single-source tables |
 | C3 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/matrix-1000/sources/index.md) | More related projects credited |

@@ -9,6 +9,27 @@
 
 DigiTech published no image. V1 was read for these pages ([B1](https://wiki.jamtronix.com/studio-vocalist/sources/index.md#B1)).
 
+## Interesting strings
+
+From v1.02 ([B1](https://wiki.jamtronix.com/studio-vocalist/sources/index.md#B1)); curated, not every string. Addresses are file offsets in the 128 KB EPROM image,
+not the banked CPU addresses of the Ghidra load image ([J1](#J1)). Each text is stored with a length byte in front
+(often with a position code), so a 20-character display line is a length `0x14` and the line.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x07C97 | credit, version | Studio Vocalist, Version 1.02, Copyright 1995, IVL Technologies Ltd | four 20-character lines: the name, version and maker, IVL ([README F4](https://wiki.jamtronix.com/studio-vocalist/index.md#F4)); shown at start-up (inferred) |
+| W2 | 0x17EC4 | errors | Error Condition, Call Stew at IVL | an internal-error screen that tells the user to call Stew at IVL |
+| W3 | 0x17F13 | errors | Invalid Sysex Header; Vocalist II or VHM 5 factory custom harm. dumps not supported | the SysEx receiver's refusals ([midi-undocumented U3](https://wiki.jamtronix.com/studio-vocalist/midi-undocumented/index.md#U3)) |
+| W4 | 0x1567F | menu | Press [Store] to perform factory initialization; !!! Warning !!! [Store] will clear all user programs, songs and styles! | the panel's factory initialisation, the one reset in the code ([README I12](https://wiki.jamtronix.com/studio-vocalist/index.md#I12)) |
+| W5 | 0x151E4 | menu | UTILITIES; 'Ess' Sensitivity, Bass rejection Threshold, Harmony Gating Threshold, Anti-feedback Control, Tuning Reference, Output Mode, Synthesizer Mode, LCD Contrast, … Footswitch Controls for DigiTech FS300 | the utility menu's pages |
+| W6 | 0x19227 | algorithms | Chromatic, Scalic, Chordal, Vocoder, PitchCorr; Major, Minor, Whole, Dimin, Blues, Dorian, HarMin, MelMin | the harmony types ([hardware K1](https://wiki.jamtronix.com/studio-vocalist/hardware/index.md#K1)) and the scales of scalic harmony |
+| W7 | 0x0B84F | parameters | Detu Detune, Gend Gender, Vibr Vibrato, Scoop, Time Timing, Mix, Harm Harmony | the voice-style pages, each with a short and a long name |
+| W8 | 0x1E8EA | voices | Studio Toolkit, Parallel Voices, Third Above, … Pitch Corrector, U Are A Baritone, U Are A Soprano, … Male Quartet, Jazz Quartet | 16-character program names, each followed by its number; the factory programs (inferred) |
+| W9 | 0x18ED9 | menu | Verse, Chorus, Solo, Intro, Outro, Bridge | song section names, 8-character fields |
+| W10 | 0x19948 | status | Amazing Grace, Greensleeves | two 16-character song names; factory songs (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

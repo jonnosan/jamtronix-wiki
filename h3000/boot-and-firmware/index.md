@@ -33,6 +33,28 @@ file `0x0400`–`0x7FFF` runs fixed at `0x8400`–`0xFFFF`, the run-time address
 as the memory map has it ([A1](https://wiki.jamtronix.com/h3000/hardware/index.md#A1), [A8](https://wiki.jamtronix.com/h3000/hardware/index.md#A8)); the rest of the file is paged into
 `0x0000`–`0x3FFF`, and which page holds which part is not yet placed.
 
+## Interesting strings
+
+From the SE operating system 2.16 ([R1](https://wiki.jamtronix.com/h3000/sources/index.md#R1)); curated, not every string. Addresses in the fixed half are
+run-time addresses (file offset + `0x8000`, [J3](#J3)); rows in the paged half, which is not placed, give the file
+offset, written "file". List entries are fixed-width fields padded with spaces.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0xC77E | credit | COPYRIGHT 1987 EVENTIDE INC | the copyright line |
+| W2 | 0x849B | version | Welcome to the H3000 ULTRA HARMONIZER | the start-up banner, first of the screen text ([J5](#J5)) |
+| W3 | 0xC80B | test mode | Factory Functions; Service People only ! | the factory menu's title ([README F9](https://wiki.jamtronix.com/h3000/index.md#F9)); its entry is not traced ([Q5](#Q5)) |
+| W4 | 0xC886 | test mode | (OS Rev, With Tests, No Tests, ( Virgin ), (Exercise), (Selftest) | soft-key and status words beside the factory menu's title; that they are its items, and what Virgin and Exercise do, inferred |
+| W5 | 0xC9CA | menu | Remove all presets ?, Reset the Operating System ? | the two questions after FUNCTION held at power-on ([K1](#K1)) |
+| W6 | 0x8538 | errors | non-volatile error | a start-up error about the battery-backed memory (inferred, [U5](#U5)) |
+| W7 | 0xB02B | errors | rom preset missing, algorithm missing; *NO ROM PRESET* (0xA21C) | a program that needs an effect EPROM that isn't fitted (inferred) |
+| W8 | 0xEB87 | menu | (MIDI-Mon), MIDI Input in Hex, Bypass to Esc | the MIDI monitor ([menu-map S15](https://wiki.jamtronix.com/h3000/menu-map/index.md#S15)) |
+| W9 | 0xE2BA | parameters | Turned Off, Cont. Ramp Wave, Cont. Sine Wave … Triggered S & H, Toggle Ramp | the function generator's 19 shapes, 23-byte fields |
+| W10 | file 0x86BD | menu | MIDI Overrun Catcher Has been Reset, Fixes for MIDI Problems, Note Off Command, Note On Zero Velocity, Both Off and Zero | the Expert MIDI page ([menu-map S13](https://wiki.jamtronix.com/h3000/menu-map/index.md#S13)) |
+| W11 | file 0x97B7 | parameters | Patch is disabled, Modulation Wheel, Pitch Wheel only … MIDI Clock Frequency … Soft Function 1 … Function Generator | the sources a parameter can be patched to, 28-byte fields |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -12,6 +12,29 @@
 Korg published no version list and no image. MAME names the M1 keyboard's build Rev 19 (chips 880219 / 880319) and the M1 EX's v1.29, the racks' as versions
 (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/korg/korgm1.cpp)).
 
+## Interesting strings
+
+From M1R 1.06 ([R1](https://wiki.jamtronix.com/m1r/sources/index.md#R1)), the two chips interleaved ([J1](#J1)); curated, not every string. Addresses are
+physical, with the image at `E0000` ([J3](#J3)); subtract `E0000` for the file offset. Most texts end in a zero byte;
+the sound names are fixed-width fields inside records.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | E00CD | credit | KORG INC. 1988 | the copyright line near the start of the code ([V4](#V4)) |
+| W2 | F7F5F | version | KORG  Music Workstation  M1R | the model's name line, very likely the start-up screen (inferred) |
+| W3 | F7BF0 | errors | System Error., Init Prog | a general error message, and the name an initialised program gets ("Init Combi" at `E01F3`) |
+| W4 | F81A2 | errors | Battery Low (Internal), NO CARD Inserted, ROM CARD or Proteced CARD, Memory Protected, Memory Full, CARD Format Mismatch, Invalid(Unformated) CARD, Battery Low (CARD) | the battery ([B3](#B3)), memory and card messages, spelt as in the image |
+| W5 | F84DA | menu | 100PROG/100COMBI, 50PROG/50COMBI/4200SEQ, 7700STEP SEQUENCE, FORMAT CARD, LOAD from CARD, SAVE to CARD | the card pages and the layouts a RAM card can be formatted to |
+| W6 | FA56E | menu | 100PROG/100COMBI/4400SEQ, 50PROG/50COMBI/7700SEQ, Memory Allocation | the split of the internal memory between programs, combinations and the sequencer ([M1](https://wiki.jamtronix.com/m1r/file-formats/index.md#M1)) |
+| W7 | F8C42 | menu | SINGLE, LAYER, SPLIT, VEL.SW, MULTI, COMBINATION TYPE, KEY WINDOW TOP … VELOCITY SW | the combination types and their pages |
+| W8 | F98E0 | parameters | OSC Balance, VDF Cutoff, VDA Level, Multisound, Drum Kit … OSC1 PITCH EG, VDF1 VEL SENS, Pitch MG Freq, VDF MG Int | program parameter names: oscillators, the VDF filter and VDA amplifier, envelopes, modulation |
+| W9 | FDFFA | voices | Piano, E.Piano 1, Harpsicord, MagicOrgan, Pick Bass, Karimba, Lore, FlexaTone … DWGS E.P.1 … DWGS Sine | the multisound names: 10-character fields in 14-byte records ([K1](https://wiki.jamtronix.com/m1r/hardware/index.md#K1)) |
+| W10 | FE5C5 | voices | Kick 1, Snare 1 … Snare 4, Side Stick, Closed HH1, Open HH1, Conga 1, Timbales 1, Cowbell, Claps … Metronome1, Metronome2 | the drum sounds: 10-character fields in 11-byte records |
+| W11 | FEE15 | algorithms | Ensemble Hall, Concert Hall, Large Room, Live Stage, Early Ref 1 … Symphonic Ens, Rotary SP, Delay/Hall … Delay/Tremolo, No Effect | the effect types, each after a short group word (Hall, Room …) |
+| W12 | FA99F | errors | Track Protected, Pattren Conflicts with Events, Measure Occupied by Pattern, Beat or Length Mismatch, Pattern Used in Song, No Events Exist | the sequencer's refusals, spelt as in the image |
+
 ## Boot sequence
 
 | ID | Step | Tag |

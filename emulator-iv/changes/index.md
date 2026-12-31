@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/emulator-iv/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C7 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iv/panel.json) | Front panel drawing, same layout as the E6400 |
 | C6 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/emulator-iv/hardware/index.md) | Tag line on single-source tables |
 | C5 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/emulator-iv/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iv/ghidra-labels.csv) | Ghidra quick start and labels file |

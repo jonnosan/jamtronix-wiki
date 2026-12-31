@@ -22,6 +22,25 @@ The image starts with a Cortex-M3 vector table at `0x08004000`. Code and constan
 complement, low byte first, of the byte sum of `0x08004000` to `0x0802BFFD`, with empty bytes as `0xFF`. It is `0x71E2` in `1.0.18.73`
 and `0xD074` in `1.0.12.37`. (code)
 
+## Interesting strings
+
+From the 1.0.18.73 update, its records unpacked to the flash image as [J1](#J1) says ([FW1](https://wiki.jamtronix.com/minibrute-2s/sources/index.md#firmware-builds-read));
+curated, not every string. Addresses are CPU addresses in the flash (image offset + `0x08004000`). The display has four
+characters, so its words are packed back to back in four-character fields, with no terminator. There is no build
+date or version text in the image ([firmware update](#firmware-update)).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x08022994, 0x080229AC | version | Arturia MiniBrute 2S; Arturia MiniBrute 2 | the two model names, picked by the PC15 strap ([boot sequence](#boot-sequence)); likely the USB product name (inferred) |
+| W2 | 0x080229C0 | status | Rst , Calb | the display words of the two power-on erases ([P1](#P1), [P2](#P2)) |
+| W3 | 0x08025B88 | status | Arturia, AUDIO Config, AUDIO Interface, MIDI In, MIDI Out | USB descriptor strings: maker, configuration, interface and the two MIDI ports (inferred) |
+| W4 | 0x08025C24 | version | Arturia MiniBrute mkII xxx | a second product-name string, with a placeholder `xxx`, beside a USB string descriptor (inferred) |
+| W5 | 0x08022B90 | parameters | Velo, Pres, 1V, 2V, 5V, 8V, Sin, Tri, Saw, Sqr, SnH, Ptch, Gate, Mod, Volt, Env, Lfo, BnkA … BnkD | display words for the settings: CV sources and ranges, waveforms, banks |
+| W6 | 0x080230A8 | menu | Hold, Qnt8, Qnt4, Qnt2, Qnt1, Q1/2 … 1/32, Up, Down, Inc, Exc, Rand, Ordr, UpX2, DnX2, Gate, 1PPS, Korg, 24PQ, 48PQ | the label table: quantise grid, arpeggiator modes and clock types ([file-formats](https://wiki.jamtronix.com/minibrute-2s/file-formats/index.md#label-table)) |
+| W7 | 0x08023114 | menu | None, Chro, Funk, Boya, Coun, Blue, Motu, Gold | the demo-pattern names at the end of the label table; `Gold` is new in 1.0.18.73 ([menu-map S26](https://wiki.jamtronix.com/minibrute-2s/menu-map/index.md#S26)) |
+
 ## Boot sequence
 
 The reset vector is `0x0800DD2D`; `main()` is at `0x0800B84C`. It reads a strap on pin PC15 to learn the model, loads settings, patterns

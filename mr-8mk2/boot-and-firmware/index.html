@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fostex MR-8mkII / MR-8HD: Boot and firmware", "url": "https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Fostex MR-8mkII / MR-8HD: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Fostex MR-8mkII / MR-8HD: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/"><meta property="og:description" content="Fostex MR-8mkII / MR-8HD: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/mr-8mk2.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fostex MR-8mkII / MR-8HD: Boot and firmware", "url": "https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "Fostex MR-8mkII / MR-8HD: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Fostex MR-8mkII / MR-8HD: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/"><meta property="og:description" content="Fostex MR-8mkII / MR-8HD: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/mr-8mk2.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#lineage">Lineage</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#related-models">Related models</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Fostex MR-8mkII / MR-8HD pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/fostex/">Fostex</a> › <a href="/mr-8mk2/">Fostex MR-8mkII / MR-8HD</a> › Boot and firmware · last changed 30 Dec 2026 (05fa6e5) · <a id="report" data-title="Fostex MR-8mkII / MR-8HD Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mr-8mk2/boot-and-firmware.md">GitHub</a> · <a href="/mr-8mk2/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Fostex MR-8mkII / MR-8HD: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/ (last changed 30 Dec 2026, 05fa6e5). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mr-8mk2/" >Overview</a><a href="/mr-8mk2/midi-documented/" >Documented MIDI</a><a href="/mr-8mk2/midi-undocumented/" >Undocumented MIDI</a><a href="/mr-8mk2/hardware/" >Hardware</a><a href="/mr-8mk2/boot-and-firmware/" class="on">Boot and firmware</a><a href="/mr-8mk2/file-formats/" >File formats</a><a href="/mr-8mk2/menu-map/" >Menu map</a><a href="/mr-8mk2/sources/" >Sources</a><a href="/mr-8mk2/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="fostex-mr-8mkii--mr-8hd-boot-and-firmware">Fostex MR-8mkII / MR-8HD: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#lineage">Lineage</a></li><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#related-models">Related models</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Fostex MR-8mkII / MR-8HD pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/fostex/">Fostex</a> › <a href="/mr-8mk2/">Fostex MR-8mkII / MR-8HD</a> › Boot and firmware · last changed 31 Dec 2026 (d9cf907) · <a id="report" data-title="Fostex MR-8mkII / MR-8HD Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mr-8mk2/boot-and-firmware.md">GitHub</a> · <a href="/mr-8mk2/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Fostex MR-8mkII / MR-8HD: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/ (last changed 31 Dec 2026, d9cf907). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mr-8mk2/" >Overview</a><a href="/mr-8mk2/midi-documented/" >Documented MIDI</a><a href="/mr-8mk2/midi-undocumented/" >Undocumented MIDI</a><a href="/mr-8mk2/hardware/" >Hardware</a><a href="/mr-8mk2/boot-and-firmware/" class="on">Boot and firmware</a><a href="/mr-8mk2/file-formats/" >File formats</a><a href="/mr-8mk2/menu-map/" >Menu map</a><a href="/mr-8mk2/sources/" >Sources</a><a href="/mr-8mk2/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="fostex-mr-8mkii--mr-8hd-boot-and-firmware">Fostex MR-8mkII / MR-8HD: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -64,6 +64,108 @@ is clearly shared:</p>
 <li>The feature set, menu structure and product behaviour match.</li>
 </ul>
 <p>What is <strong>added</strong> on top: the ARM platform itself; the ATA hard disk (HD); USB Host mode; the expanded service/test suite below; and the <code>DEBUGMODE</code> enable.</p>
+<h2 id="interesting-strings">Interesting strings</h2>
+<p>From v1.05, the program decoded from the S-records (<a href="/mr-8mk2/sources/#F2">F2</a>); curated, not every string. Addresses are
+the image's own as loaded and run at <code>0x60000000</code> (file offset + <code>0x60000000</code>). Menu item texts carry their menu path,
+the parts separated by the byte <code>0x1C</code> (shown here as <code>&gt;</code>).</p>
+<p>All rows: code (the text in the image), unless a row says otherwise.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Kind</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0x600A8C5C</td>
+<td>date, version</td>
+<td>07/11/01 V1.05</td>
+<td>the build stamp, 1 Nov 2007 (<a href="#G1">G1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>0x6005AC04, 0x600753C8</td>
+<td>version</td>
+<td>FOSTEX, MR-8mk2, MR-8HD</td>
+<td>the maker and both product names in the one image (<a href="#G1">G1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>0x600AC089</td>
+<td>credit, version</td>
+<td>T-Kernel Version 1.01.00</td>
+<td>the real-time kernel the firmware runs on, T-Kernel, and its version</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>0x600ABED0</td>
+<td>parameters</td>
+<td>TSysName T-Kernel, TMaxTskId 150, TMaxSemId 100 … TTimPeriod 1 … IrqStkSz 512, FiqStkSz 128</td>
+<td>the kernel's built-in configuration text: object limits, timer period and stack sizes</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>0x600AC680</td>
+<td>debug</td>
+<td>Register, Dump, DumpByte, DumpHalf, DumpWord, Help, /dev/vtty</td>
+<td>commands of a debug monitor and its virtual terminal device (<span class="t t-inferred">inferred</span>; entry not found)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>0x60011838</td>
+<td>loader</td>
+<td>Initial.., Beta Version!</td>
+<td>the start-up splash and its beta-build banner, as on the <a href="/mr-8/boot-and-firmware/#B3">MR-8</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>0x6002A7E8</td>
+<td>updater</td>
+<td>MR8M*.MOT, Version up file, File loading..., Flash ROM Erasing..., Flash ROM Writing..., Verifying..., &amp; Start reboot!</td>
+<td>the card update (<a href="#U1">U1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>0x6002B108</td>
+<td>errors</td>
+<td>File load error!, Erase error!, Please retry, Wtite error!</td>
+<td>the update's errors (<code>Wtite</code> is spelled so)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td>0x600AA78A</td>
+<td>test mode</td>
+<td>M&gt;Service(1/1)&gt;Ver, Version Up, Card Info, Display Test, Bus Check; Service Mode (at <code>0x600AAC70</code>, among the <code>MENU(2/2)</code> texts)</td>
+<td>the service menu's items (<a href="#B3">B3</a>, <a href="/mr-8mk2/menu-map/#S10">menu-map S10</a>); how it is reached on a unit was not checked</td>
+</tr>
+<tr>
+<td><a class="rid" id="W10" href="#W10">W10</a></td>
+<td>0x6002B5B4</td>
+<td>test mode</td>
+<td>--- Fader Test ---, --- LED Test ---, All RED LED, All GREEN LED, Key sw test</td>
+<td>the factory tests (<a href="#B3">B3</a>, <a href="/mr-8mk2/menu-map/#S11">menu-map S11</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W11" href="#W11">W11</a></td>
+<td>0x600304C0, 0x6003003C</td>
+<td>test mode</td>
+<td>Test Mode 1, a:\acc_test.csv</td>
+<td>the test screen's title, as on the MR-8, and the card-access test's output file (<a href="#B3">B3</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W12" href="#W12">W12</a></td>
+<td>0x600AACF8</td>
+<td>status</td>
+<td>Rev.A, Rev.B, Rev.C, Rev.D0, Rev.D1, Rev.E0, Rev.E1, Rev.E2, Rev.XX</td>
+<td>revision names, very likely of the board or a chip (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -185,8 +287,8 @@ first-pass file naming the anchors below, loaded by <a href="https://github.com/
 <td>Update recovery</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">Fostex MR-8mkII / MR-8HD pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/mr-8mk2/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/mr-8mk2/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/mr-8mk2/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/mr-8mk2/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/mr-8mk2/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/mr-8mk2/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/mr-8mk2/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/mr-8mk2/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 3df73ca · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">Fostex MR-8mkII / MR-8HD pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/mr-8mk2/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/mr-8mk2/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/mr-8mk2/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/mr-8mk2/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/mr-8mk2/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/mr-8mk2/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/mr-8mk2/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/mr-8mk2/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 31 Dec 2026 from 571c17e · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

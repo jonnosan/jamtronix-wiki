@@ -11,6 +11,30 @@
 Ensoniq published no image. The SQ-2's upper EPROM is 128 KB in MAME's set, so the later builds are larger (reported).
 The 1.02 image read here starts its text with "  ENSONIQ SQ-R  ", "  Sound Module  " and "1.02" at `0xC05524` (code).
 
+## Interesting strings
+
+From 1.02, the two EPROMs interleaved ([R1](https://wiki.jamtronix.com/sq-r/sources/index.md#R1), [R2](https://wiki.jamtronix.com/sq-r/sources/index.md#R2)); curated, not every string.
+Addresses are CPU addresses, the image at `0xC00000` ([J3](#J3)). The texts are one table looked up by number
+([J6](#J6)): byte `9F` ends each string, and `9E` followed by a byte appears to insert another string by number and
+`87` followed by a byte to place the cursor (inferred), so some strings read with a stray letter or a gap; such
+places are shown here as `…`.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0xC05524 | version | ENSONIQ SQ-R, Sound Module, 1.02, OS Version | the unit's name and the OS version ([V1](#V1)) |
+| W2 | 0xC05560 | debug | Unexpected EventID = | an internal error message |
+| W3 | 0xC05589 | status | WARNING! Batterylow. See manual. | the low-battery warning at power-up ([B3](#B3)) |
+| W4 | 0xC055AC | test mode | Analog Tests; … to stop demo. | a test page's title and the demo's prompt ([K2](#K2)); entry not found |
+| W5 | 0xC0563C | menu | Re-initialize all RAM? | the reinitialise prompt ([K1](#K1)) |
+| W6 | 0xC05210 | parameters | MIDI, Base, Channel, CARD, Ftsw, Time, Glide, Wave, Filter, FC1, FC2, Cutoff … | short words shared by many screens |
+| W7 | 0xC05415 | algorithms | Chorus, Flange, Phaser, Rotor, Detune, Rate, Feedback, Delay … HF Damping, Diffusion … Compression, Distortion, Reverb to Cmprss | effect types and their parameters |
+| W8 | 0xC059B6 | parameters | Controllers, System Excl, Retransmit, All Note Off, Master Tune, Global Bend, Touch | MIDI and system settings |
+| W9 | 0xC05FF4 | status | *EMPTY SEQ/PSET*, *  EMPTY SONG  *, * END OF SONG *, *EDITED PRESET * | 16-character placeholders for empty and edited slots |
+| W10 | 0xC056DD | errors | SysEx error, … Download retry. | SysEx receive messages |
+| W11 | 0xC0587F | errors | CANNOT APPEND!, Exceeds 999 bars, Seq state error | sequencer messages |
+
 ## Boot sequence
 
 | ID | Step | Tag |

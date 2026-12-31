@@ -14,6 +14,28 @@ the key combination.
 | F4 | Distribution | there is no owner-installable firmware file: the OS ships only on the socketed mask ROM | code; measured 24 Dec 2026 (the socket); inferred |
 | F5 | Version studied | the image's version string and test-mode text read **MAIN ROM Ver 1.10, 29 May 1997**. The sub CPU reports its own version when asked ([hardware](https://wiki.jamtronix.com/qy70/hardware/index.md), K5) | code |
 
+## Interesting strings
+
+From the Ver 1.10 main ROM ([B1](https://wiki.jamtronix.com/qy70/sources/index.md#B1)); curated, not every string. Addresses are the CPU's, which equal
+offsets in the image (it runs at `0x000000`, bytes in CPU order). Names are fixed-width fields, 8 characters for
+voices and effects, 20 for the jobs.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x00101e | credit, date | HI8-3H V2.1 (c) Hitachi, Ltd. 1995. | the real-time kernel's version and copyright ([B1](#B1), [hardware H1](https://wiki.jamtronix.com/qy70/hardware/index.md#H1)) |
+| W2 | 0x0066c6 | version, date | LM  0341SQ, MAIN ROM Ver=1.10 '97.05.29 QY70 Copyright (c) YAMAHA 1997 | the version text ([F5](#F5)), after a Yamaha bulk-dump header naming `0341SQ` (inferred: a block that carries the version) |
+| W3 | 0x0d34bc | test mode | `**QY70 TEST**` AUTO, MANUAL, MIDI; [F1]:AUTO, [F2]:MANUAL, [F3]:Factory Set, [NO] or [YES] ? | the test mode's headings and its main menu ([E1](#E1), [E2](#E2)) |
+| W4 | 0x0d358c | test mode | 01: RAM R/W, 02: RAM Battery, … 13: Factory Set, 14: Exit | the test list ([L1](#L1)–[L14](#L14)) |
+| W5 | 0x0d369f | test mode | SUB  CPU Ver=, OK, NG, [+1]:Next, [SONG], [PATTERN], … [OCT DOWN], [OCT UP] | the sub CPU's version line ([hardware K5](https://wiki.jamtronix.com/qy70/hardware/index.md#K5)), results and the key names of the panel test |
+| W6 | 0x0d393c | test mode | Select Mac, Select PC_1, Select PC_2, Select MIDI | the HOST SELECT test's settings ([L8](#L8)) |
+| W7 | 0x0b330e | debug | testtesttest, display number xxx, cursor number  xxx, Error xxx | words that look like a developer's screen test; entry not found (inferred) |
+| W8 | 0x0c9c4f | voices | Silence, GrandPno, BritePno, El.Grand, HnkyTonk, E.Piano1, … Celesta, Glocken, MusicBox, … DrawOrgn, PercOrg | the voice names, 8 characters each |
+| W9 | 0x0bb298 | algorithms | NO EFECT, HALL 1, HALL 2, ROOM 1, … STAGE 1, PLATE, WHITE RM, TUNNEL, CANYON, … CHORUS 1, CELESTE3, FLANGER2, SYMPHNIC, … DISTORT, AMP SIM, 2BAND EQ | the effect types, 8 characters each (spelling `EFECT` as in the image) |
+| W10 | 0x0c0802 | menu | ModifyVelocity, Crescendo, Shift Clock, Chord Separate, Erase Event, CreateContinuousData, … Clear Song, … Undo Impossible! | the jobs |
+| W11 | 0x00c610 | parameters | 24Quantize, 12Quantize, 06Quantize, 24 Drunk, 16AcidJazz, 16Batucada, 16 HipHop, … 12 Ashanti, … 08JzBallad | the play-effect groove templates (inferred), named with their grid (24, 16, 12, 08) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

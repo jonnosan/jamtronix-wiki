@@ -22,6 +22,30 @@ updates as MIDI files of SysEx. No image was read for this folder.
 | F4 | 8–14 | factory presets: multis from `0x48000`, singles from `0x50000`; bank 15 begins with flash routines ([F3](#F3)) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp), [dsp563c/dsp563c-tools](https://github.com/dsp563c/dsp563c-tools), [The Usual Suspects](https://theusualsuspects.io/technical/osirus-c)) |
 | F5 | end of the DSP chunks | a version string such as `(C)ACCESS [date][vc_650b]` | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/axel/virusLib/romfile.cpp)) |
 
+## Interesting strings
+
+From the Virus C flash, OS 6.6 ([R1](https://wiki.jamtronix.com/virus/sources/index.md#R1)); curated, not every string. Addresses are flash offsets: below
+`0x8000` that is also the 8051 address; above it, the text is in bank (offset ÷ `0x8000`) and seen at `0x8000` + (offset
+mod `0x8000`) when that bank is in ([J3](#J3)). Start-up names are spelt with a space between letters; some developer
+messages are in German, translated in the last column.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x3AA96 | version, date | (C)ACCESS [12-14-2009-18:22:54][vc_650g] | the copyright and build stamp after the DSP chunks: build vc_650g of 14 Dec 2009 ([F5](#F5)) |
+| W2 | 0x2E | date | 368 14.12.2009 | a second stamp of the same day near the reset code; 368 very likely a build count (inferred) |
+| W3 | 0x3E008, 0x3F008 | credit, updater | FlashProgramming AMD 29F040 (c) Joerg Meissner 1999, DO NOT TOUCH ME | the flash writer's credit, in banks 7 and 15, and the screen it shows while writing ([F3](#F3)) |
+| W4 | 0x5C31 | version | V I R U S   C, V I R U S    K C, I n d i g o  2, OS 6.6 | the start-up screens of the models sharing this OS, and the version ([B5](#B5)) |
+| W5 | 0x625E | debug | ST7066  Sitronix, KS0066   Samsung, unbekannt, Displaytyp: | which display controller was found ("unbekannt": unknown; "Displaytyp": display type) |
+| W6 | 0x66AB | test mode | teste EditMode, teste KeyTab, Wert zu klein!, Wert zu gross!, testende, we_jmptab: error … paneltab: error | the edit-mode and key-table tests ("teste": test; "Wert zu klein/gross": value too small/large; "testende": end of test) ([K3](#K3)) |
+| W7 | 0xDB56 | test mode | Now: RAM-TEST, Now: KEY-TEST, Press a KEY  !, Release the KEY!, Now: LED-TEST, Now: KNOB-TEST, TEST KNOB!, !! WRONG KNOB !! | the factory tests' screens ([K3](#K3)) |
+| W8 | 0xDDCB | updater | OS UPDATE, [STORE] Receive, [STORE]    Send, RECEIVING UPDATE, Wrong bank!, Checksum Error, … This update is copy-protected!, Impossible to load old system! | the SYSTEM UPDATE screens and their errors ([K1](#K1), [U2](#U2)) |
+| W9 | 0xE02F | updater | Send which file?, [STORE]   FIRST, [STORE]  SECOND, Enter code ONE … Enter code FOUR, My code is:, Enter your code! | choosing the OS or the second file to send, and a code-entry step; what the codes unlock: entry not found (inferred) |
+| W10 | 0xE7A0 | test mode | Show, Tannenbaum, Show Error-Messages, This is disabled for the SHOW | a "Show" item ("Tannenbaum": Christmas tree) and a show mode that disables some functions; entry not found (inferred) |
+| W11 | 0xE805 | debug | Test-Buffer..., GlobalBuff-Check, RAM-Bank-Check, VRAM-Test, erwarte Taste..., Habe geschrieben, Habe gelesen:, Schreibe 320KB.. | developer memory checks ("waiting for a key", "have written", "have read", "writing 320KB") |
+| W12 | 0xE57F | errors | Schaue nach Keyboard....., keyboard timeout, DSP gibt zurueck:, host startup timeout | start-up faults ("looking for the keyboard", "the DSP returns") |
+
 ## Boot sequence
 
 | ID | Step | Tag |

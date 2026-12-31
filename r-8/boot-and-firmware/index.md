@@ -15,6 +15,30 @@ them as downloads. The image is the program as the CPU sees it from address `0`,
 
 Earlier versions of each are not listed anywhere found.
 
+## Interesting strings
+
+From the R-8 2.02 image ([R1](https://wiki.jamtronix.com/r-8/sources/index.md#R1)); curated, not every string. Addresses are as elsewhere in this folder,
+file offsets, which are also the addresses the program sees ([J3](#J3)), written without `0x`. Screen texts are
+20-character display lines one after the other; names are fixed-width fields (instruments 8 characters, rhythm
+names 8, menu items 9).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0017E | date | IWA: '88.12.05 11:38 | a build stamp: initials, then a date and time, 5 Dec 1988 (inferred) |
+| W2 | 19C01 | version | ROLAND <MODEL R-8>, HUMAN FEEL RHYTHM, <<<<< R-8 >>>>>, Version 2.02 | the start-up screens ([V1](#V1)) |
+| W3 | 19C28 | status | INTERNAL RAM CHECK, Check NG., SYSTEM INITIALIZE, Press ENTER., ** KEY PAD CHECK ** LEVEL= | the start-up memory check and the initialise page ([B4](#B4), [K1](#K1)) |
+| W4 | 1AE4D | test mode | *** TEST MODE ***, Test ended, Good Bye !! | the test mode's screens ([K4](#K4)) |
+| W5 | 1C609 | test mode | ** SWITCH CHECK **, RAM, RAM CARD CHECK, TAPE SYNC IN CHECK, TAPE SYNC OUT CHECK, BIT / OFFSET CHECK, OUTPUT ASSIGN CHECK, PUSH <FOOT SW>, MIDI THROUGH CHECK, OFFSET ADJUSTMENT, OK !!, No Good !! | the test list and its results ([R1](#R1)–[R5](#R5)) |
+| W6 | 07333 | test mode | RolandR-8Tst | a name just before the test-mode entry `7343` ([B4](#B4)); what it is used for was not traced (inferred) |
+| W7 | 06B7C, 08D42 | status | RolandR-8 | the same name without `Tst`, in the data-dump code (inferred), beside `Now Sending.` at `0861E` |
+| W8 | 1B21E | menu | SONG PTN MIDI ASGN CARD UTIL SND PFM FEEL DEF CAN FUNC MAC PAD MLT SCP … EXIT ENTR | the panel key names, 4 characters each, likely for the key checks (inferred) |
+| W9 | 19D91 | menu | TX CH, RX CH, NOTE#, … BLK DUMP, INST, DISPLAY, LOAD RAM, SAVE RAM, FORMAT, LOAD ROM, SONG CLR, PTN CLR | the function pages' short names, 9 characters each |
+| W10 | 1B790 | errors | Part # overflow., Ptn event full., Empty song., … MIDI error, … No card., Illegal card, MIDI buffer full, … Check sum error, System error | the error messages |
+| W11 | 18CA0 | voices | DRY_K1, DRY_K2, WOOD_K1, … 808CLAP, … TAIKO1, … SURF, WHEEL1, REST, CLICK3, CLICK1 | the instrument names, 8 characters in 48-byte records |
+| W12 | 1D00A | parameters | JUNGLE, 8BEAT1 … 16BEAT3, DISCO1, … METAL2, SWING1, BOSANOVA, MAMBO, … REGGAE, COUNT, DEMO 0, DEMO 1 | the preset rhythm names, 8 characters each |
+
 ## Boot sequence
 
 | ID | Step | Tag |

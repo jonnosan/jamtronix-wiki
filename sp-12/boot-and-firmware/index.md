@@ -10,6 +10,29 @@
 
 Whether 2.3 is the version of the manual or of the software it describes is not stated (inferred: the latter).
 
+## Interesting strings
+
+From OS 2.6 ([R1, R2](https://wiki.jamtronix.com/sp-12/sources/index.md#R1)) and the debug EPROM ([R3](https://wiki.jamtronix.com/sp-12/sources/index.md#R3)); curated, not every string. OS
+addresses are CPU addresses (EPROM A at `0x0000`, EPROM B at `0x4000`, [J3](#J3)); debug EPROM addresses are file
+offsets in its first copy. Display texts are 16-character lines.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x001D | credit | (c) 1985 E-MU SYSTEMS INC. | the OS's copyright line |
+| W2 | 0x20AF | version, date | Vers 2.6 1/20/87 | the OS version and its date, 20 January 1987 ([V1](#V1)) |
+| W3 | 0x0FF2 | status | Turbo | the extra-memory (Turbo) option's word ([U2](#U2)) |
+| W4 | 0x045D | errors | SoftwareError, Write Protected, Drive Not Ready, Disk Error #, NoDisk Connected … Verify MISMATCH | the cassette and disk messages |
+| W5 | 0x31C0 | menu | Set-up Function?, Multipitch, Multilevel, Exit Multi Mode?, Dyn Buttons?, Save Current Mix … Midi Parameters, Decay/Tuning | the SET-UP functions ([menu-map S3](https://wiki.jamtronix.com/sp-12/menu-map/index.md#S3)) |
+| W6 | 0x4858 | menu | 11 Catalog Funcs, 12 Clear All Mem, 13 Mem Remaining, 14 Write SMPTE, 15 Clear Snd Mem … 20 DK/Tune Range | the catalogue of special functions ([menu-map S4](https://wiki.jamtronix.com/sp-12/menu-map/index.md#S4)) |
+| W7 | 0x559D | parameters | Sync: Internal, MIDI, SMPTE, Click … Click Divisor, SMPTE Rate:, SMPTE Start: | the sync choices |
+| W8 | 0x0007 | credit | (c) 1987 E-MU SYSTEMS INC. | debug EPROM: its copyright line ([V2](#V2)) |
+| W9 | 0x1093 | test mode, version | Diagnostic 1.8, Enter Test # | debug EPROM: its version and the prompt for a test number ([B3](#B3)) |
+| W10 | 0x01C7 | test mode | Testing Memory, Testing TurboMem, Mem Test Fail @ … Bad? | debug EPROM: the memory test at start ([B2](#B2)) |
+| W11 | 0x0325 | test mode | Button Test, play 1 … play 8, record, mix/step … cass/disk, set-up … nine | debug EPROM: the button test, naming each panel key ([B4](#B4)) |
+| W12 | 0x0D1D | test mode | NV Ram Test Pattern…, To Test NV RAM Power Off, NV RAM Test: OK, Writing NV RAM, Trim RT1 To 800 | debug EPROM: the battery-backed memory test, which writes that memory, and the DAC trim ([B4](#B4)) |
+
 ## Boot sequence
 
 The program runs from EPROM, and sequences and user sounds are kept in battery-backed RAM, so the unit starts with

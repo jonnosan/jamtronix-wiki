@@ -10,6 +10,28 @@ E-mu published no image. As on the [Proteus](https://wiki.jamtronix.com/proteus/
 instrument data of the sound set, so they must match the sound ROMs (documented: a sound set is samples plus
 instrument data in the program ROMs).
 
+## Interesting strings
+
+From 1.01 ([R1](https://wiki.jamtronix.com/procussion/sources/index.md#R1)); curated, not every string. Addresses are the CPU's, which equal offsets in the
+interleaved image (it runs at 0). The instrument names are 12-character fields in 24-byte records.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x4923 | version, date | 1991 E-mu v1.01 | the copyright year, maker and version |
+| W2 | 0x7960 | status | PRO/CUSSION | the product name, beside the kit screen's words (Kit, None, Note-on) |
+| W3 | 0x0200 | test mode | 1 Auto Cycle, 2 Auto Test, 3 Panel, 4 LCD, 5 NV RAM, 6 Program ROM, 7 Sound ROM, 8 NV Glitch, 9 MIDI, 10 Freq Response, 11 Channel Test, 12 Audio Return, 13 Initialize | the diagnostics menu's 13 items ([B3](#B3), [K1](#K1)) |
+| W4 | 0x7A16 | test mode | DIAGNOSTICS, AUTO TEST, AUTO CYCLE Time:, PANEL TEST Data: Vol:, CALIBRATE VOLUME Min: Max:, SOUND ROM, Expansion.., Testing..., Passed., FAILED! | the diagnostics' screen titles and results, among them a volume-knob calibration and a check for an expansion sound ROM (inferred) |
+| W5 | 0x7A5E, 0x7AE8 | test mode | DESTROYS PRESETS, INITIALIZE RAM Initializing... | the warning and screen of Initialize ([K1](#K1)) |
+| W6 | 0x43F8 | errors | * SYSTEM ERROR * pc=, BUS ADR ILL DVZ CHN ASN PRV TRa TRf GEN | a crash screen: the 68000 exception's kind and the program counter (inferred) |
+| W7 | 0x4474 | errors | *BAD BASIC CHN#*, *BAD TX POINTER*, *BAD RX POINTER*, *BUFFER OVERFLOW | MIDI driver error messages (inferred) |
+| W8 | 0x82AE | menu | TRANSPOSE, SUBMIX OUTPUTS, GLOBAL VEL CURVE, GLOBAL TR TEMPO, … DEMO SEQUENCE, … STACK TUNE, PITCH ENV, SWITCH SOURCE, AUDITION LAYER, COPY ZONE from | the Master and Edit screen titles, as 2 × 16 screen templates ([menu-map](https://wiki.jamtronix.com/procussion/menu-map/index.md#states)) |
+| W9 | 0x92A8 | parameters | Default, Standard, E-mu SP12, Roland R8/R5, Octapad, Drum Kat, Alesis, Impulse | the factory zone maps, named after other drum machines and pad controllers ([menu-map S8](https://wiki.jamtronix.com/procussion/menu-map/index.md#S8)) |
+| W10 | 0x97DA | menu | User Kits, Factory Kits, User Zone Maps, Prog/Kit Map, Master Settings | what Send MIDI Data can send ([menu-map S18](https://wiki.jamtronix.com/procussion/menu-map/index.md#S18)) |
+| W11 | 0xC1E4 | voices | Dry Kick 1, Room Kick 1, Machine K1, Rap Kick, … Hand Claps, … Vox Eek !, … Sine Wave, Oct 2 Odd, … Moog Lead, … Tubular SE | the instruments: the drum and percussion samples first, then the single-cycle waves |
+| W12 | 0xDA28 | voices | PRC1, then Dry Kick 1, … SewerSnare, GarbageBoy, … TommyToon, Apache | the factory stacks, the sound set's instrument data in the program ROM, tagged PRC1 (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

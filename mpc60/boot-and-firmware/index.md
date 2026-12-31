@@ -26,6 +26,30 @@ SHA-256 of the combined 262,144-byte program images, as published by
 `951f1d702daa235e74a44246ab7a015b3acc41b42a5e47ddc19eec1faefa9c9f` and 3.15 B5
 `8995715f6297a7e42ddf8f0552d8c2c28d025776ce83a3aa885b1516e717bee9` (reported; not checked here). MAME lists CRC32 and SHA-1 for each chip of 1.12, 2.12 and 2.14.
 
+## Interesting strings
+
+From OS 2.14 ([R1](https://wiki.jamtronix.com/mpc60/sources/index.md#R1)), the four EPROMs interleaved; curated, not every string. Addresses are physical,
+with the image loaded at `C000:0000` (file offset + `0xC0000`), as in [J3](#J3). Most text is zero-terminated; the
+built-in help text (near `0xCD000`–`0xD3000`) is stored as words mixed with one-byte codes above `0x80`, very
+likely a word dictionary (inferred), so it is left out here.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0xF6EC2 | date | 11/10/91 | a date just before the banner, very likely the build date of 2.14, month first as on the [MPC3000](https://wiki.jamtronix.com/mpc3000/boot-and-firmware/index.md#interesting-strings) (inferred) |
+| W2 | 0xF6ECB | version, credit | Akai MPC60, Copyright 1987-1991, AKAI ELECTRIC CO., LTD, Version 2.14 | the start-up banner and version ([V4](#V4)) |
+| W3 | 0xC0217 | credit | COPYRIGHT (C) 1983 KADAK PRODUCTS LTD. | the AMX kernel's copyright, three times in the image ([B9](#B9)) |
+| W4 | 0xF6F0E, 0xFFD7E | loader | Waiting for drive to be ready ..., SYSTEM  SET, SYSTEM  ALL, SYSTEM  SYS | the power-on loading: the auto-load files and the floppy program the loader runs ([B6](#B6), [B2](#B2)); names are stored as 8 + 3 characters |
+| W5 | 0xF7D54 | debug | Debug Functions, Date of this version:, Voices Off Insurance:, Help Codes:, Max HiHat Decay:, <sync> <sounds> | the engineering screen's top page ([D1](#D1)) |
+| W6 | 0xF7DC1 | debug | Sync Parameters, Btempo:, Tempo:, Htempo:, Exttick:, Inttick:, Pherr:, Syncper:, Frmnum:, Syncin:, Mtccnt: | its sync page ([D2](#D2)) |
+| W7 | 0xF7E9D | debug | Sound Data, 1) Sound Directory, 2) Sound Mem Allocation Map, 3) View Sound Memory, strt:, pitch:, lnk: … | its sound memory pages ([D3](#D3)) |
+| W8 | 0xF806C | debug | Basebpm=, Tmpofact=, Ctccnt=, Ctct[0].tick= … Ctct[3].tmpo= | its click-track page ([D4](#D4)) |
+| W9 | 0xF8176 | menu | Sounds: 1)Sample new sound, 2)Edit a sound, 3)Tune drums, 4)Echo mixer, 5)Assign mix outs, 6)Midi sample dump, 7)Audio trigger, 8)Mixer/hihat/other | the SOUNDS menu |
+| W10 | 0xF7823 | menu | Midi: 1)Midi input filter, soft thru, other, 2)External drum triggering, drums chan, 3)Akai ME-35T audio/midi interface, 4)Turn All Notes Off | the MIDI menu |
+| W11 | 0xF7A0F | parameters | ME-35T Trigger Interface, Sensitivity:, Capture time:, Recovery time:, 'On' time:, Velocity curve:, <Read from> <Send to> | settings for Akai's ME-35T trigger-to-MIDI unit, read from and sent to it (inferred from the soft keys) ([midi-undocumented R3](https://wiki.jamtronix.com/mpc60/midi-undocumented/index.md#R3)) |
+| W12 | 0xFFE65 | errors | ============= System Error ============= Sorry, but a software bug of type … caused all memory to be lost. | the crash screen |
+
 ## Boot sequence
 
 | ID | Step | Tag |

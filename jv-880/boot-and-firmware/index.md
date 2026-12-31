@@ -14,6 +14,29 @@ them as a pair. Both were read for this folder; sizes and SHA-256s are in [sourc
 The 1.01 IC17 carries its version in the test-mode banner, "VERSION 1.01 92/12/14" (code). Roland's service notes say a
 revision may replace both the CPU and IC17 (documented).
 
+## Interesting strings
+
+From 1.01's IC17 ([R2](https://wiki.jamtronix.com/jv-880/sources/index.md#R2)); the internal ROM ([R1](https://wiki.jamtronix.com/jv-880/sources/index.md#R1)) holds no text. Curated, not every
+string. Addresses are CPU addresses with the two ROMs loaded as in [J1](#J1), so IC17's byte `0x3F132` is at
+`0x3F132`. Screens are two 24-character lines stored as one string; short label lists are fixed-width fields, ended by a
+zero byte and preceded by a count byte (inferred).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x3F132 | version | ==< JV-880 TEST MODE >== VERSION 1.01 92/12/14 | the test mode's banner ([K1](#K1)) |
+| W2 | 0x3F17C | test mode | 1.LCD TEST, 2.Memory TEST, 3.RAM-CARD TEST, 4.Expansion PCB TEST … 10.Memory Initialize, 11.EXIT TEST MODE | the eleven tests ([K1](#K1)) |
+| W3 | 0x3F2C3 | test mode | CPU RAM:NG, RAM1:NG, RAM2:NG, WAVE:NG, PCM:NG, BATT: . V, Protect SW OFF, Insert Exp PCM, Exp:NG | the test results and prompts ([K1](#K1)) |
+| W4 | 0x3F407 | test mode | OUT:MAIN L, OUT:MAIN R, OUT:SUB L, OUT:SUB R, OUT:Chorus, OUT:Reverb | the sound test's outputs ([K1](#K1)) |
+| W5 | 0x39898 | version | SYNTHESIZER MODULE, Roland JV-880 | a two-line name screen, very likely the one at power-on (inferred) |
+| W6 | 0x39802 | errors | Use M-256E only! | a data card of the wrong type (inferred); it sits between the "Roland JV-80D" and "Roland JV-80N" block names, which also head the preset data |
+| W7 | 0x3E786 | menu | Util:Factory preset, Are you sure?, Turn protect off once? | the factory reset in Utility ([U3](#U3)) |
+| W8 | 0x3E52E | menu | Util:Data card INT ~ CARD, Util:Bulk dump INT ~ MIDI, Util:Temporary dump PERFORMANCE … ALL | the card and dump pages (~ is the arrow) |
+| W9 | 0x3F556 | errors | Internal RAM protect, Internal battery low, Data card not ready … MIDI:Check sum error, MIDI:Card write protect | the error messages, 24-character lines |
+| W10 | 0x3F883 | algorithms | CHORUS1, CHORUS2, CHORUS3; ROOM1, ROOM2, STAGE1, STAGE2, HALL1, HALL2, DELAY, PAN-DLY | the chorus and reverb types, 7-character fields |
+| W11 | 0x3D3E7 | parameters | System MIDI Control channel, Unit number, Rx switch Program change … Exclusive | the System MIDI pages |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -16,6 +16,29 @@ The S3000XL's OS 2.00 ROM was read for these pages ([sources.md](https://wiki.ja
 The S2000's OS image has no plain 8- or 16-bit checksum, ends in about 159 symbol names, and holds the SCSI inquiry text and a
 set of flash-card messages (reported: [yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md)).
 
+## Interesting strings
+
+From the S3000XL's OS 2.00 ROM ([R1](https://wiki.jamtronix.com/s3000xl/sources/index.md#R1)); curated, not every string. Addresses are physical, file offset
+plus `0x80000`, as in the rest of this folder ([J2](#J2)). Screen texts are broken up by bytes `0x80`–`0x8F` that very
+probably place the text on the LCD (inferred), and end in `0xFF`.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0xC6978 | version | AKAI EMI, S3000XL SAMPLER, 2.00 | very probably the SCSI inquiry answer: maker, product, version, as the S2000's ([midi-undocumented R1](https://wiki.jamtronix.com/s3000xl/midi-undocumented/index.md#R1)); inferred |
+| W2 | 0xC0500 | errors | Error - Invalid Hardware Configuration, stack overflow | start-up and run-time faults |
+| W3 | 0xC625C | loader | OPERATING SYSTEM XX.XX | the OS as an item to save or load, with its version filled in (inferred) |
+| W4 | 0xF68CD | test mode | Testing Memory..., okay, FAILED!!!, testing XX Mword | the wave memory test's screens ([K4](#K4), [K2](#K2)) |
+| W5 | 0xFA639 | test mode | SHORTED ADDR?, R/W ERRORS, NO CARD ?, NOT TESTED | memory test results per bank (inferred) |
+| W6 | 0xFCA36 | debug | AX SI CS ZCSOAPDIT BX DI DS CX BP ES BRK DX SP SS IP; GO LINE STEP Bcyc BPon Boff ADDR | a CPU debugger screen: the registers, the flags, and keys to run, step and set breakpoints; entry not found (inferred) |
+| W7 | 0xFCBF7 | debug | REPNZ, REPZ, PUSHA … [BX+SI], ROLRORRCLRCRSHLSHR | an x86 instruction-name table, very probably the debugger's disassembler (inferred) |
+| W8 | 0xF65E0 | errors | No Flash ROM fitted!, ERROR - Flash ROM is not formatted!, Warning - Flash jumpers incorrectly set, Flash ROM format completed. | flash-card messages ([K4](#K4)) |
+| W9 | 0xC6475 | menu | DESTROY ALL FLASH ROM DATA ??, COPY FLASH SAMPLE TO WAVERAM?, Arrange FlashROM to do SAVE? (0xC71F0) | flash-card prompts ([file-formats M2](https://wiki.jamtronix.com/s3000xl/file-formats/index.md#M2)) |
+| W10 | 0xFD554 | menu | MIDI SONG PLAY, BAR BEAT TEMPO, LOAD MIDI-FILE (DOS-FD) (0xFD5CF) | the Standard MIDI File player ([file-formats M5](https://wiki.jamtronix.com/s3000xl/file-formats/index.md#M5)) |
+| W11 | 0xF9418 | test mode | MIDI NOTE TRANSMIT TEST | a page that sends a test note (inferred) |
+| W12 | 0xF6210 | status | ME-35T MIDI IN & OUT MUST BE CONNECTED! | a page that needs Akai's ME-35T trigger-to-MIDI unit attached (inferred) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

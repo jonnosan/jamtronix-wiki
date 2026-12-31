@@ -20,6 +20,28 @@ No list of versions and no image from Alesis was found.
 | W2 | Layout | reset and interrupt vectors from `0x0000`; power-on init and the main loop at `0x0124`; effect, parameter, page-layout and algorithm-name tables at `0x3000`–`0xAB06`, with the program-name table from `0xDD69`; application code (display, MIDI, panel, tests) from `0xAB07` | code |
 | W3 | Checksum | a 16-bit additive byte sum in the last two bytes, `0xFFFE`–`0xFFFF` (`CE F4` in 1.04), compared by the power-on ROM test; no signature | code |
 
+## Interesting strings
+
+From the 1.04 program EPROM ([R1](https://wiki.jamtronix.com/midiverb-4/sources/index.md#R1)); curated, not every string. Addresses are CPU addresses, which are
+the file offsets ([W1](#W1)). Messages are mostly fixed 24-character fields, one display line each (inferred), so
+several sit back to back with no terminator; program names are 8 characters at the start of each 26-byte program
+record. Rows use X because W is taken by the image-format table.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| X1 | 0xC88E, 0xC8A6 | credit | Software by David Simpao; Patches by Jeff Laity | a credits message; how it is shown: entry not found (inferred) |
+| X2 | 0x0070 | credit | David Simpao | the same name again, in the code just after the interrupt vectors |
+| X3 | 0xAEC8, 0xAF11 | version | ALESIS MIDIVERB 4; Software Version:   X.XX | the start-up name ([B1](#B1)) and the version screen, the X.XX filled in at run time (PROG + EDIT, noted under the power-on keys) |
+| X4 | 0xF7DC | test mode | 1:  ROM Test, 2:  RAM Test, 3:  LED Test, 4:  LCD Test, 5:  Switch/Encoder Test, 6:  MIDI In/Out Test, 7:  DSP RAM Test | the test menu's seven items ([K2](#K2), [T1](#T1)–[T7](#T7)) |
+| X5 | 0xF8E0 | test mode | Testing ROM...; Passed ROM Test; Failed ROM Test! … Passed DSP RAM Test | each test's progress and result lines ([T1](#T1)–[T7](#T7)) |
+| X6 | 0xFC11 | test mode | Encoder Clockwise, Encoder CounterClockwise, PROG Button, UTIL Button, STORE Button … D Button | what the switch and encoder test names as each control moves ([T5](#T5)) |
+| X7 | 0xBA48 | status | Receiving Sysex...; Transmitting Sysex...; !!! SYSEX DATA ERROR !!!; MIDI RECEIVE OVERFLOW! | SysEx and MIDI status messages (the last at 0xB5B5) |
+| X8 | 0xD04F, 0xD9C4 | menu | Auto Level: Press C (Ch1) or D (Ch2); Send MIDI Sysex: Buffer Table  All | Utility pages: input auto-level, and the bulk send ([U2](#U2)) |
+| X9 | 0x30FB, 0x4018 | parameters | PLATE REVERB; REVERB PAGE 1 PARAMETERS, REVERB DECAY TIME, INPUT LOWPASS FILTER … | names and parameter help lines in the effect tables ([W2](#W2)); the short labels beside them (Decay, LPF, PDly, PMix) are 6-character fields |
+| X10 | 0xDD69 | voices | Bypass, Classicl, Hardwood, VntgePlt, Rock Lez … Basilica | the program-name table ([W2](#W2)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/esi/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C11 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/esi/panel.json) | Front panel drawing from a photo of an ESI-32 |
 | C10 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/esi/hardware/index.md) | Tag line on single-source tables |
 | C9 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/esi/boot-and-firmware/index.md#Q4) | A lead for the model question |

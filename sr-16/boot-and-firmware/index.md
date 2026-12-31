@@ -9,6 +9,28 @@
 
 No list of versions or dates from Alesis was found. Alesis never published an image.
 
+## Interesting strings
+
+From 1.04 ([R1](https://wiki.jamtronix.com/sr-16/sources/index.md#R1)); curated, not every string. Addresses are the image's own (CODE from 0, [J3](#J3)).
+The display has two lines of 8 characters ([hardware P6](https://wiki.jamtronix.com/sr-16/hardware/index.md#P6)), so most texts are 8-character fields
+run together (`STEP xx PATTyy` is two); sound names are 8 characters, some with an extra byte before them that is
+not decoded.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x0003 | credit | *ALESIS* … (C)1990 | a maker's mark and copyright year near the start of the code |
+| W2 | 0xC66C | version, credit | Alesis  SR-16 (C)199O AlesisVERSION 1.04 | the sign-on and version ([B1](#B1), [V1](#V1)); the year is written with a letter O |
+| W3 | 0x5757 | test mode | TESTING RAM... ALL RAM OK, ERROR IN RAM, TESTING EPROM … LCD TEST, TAPE I/O TEST.., MIDI I/O TEST … OFFSET DAC | the factory self-test's messages ([K2](#K2)) |
+| W4 | 0xEA11 | test mode | TestTone | the last sound name, very likely the self-test's test tone (inferred) ([K2](#K2)) |
+| W5 | 0x377A | loader | UPDATE  EPROM, LOADING:PATT--, NOT SR16, TAPE TOOSLOW, TAPE TOOFAST, DATA MAYBE BAD | tape and dump load messages, among them "UPDATE EPROM", whose use is not traced ([U2](#U2), [J5](#J5)) |
+| W6 | 0x3571 | status | STEP xx PATTyy, CANT REC, COPY TO PATTyy, LOADING MIDI.., SEND OUT MIDI? … MEMORY xx% … TAPE OUT CANCEL | the pattern, song and backup messages; `xx`, `yy`, `zz` and `aaa` are filled in |
+| W7 | 0x5C7B | parameters | SOFT, MEDIUM, LOUD, FIXED1 … FIXED8 | 6-character choices: very likely the pads' dynamics settings (inferred) |
+| W8 | 0x7FDD | parameters | MULTI, SINGLE, GROUP1, GROUP2 | 8-character choices; what they set is not traced |
+| W9 | 0x8E05 | patterns | Rock 1 … Rock 7, HardRck1 … Techno 3, Reggae 1 … Polka, Latin 1 … Ballad 5 | the preset patterns' names; each is stored twice, after a byte that counts up from `@` |
+| W10 | 0xCD20 | voices | HonstKik, Honst Rm, Stab Kik … TrshySnr … Backwrdz … HiCannon … FireCrkr, Impact | the drum sound names ([hardware K1](https://wiki.jamtronix.com/sr-16/hardware/index.md#K1)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

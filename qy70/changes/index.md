@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C14 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/qy70/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C13 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qy70/panel.json) | Front panel drawing from photos of a unit |
 | C12 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/qy70/boot-and-firmware/index.md), [menu-map.md](https://wiki.jamtronix.com/qy70/menu-map/index.md) | Tag lines and sources for every table row |
 | C11 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/qy70/hardware/index.md) | What service-manual drawing was held |

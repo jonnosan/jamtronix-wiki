@@ -14,6 +14,31 @@
 | F8 | Build | a **debug build**: asserts with `__FILE__`, line and expression, `__func__` names, about 70 source files (`midi/`, `sequence/`, `song/`, `pattern/`, `program/`, `property/`, `page/`, `ui/`, `voices/`, `effects/`, `drivers/`, `file/`, `panel/`, `message/`, `tables/`, `utils/`) | code |
 | F9 | Hidden modes | the **application** has no test/factory/diagnostic mode (no such strings in the app image), but the **boot loader has a factory Diagnostics self-test menu** — hold `[2]+[3]` at power-up (see "Boot-loader diagnostics" below). The app's own hidden things are the power-on version page (B3) and three effect-edit pages no code can reach ([midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md)) | code; reported ([alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0)) |
 
+## Interesting strings
+
+From V1.02, the unpacked application image ([R3](https://wiki.jamtronix.com/sr18/sources/index.md#R3)); curated, not every string. Addresses are runtime
+addresses, found by mapping each boot-stream block to its runtime address ([J3](#J3)). Most texts are NUL-padded to
+4- or 8-byte slots; the LCD labels are 8 characters. The boot loader's own texts (diagnostics, download) are in the
+flash read, not in this image ([M1](#M1)–[M3](#M3), [T1](#T1)–[T12](#T12)). The page's other tables already use W
+and X, so rows here are Y.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| Y1 | 0x429DA0 | version | V1.02 | the application version, shown on the version page ([B3](#B3)) |
+| Y2 | 0x42527C | version | Akai, XR20, Alesis, SR18 | the two maker and product names, picked by the board's product strap ([hardware C5](https://wiki.jamtronix.com/sr18/hardware/index.md#C5)) |
+| Y3 | 0x425270 | debug | Assert | the halt screen's title when an assert fails ([F8](#F8)) |
+| Y4 | 0x403E24 | debug | effects\eqcomp.c:127 !p->UpdateBatch … about 800 such | assert texts: source file, line and expression of a debug build ([F8](#F8)) |
+| Y5 | 0x42529C | status | Initial heaps, SYSTEM, REINIT, Final heaps | the factory-reset screen ([B2](#B2)) beside two heap words, very likely debug output (inferred) |
+| Y6 | 0x42B124 | menu | VERSION, SOUNDROM; HIDDEN (0x426DB4) | the version page that SYSTEM SETUP at power-on opens ([B3](#B3)) |
+| Y7 | 0x426314 | controls | Pad1 … Pad12, Stop, Play, Rec, A, B, Fill, Mute, NotRep, Roll, TapTem, Copy, Erase, RecSet, SysSet, 0 … 9, <Page, Page>, Dec, Inc … Count, Start | names of every panel key and the two footswitches; what shows them is not traced |
+| Y8 | 0x42B524 | menu | MIDI CH, DRUM IN, DRUM OUT, CLOCK IN, CLOCKOUT, MIDITHRU, PRG CHNG, BACKLITE, BATT LVL, LO BATT, MEM FREE, SEND OUT, SYSTEM SETUP | the System Setup pages ([menu-map S75](https://wiki.jamtronix.com/sr18/menu-map/index.md#S75)) |
+| Y9 | 0x42B6E0 | parameters | REVERB, RVB LVL, RVB HPF, RVB LPF, RVB TIME, RVB DAMP, RVB WDTH, RVBNERLY, RVBNCOMB, RVBNAPF, RVB GATE … COMPRESS, CMP THR … EQ1 FRQ … EQ4 GAIN | the effect-edit labels, among them those of the hidden reverb, compressor and EQ pages ([midi-undocumented X11](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md#X11)) |
+| Y10 | 0x42B258 | parameters | FIXED1 … FIXED8, MEDIUM | pad velocity choices ([file-formats T15](https://wiki.jamtronix.com/sr18/file-formats/index.md#T15)) |
+| Y11 | 0x403F38 | errors | FAILED, ABORTED, TIMEOUT, BAD DATA, NOT SUPP, TOO MANY, MEMORY … SONG TOO, VERSION, CANNOT | 8-character error words |
+| Y12 | 0x427FB4 | debug | OnPropetySysEx | a SysEx handler's name, in the maker's spelling ([midi-undocumented](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md)) |
+
 ## Boot sequence
 
 The boot loader isn't in the update file; the application's own start-up was read from the code (runtime

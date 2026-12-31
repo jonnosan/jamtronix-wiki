@@ -22,6 +22,30 @@ A boot program in EPROM, and the system (OS) on disk, loaded into RAM at every s
 | V14 | S-760 boot monitor 1.11, peripheral set-up | the same I/O map as the OS and 1.01's surviving code ([hardware.md](https://wiki.jamtronix.com/s-700/hardware/index.md#chips)): LCD and panel `0xf000`–`0xf012`, the uPD765-class FDC `0xe400`–`0xe41c`, the disk gate array `0xe000`/`0xe002`, the MB89352-class SCSI `0xe800`–`0xe81e`, voice registers `0xc000`/`0xc002`/`0xc006`, and further ones at `0xd010`/`0xd012` and `0xdc00`–`0xdc0a`, the framebuffer `0xf800`/`0xf802` | code |
 | V15 | S-760 boot monitor 1.11, banking | **no bank or memory-map latch**: every absolute store in the 32 KB image lands on CPU registers, the `0x100`-page dispatch and UART words, RAM or the I/O above. With the OS also writing none ([V10](#V10)), the S-760 has no hardware code banking: the large OS runs by software overlays ([hardware.md](https://wiki.jamtronix.com/s-700/hardware/index.md#memory-map)) | code; the overlay model inferred from the absence |
 
+## Interesting strings
+
+From the S-760 System 2.24 floppy image ([R1](https://wiki.jamtronix.com/s-700/sources/index.md#R1)) and the boot monitor 1.11 ([R3](https://wiki.jamtronix.com/s-700/sources/index.md#R3)); curated,
+not every string. Rows marked "image" give offsets in the 1.44 MB floppy image, as [V8](#V8) and [B16](#B16) do; rows
+marked "1.11" give the monitor's CPU addresses, which equal its file offsets ([V12](#V12)). Screen texts are padded
+with spaces and ended by a zero byte.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | image 0x0020 | version, credit | S-760 System Disk    Ver. 2.24, Copyright   Roland | the volume header's text ([V8](#V8)) |
+| W2 | image 0x97665 | version, credit | S-760 System  Ver. 2.24, Copyright  Roland | the OS's own version text; where it is shown not traced (inferred: a start or info screen) |
+| W3 | image 0xAC932 | version | S-760 Formatted Disk, S-760 Sound Disk, S-760 Backup Disk, SYS-772 HardDisk Sys … Ver. 2.24 | header texts for the disks the OS formats and saves (inferred) |
+| W4 | image 0xB98D6 | version | SYS-772 HardDisk Sys Ver. 2.15 | an older version's header text left in the image (inferred) |
+| W5 | 1.11 0x64A6 | version | S-760 Monitor Ver. 1.11, Hello, I am a Monitor. | the boot monitor's name and a greeting ([V12](#V12)); where the greeting is shown not traced |
+| W6 | 1.11 0x6302 | loader | RolandVer. 1.116 | 1.11's EEPROM signature; 1.01's is `RolandVer. 1.016` ([B15](#B15)) |
+| W7 | 1.11 0x6575 | loader | Please Insert System Disk, Not S-760 System Disk !, System Loading, Floppy Disk Read Error, SCSI Scanning, System Loading from SCSI, SCSI Comunication Error | the monitor's boot screens ([B12](#B12)) |
+| W8 | 1.11 0x2918 | test mode | Self Check Mode : waiting for MIDI, RAM Check [0000], Peripheral Check, Now Initializing; Check Memory  OK! / NG! (0x67F0) | the self check ([B14](#B14)) |
+| W9 | 1.11 0x727C | menu | >>Setup Menu<<, "Press [EXIT] for Booting", 1.Self SCSI ID, 2.Boot Drive, 3.Controller, 4.LCD Contrast, 5.TV System; Panel+LCD, Mouse+CRT, RC100+CRT; NTSC, PAL | the Setup Menu ([B15](#B15)); 1.11 lists a fifth item, the TV system |
+| W10 | image 0xBB400 | menu | !! Hacker Mode Enable !!, Perform, Patch, Partial, Sample, Disk, System | Hacker Mode and its full menu ([B16](#B16)) |
+| W11 | image 0xA3949 | test mode | Analog Input Monitor, Module Monitor (0x92E74), MIDI Monitor (0x8FA8E), Tapestreamer Check (0xB95AB) | the OS's read-only check pages ([B16](#B16)) |
+| W12 | image 0xB8F7F | errors | SPC Hardware Error, Target ID Error, Self ID Error, Phase Error … Version Error, HD MODE ERROR, CD MODE ERROR, Save System Error | disk and SCSI error messages |
+
 ## Boot sequence
 
 | ID | Step | Tag |

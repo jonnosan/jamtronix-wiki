@@ -34,6 +34,26 @@ All rows: code (the LDR block headers).
 
 The debug build carries `__FILE__`/line asserts, so the source paths (`..\src\uquest\...`) name the modules.
 
+## Interesting strings
+
+From V1.01 ([R2](https://wiki.jamtronix.com/studio-bridge/sources/index.md#R2)); curated, not every string. Addresses are run addresses in the SDRAM application
+block, after the byte substitution is undone ([F4](#F4), [J6](#J6)); the raw file shows none of this text.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x001D5588 | version | TASCAM Studio Bridge | the product name; also `Model:Studio Bridge` at 0x001AFC08 on the test mode's VERSION screen |
+| W2 | 0x00116338 | updater | PROGRAM UPDATE, No Update File, F/W UPDATE, COMPLETE, PLEASE POWER OFF | the SD-card update screens ([K2](#K2), [U1](#U1)) |
+| W3 | 0x001B03C0 | test mode | TEST MODE | the factory test mode's title ([K1](#K1)) |
+| W4 | 0x001AF188 | test mode | AUDIO1, AUDIO2, VOLUME, CARD, SWITCH, VERSION, MIDI, TEST MENU | some of the test menu's item names ([T1](#T1)–[T11](#T11)) |
+| W5 | 0x001AF254 | test mode | Hello world! | the MIDI check's test message: sent out, and the 13 bytes received are compared with it ([T11](#T11)) |
+| W6 | 0x001AFBA0 | test mode | VERSION Check, Dest :%02d, SN:%s, [REC]:DistClear, DistClear Done ! | the VERSION screen ([T10](#T10)); REC there zeroes two stored values and saves them. What "Dist" stands for is not known (inferred) |
+| W7 | 0x001AF59C | test mode | RTC Check, [REC]:D/T Startup | the clock test ([T6](#T6)) |
+| W8 | 0x001BE3D9 | loader | CREATED BY: Diamond Deployment Tool 3.4, CREATION DATE: Wed Sep 16 14:23:42 2015, LCMXO2-2000ZE, …DR-800D_CPLD.jed | the header of an embedded Lattice MachXO2 programming image; a second one at 0x001C3F19 is dated Fri Sep 18 21:22:07 2015. The project name points to a CPLD design carried over from another TASCAM product (inferred) |
+| W9 | 0x001D4115 | loader | SSPI Embedded(tm) V%s 2012 | Lattice's slave-SPI programming library, so the firmware can program that CPLD itself (inferred) |
+| W10 | 0x00139900 | parameters | MAKER, MODEL, FW VER., LATITUDE, LONGITUDE, SOURCE, INPUT LV, LOW CUT, LIMITER, … AD FILTER | recorded-file metadata field names (a `bext` tag sits nearby), with GPS fields the unit has no use for: code shared with TASCAM's field recorders (inferred) |
+
 ## Boot sequence
 
 The boot ROM/loader (not in the file) loads the LDR blocks, then the application runs. Early in init the firmware

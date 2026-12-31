@@ -10,6 +10,29 @@ From the Plus OS EPROM read off line. **Nothing here has been tried on a unit.**
 | F2 | Image format | a raw 8051 image, 65,536 bytes, no header. **The archived dumps are scrambled**: address bits A0–A7 are reversed, data bits are straight. Byte `a` of the program is at `(a & FF00h) \| bit-reverse(a & FFh)` in the file. The last two bytes are a checksum: 01FEh plus the sum of bytes `0x0000`–`0xFFFD`, high byte first | code |
 | F3 | Builds read | 2.03, and one labelled v2.00 that shows `NUMBER: 2.01`. Most bytes differ in place because code was inserted and everything after it moved. The page lists, the power-on buttons and the 90 factory programs are the same; the scrolling credits of 2.01 are blank in 2.03. SHA-256 in [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md) | code |
 
+## Interesting strings
+
+From 2.03 put in order ([B1](https://wiki.jamtronix.com/quadraverb/sources/index.md#B1), [F2](#F2)); curated, not every string. Addresses are 8051 code
+addresses in the ordered image; W2 is from the 2.01 build ([B2](https://wiki.jamtronix.com/quadraverb/sources/index.md#B2)), also in order. Screens are
+32-character templates, the display's two 16-character lines one after the other, with `x` where a value goes.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x11D9 | version, credit | ALESIS QUADRAVERB Plus (C) 1989 ALESIS CORPORATION SOFTWARE VERSION NUMBER: 2.03 | the start-up screens ([B6](#B6)) |
+| W2 | 0x153B (2.01) | credit | SOFTWARE BY: FAST FORWARD DESIGNS-- MARCUS RYLE, MICHEL DOIDIC, CAROL NAKAHARA HARDWARE BY: ALESIS-- KEITH BARR, ALAN ZAK PRODUCT MANAGER: ROB BARRETT | the scrolling credits of 2.01; in 2.03 the same bytes are spaces ([F3](#F3)) |
+| W3 | 0xC27D | test mode | QUAD DIAGNOSTICS, TESTING RAM..., ALL RAM OK, ERROR IN RAM, TESTING EPROM..., ERROR IN EPROM, EPROM OK, LED TEST, MIDI IN/OUT TEST, MIDI I/O ERROR | the self-test's screens ([K3](#K3), [T1](#T1)–[T4](#T4)) |
+| W4 | 0x0097 | errors | MIDI INPUT BUFFER OVERFLOW | a MIDI receive error |
+| W5 | 0x063D | status | BASIC PROGRAM | the name of the default edit buffer ([K1](#K1), [menu-map H4](https://wiki.jamtronix.com/quadraverb/menu-map/index.md#H4)) |
+| W6 | 0x5AEF | algorithms | CONFIGURATION: EQ~PCH~DL~REVERB, LEZLIE~DL~REVERB, GRAPHIC EQ~DELAY, 5BAND EQ~PCH~DLY, 3 BAND EQ~REVERB, RING~DL~REVERB, RESONATOR~DL~REV, SAMPLING | the eight configurations, 16 characters each |
+| W7 | 0x3CE3 | algorithms | REVERB TYPE: PLATE 2, ROOM 2, CHAMBER 2, HALL 2, REVERSE 2 | the reverb types |
+| W8 | 0x4DA9 | algorithms | PITCH MODE: MONO CHORUS, STEREO CHORUS, MONO FLANGE, STEREO FLANGE, PITCH DETUNE, PHASE SHIFTER | the pitch block's modes |
+| W9 | 0xC80F | status | SAMPLING........, WAITING FOR AUDIO THRESHOLD, PUSH EQ TO TRIG.SAMPLE PLAYBACK, SAMPLING ABORTED | the sampling configuration's screens |
+| W10 | 0x5729 | menu | MIDI CHANNEL:, MIDI PROGRAM CHANGE:, PROGRAM TABLE, MIDI THRU, SYSEX ENABLE, SEND MIDI PROG: xx TO yy, FOOTSWITCH RANGE | the MIDI pages |
+| W11 | 0x5A30 | menu | RECALL ALESIS PROG xx INTO yy, RECALL ALL 90 ALESIS PROGRAMS | restoring factory programs from the menu |
+| W12 | 0xD368 | voices | EQ+CRS+DLY+RVB, PRE EQ REVERB, POST EQ REVERB, GATED REVERB, … Concert Hall 1, … KINGS CHAMBER, … BRITELITE GATE, MEAN GATE | the factory program names, 14 characters in each 128-byte program ([J6](#J6)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

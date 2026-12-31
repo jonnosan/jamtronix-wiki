@@ -12,6 +12,28 @@ Squarp publishes every PyraOS as one file, `PyraOs.bin`, on its
 | F3 | It doesn't hold the boot loader; that is a separate 64 KB at `0x08000000`, **Boot7 V1.32** (a debug build), which holds the SD updater below (its strings `PyraOs.bin`, `UPLOAD.BIN`, `PYRAOS FOUND`, `ERASE ERROR`, `FLASH ERROR`, `SET VERSION`, `VERSION ERROR`, `ERROR NO SDCARD`, `JUMP ERROR`; what `UPLOAD.BIN` is for was not traced). It is not in any update file; it was read from the running unit over the monitor in our [PyraOS patch](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m6/index.md) | inferred (that it's separate); measured 17 Dec 2026 (the dump) |
 | F4 | It is a debug build: checks that fail name their source file, so the program's structure is easy to follow | code |
 
+## Interesting strings
+
+From PyraOS 4.03 ([B1](https://wiki.jamtronix.com/pyramid/sources/index.md#B1)); curated, not every string. Addresses are the CPU's: file offset plus the
+load base `0x08010000` ([J2](#J2)). The boot loader's own words are in [F3](#F3).
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x08088054 | USB | Pyramid MIDI USB, Squarp Instruments | the USB device's product and maker names ([hardware H6](https://wiki.jamtronix.com/pyramid/hardware/index.md#H6)) |
+| W2 | 0x08089010 | version | Hardware: %d, pyraos version: %d@%02d, used memory: | the INFO page's first lines ([menu-map S141](https://wiki.jamtronix.com/pyramid/menu-map/index.md#S141)) |
+| W3 | 0x080843B8 | debug | …/Code/pyramid/FreeRTOS8.2.0/portable/MemMang/heap_4.c, …/User_Program/Effects/Arpeggiator.c, …/SdCard/SD_save.c, …/HMI/screen_functions.c | the build's source paths, named by failed checks ([F4](#F4)); the program runs on FreeRTOS 8.2.0 |
+| W4 | 0x08084664 | errors | FATAL ERROR, HardFault, MemManage, BusFault, mallocfailed | the crash screen's words for the processor's faults and a failed allocation (inferred) |
+| W5 | 0x080851D0 | debug | Led_Loop, Core_Loop, IHM_Loop, Screen_Loop | the names of the four FreeRTOS tasks (inferred) |
+| W6 | 0x08083FF8 | test mode | PRESS AND LIGHT 8 MENU PADS, PRESS THE 6 ENCODERS, SLIDE AXIS XY, INCLINE PYRAMID BACK, <MIDI IN >MIDI A, <CV IN >ENV OUT, PLUG PEDAL, PYRAMID FULLY OPERATIONAL | the self-test's prompts, in step order ([B4](#B4), [V1](#V1)–[V8](#V8)) |
+| W7 | 0x080850E4 | test mode | TOUCH TO VERIFY..., ERROR PROX THRESHOLD, ERROR TOUCH VALUE, REINIT TOUCHPAD... | touchpad set-up checks and their errors |
+| W8 | 0x08084300 | test mode | CALIBRATION, rotate the menu encoder, to calibrate a precise, 1:000V C1 note … 5:000V C5 note, SAVED, please restart pyramid | the CV calibration ([B3](#B3)) |
+| W9 | 0x080846E0 | status | 0://PYRA_, 0:/autoload.pyr, /core.pyr, /track%02d.mid, /CC_track%02d.mid, /FX_track%02d.pyr | the card's file names ([file-formats](https://wiki.jamtronix.com/pyramid/file-formats/index.md)) |
+| W10 | 0x08084BBC | parameters | Seq_Mode, Track_Bank, … Pyramid_Channel_In, Ignore_CC, … Din_Sync_Type, … CV_in_tuning, CV_out_tuning, … Analog_Sync | the keys of the settings copy in `core.pyr` ([file-formats C1](https://wiki.jamtronix.com/pyramid/file-formats/index.md#C1)) |
+| W11 | 0x080856A0 | algorithms | quantizer, arpeggiator, harmonizer, randomizer, equalizer, … swing, delay, scale, note2cc, chance | the track effects (FX) |
+| W12 | 0x080882AC | menu | pyramidi, assign note to, transpose note, omni mode, … led brightness, accelerometer, analog in, analog out, ram memory, pyraos version, hardwr version | the SETTINGS pages' lines ([menu-map S71](https://wiki.jamtronix.com/pyramid/menu-map/index.md#S71)–[S147](https://wiki.jamtronix.com/pyramid/menu-map/index.md#S147)) |
+
 ## Boot sequence
 
 The boot loader runs first (the update below is its work), then PyraOS. PyraOS checks the panel early on, and a held
