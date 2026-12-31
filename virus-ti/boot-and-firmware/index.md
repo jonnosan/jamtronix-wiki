@@ -24,6 +24,25 @@ in it.
 The whole container decodes and re-packs to the same bytes (code). The container format and loader are also
 implemented in [Gearmulator](https://github.com/dsp56300/gearmulator) (reported).
 
+## Interesting strings
+
+From the `vti` DSP boot image of OS 5.1.7.00 ([T3](#T3)); addresses are byte offsets in that 1 MiB image. The
+panel's texts are in this DSP image, so the menus very probably run on the DSP (inferred). Curated, not every
+string; each text's first character in the image is a length or code byte, left out here.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x0002D | version | B5.1.7.00 | the OS version |
+| W2 | 0x503C0 | build | 13:32:50 11.01.2013 Friday | the build stamp: 11 January 2013 |
+| W3 | 0x508FC | credit | www.access-music.de; (C)ACCESS MUSIC (at 0xE788D, after another time stamp) | the maker |
+| W4 | 0x5084F | status | Virus Control, Memory Protect enabled, Starting up Virus Control..., Clock problem at SPDIF Input, function not available yet, Configuring Virus TI, Syncing Patches | the status messages for the computer link and the panel |
+| W5 | 0x5055F | updater | Install update?, Import complete, ...please wait, Writing OS Update | the update and import messages |
+| W6 | 0x050F3 | diagnostic | DSP not booted! | the start-up check of the DSPs |
+| W7 | 0x68EFC | menu | Hidden Pages, Knob Behavior, TESTPAGE, Menu Behavior | page titles in the same list as the setup pages; what Hidden Pages and TESTPAGE show was not traced |
+| W8 | 0x68FAC | menu | Copy From RAM Bank, To ROM Bank, Type of SysEx dump, Transmit... | the bank copy and dump pages |
+
 ## Boot sequence
 
 | ID | Step | Tag |
