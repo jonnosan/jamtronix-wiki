@@ -91,9 +91,12 @@ The layout is from the code; all 64 patterns of the unit examined decode with it
 
 ### Test mode (`50 01`)
 
-On entry it writes a short test string to unused EEPROM (0x3FC0), reads it back and reports `A3 <1 = passed> 00` [code],
-then the three analogue controls; after that panel events go to USB as
-polyphonic-aftertouch messages. Measured on a unit, 15 Dec 2026.
+On entry it runs an EEPROM read-back self-test: it takes a fixed 19-byte pattern (the string
+`metalorAfoxmailDcom`, see [interesting strings](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md#interesting-strings)), flips one byte at a
+pseudo-random position — so a stale cell cannot pass the check — writes the 19 bytes to unused EEPROM (0x3FC0),
+reads them back, compares, restores the original byte, and reports `A3 <1 = passed> 00` [code]. It then reports the
+three analogue controls; after that panel events go to USB as polyphonic-aftertouch messages. Measured on a unit,
+15 Dec 2026.
 
 | ID | Message | Control | Tag |
 |---|---|---|---|

@@ -57,6 +57,15 @@ regions), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumen
 | J5 | Where to start | the flash-protection check `0x080077A0` ([B2](#B2)); the calibration message `0D` at `0x0800AB20` ([T15](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#T15)); the factory-jig calibration routine `0x08003144` ([T16](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#T16)); the reset function pointers in RAM at `0x20000008` and `0x2000001C` used by `03 30` ([U4](#U4)) | code |
 | J6 | Traps | the payload packing is one nibble per wire byte, not a seven-into-eight packing: every other decoding gives noise; the loader (`0x08000000`–`0x080027FF`) is in no update file and a unit's flash can't be read once it has booted ([B2](#B2)), so calls below `0x08002800` go nowhere; 1.3.7 reads a strap pin and picks one of two tables ([B3](#B3)), 1.2.6 doesn't | code |
 
+## Interesting strings
+
+The decoded application image holds **one** printable string; the USB device descriptor's text (manufacturer,
+product) is not among them, so it lives in the loader (`0x08000000`–`0x080027FF`), which no update file carries.
+
+| ID | Address | Text | What it is | Tag |
+|---|---|---|---|---|
+| S1 | `0x08003884` | `metalorAfoxmailDcom` | The 19-byte fixed pattern the test-mode EEPROM read-back self-test writes to 0x3FC0 and reads back ([test mode](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#test-mode-50-01)). Literal bytes (`A` = 0x41, `D` = 0x44), used only as recognisable test data; it reads like an obfuscated developer address `metalor@foxmail.com` (foxmail.com is a Tencent webmail). The image's only reference is the self-test | code |
+
 ## Open questions
 
 | ID | Question |
