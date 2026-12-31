@@ -36,7 +36,7 @@ Solid arrows carry sound, dotted arrows control.
 
 ### Physical: chips and sockets
 
-The dry signal stays analogue; the reverb is made in one SHARC between the converters. No unit has been opened, so only the parts the maker names are shown: the order of the analogue stages is inferred.
+The dry signal stays analogue; the reverb is made in one SHARC between the converters. The digital parts are as read on a board (measured 31 Dec 2026); the order of the analogue stages is inferred.
 
 ```mermaid
 flowchart LR
@@ -84,7 +84,7 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| H1 | DSP | an Analog Devices **SHARC**, 366 MHz, quoted as 2.4 GFLOPS peak ([product page](https://www.strymon.net/product/bigsky/), [Strymon: DSP anyway](https://www.strymon.net/dsp-anyway/)); the part number is not given | documented |
+| H1 | DSP | an Analog Devices **SHARC ADSP-21369** (marked ADSP-21369 KSWZ-5A, a 208-lead LQFP; the 2136x family), quoted by Strymon as 366 MHz and 2.4 GFLOPS peak ([product page](https://www.strymon.net/product/bigsky/), [Strymon: DSP anyway](https://www.strymon.net/dsp-anyway/)) | measured 31 Dec 2026 (the part); documented (speed) |
 | H2 | Converters | 24-bit, 96 kHz A/D and D/A | documented |
 | H3 | Dry path | analogue, never converted; global choice of relay true bypass or analogue buffered bypass | documented |
 | H4 | Audio I/O | two high-impedance inputs (1 MΩ), two outputs (100 Ω), maximum input +8 dBu, S/N 115 dB | documented |
@@ -95,9 +95,16 @@ None known.
 
 ## Chips
 
-None identified. Whether the SHARC is an ADSP-214xx part (the family the [roblg/ghidra-sharc](https://github.com/roblg/ghidra-sharc)
-Ghidra module covers) or an earlier SHARC generation is open. The boot loader's two firmware banks (see [boot-and-firmware.md](https://wiki.jamtronix.com/bigsky/boot-and-firmware/index.md))
-point to a flash memory holding two images (inferred).
+As read on one board, Damage Control X110-0020 Rev F (measured 31 Dec 2026).
+
+| ID | Part | Role | Address | Tag |
+|---|---|---|---|---|
+| CH1 | Analog Devices ADSP-21369KSWZ-5A, 208-lead LQFP | the SHARC DSP: the whole program, audio and control ([H1](#H1)); reset is pin 202 | — | measured 31 Dec 2026 |
+| CH2 | Alliance AS4C16M16SA-6TCN SDRAM, 256 Mbit (16 M × 16), U12 | working memory the program runs from after boot; holds no firmware | — | measured 31 Dec 2026; inferred (its use) |
+| CH3 | 8-pin SOIC at U4, beside the DSP, part not read | very likely the SPI boot flash that holds the firmware banks: the ADSP-2136x has no flash of its own and usually boots from SPI | — | measured 31 Dec 2026 (position); inferred (role) |
+| CH4 | 6N138 optocoupler, U6 | MIDI IN | — | measured 31 Dec 2026 |
+| CH5 | AD5207 digital potentiometers, U22, U23 | analogue side, under digital control | — | measured 31 Dec 2026; inferred (use) |
+| CH6 | unpopulated 14-pin 0.1-inch header, H1/S1, beside the DSP | the Analog Devices JTAG emulator header (its layout) | — | measured 31 Dec 2026 (header); inferred (JTAG) |
 
 ## Memory map
 
