@@ -26,7 +26,7 @@ That the factory OS of the first units was older than 1.6 follows from the sampl
 |---|---|---|
 | B1 | the setup functions (MIDI and record switches, MIDI learn) are kept through power-off | documented |
 | B2 | the version shows on Shift + Setup, step 16: one lit step of 1–6 for the whole number, one of 7–16 for the decimal (steps 1 and 7 mean 1.0) | documented |
-| B3 | the OS image carries its own Cortex-M vector table at `0x080001E0`, after 480 zero bytes: stack top `0x2000A000` (the end of the STM32F303's 40 KB RAM), reset `0x08012FC5`; it has no flash-writing code, and a separate loader, not in the update file, writes updates | code (1.63: the table); reported ([francoisromain/tanzmaus-specs](https://github.com/francoisromain/tanzmaus-specs/blob/main/reverse/firmware.md): the loader) |
+| B3 | the OS image carries its own Cortex-M vector table at offset `0x1E0`, after 480 zero bytes, a place the CPU's table register can't point to directly, so it is very probably copied at start-up: stack top `0x2000A000` (the end of the STM32F303's 40 KB RAM), reset `0x08012FC5`; it has no flash-writing code, and a separate loader, not in the update file, writes updates | code (1.63: the table); inferred (the copy); reported ([francoisromain/tanzmaus-specs](https://github.com/francoisromain/tanzmaus-specs/blob/main/reverse/firmware.md): the loader) |
 
 By B2, a unit on 1.6x shows steps 1 and 13; the second decimal cannot be shown (inferred).
 
