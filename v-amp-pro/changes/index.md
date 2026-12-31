@@ -7,4 +7,5 @@ One row per change: the date, the file (a link, with `#section` if it is one par
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C2 | 1 Jan 2027 | [boot-and-firmware.md](https://wiki.jamtronix.com/v-amp-pro/boot-and-firmware/index.md#firmware-images) | DSP program: no download path, 24-bit data block, boot source |
 | C1 | 1 Jan 2027 | All files | First published |

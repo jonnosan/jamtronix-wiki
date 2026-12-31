@@ -8,7 +8,7 @@
 | V2 | BASS V-AMP PRO | build 1.09, 10 Jul 2003, one 128 KB Holtek HT27C010 labelled LX1BPRO V1.09: two 64 KB banks for the 80C32, the program in the first, the factory presets in the second | code; reported (chip and label) |
 | V3 | Packing | **plain**: the reset vector is an 8051 long jump and the strings read straight from the dump. The data lines are not crossed as on the [DSP1000P](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md) family's EPROMs; swapping bits 3 and 4 spoils the strings | code |
 | V4 | One codebase | the two builds share start-up, interrupt layout, MIDI parser and SysEx grammar, at other addresses | code |
-| V5 | The DSP's program | in neither image: the V-AMP PRO's 64 KB is 8051 code and tables almost to the top (`0xFFD8`), with no loop that sends a DSP program; the BASS's second bank holds the factory presets and other data that does not decode as DSP code | code (the absence); inferred (where it is) |
+| V5 | The DSP's program | in neither image, and the 80C32 never sends one: every write to the DSP's serial host port is a short fixed frame with no streaming loop, and no external-memory address is written in bulk (code). The V-AMP PRO's 64 KB holds 8051 code plus data: an 8.4 KB block at `0x2F01`–`0x5001` with no instructions in it, whose bytes read as signed 24-bit values (code), most likely cabinet responses or amp-model coefficients for the DSP (inferred), the preset table and small tables. The BASS's second bank holds the factory presets and other data that does not decode as DSP code (code). So the DSP56364 starts its program from its own memory, a serial EEPROM or on-chip ROM (inferred, not pinned) | code (the absence); inferred (where it is) |
 
 ## Interesting strings
 
@@ -56,7 +56,7 @@ No test, diagnostic or service words appear in either image.
 
 | ID | Question |
 |---|---|
-| Q1 | Where the DSP56364's program lives: a serial memory on its host interface is the likely place |
+| Q1 | Where the DSP56364's program lives: a serial EEPROM on its host interface or the chip's own ROM. On a unit, the [`7E` memory read](https://wiki.jamtronix.com/v-amp-pro/midi-undocumented/index.md#X9) of the running DSP could help tell |
 | Q2 | What the start-up register writes over P1.5 set up |
 | Q3 | Which port line switches the BASS's banks |
 | Q4 | Whether a test mode exists after all, on a key the code reads only late in start-up |
