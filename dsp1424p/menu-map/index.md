@@ -17,6 +17,7 @@ Nothing was watched on a unit.
 | C7 | PRESET | shows the preset; again to choose one; a third time stores; starts a dump | program change; CC 86 | documented |
 | C8 | Jog wheel | values and presets | none | documented |
 | C9 | POWER | on and off; does not disconnect the mains | none | documented |
+| C10 | MAX. OUT LEVEL | the output ceiling, Max. Out Level | CC 70 | documented (the key's label); its function inferred from the name |
 
 ## Overview
 

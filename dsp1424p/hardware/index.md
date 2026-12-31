@@ -1,8 +1,9 @@
 # Behringer Ultramizer Pro DSP1424P: hardware
 
-No service manual, schematic or board photo was used. Connectors and specifications are from the
-[user's manual](https://www.manualsdir.com/manuals/55236/behringer-dsp1424p.html); what is inside is inferred from its
-relatives.
+No service manual or schematic was used. Connectors and specifications are from the
+[user's manual](https://www.manualsdir.com/manuals/55236/behringer-dsp1424p.html); the chips from the notes and board
+photo that came with the community dump of the program EPROM ([B1](https://wiki.jamtronix.com/dsp1424p/sources/index.md#firmware-builds-read)), and the
+memory map from its code.
 
 ## I/O
 
@@ -31,14 +32,17 @@ Solid arrows carry sound, dotted arrows control.
 
 ### Physical: chips and sockets
 
-Analogue to the converters, digital between them. The controller and DSP are not identified; the boxes marked
-"as DSP1000P" are a guess from the shared MIDI menu and sample rate.
+Analogue to the converters, digital between them. The controller and DSP are named in the dump's notes; the links
+between them are read from the code.
 
 ```mermaid
 flowchart LR
   ins([Inputs L, R]):::ext --> pre["servo-balanced input, 4580 op-amps"]:::ana --> adc["24-bit sigma-delta ADC"]:::conv
-  adc --> dsp["24-bit DSP, 46.875 kHz (as DSP1000P?)"]:::dig --> dac["24-bit DAC"]:::conv --> outs([Outputs L, R]):::ext
-  panel([keys, jog wheel, MIDI]):::ext -.-> mcu["controller, EPROM (as DSP1000P?)"]:::dig
+  adc --> dsp["TI TMS57002 DSP, 46.875 kHz"]:::dig --> dac["24-bit DAC"]:::conv --> outs([Outputs L, R]):::ext
+  dram["HY514400A DRAM"]:::dig -.- dsp
+  panel([keys, jog wheel, MIDI]):::ext -.-> mcu["Philips 80C32"]:::dig
+  rom["HT27C256 program EPROM"]:::dig -.-> mcu
+  eep["serial EEPROM, 1 KB: presets"]:::dig -.- mcu
   mcu -.-> dsp
   mcu -.-> led["2½-digit LED display, meters"]:::dig
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
@@ -85,9 +89,9 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | Controller | not identified; by the shared MIDI menu, very probably the DSP1000P's kind of 8051-family part | inferred |
-| P2 | DSP | a 24-bit DSP the manual calls dual-engine; part not named; 46.875 kHz is the DSP1000P's TMS57002 rate | documented; inferred (the relation) |
-| P3 | Memory | 50 user presets | documented |
+| P1 | Controller | Philips 80C32, the ROM-less 8051: all its code is in the external EPROM | reported (the dump's notes); code |
+| P2 | DSP | Texas Instruments TMS57002, the DSP1000P's DSP, run at the same 46.875 kHz | reported (the dump's notes); documented (the rate) |
+| P3 | Memory | 50 user presets, in a 1 KB serial EEPROM | documented (the count); code (the EEPROM) |
 | P4 | Display | 2½-digit LED display with unit LEDs and gain-reduction bars | documented |
 | P5 | Audio | 20 Hz–20 kHz ±3 dB; over 94 dB unweighted noise figure | documented |
 
@@ -95,14 +99,26 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | controller, not identified | panel, MIDI, presets | — | inferred |
-| H2 | DSP, not identified | the processing | — | documented (a 24-bit DSP) |
-| H3 | 4580 op-amps | analogue stages | — | documented |
+| H1 | Philips 80C32 | panel, MIDI, presets, DSP set-up | — | reported (the dump's notes); code |
+| H2 | TI TMS57002 | the processing | in the `0x80xx` window (below), split not decoded | reported (the dump's notes); code (the window) |
+| H3 | HY514400A DRAM, 70 ns | memory for the TMS57002 | — | reported (the dump's notes) |
+| H4 | Holtek HT27C256, labelled DSP1424P Ver1.3, in a socket | the 80C32's program, 32 KB | code `0x0000`–`0x7FFF` | reported (the dump's notes and photo) |
+| H5 | serial EEPROM, 1 KB | presets and settings | I²C on P3.4 (data), P3.5 (clock) | code; the part not identified (an 8-pin chip beside the EPROM, IC13, is a candidate: inferred) |
+| H6 | 4580 op-amps | analogue stages | — | documented |
 
 ## Memory map
 
-Not known.
+| ID | Range | What | Tag |
+|---|---|---|---|
+| A1 | code `0x0000`–`0x7FFF` | the EPROM: code from `0x0000`, tables toward the top (`0x7C00`–`0x7CFF` a 256-byte lookup, [S1](https://wiki.jamtronix.com/dsp1424p/boot-and-firmware/index.md#S1)); data bits 3 and 4 crossed | code |
+| A2 | vectors | reset `0x1A29`, external interrupt 0 `0x19E0`, timer 0 `0x18FC`, external interrupt 1 and timer 1 `0x1A1A`, serial (MIDI) `0x573D` | code |
+| A3 | external `0x8000`–`0x80FF` | the peripheral window: P2 is set to `0x80` once at reset and every `MOVX @R0`/`@R1` lands here; the LED display, the TMS57002 and latches, split not decoded. Reset writes `0x7F` to `0x8020` | code |
+| A4 | internal RAM `0x78`, `0x79` | the basic channel and the channel-match mask | code; that Omni clears the mask inferred |
+| A5 | internal RAM `0x80`–`0x9F` | the 32-byte MIDI receive ring | code |
+| A6 | internal RAM `0xA0`–`0xA7` | the 8-byte MIDI send ring | code |
+| A7 | internal RAM `0xA9`–`0xBF` | the parameter slots the controllers 70–87 set | code |
+| A8 | I²C EEPROM `0x000`–`0x3FF` | presets and settings, read by the routines at `0x2D3D`–`0x2DED` | code |
 
 ## Sources
 
-The user's manual only. Full list in [sources.md](https://wiki.jamtronix.com/dsp1424p/sources/index.md).
+The user's manual, the dump's notes and photo, and the code. Full list in [sources.md](https://wiki.jamtronix.com/dsp1424p/sources/index.md).

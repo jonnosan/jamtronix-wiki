@@ -14,7 +14,7 @@ and the appendix (chart and controller table). Details in [sources.md](https://w
 | N1 | Channel | 1–16, or off (shown `-`); omni on or off | documented |
 | N2 | Controller mode | 0 none, 1 receive only, 2 send only, 3 both | documented |
 | N3 | Program-change mode | the same four choices | documented |
-| N4 | SysEx header | not documented; Behringer's ID is `00 20 32` ([midi.org](https://midi.org/sysexidtable)), the frame the [DSP1000P](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md) uses | inferred |
+| N4 | SysEx header | not documented; the code uses Behringer's ID `00 20 32` ([midi.org](https://midi.org/sysexidtable)) with the model byte `05`, the [DSP1000P](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md)'s frame ([midi-undocumented.md](https://wiki.jamtronix.com/dsp1424p/midi-undocumented/index.md#messages)) | code |
 
 ## Messages
 
@@ -49,4 +49,8 @@ Editing or recalling sends the matching controllers and program changes (documen
 ## Where the unit differs from the documents
 
 Nothing was tried on a unit. The manual disagrees with itself: its chart marks System Exclusive as neither sent nor
-received, while section 2.5 describes sending and receiving a bulk dump (documented).
+received, while section 2.5 describes sending and receiving a bulk dump (documented). The code sends and answers
+SysEx: a dump and four requests ([midi-undocumented.md](https://wiki.jamtronix.com/dsp1424p/midi-undocumented/index.md)) (code).
+
+The code matches the documented messages: controllers 70–87 go to one handler each, controller 86 stores only while
+store enable is on and only to presets 0–49, and program changes 0–49 select presets (code, version 1.3).

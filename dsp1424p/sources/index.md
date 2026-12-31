@@ -12,17 +12,24 @@ not legible in the text copy read.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from | Tag |
+|---|---|---|---|---|---|
+| B1 | 1.3 (label "DSP1424P Ver1.3" on a Holtek HT27C256) | 32,768 bytes | `5b27eda282f990c6f541b725bdb5fb335ad5ce3f4c31becac129d3b8a0ae9060` | an owner's dump, shared with a chip list and a board photo in a public collection of vintage synth firmware | reported (the label); code |
+
+The image is the bytes as read from the chip, with data bits 3 and 4 crossed; swap them back before reading the code.
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), 8051 processor | decompiling the unscrambled image |
+| T2 | a recursive-descent 8051 disassembler of our own | separating code from tables, the jump tables at `0x0D4B` and `0x0DD3` |
 
 ## Prior art
 
 | ID | Project | What it covers |
 |---|---|---|
-| A1 | [jtx-undocumented-midi-details: DSP1000P](https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/dsp1000p) | the closest relative studied: its 8051 + TMS57002 design, the same MIDI menu, an undocumented SysEx set |
+| A1 | [jtx-undocumented-midi-details: DSP1000P](https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/dsp1000p) | the closest relative studied: its 8051 + TMS57002 design, the same MIDI menu, the same undocumented SysEx set with model byte `07` |
 | A2 | [Circuitbenders: Behringulizer](https://www.circuitbenders.co.uk/newsarchive/behringulizer.html) | how the DSP1000P, DSP1200P, DSP1024P and DSP1224P share boards and differ only in their EPROMs; not the DSP1424P |
 | A3 | [altstrument](https://altstrument.org) | the custom-firmware directory: lists the DSP1000P, not the DSP1424P (28 Dec 2026) |
 | A4 | [awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | the firmware list: no DSP1424P entry; among its Behringer entries, the DSP1000P's firmware 2.0 (28 Dec 2026) |
