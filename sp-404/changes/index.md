@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/sp-404/boot-and-firmware/index.md#X10) | i.MX ReBoot page: what its modes are |
 | C10 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/sp-404/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C9 | 31 Dec 2026 | [panel-mk2.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sp-404/panel-mk2.json), [menu-map.md](https://wiki.jamtronix.com/sp-404/menu-map/index.md#panel) | MKII panel drawing; Panel rows C12, C13 |
 | C8 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/sp-404/boot-and-firmware/index.md), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sp-404/ghidra-labels.csv) | 5.52 images read; test menu strings; Ghidra quick start |

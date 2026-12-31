@@ -31,7 +31,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | W3 | 0xC625C | loader | OPERATING SYSTEM XX.XX | the OS as an item to save or load, with its version filled in (inferred) |
 | W4 | 0xF68CD | test mode | Testing Memory..., okay, FAILED!!!, testing XX Mword | the wave memory test's screens ([K4](#K4), [K2](#K2)) |
 | W5 | 0xFA639 | test mode | SHORTED ADDR?, R/W ERRORS, NO CARD ?, NOT TESTED | memory test results per bank (inferred) |
-| W6 | 0xFCA36 | debug | AX SI CS ZCSOAPDIT BX DI DS CX BP ES BRK DX SP SS IP; GO LINE STEP Bcyc BPon Boff ADDR | a CPU debugger screen: the registers, the flags, and keys to run, step and set breakpoints; entry not found (inferred) |
+| W6 | 0xFCA36 | debug | AX SI CS ZCSOAPDIT BX DI DS CX BP ES BRK DX SP SS IP; GO LINE STEP Bcyc BPon Boff ADDR | a CPU debugger screen: the registers, the flags, and keys to run, step, set breakpoints and look at or change memory; the same code as the S1000's ([s1000 W5](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md#W5)); not called directly and not in the boot vectors, but the panel's dispatch is indirect, so a hidden page may still reach it; how is not known |
 | W7 | 0xFCBF7 | debug | REPNZ, REPZ, PUSHA … [BX+SI], ROLRORRCLRCRSHLSHR | an x86 instruction-name table, very probably the debugger's disassembler (inferred) |
 | W8 | 0xF65E0 | errors | No Flash ROM fitted!, ERROR - Flash ROM is not formatted!, Warning - Flash jumpers incorrectly set, Flash ROM format completed. | flash-card messages ([K4](#K4)) |
 | W9 | 0xC6475 | menu | DESTROY ALL FLASH ROM DATA ??, COPY FLASH SAMPLE TO WAVERAM?, Arrange FlashROM to do SAVE? (0xC71F0) | flash-card prompts ([file-formats M2](https://wiki.jamtronix.com/s3000xl/file-formats/index.md#M2)) |

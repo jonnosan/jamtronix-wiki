@@ -32,7 +32,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | W2 | 0x056D | test mode | 1.CPU MEMORY TEST, 2.WAVEFORM MEMORY TEST, 3.DAC MSB TRIM, 4.OUTPUT OFFSET TRIMS … 7.ADC MSB TRIM | the test items, each with its trim instructions ([K5](#K5)) |
 | W3 | 0x09FB | test mode | SHORTED ADDR?, R/W ERRORS, NO CARD ?, NOT TESTED | the memory tests' results ([K1](#K1)) |
 | W4 | 0x7152 | test mode | prev next prog samp wave bit- bit+ boot | the keys of the test's sample-by-bit view ([K5](#K5)) |
-| W5 | 0x16F55 | debug | AX SI CS ZCSOAPDIT BX DI DS CX BP ES BRK DX SP SS IP; GO LINE STEP Bcyc BPon Boff ADDR | a CPU debugger screen: the registers, the flags, and keys to run, step and set breakpoints; entry not found (inferred) |
+| W5 | 0x16F55 | debug | AX SI CS ZCSOAPDIT BX DI DS CX BP ES BRK DX SP SS IP; GO LINE STEP Bcyc BPon Boff ADDR | a CPU debugger screen: the registers, the flags, and keys to run, step, set breakpoints and look at or change memory; the same code as the S3000XL's ([s3000xl W6](https://wiki.jamtronix.com/s3000xl/boot-and-firmware/index.md#W6)); not called directly and not in the boot vectors, but the panel's dispatch is indirect, so a hidden page may still reach it; how is not known |
 | W6 | 0x185EB | debug | REPNZ, PUSHA, XLAT … JMP FAR, [BX+SI], ROLRORRCLRCRSHLSHR | an x86 instruction-name table, very probably the debugger's disassembler (inferred) |
 | W7 | 0x16FEB | debug | MIDI LOAD; NORMAL SPEED, DOUBLE SPEED, QUAD SPEED | next to the debugger: a load over MIDI at up to four times the normal rate; what it loads and its entry not found (inferred) |
 | W8 | 0x45EA | test mode | MIDI NOTE TRANSMIT TEST; channel:, note:, velocity: | a page that sends a test note (inferred) |

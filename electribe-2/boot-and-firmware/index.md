@@ -49,7 +49,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | W8 | 0x00091318 | test mode | Switch & LED Check, Lcd Check, Knob Check, Encoder & LED Check, XYPad Check, TriggerPad Check, Battery Check, Power Measurement | the panel checks ([K5](#K5), [menu-map S14](https://wiki.jamtronix.com/electribe-2/menu-map/index.md#S14)) |
 | W9 | 0x0009158A | test mode | DSP SDRAM&I/F Check, DDR2SDRAM Check, FlashROM Check, MIDI Loop back Check, … Card Access Check | the board checks ([K5](#K5)) |
 | W10 | 0x000914FD | test mode | Diagnostics, Panel:%2d.%03d | the versions page ([K5](#K5)) |
-| W11 | 0x0008F052 | debug | AudioInThru (0\|1:off/on), DebugCount, FxIfDump, CvOutTest, MemoryDump Start,End[,L…\|W…\|B…], DspMemDump, DspThru, WatchDog, FxDebug (0:off\|1:on), Help, UART | a debug command shell with memory and DSP dumps, very likely on a serial port; entry not found (inferred) ([Q3](#Q3)) |
+| W11 | 0x0008F052 | debug | AudioInThru (0\|1:off/on), DebugCount, FxIfDump, CvOutTest, MemoryDump Start,End[,L…\|W…\|B…], DspMemDump, DspThru, WatchDog, FxDebug (0:off\|1:on), Help, UART | a debug command shell: 15 commands (table `0xC008F2F8`, parser `0xC0024CC4`), typed as lines ended by a line feed on a serial port (UART0 `0x01C42000` or UART1 `0x01D0C000`), with memory and DSP dumps; no key combination and no password; which port, and whether it is always on, is not known ([Q3](#Q3)) |
 | W12 | 0x0008E11C | debug | ././src/sdcard/SDCardDriver.cpp, ././src/task/CentralServiceTask/CsTask.cpp, … UiTask.cpp | the firmware's source file names, left in for error reports (inferred) |
 
 ## Boot sequence

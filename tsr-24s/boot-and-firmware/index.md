@@ -19,7 +19,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 
 | ID | Address | Kind | Text | What it is |
 |---|---|---|---|---|
-| W1 | physical 0x338AA (bank 0x2A: 0x98AA) | credit | Who are those guys ? / Ron Baker - Smoke me a Kipper I'll be back for breakfast / Jim Pennock - ASIC Guru / Mark Greenhalgh - DSP Dude / Jason Lamb - elf helper | a credits screen naming four of the team, just before the sales lines and the test menu; how it is shown: entry not found (inferred) |
+| W1 | physical 0x338AA (bank 0x2A: 0x98AA) | credit | Who are those guys ? / Ron Baker - Smoke me a Kipper I'll be back for breakfast / Jim Pennock - ASIC Guru / Mark Greenhalgh - DSP Dude / Jason Lamb - elf helper | a credits screen naming four of the team, just before the sales lines and the test menu; its drawing code is live, and the screen number that selects it comes only from the panel scan, so a panel key or combination opens it; which one is not known |
 | W2 | 0x830E | credit | DigiTech Crew | a second credit word, among the reset and transfer screens (W5) |
 | W3 | 0x7679 | version | PPC Installed, Missing PPC-200, DigiTech Ver %c.%01X%01X%c 20MHz, DigiTech Ver %c.%01X%01X%c 10MHz | the power-on screens: the expansion card's check and the version with its measured clock ([B1](#B1), [B6](#B6)) |
 | W4 | physical 0x33946 (bank 0x2A: 0x9946) | status | Digitech 24S, 1-Dream them up, 2-Lay them down, 94dB S/N Ratio, … Tap into the capabilities of parallel processing with the PPC-200 expansion board | the sales-banner lines ([B2](#B2), [menu-map S7](https://wiki.jamtronix.com/tsr-24s/menu-map/index.md#S7)) |

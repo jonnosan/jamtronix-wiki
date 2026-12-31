@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/matrix-6r/boot-and-firmware/index.md#W5) | DUMP ROM 1: an unreachable ROM dump over MIDI |
 | C6 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/matrix-6r/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C5 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/matrix-6r/panel.json) | Front panel drawing added |
 | C4 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/matrix-6r/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/matrix-6r/ghidra-labels.csv) | Ghidra quick start and labels file |
