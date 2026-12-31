@@ -21,7 +21,7 @@ checksum, finds two more received commands, and shows the unit never replies ([X
 | X5 | Sample: end (`07`) | `F0 00 21 0B 04 00 07 F7` | ends the upload | reported |
 | X6 | Sample rules | one-way, no reply; 22 ms between messages; OS 1.6 or later, sequencer stopped, Rec and Real lights off | | reported |
 | X7 | OS frame (`01`) | `F0 00 21 0B 04 00 01 00 aH aL` + 38 bytes + `k0 k1 k2 F7` (52 bytes) | address high first, counting from 1; 38 bytes of 7-bit packed image; a 21-bit XOR-linear checksum over address and payload; the last data frame shorter, then a header frame whose address is the frame count | reported ([francoisromain/tanzmaus-specs](https://github.com/francoisromain/tanzmaus-specs/blob/main/reverse/firmware.md)) |
-| X8 | Two more received commands, `02` and `04` | `F0 00 21 0B 04 00 02 …` and `F0 00 21 0B 04 00 04 ss …` (`ss` 0–3) | the 1.63 receiver takes them beside `01`, `03` and `05`–`07`; what they do was not traced | code (1.63: the dispatch) |
+| X8 | Two more received commands, `02` and `04` | `F0 00 21 0B 04 00 02 …` and `F0 00 21 0B 04 00 04 ss …` (`ss` 0–3) | `04` is accepted and does nothing: its handler at `0x08008024` only returns. `02` is a bulk-data loader: it finds its own framing inside the message, rebuilds 14- and 16-bit fields from 7-bit bytes and checks them with the same 7-bit CRC as the sample upload ([X4](#X4); the routine at `0x08000B4C`), into a buffer of about 640 bytes; what that data is was not traced | code (1.63) |
 | X9 | No replies | nothing in the receiver sends; the MIDI output is only set up at start, and no handler compares `7E`, so there is no answer to an Identity Request | | code (1.63) |
 
 The CRC step (restated from the sample tool's source as the project gives it): for each byte `d` with `c` the running
@@ -38,4 +38,4 @@ Not by us: from the two projects linked on each row. Their findings were read, n
 |---|---|
 | Q1 | The bank dump's two possible checksum bytes and its one unknown byte ([Windfisch/tanzmaus-reversing](https://github.com/Windfisch/tanzmaus-reversing)) |
 | Q2 | Whether `00 03 00 00` (dump) and `04 00` (sample and OS) are a model number and device number, and why they differ |
-| Q3 | What commands `02` and `04` ([X8](#X8)) do |
+| Q3 | What the data that command `02` loads is ([X8](#X8)) |
