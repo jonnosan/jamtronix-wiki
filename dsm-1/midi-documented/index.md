@@ -74,6 +74,6 @@ Nothing measured on a unit. From the Version 13 code (addresses are offsets in t
 | W3 | Parameter changes | after a header match the dispatch looks up a table of 18-byte (`0x12`) records at IC45 `0xED31` and a table of 3-byte parameter definitions at IC45 `0x5EB4`, and applies the change | code |
 | W4 | Gate | no mode flag guards the header match: the header is accepted in any mode. The full per-function gate and reply matrix was not traced | code (partial) |
 | W5 | Channel messages | a running-status parser in the IC45 overlay (`0xECC0`–`0xED28`) splits status from data bytes and keeps the channel (status & `0x0F`) at RAM `0xF297` | code |
-| W6 | Remote Edit mode | the main program names it `MIDI REMOTE EDIT` (IC44 `0x18A9`) | code |
+| W6 | Remote Edit mode | the main program names it `MIDI REMOTE EDIT` (IC44 `0x193A`) | code |
 
 The owner's manual's System mode chapter says functions 1–5 can be chosen, but lists six (the sixth is audio trigger) (documented).

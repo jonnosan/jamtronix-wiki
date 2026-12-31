@@ -47,7 +47,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | ID | Keys | What happens | Erases | Tag |
 |---|---|---|---|---|
 | K1 | WRITE held while switching on | asks Initialize All?; F1 [ok] clears memory and sets everything to the factory state, [cancel] leaves it. Quasimidi advises it only after a battery change, or when service asks | yes: all user memory, back to the factory patterns and sounds | documented; reported ([MATRIXSYNTH](https://www.matrixsynth.com/2012/06/quasimidi-rave-o-lution-resources-via.html): the factory presets return) |
-| K2 | two keys held at power-on (the panel codes `9D` and `93`) | QM309 Board-Test: display, RAM, ROM, expansion slot 1 and 2, and panel tests; another pair (`A3` and `A2`) shows the version; which panel keys the codes are is not known | nothing known | code |
+| K2 | two keys held at power-on (the panel codes `9D` and `93`) | QM309 Board-Test: display, RAM, ROM, expansion slot 1 and 2, a MIDI loop and panel tests ([W6](#W6)); another pair (`A3` and `A2`) shows the version; which panel keys the codes are is not known | nothing known | code |
 
 No other power-on key, test mode or diagnostic was found in the documents or reported anywhere.
 

@@ -85,7 +85,7 @@ ROMs do the same is not known.
 **In-OS diagnostics in 3.00b**: none of 4.62's named Diagnostics strings are in the 3.00b image (Diagnostics, Tests, the
 disk, panel, jack, serial, CPU, sound and effects-RAM tests, Memory Line Tests, the bit, address-line and data-line FAILED messages,
 the "Diagnostics password:" prompt) [code]. 3.00b does carry a password-gated Utils area: its strings include "Master Utils",
-"Test Tones", "TESTING/QUALITY" and an "Incorrect Password" prompt [code]. So whether 3.00b has a test or service page under other
+"Test Tones" and an "Incorrect Password" prompt [code]. So whether 3.00b has a test or service page under other
 wording, like the password-gated Tests page of the documents below, is open ([Q5](#Q5)); what was found is the difference between
 the two string sets, not that the tests arrived later. The boot program's self-tests are in the boot block, which is not on the
 update floppy ([F1](#F1)).
@@ -137,4 +137,4 @@ For your own session on your own copy of EOS 3.00b ([R1](https://wiki.jamtronix.
 | Q2 | The boot ROM versions of these boards, and whether they have the power-on keys of boot v2.0a; the 3.00-era boot block is not on the OS floppy, so comparing it needs a dump of flash 0x0–0xFFFF from a unit still on 3.00, or a boot ROM of that time |
 | Q3 | The release dates of each version before 4.0 |
 | Q4 | What the ".7" firmware in the update checklist is |
-| Q5 | Whether 3.00b has a password-gated test or service page under wording other than 4.62's "Diagnostics": it holds none of 4.62's Diagnostics strings but carries "Master Utils", "Test Tones", "TESTING/QUALITY" and an "Incorrect Password" prompt, and the 1994 manual describes a password-gated Tests page under Master, Utils. A trace of the Utils dispatch, or a unit on 3.00, would settle it |
+| Q5 | Whether 3.00b has a password-gated test or service page under wording other than 4.62's "Diagnostics": it holds none of 4.62's Diagnostics strings but carries "Master Utils", "Test Tones" and an "Incorrect Password" prompt, and the 1994 manual describes a password-gated Tests page under Master, Utils. A trace of the Utils dispatch, or a unit on 3.00, would settle it |

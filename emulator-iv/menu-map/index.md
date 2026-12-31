@@ -120,7 +120,7 @@ has no screen dump, LED read or level read, so a script can press keys but canno
 codes were read on EOS 4 ([e6400](https://wiki.jamtronix.com/e6400/menu-map/index.md#remote-navigation)); that 3.00b uses the same codes is not checked.
 
 The `tests` state is from the 1994 manual: the 3.00b image holds none of 4.62's Diagnostics strings, though it carries
-"Master Utils", "Test Tones", "TESTING/QUALITY" and an "Incorrect Password" prompt
+"Master Utils", "Test Tones" and an "Incorrect Password" prompt
 ([boot-and-firmware.md](https://wiki.jamtronix.com/emulator-iv/boot-and-firmware/index.md#boot-sequence), code).
 
 ## Open questions
