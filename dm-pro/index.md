@@ -4,7 +4,7 @@
 |---|---|---|
 | I1 | Maker | Alesis Studio Electronics |
 | I2 | Model(s) covered | the **DM Pro** (1999), a 1U 64-voice drum module with 16 trigger inputs, a Q20-derived effects processor and a PCMCIA card slot for ROM QCards and SRAM or flash cards. Relatives here: the [HR-16](https://wiki.jamtronix.com/hr-16/index.md), [SR-16](https://wiki.jamtronix.com/sr-16/index.md), [SR18](https://wiki.jamtronix.com/sr18/index.md) and [QuadraVerb](https://wiki.jamtronix.com/quadraverb/index.md); its siblings the DM5 and the QS synthesizers (which share the card format) are not covered |
-| I3 | Firmware studied | **2.00** (main and trigger EPROMs, both dated 27 Dec 1999), shared publicly ([sources.md](https://wiki.jamtronix.com/dm-pro/sources/index.md#firmware-builds-read)); read for its text, its vectors, MIDI receive and register block; the panel scan and SysEx receive not traced. Offsets here are in the main image with each 16-bit word's bytes swapped |
+| I3 | Firmware studied | **2.00** (main and trigger EPROMs, both dated 27 Dec 1999), shared publicly ([sources.md](https://wiki.jamtronix.com/dm-pro/sources/index.md#firmware-builds-read)); read for its text, vectors, register block and MIDI and SysEx receive; the panel scan not found. Offsets here are in the main image with each 16-bit word's bytes swapped |
 | I4 | Units examined | none |
 | I5 | Findings as of | 31 Dec 2026 |
 | I6 | Study level | firmware read |
@@ -21,7 +21,7 @@
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | complete: Alesis's SysEx specification v1.00 (every opcode, the packing, the data layouts), the device inquiry, the chart | [midi-documented.md](https://wiki.jamtronix.com/dm-pro/midi-documented/index.md) |
-| S2 | Undocumented MIDI | none found; the 2.00 image was read for text only (its H8/510 code not disassembled); opcodes `04`, `05`, `0D`, `16`, `17` are unassigned | [midi-undocumented.md](https://wiki.jamtronix.com/dm-pro/midi-undocumented/index.md) |
+| S2 | Undocumented MIDI | none: firmware 2.00 receives exactly the documented opcodes, and note chase is `18` | [midi-undocumented.md](https://wiki.jamtronix.com/dm-pro/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | I/O and specifications; the card interface; the main chips from the service manual's schematic: an H8/510, an Alesis SG2 voice and effects chip, battery SRAM | [hardware.md](https://wiki.jamtronix.com/dm-pro/hardware/index.md) |
 | S4 | Boot and firmware update | a version display, a re-initialise key, **a 9-item test menu in the firmware** (entry not found); no update path | [boot-and-firmware.md](https://wiki.jamtronix.com/dm-pro/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | the documented dump layouts; flash and SRAM cards (8 banks on 512 KB; up to 8 MB of samples) | [file-formats.md](https://wiki.jamtronix.com/dm-pro/file-formats/index.md) |

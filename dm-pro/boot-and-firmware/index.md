@@ -49,7 +49,7 @@ Not at power-on: the Store functions restore the user bank, single kits or the t
 
 ### Test menu
 
-In the 2.00 main image; how it is opened was not found: Alesis's trigger test procedure ([K2](#K2)) does not use it.
+In the 2.00 main image; how it is opened was not found: Alesis's trigger test procedure ([K2](#K2)) does not use it. The main program reads none of its processor's port registers, so the keys likely reach it through an external latch or the trigger processor (inferred).
 
 All rows: code (the item names in the image).
 

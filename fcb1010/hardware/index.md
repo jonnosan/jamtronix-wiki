@@ -127,8 +127,17 @@ writes to a latch are bracketed by writes to the dummy-mux address.
 | A5 | `0x1FFE` | resets the common and segment latches | reported |
 | A6 | `0x1FFF` | resets the relay/key-column latch | reported |
 
-The UART runs from timer 1 with the 8051's double-speed bit set (reported). Program-space layout: unknown (no image
-read).
+The UART runs from timer 1 with the 8051's double-speed bit set (reported).
+
+Stock 2.4.1B addresses the panel differently: it writes its latches at external data `0x0000` and `0x0001` and
+never uses `0x1FF8`–`0x1FFF` (code), so the board very probably decodes only a few address lines (inferred).
+
+| ID | Address | Contents (stock 2.4.1B) | Tag |
+|---|---|---|---|
+| A7 | program `0x0000`–`0x313E` | the program; the rest of the 32 KB is empty | code |
+| A8 | program `0x0023` | serial (MIDI) interrupt, to `0x0CD2`; timer 0 at `0x03A1`, timer 2 at `0x0649` | code |
+| A9 | external data `0x0000`, `0x0001` | the panel latches (display, LEDs, key columns, relays) | code |
+| A10 | external data `0x8000`–`0x87FF` | the 2 KB memory image, the dump's address `0x000` at `0x8000`; the function channels at `0x87E0` | code |
 
 ## Sources
 

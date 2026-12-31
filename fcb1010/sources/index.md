@@ -14,7 +14,11 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Bytes | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | Behringer 2.4.1B, for a 27C256 | 32,768 | `469d2356fb6dc489aa70d3959f3e057700aac77f7eafc178181233d586b21fb2` | a public firmware collection |
+
+Its 27C512 image (65,536 bytes) is the same 32 KB twice.
 
 ## Tools
 
@@ -22,6 +26,7 @@ None.
 |---|---|---|
 | T1 | `pdftotext` | reading D1 and D2 |
 | T2 | [SDCC](https://sdcc.sourceforge.net/) | the compiler [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib) builds with (not run here) |
+| T3 | an 8051 disassembler | reading R1 |
 
 ## Prior art
 

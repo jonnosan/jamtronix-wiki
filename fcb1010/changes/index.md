@@ -4,6 +4,8 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 31 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/fcb1010/panel.json) | Front panel drawn from the manual |
+| C11 | 31 Dec 2026 | All files | Stock 2.4.1B read: SysEx requests, panel addresses |
 | C10 | 30 Dec 2026 | [sources.md](https://wiki.jamtronix.com/fcb1010/sources/index.md) | Dead links replaced |
 | C9 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/fcb1010/hardware/index.md) | Sources and tags for the remaining rows |
 | C8 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/fcb1010/index.md) | Version seen in a chip listing |

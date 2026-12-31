@@ -36,7 +36,7 @@ Alesis's [DMPro MIDI Sysex Specification v1.00](https://www.alesis.com/rscdn/157
 | X11 | `13` | `ss bb` | read a block back: the unit answers with an `12` message, or `15` with no card | documented |
 | X12 | `14` | — | ACK, sent by the unit only | documented |
 | X13 | `15` | `ee` | NACK, sent by the unit only: 0 no card or not flash, 1 write-protected, 2 erase timeout, 3 bad checksum, 4 programming failed | documented |
-| X14 | `18` | `nn` | note chase: the display jumps to note nn (33–96 do something), whether or not Note Chase is on; the specification's opcode summary gives `19` for the same command, while its section heading and example give `18` | documented |
+| X14 | `18` | `nn` | note chase: the display jumps to note nn (33–96 do something), whether or not Note Chase is on; the specification's opcode summary gives `19` for the same command, while its section heading and example give `18`; firmware 2.00 takes `18` and discards `19` | documented; code (2.00) |
 
 ### Universal
 
