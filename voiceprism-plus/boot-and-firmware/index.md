@@ -23,6 +23,24 @@ The update files are SysEx files named for the version; TC did not publish their
 | W2 | Voice engine | 24-bit ADSP-2181 instructions as three big-endian bytes from file offset `0x2000`: 24,128 instructions, none undecodable; the bulk is IVL's pitch and formant coefficient tables | code |
 | W3 | VoiceCraft card | DSP56362 words in the module's little-endian byte order; the sections sector-aligned with `0xFF` fill between them; the copyright word-aligns and a sweep finds no undecodable words | code |
 
+## Interesting strings
+
+From host OS 1.05 ([R1](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R1)); image offsets, which are where the code runs ([W1](#W1)). Curated, not every
+string.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| X1 | 0x1013E | credit | Copyright (c) 1984-1997 IVL Technologies Ltd. | IVL, who made the voice engine |
+| X2 | 0x141F6 | credit | Copyright (c) CMX Co. 1996-1997. All Rights Reserved | the CMX real-time kernel ([B4](#B4)) |
+| X3 | 0x6DC25 | credit | PROJECT LEAD: KEVIN ALEXANDER. PRODUCT DESIGN: MIKE RAY, EUGENE PRETORIUS, TOM LANG, DAMON LANGLOIS. VP SOFTWARE: MIKE RAY, EUGENE PRETORIUS, YONG JEONG CHO, DON GOODEVE, MIKE BANDSMER, BRENT WEEKS, STEPHEN EVANS. HARDWARE: STEW GILL, GREG JACKLIN, TODD RAYSON, ERIN MCPHALEN, DAVID HILDERMAN | the credits, first half; each heading starts with `@` in the image |
+| X4 | 0x6DD94 | credit | INDUSTRIAL DESIGN: DAMON LANGLOIS, JIM WARD. TESTING: STEVE POOLE, PETER ZAZA, BRIAN HAMM. DEVELOPMENT SUPPORT: TOM LANG, ALANA CLARKE, CHULWOONG JEON, ANDY ALBERS, COLLEEN MCCARTHY, STEWART MCLELLAN, UFFE KJEMS HANSEN. VOICECRAFT SOFTWARE: ERIK BROCKHOFF, STEPHEN EVANS, DAN WINNER, KERRY CHIN. VM ALGORITHMS: PATRICK BASTIEN, PETER LUPINI, CAROLA BEHRENS, GLEN RUTLEDGE, ALEX RADISAVLJEVIC, DYLAN PASSMORE | the credits, second half |
+| X5 | 0x6DFC4 | version | VERSION, ALPHA, %s %1d.%02d, COPYRIGHT 2000-2001 TC-HELICON, VOICECRAFT V%d.%d%d, BETA, PRE-ALPHA | the version screen: builds can be marked pre-alpha, alpha or beta |
+| X6 | 0x500F9 | menu | MIDI, PREFERENCES, AUDIO, DIGITAL I/O, ROUTING, FOOTSWITCH, GLOBAL, MIDI DUMP, RESTORE/ERASE, VERSION, UPGRADE | the utility pages |
+| X7 | 0x5027C | updater | TO UPLOAD A NEW VERSION OF THE SOFTWARE ENTER THE 3 DIGIT ALPHA-NUMERIC UPGRADE CODE; ENTER CODE, FIRST DIGIT … THIRD DIGIT (at 0x4F598) | the upgrade page's code entry ([Q1](#Q1)) |
+| X8 | 0x6D767 | test | EXP FLASH..., EXP DSP..., 2181 DSP..., MANUAL BIST, RAM..., ADDR BUS..., AUDIO ROM..., EEPROM..., VC AUDIO..., FPGA..., PASS, **FAIL** | the self test's steps ([K1](#K1)), with a manual built-in self test (BIST) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

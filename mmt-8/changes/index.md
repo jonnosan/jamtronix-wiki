@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/mmt-8/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C12 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mmt-8/panel.json) | Panel drawing from the instruction manual added |
 | C11 | 30 Dec 2026 | [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mmt-8/ghidra-labels.csv) | Ghidra labels for 1.11 |
 | C10 | 30 Dec 2026 | [sources.md](https://wiki.jamtronix.com/mmt-8/sources/index.md) | 1.11 image, tools and panel drawing listed |

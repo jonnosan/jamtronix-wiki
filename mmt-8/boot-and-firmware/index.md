@@ -33,6 +33,21 @@ All rows: documented (the service manual's software history).
 | H9 | 1.10 | 22 Jul 1989 | **footswitch polarity sensed at power-on** (open assumed with none); quantize and step-edit crashes fixed |
 | H10 | 1.11 | 31 Oct 1990 (the page's date) | empty parts can't be edited; length and note-duration fixes |
 
+## Interesting strings
+
+From 1.11 ([R1](https://wiki.jamtronix.com/mmt-8/sources/index.md#R1)); offsets in the 32 KB image. Curated, not every string.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x2289 | banner | * ALESIS MMT-8 ** VERSION 1.11 * | the start-up screen and version |
+| W2 | 0x230B | credit | HARDWARE BY KEITH BARR | a credit screen ([F13](https://wiki.jamtronix.com/mmt-8/index.md#F13)) |
+| W3 | 0x24E1 | credit | SOFTWARE BY MARCUS RYLE | a credit screen |
+| W4 | 0x25AB | credit | SOFTWARE BY FASTFORWARD DESIGNS | a credit screen |
+| W5 | 0x6015 | menu | CONTRLER PRG CHNG AF TOUCH PCH BEND SYS EXCL | the event types the filters and editor name |
+| W6 | 0x7C68 | test | MMT8 DIAGNOSTICS, TESTING RAM..., ALL RAM OK, ERROR IN RAM, TESTING EPROM..., EPROM OK, LED TEST, TAPE IN/OUT TEST, MIDI IN/OUT TEST | the factory self test's screens ([S35](https://wiki.jamtronix.com/mmt-8/menu-map/index.md#S35)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |

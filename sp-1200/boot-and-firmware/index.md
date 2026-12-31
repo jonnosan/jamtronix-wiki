@@ -14,6 +14,22 @@ Rossum's changes, from its page: 1.01 fixed a wrong "Read Error 43" message wher
 switching the filter envelopes off at power-on; 1.04 fixed clicks after truncating the start of a sound, and a
 backlight-setting fault (documented: [Rossum, SP-1200 documentation](https://www.rossum-electro.com/pages/documentation)).
 
+## Interesting strings
+
+From the reissue's 1.04 ([R1](https://wiki.jamtronix.com/sp-1200/sources/index.md#R1)); addresses as loaded, from `0x0000`. Curated, not every string.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x003C | version | Main FW Rev 1.04 | the version text |
+| W2 | 0x3910 | menu | 11 Catalog Funcs, 12 Clear All Mem, 13 Mem Remaining, 14 Write SMPTE … 25 Reverse Sound | the Special functions by number |
+| W3 | 0x3AE4 | test | Lamp Test | a lamp test, its text beside Special 12's; how it is reached was not traced |
+| W4 | 0x42AE | updater | Insert Card with newSW,pressENTER, UpdatingSoftware, Cycle Power, 28 UpdateSftware | the update from the memory card ([U6](#U6)) |
+| W5 | 0x43A9 | menu | 27 Create Folder, 26 LCD Control, LCD Color, Brightness % | Specials the reissue added |
+| W6 | 0x4491 | menu | 29 RcvLegacyBank, Waiting4Transfer, PrsENTERtoCancel | a Special that receives a bank, very probably from an original SP-1200 (inferred from the name) |
+| W7 | 0x5433 | errors | ProgramError, Flash Error, Invalid File, No Card Found, Card Swapped, BadCksum | the memory card's error words |
+
 ## Boot sequence
 
 | ID | Step | Tag |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/rz-1/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C10 | 30 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/rz-1/midi-undocumented/index.md) | Program's Casio header bytes located; routine 5D04 relabelled |
 | C9 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rz-1/panel.json), [menu-map.md](https://wiki.jamtronix.com/rz-1/menu-map/index.md) | Panel drawn from the manual; test screens from code |
 | C8 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/rz-1/boot-and-firmware/index.md), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rz-1/ghidra-labels.csv) | Reset and vectors; Ghidra quick start and labels |

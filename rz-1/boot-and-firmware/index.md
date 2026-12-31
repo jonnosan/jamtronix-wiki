@@ -13,6 +13,21 @@
 
 No image is linked here: Casio published none, and the third-party files are reached through their authors' pages.
 
+## Interesting strings
+
+From the program mask ROM ([R2](https://wiki.jamtronix.com/rz-1/sources/index.md#R2)); addresses are the CPU's (the ROM sits at `4000`). The screen texts are
+one block from `7C14` ([J6](#J6)). Curated, not every string.
+
+All rows: code (the text in the image), unless a row says otherwise.
+
+| ID | Address | Kind | Text | What it is |
+|---|---|---|---|---|
+| W1 | 0x7C1D | screens | PLAY PTN=**, PLAY SONG=**, RECORD PTN=**, DELETE PTN ** ?, COPY PTN **~**, CHAIN SONG **~** | the play, record and edit screens; `*` marks a field the program fills in |
+| W2 | 0x7D3F | screens | SAMPLING, MT SAVE SAMPLE ?, MT LOAD RHYTHM ?, MT VERIFY ERROR | sampling and the cassette (MT) screens |
+| W3 | 0x7E50 | banner | CASIO RZ-1 | the start-up screen |
+| W4 | 0x7F3F | test | PUSH KEY 01, RAM 1** 2** 3** | the power-on test's key and RAM screens ([K1](#K1)) |
+| W5 | 0x7F6D | voices | TOM1 TOM2 TOM3 BASSD RIM SNARE O.H.H. C.H.H. CLAPS RIDE COWBELL CRASH SAMPLE1–4 | the voice names, each followed by `?` in the image |
+
 ## Boot sequence
 
 | ID | Step | Tag |
