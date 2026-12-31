@@ -4,7 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
-| C9 | 31 Dec 2026 | [README.md](https://wiki.jamtronix.com/emulator-iv/index.md#F2) | TESTING/QUALITY dropped as a test hint: a credits heading |
 | C8 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/emulator-iv/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C7 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iv/panel.json) | Front panel drawing, same layout as the E6400 |
 | C6 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/emulator-iv/hardware/index.md) | Tag line on single-source tables |

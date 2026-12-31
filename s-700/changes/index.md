@@ -4,7 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
-| C11 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/s-700/boot-and-firmware/index.md#B15) | Setup Menu: 1.11's TV System item |
 | C10 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/s-700/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C9 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s-700/panel.json) | S-770 front panel drawing added |
 | C8 | 30 Dec 2026 | [sources.md](https://wiki.jamtronix.com/s-700/sources/index.md) | Dead links replaced |
