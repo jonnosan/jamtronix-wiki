@@ -16,9 +16,9 @@ address,name,kind,note
 0x0F1E,sysex_handler,function,"commands 40, 44, 45 and 4F"
 0x1056,reply_identify,function,reply to 40
 0x1202,reply_dump,function,reply to 4F: the whole unit
-0x2220,meters_a,function,level display values for the 44 reply
-0x22C3,meters_b,function,level display values for the 44 reply
-0x2311,meters_c,function,level display values for the 44 reply
+0x2220,meters_in_out,function,"meter values: input and output, both channels"
+0x22C3,meters_gr_left,function,left gain reduction: low and high band
+0x2311,meters_gr_right,function,right gain reduction: low and high band
 0x2D3D,i2c_start,function,"EEPROM: I2C start, on P3.4 and P3.5"
 0x2D50,i2c_stop,function,EEPROM: I2C stop
 0x2D96,i2c_read_byte,function,EEPROM: reads a byte
@@ -26,9 +26,30 @@ address,name,kind,note
 0x58A8,midi_send,function,send; expands each F0 to F0 00 20 32
 0x58EA,pack_7bit,function,packs 7 bytes into 8
 0x7C00,level_table,table,256 bytes rising from 0x40 to 0x7F
-EXTMEM::0x8000,peripheral_window,io,"display, TMS57002 and latches; split not decoded"
+EXTMEM::0x8000,peripheral_window,io,"TMS57002 at 0x8000, 0x8010, 0x8020; display at 0x8030-0x8032"
 INTMEM::0x78,midi_channel,ram,basic channel
 INTMEM::0x79,midi_channel_mask,ram,channel-match mask
 INTMEM::0x80,midi_rx_ring,ram,32-byte receive ring
 INTMEM::0xA0,midi_tx_ring,ram,8-byte send ring
 INTMEM::0xA9,parameter_slots,ram,values set by controllers 70 to 87
+0x0040,factory_reset,function,"runs if MAX. OUT LEVEL + PRESET are held: copies the table to the EEPROM"
+0x00AD,factory_table,table,"1,024 bytes: the factory presets and settings"
+0x0ADF,key_handlers,table,"13 words, one for each key code"
+0x10FC,dump_receive,function,receives a whole-unit dump
+0x11D5,dump_read_byte,function,next MIDI byte; restarts the unit if a key is down
+0x14BE,preset_recall,function,reads the 20 bytes and unpacks them
+0x14E8,preset_store,function,packs and writes the 20 bytes
+0x151F,settings_read,function,"in/out, band mutes, current preset"
+0x15E8,preset_pack,function,parameter values to the 20-byte record
+0x172A,preset_unpack,function,the 20-byte record to parameter values
+0x19E1,dsp_check,function,loads the DSP test program
+0x1A0F,dsp_check_answer,function,wants A5 5A
+0x1CD3,draw_level_bars,function,left and right input and output
+0x1D84,draw_gr_bars,function,left gain reduction
+0x1F64,key_codes,table,"10 keys, then 3 pairs"
+0x201E,show_version,function,shows 1.3 while MAX. OUT LEVEL is held at power-on
+0x20D0,dsp_read_word,function,reads a DSP memory word; address in B
+0x2E13,eeprom_write_block,function,EEPROM: writes R1 bytes to the address in DPTR
+0x7504,dsp_program_coupled,table,24-bit program words
+0x780A,dsp_program_separate,table,24-bit program words
+INTMEM::0x12,key_code,ram,raw key code

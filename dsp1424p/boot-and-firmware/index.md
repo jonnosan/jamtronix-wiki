@@ -14,6 +14,8 @@ Behringer published no image. The board photo with the dump shows the EPROM in a
 | ID | Step | Tag |
 |---|---|---|
 | B1 | the 8051 vector at `0x0000` jumps to `0x1A29`, which sets the stack to `0xD7`, selects the I/O page (P2 = `0x80`), writes `0x7F` to `0x8020`, clears internal RAM and calls the set-up routines before the main loop at `0x04AD` | code |
+| B4 | the DSP is checked: a short test program is loaded and must answer `A5 5A`; if it does not, the unit stops there (`0x1A22`) | code |
+| B5 | the two power-on key holds are checked ([below](#power-on-keys)), then the settings and the last preset are read | code |
 | B2 | the last preset is recalled; a new preset takes effect about a second after it is chosen, marked by a dot in the display | documented |
 | B3 | store enable turns itself off at power-off | documented |
 
@@ -21,9 +23,11 @@ Behringer published no image. The board photo with the dump shows the EPROM in a
 
 | ID | Keys | What happens | Erases | Tag |
 |---|---|---|---|---|
-| K1 | not read | the manual has a section on restoring factory defaults (1.3.3), not legible in the copies read; on the DSP1000P it is EFFECT + STORE at power-on, on the DSP2024P STORE + PRESET | yes, by its title | documented (the section exists); inferred (the rest) |
+| K1 | MAX. OUT LEVEL + PRESET | **factory reset**: all 1,024 bytes of the preset memory are rewritten from a table in the EPROM (`0x00AD`–`0x04AC`), presets and settings alike. The manual has a section on it (1.3.3), not legible in the copies read | **yes: every preset and setting** | documented (that it exists); code (the keys; not tried on a unit) |
+| K2 | MAX. OUT LEVEL alone | **shows `1.3`**, the firmware version, until the key is released: an undocumented version display, as on the [DSP1000P](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md) | no | code (not tried on a unit) |
 
-No engineering, test or service mode was found in the start-up code (looked for, not proven absent).
+These are the only two key codes the start-up code compares (code). No engineering, test or service mode was found
+(looked for, not proven absent).
 
 ## Interesting strings
 
@@ -46,7 +50,7 @@ strings scan is a table:
 ## Ghidra quick start
 
 For your own session on your own copy of the image; we publish no image. The labels file is
-[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp1424p/ghidra-labels.csv) (33 addresses), loaded by
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp1424p/ghidra-labels.csv) (54 addresses), loaded by
 [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
 
 | ID | Step | Detail | Tag |
@@ -62,6 +66,5 @@ For your own session on your own copy of the image; we publish no image. The lab
 
 | ID | Question |
 |---|---|
-| Q1 | The factory-defaults keys |
-| Q2 | Whether a power-on version display exists, as on the DSP1000P |
-| Q3 | How the 80C32 loads the TMS57002's program, through the `0x80xx` window ([hardware.md](https://wiki.jamtronix.com/dsp1424p/hardware/index.md#memory-map)) |
+| Q1 | What the DSP's two programs and their coefficient tables do, word by word ([where they are](https://wiki.jamtronix.com/dsp1424p/hardware/index.md#the-dsp-port)) |
+| Q2 | Whether the power-on keys work on a unit as the code says (untried) |

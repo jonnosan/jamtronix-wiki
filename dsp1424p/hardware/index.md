@@ -100,7 +100,7 @@ None known.
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | Philips 80C32 | panel, MIDI, presets, DSP set-up | — | reported (the dump's notes); code |
-| H2 | TI TMS57002 | the processing | in the `0x80xx` window (below), split not decoded | reported (the dump's notes); code (the window) |
+| H2 | TI TMS57002 | the processing | `0x8000`, `0x8010`, `0x8020` ([the DSP port](#the-dsp-port)) | reported (the dump's notes); code (the window) |
 | H3 | HY514400A DRAM, 70 ns | memory for the TMS57002 | — | reported (the dump's notes) |
 | H4 | Holtek HT27C256, labelled DSP1424P Ver1.3, in a socket | the 80C32's program, 32 KB | code `0x0000`–`0x7FFF` | reported (the dump's notes and photo) |
 | H5 | serial EEPROM, 1 KB | presets and settings | I²C on P3.4 (data), P3.5 (clock) | code; the part not identified (an 8-pin chip beside the EPROM, IC13, is a candidate: inferred) |
@@ -112,12 +112,37 @@ None known.
 |---|---|---|---|
 | A1 | code `0x0000`–`0x7FFF` | the EPROM: code from `0x0000`, tables toward the top (`0x7C00`–`0x7CFF` a 256-byte lookup, [S1](https://wiki.jamtronix.com/dsp1424p/boot-and-firmware/index.md#S1)); data bits 3 and 4 crossed | code |
 | A2 | vectors | reset `0x1A29`, external interrupt 0 `0x19E0`, timer 0 `0x18FC`, external interrupt 1 and timer 1 `0x1A1A`, serial (MIDI) `0x573D` | code |
-| A3 | external `0x8000`–`0x80FF` | the peripheral window: P2 is set to `0x80` once at reset and every `MOVX @R0`/`@R1` lands here; the LED display, the TMS57002 and latches, split not decoded. Reset writes `0x7F` to `0x8020` | code |
+| A3 | external `0x8000`–`0x80FF` | the peripheral window: P2 is set to `0x80` once at reset and every `MOVX @R0`/`@R1` lands here: the TMS57002 at `0x8000`, `0x8010` and `0x8020` ([the DSP port](#the-dsp-port)), the display at `0x8030`–`0x8032` ([the display](#the-display-and-the-keys)) | code |
 | A4 | internal RAM `0x78`, `0x79` | the basic channel and the channel-match mask | code; that Omni clears the mask inferred |
 | A5 | internal RAM `0x80`–`0x9F` | the 32-byte MIDI receive ring | code |
 | A6 | internal RAM `0xA0`–`0xA7` | the 8-byte MIDI send ring | code |
-| A7 | internal RAM `0xA9`–`0xBF` | the parameter slots the controllers 70–87 set | code |
-| A8 | I²C EEPROM `0x000`–`0x3FF` | presets and settings, read by the routines at `0x2D3D`–`0x2DED` | code |
+| A7 | internal RAM `0xA9`–`0xBF` | the parameter values: 11 pairs, left then right, in the order of controllers 70, 73–77 and 79–83 from `0xA9`, then stereo width (CC 72) alone at `0xBF`. The switches (CC 71, 78, 84, 85, 87) are bits elsewhere | code |
+| A8 | I²C EEPROM `0x000`–`0x3FF` | presets and settings ([layout](https://wiki.jamtronix.com/dsp1424p/file-formats/index.md#the-1024-bytes)), read by the routines at `0x2D3D`–`0x2DED` | code |
+
+### The DSP port
+
+| ID | Address | What | Tag |
+|---|---|---|---|
+| DP1 | `0x8000` | status, read only: bit 0 is high while the DSP is busy with a request | code |
+| DP2 | `0x8010` | data, both ways: addresses, program words, coefficients, results | code |
+| DP3 | `0x8020` | control, write only: selects what the data port does (`0xEA` then `0xFE` to read a DSP memory word, `0x66` to load program words, `0x6F` and `0xEF` around the loads) | code; the single bits inferred |
+
+To read a word the code writes `0xEA` to `0x8020` and the address to `0x8010`, writes `0xFE` to `0x8020`, waits for
+`0x8000` bit 0 to fall and reads four bytes from `0x8010` (`0x20D0`) (code).
+
+The DSP runs one of **two programs of 24-bit words**, loaded from the EPROM each time the channel mode changes: one for
+coupled channels at `0x7504`, one for separate channels at `0x780A`. Two small ones, at `0x7B88` and `0x7B10`, serve
+start-up and the dump's receive buffer. Coefficient tables are at `0x2362` (coupled) and `0x2593` (separate) (code).
+
+### The display and the keys
+
+| ID | Part | What | Tag |
+|---|---|---|---|
+| DK1 | `0x8030` | column select, one of eight columns a pass; 0 blanks the display | code |
+| DK2 | `0x8031`, `0x8032` | the column's LEDs, low = lit, from internal RAM `0x3A`–`0x41` (digits and lights) and `0x4A`–`0x51` (the eight meter bars: input, low and high gain reduction, output, left then right) | code; which bar is input and which output inferred |
+| DK3 | `0x42`–`0x49`, `0x52`–`0x59` | second copies, mixed in every other time so that LEDs blink | code |
+| DK4 | port P1 | the key matrix, read by the same timer 0 interrupt; the raw code is kept at internal RAM `0x12` | code |
+| DK5 | key codes | MAX. OUT LEVEL `28`, ULTRAMIZER `24`, 3D SURROUND `42`, DENOISER `41`, LEFT `18`, RIGHT `14`, EXCITER `12`, SUPER BASS `11`, IN/OUT `22`, PRESET `21` (hex); two keys together give the OR of their codes | code |
 
 ## Sources
 

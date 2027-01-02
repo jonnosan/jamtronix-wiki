@@ -2,7 +2,7 @@
 
 For the software described in the [user's manual](https://www.manualsdir.com/manuals/55236/behringer-dsp1424p.html),
 version 1.0. Complete: the preset page, the parameter keys and the six-page MIDI menu. The controls' places and printed names
-are from Behringer's [front photo](https://www.behringer.com/en/products/0817-AAN), everything else from the manual. Nothing was watched on a unit.
+are from Behringer's [front photo](https://www.behringer.com/en/products/0817-AAN), the power-on keys and the end of `receive` from the code, everything else from the manual. Nothing was watched on a unit.
 
 ## Panel
 
@@ -53,6 +53,8 @@ stateDiagram-v2
 | ID | From | Do | To | When | Remote | Tag |
 |---|---|---|---|---|---|---|
 | M1 | `off` | power-on: no key | `preset` | the last preset | none | documented |
+| M13 | `off` | power-on: MAX. OUT LEVEL+PRESET | `preset` | **factory reset**: erases every preset and setting ([K1](https://wiki.jamtronix.com/dsp1424p/boot-and-firmware/index.md#K1)) | none | code |
+| M14 | `off` | power-on: MAX. OUT LEVEL | `preset` | shows `1.3` until the key is released ([K2](https://wiki.jamtronix.com/dsp1424p/boot-and-firmware/index.md#K2)) | none | code |
 | M2 | `preset` | ULTRAMIZER | `param` | also DENOISER, EXCITER, SUPER BASS and the other parameter keys | the matching CC | documented |
 | M3 | `param` | PRESET | `preset` | | none | documented |
 | M4 | `preset` | PRESET x2 | same | the number flashes; the wheel picks a preset | program change | documented |
@@ -77,7 +79,8 @@ stateDiagram-v2
 
 | ID | Where | What happens | Tag |
 |---|---|---|---|
-| K1 | `receive` | a received dump replaces the presets; on the DSP1000P nothing checks it | documented; inferred (no check) |
+| K1 | `receive` | a received dump replaces every preset and setting, and its content is not checked ([L4](https://wiki.jamtronix.com/dsp1424p/midi-undocumented/index.md#L4)) | documented; code (no check) |
+| K4 | power-on | MAX. OUT LEVEL+PRESET held erases every preset and setting | code |
 | K2 | `midi.store-enable` | with 1 set, any CC 86 on the channel overwrites a preset | documented |
 | K3 | M5 | overwrites the chosen preset | documented |
 
@@ -91,4 +94,4 @@ cannot press keys or read the display.
 | ID | Question |
 |---|---|
 | Q1 | What PRESET does on the first page, `midi.channel` |
-| Q2 | How the unit ends `receive` and `sending` |
+| Q2 | What the display shows when `sending` ends. `receive` ends with a restart: after a whole dump, or at any key ([L2, L5](https://wiki.jamtronix.com/dsp1424p/midi-undocumented/index.md#loading-a-dump-back)) |
