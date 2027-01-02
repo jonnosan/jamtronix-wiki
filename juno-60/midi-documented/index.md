@@ -22,7 +22,7 @@ All rows: documented (service notes), unless a row says otherwise.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| N1 | Line | asynchronous serial from an 8251A USART: 31,250 bit/s (2 MHz / 64), 8 data bits, odd parity, 2 stop bits | documented; code (`-238`: mode byte `DD` written to the 8251 at `0x0606`) |
+| N1 | Line | asynchronous serial from an 8251A USART: 31,250 bit/s (2 MHz / 64), 8 data bits, odd parity, 2 stop bits | documented; code (`-238`: mode byte `DD` written to the 8251 at `0x0612`) |
 | N2 | Handshake | separate BUSY, DATA and CLOCK lines in each direction; a receiver's busy line holds off the sender | documented |
 | N3 | Connector | pins 1–3 BUSY, DATA, CLOCK in; 4 ground; 5–7 BUSY, DATA, CLOCK out; 8 unregulated supply. Ground (pin 4) must stay connected | documented |
 | N4 | Block | an identifier byte, data bytes, and an end mark; sent again continuously or every 10–100 ms, always whole | documented |

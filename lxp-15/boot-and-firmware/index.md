@@ -77,6 +77,21 @@ then flashes the green headroom LED and shows passed, or lights the red LED and 
 | U2 | no loader over MIDI is documented; a new program means new ROMs | inferred |
 | U3 | back up with an all-user-data dump first: Clear All RAM and a repair both reset the registers | documented |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/lxp-15/ghidra-labels.csv) (27 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | 2.00, 65,536 bytes ([R1](https://wiki.jamtronix.com/lxp-15/sources/index.md#R1)) | code |
+| J2 | Language | Ghidra's built-in `z80:LE:16:default`, raw binary | code |
+| J3 | Memory blocks | the first half at `0x0000`; the second half as an overlay `BANK2` at `0x0000`; RAM `0x8000`–`0xFFFF`; in the I/O space `0x00`–`0xFF` ([memory map](https://wiki.jamtronix.com/lxp-15/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | reset `0x0000`, on to `0x00C6`; the mode-1 interrupt `0x0038`, which jumps through RAM `0xA372` | code |
+| J5 | Where to start | the MIDI parser `0x3687`, its SysEx checks `0x3718` and `0x3723`; the test items `0x12FE` | code |
+| J6 | Traps | the interrupt and the next MIDI byte's handler are addresses in RAM (`0xA372`, `0xA667`): look for what writes them, such as `0x0032`. The halves share their first 0x400 bytes, so the same routine shows twice | code |
+
 ## Open questions
 
 | ID | Question |

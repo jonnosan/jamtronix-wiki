@@ -1,0 +1,21 @@
+address,name,kind,note
+0x0000,reset,function,reset: jumps to 0x006C
+0x006C,boot,function,"sets up the USART, interrupt mode 1 and the stack"
+0x0066,nmi,function,NMI: jumps through the RAM vector at 0xE20F
+0x0DA8,irq_handler,function,"the mode-1 interrupt, from 0x0038"
+0x0E24,midi_parser,function,takes MIDI from the ring; status dispatch
+0x13E3,midi_program_change,data,"program change, 0 to 19"
+0x1879,midi_control_change,data,control change: switch through 0x19DA
+0x19DA,cc_table,table,"12 entries, one per controller 0 to 11"
+0x698F,switch_helper,function,jumps through a table of value and address
+0x5036,panel_dispatch,function,"reads the panel, jumps to the handler in IY"
+0xA000,panel_in,io,"panel and footswitch input, active low"
+0xE000,midi_rx_ring,ram,MIDI receive ring (memory space)
+0xE20F,nmi_vector,ram,address the NMI jumps to
+0xE211,usart_command,ram,copy of the USART's last control byte
+0xE251,midi_ring_ptr,ram,ring read pointer
+0xE253,midi_running_status,ram,running status
+0xE254,midi_controller,ram,controller number waiting for its value
+0xE25B,midi_channel,ram,the unit's MIDI channel
+io::0xE000,usart_data,io,"8251-type USART, data (I/O space)"
+io::0xE001,usart_control,io,"8251-type USART, control and status"

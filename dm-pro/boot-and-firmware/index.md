@@ -72,6 +72,21 @@ and AUDIO TEST (code).
 | U2 | the card protocol (`11`, `12`, `13`) writes and reads card memory, which holds samples, banks and sequences, not code | documented |
 | U3 | back up first: SysEx `0C` returns the whole user memory | documented |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dm-pro/ghidra-labels.csv) (19 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | 2.00 main, 524,288 bytes ([R1](https://wiki.jamtronix.com/dm-pro/sources/index.md#R1)), with the bytes of every 16-bit word swapped | code |
+| J2 | Language | `H8:BE:16:H8520Max`, from the community module [c4ashley/ghidra-h8-500](https://github.com/c4ashley/ghidra-h8-500); it has no H8/510 of its own, so name the on-chip registers by hand ([memory map](https://wiki.jamtronix.com/dm-pro/hardware/index.md#memory-map)) | code |
+| J3 | Memory blocks | the swapped image's first 0x20000 bytes at `0x00000`, enough for these labels; the addresses in this folder are offsets in it | code |
+| J4 | Entry points | reset `0x001F4`, from vector 0; the serial receive interrupts `0x00D95` and `0x00E70`; the main program `0x16114` | code |
+| J5 | Where to start | the SysEx receiver `0x0BBA9` and its branch table `0x0BBD8`; channel messages `0x0BF89`; the next MIDI byte `0x00F00` | code |
+| J6 | Traps | RAM has the same low addresses as the program, in another page, so Ghidra shows RAM variables on top of the vectors. 16-bit branches stay in their 64 KB page: one that seems to leave page 0 wraps round. The module stops inside both serial interrupts, at `0x00D99` and `0x00E74`: carry on by hand after the bytes it rejects | code |
+
 ## Open questions
 
 | ID | Question |

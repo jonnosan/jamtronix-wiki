@@ -84,6 +84,21 @@ From [altstrument's catalogue](https://altstrument.org/devices/korg-electribe-2)
 | AF7 | [Electribe Tools](https://github.com/konsumer/electribe_tools) ([altstrument](https://altstrument.org/firmware/korg-electribe-2/electribe-tools)) | tool, dormant | split and rebuild an all-patterns file | reported |
 | AF8 | [Elfer](https://github.com/maks/elfer) ([altstrument](https://altstrument.org/firmware/korg-electribe-2/elfer)) | tool, archived | tracker-style pattern editor over USB MIDI | reported |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/electribe-2/ghidra-labels.csv) (20 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the electribe's OS 2.02, `SYSTEM.VSB` ([R1](https://wiki.jamtronix.com/electribe-2/sources/index.md#R1)), without its 0x100-byte header: 0x200000 bytes | code |
+| J2 | Language | Ghidra's built-in `ARM:LE:32:v5t`, raw binary (the CPU is an ARM926EJ-S) | code |
+| J3 | Memory blocks | the application at `0xC0000000` (address = file offset − 0x100 + `0xC0000000`); uninitialised: UART0 `0x01C42000`, UART1 `0x01D0C000` | code |
+| J4 | Entry points | the exception vectors `0xC0000000` | code |
+| J5 | Where to start | the debug shell: its command table `0xC008F2F8` (a name pointer and a handler pointer each), parser `0xC0024CC4`, line editor `0xC0025098` | code |
+| J6 | Traps | addresses elsewhere in this folder are offsets in the file, header included: take off 0x100 and add the base. The load address is reported, not in the file ([B7](#B7)); the command table's pointers agree with it (code) | code |
+
 ## Open questions
 
 | ID | Question |

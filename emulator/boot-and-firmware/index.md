@@ -60,6 +60,21 @@ has a single branch opcode changed so the gate always passes.
 |---|---|---|
 | U1 | the multisampling upgrade was sold as software; whether it also needed a chip change is not stated | reported ([Music Technology, Feb 1991](https://www.muzines.co.uk/articles/first-born/784)) |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator/ghidra-labels.csv) (7 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | one unit's 1 KB boot ROM, put in CPU order first ([how](#image-layout-and-descramble)); the labels fit every image read, which differ in three bytes ([P2](#P2)) | code |
+| J2 | Language | Ghidra's built-in `z80:LE:16:default`, raw binary | code |
+| J3 | Memory blocks | the image at `0x0000`–`0x03FF`; RAM from `0x0400` | code |
+| J4 | Entry points | reset `0x0000`; RST 38h `0x0038`, which goes to RAM | code |
+| J5 | Where to start | the key check `0x0058` with its branch at `0x0062`, and what follows once it passes, `0x00BB` | code |
+| J6 | Traps | a raw dump gives nonsense until both line orders are undone; the port tables at `0x0069` are data in the middle of the code; several jumps go to RAM the operating system fills later | code |
+
 ## Open questions
 
 | ID | Question |

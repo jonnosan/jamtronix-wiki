@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C14 | 2 Jan 2027 | [boot-and-firmware.md](https://wiki.jamtronix.com/electribe-2/boot-and-firmware/index.md#ghidra-quick-start) | Ghidra labels and quick start |
 | C13 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/electribe-2/boot-and-firmware/index.md#W11) | Debug shell: how commands reach it |
 | C12 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/electribe-2/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C11 | 31 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/electribe-2/panel.json), [menu-map.md](https://wiki.jamtronix.com/electribe-2/menu-map/index.md#panel) | Panel drawing for both models; more Panel rows |

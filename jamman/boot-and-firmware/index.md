@@ -55,6 +55,21 @@ Results: "+" passed, "−" failed, a small "r" while a long test runs (reported)
 | U2 | Bob Sellon, the JamMan's programmer, planned a Stec ROM upgrade in 1997 (a larger ROM via the doubling jumper; an optional EEPROM kit for settings; factory upgrades for memory and converter filters; up to 120 s of memory with one more chip and larger RAMs), and looked at a flash ROM for updates over MIDI; whether it shipped is not known | reported ([Looper's Delight](https://loopersdelight.com/tools/jamman/jamman_upgrade.html)) |
 | U3 | changing the ZIP DRAMs: the bevelled corner faces the rear; handle them as static-sensitive | documented |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/jamman/ghidra-labels.csv) (20 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 32,768-byte image ([R1](https://wiki.jamtronix.com/jamman/sources/index.md#R1)) | code |
+| J2 | Language | Ghidra's built-in `z80:LE:16:default`, raw binary | code |
+| J3 | Memory blocks | the image at `0x0000`; RAM `0xE000`–`0xFFFF`; one byte at `0xA000` (panel); in the I/O space `0xE000`–`0xE001` (the USART) | code |
+| J4 | Entry points | reset `0x0000`, on to `0x006C`; the mode-1 interrupt `0x0DA8`; NMI `0x0066` | code |
+| J5 | Where to start | the MIDI parser `0x0E24`; program change `0x13E3`; control change `0x1879` and its table `0x19DA` | code |
+| J6 | Traps | the same number means two things: memory `0xE000` is the MIDI ring, I/O `0xE000` the USART. The panel code `0x5036` jumps through IY, and the controllers through the helper `0x698F`, so their handlers need references by hand | code |
+
 ## Open questions
 
 | ID | Question |

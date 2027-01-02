@@ -45,6 +45,21 @@ By B2, a unit on 1.6x shows steps 1 and 13; the second decimal cannot be shown (
 | U2a | the header frame, sent first, carries a zero word, a 16-bit check (not a common CRC or sum) and the image size, big-endian, equal to the image's length less 481 (`0x1E1`) in all four versions | code |
 | U3 | with the checksum reproducible ([U2](#U2)), a new image could be framed the same way; the header's 16-bit check ([U2a](#U2a)) is the one part not solved; nobody is reported to have tried | code (the checksum); untried |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tanzmaus/ghidra-labels.csv) (13 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | 1.63, the 109,325-byte image ([R2](https://wiki.jamtronix.com/tanzmaus/sources/index.md#R2)) unpacked from MFB's update file ([R1](https://wiki.jamtronix.com/tanzmaus/sources/index.md#R1)) as in [U2](#U2), without the header frame | code |
+| J2 | Language | Ghidra's built-in `ARM:LE:32:Cortex`, raw binary | code |
+| J3 | Memory blocks | the image at `0x08000000`; uninitialised: RAM `0x20000000`–`0x20009FFF`, USART1 `0x40013800`, clock control `0x40021000`, the ports `0x48000000` ([memory map](https://wiki.jamtronix.com/tanzmaus/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | the vector table `0x080001E0`; reset `0x08012FC4` | code |
+| J5 | Where to start | the SysEx dispatch `0x0801161C`, command 02 `0x080112B4`; the MIDI set-up `0x080105EC` | code |
+| J6 | Traps | the vector table is not at the start, so Ghidra doesn't find it: make the entries by hand, with the low bit cleared. The unit's loader is not in this image ([B3](#B3)). Number tables lie between the routines from `0x08014000` up | code |
+
 ## Open questions
 
 | ID | Question |

@@ -25,7 +25,7 @@ All `F0 00 20 32 01 0C cc … F7`; the unit checks every header byte (code).
 
 From Behringer's 2.4.1B image for a 27C256 ([sources.md](https://wiki.jamtronix.com/fcb1010/sources/index.md#firmware-builds-read)), an 8051 program with
 no text. MIDI comes in by the serial interrupt at `0x0CD2`. The parser at `0x0680` checks the header byte by
-byte, and `0x06E0`–`0x0718` sends each command to its handler: the dump load at `0x12AA`, identity at `0x1236`,
+byte, and `0x06E1`–`0x0718` sends each command to its handler: the dump load at `0x12AA`, identity at `0x1236`,
 status at `0x1270`, and `0x11B3` for `4F`, which runs straight on into the unit's dump sender at `0x11DD`. No
 received byte reaches the panel latches.
 

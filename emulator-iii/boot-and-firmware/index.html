@@ -30,11 +30,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Emulator III (EIII, EIIIX, EIII XP): Boot and firmware", "url": "https://wiki.jamtronix.com/emulator-iii/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-31", "description": "E-mu Systems Emulator III (EIII, EIIIX, EIII XP): flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Emulator III (EIII, EIIIX, EIII XP): Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/emulator-iii/boot-and-firmware/"><meta property="og:description" content="E-mu Systems Emulator III (EIII, EIIIX, EIII XP): flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/emulator-iii.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Emulator III (EIII, EIIIX, EIII XP): Boot and firmware", "url": "https://wiki.jamtronix.com/emulator-iii/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2027-01-02", "description": "E-mu Systems Emulator III (EIII, EIIIX, EIII XP): flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Emulator III (EIII, EIIIX, EIII XP): Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/emulator-iii/boot-and-firmware/"><meta property="og:description" content="E-mu Systems Emulator III (EIII, EIIIX, EIII XP): flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/emulator-iii.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#a-monitor-in-the-boot-rom">A monitor in the boot ROM</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Emulator III (EIII, EIIIX, EIII XP) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emulator-iii/">Emulator III (EIII, EIIIX, EIII XP)</a> › Boot and firmware · last changed 31 Dec 2026 (f241e1a) · <a id="report" data-title="Emulator III (EIII, EIIIX, EIII XP) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iii/boot-and-firmware.md">GitHub</a> · <a href="/emulator-iii/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emulator III (EIII, EIIIX, EIII XP): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/emulator-iii/boot-and-firmware/ (last changed 31 Dec 2026, f241e1a). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emulator-iii/" >Overview</a><a href="/emulator-iii/midi-documented/" >Documented MIDI</a><a href="/emulator-iii/midi-undocumented/" >Undocumented MIDI</a><a href="/emulator-iii/hardware/" >Hardware</a><a href="/emulator-iii/boot-and-firmware/" class="on">Boot and firmware</a><a href="/emulator-iii/file-formats/" >File formats</a><a href="/emulator-iii/menu-map/" >Menu map</a><a href="/emulator-iii/sources/" >Sources</a><a href="/emulator-iii/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="emulator-iii-boot-and-firmware">Emulator III: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#interesting-strings">Interesting strings</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#a-monitor-in-the-boot-rom">A monitor in the boot ROM</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Emulator III (EIII, EIIIX, EIII XP) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emulator-iii/">Emulator III (EIII, EIIIX, EIII XP)</a> › Boot and firmware · last changed 2 Jan 2027 (179630c) · <a id="report" data-title="Emulator III (EIII, EIIIX, EIII XP) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iii/boot-and-firmware.md">GitHub</a> · <a href="/emulator-iii/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emulator III (EIII, EIIIX, EIII XP): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/emulator-iii/boot-and-firmware/ (last changed 2 Jan 2027, 179630c). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emulator-iii/" >Overview</a><a href="/emulator-iii/midi-documented/" >Documented MIDI</a><a href="/emulator-iii/midi-undocumented/" >Undocumented MIDI</a><a href="/emulator-iii/hardware/" >Hardware</a><a href="/emulator-iii/boot-and-firmware/" class="on">Boot and firmware</a><a href="/emulator-iii/file-formats/" >File formats</a><a href="/emulator-iii/menu-map/" >Menu map</a><a href="/emulator-iii/sources/" >Sources</a><a href="/emulator-iii/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="emulator-iii-boot-and-firmware">Emulator III: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -236,7 +236,7 @@ Series 32000 boards. It is reached with E-mu's Debug/Extender board, a card-cage
 </tr>
 </tbody>
 </table></div>
-<p>From the boot ROM 2.0 image (strings, except the reset row):</p>
+<p>From the boot ROM 2.0 image (each row's tag says how it was read):</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -258,8 +258,13 @@ Series 32000 boards. It is reached with E-mu's Debug/Extender board, a card-cage
 </tr>
 <tr>
 <td><a class="rid" id="X3" href="#X3">X3</a></td>
-<td>"EMX Monitor", with one-letter commands (<code>b q v m t a f d l p c r w x i s g</code>), NS32000 register and trap names, and a RAM test that reports address, XOR, test and memory values on a failure</td>
-<td>strings</td>
+<td>"EMX Monitor", with one-letter commands: <code>b</code> boots, <code>p</code> and <code>c</code> show or change a register or memory, <code>d</code> dumps, <code>f</code> fills, <code>m</code> moves, <code>v</code> checksums, <code>l</code> and <code>i</code> load bytes, <code>x</code> reads and writes ports, <code>t</code> tests RAM, <code>a</code> lists the registers, <code>s</code> steps, <code>g</code> runs; <code>q</code>, <code>r</code> and <code>w</code> do nothing. It names the NS32000 registers and traps, and its RAM test reports address, XOR, test and memory values on a failure</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>the monitor is entered by any CPU trap: an NMI, a breakpoint, a single step, an illegal instruction or a fault; no key at power-on was found in this ROM</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="X4" href="#X4">X4</a></td>
@@ -402,6 +407,58 @@ Series 32000 boards. It is reached with E-mu's Debug/Extender board, a card-cage
 </tr>
 </tbody>
 </table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copy of the image; we publish no image. The labels file is
+<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iii/ghidra-labels.csv">ghidra-labels.csv</a> (30 addresses), loaded by
+<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a> (<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td>boot 2.0, the two chips joined, 32,768 bytes (<a href="/emulator-iii/sources/#R3">R3</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>NS32016:LE:32:default</code>, from the Ghidra-Rare module <a href="https://github.com/aleph-void/AV-Ghidra-SLEIGH-NationalSemiconductor-NS32016/blob/ghidra-rare/GHIDRA-RARE.md">AV-Ghidra-SLEIGH-NationalSemiconductor-NS32016</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>the image at <code>0x000000</code>; program RAM <code>0x008000</code>–<code>0x027FFF</code> and the I/O ranges, uninitialised (<a href="/emulator-iii/hardware/#memory-map">memory map</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>reset <code>0x000000</code>, on to <code>0x500</code>; the trap table <code>0x0EB8</code>, which leads through eleven stubs at <code>0x637</code>–<code>0x65F</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>the boot <code>0x118</code>; the monitor <code>0x725</code>, its letters <code>0x6FB</code> and jump offsets <code>0x6D3</code>; the handlers are in the labels file, one a letter</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>these addresses were read with MAME's disassembler; the labels file has not been loaded in Ghidra. The trap table holds a module number and an offset to add to that module's base, <code>0x500</code>, not addresses. The commands <code>q</code>, <code>r</code> and <code>w</code> do nothing in this build</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -420,8 +477,8 @@ Series 32000 boards. It is reached with E-mu's Debug/Extender board, a card-cage
 <td>Whether any EIII version after 2.4 exists, and the EIIIX's versions before 2.03</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">Emulator III (EIII, EIIIX, EIII XP) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/emulator-iii/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/emulator-iii/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/emulator-iii/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/emulator-iii/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>31 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/emulator-iii/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/emulator-iii/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/emulator-iii/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/emulator-iii/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>31 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 1 Jan 2027 from 5e11da2 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">Emulator III (EIII, EIIIX, EIII XP) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/emulator-iii/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>2 Jan 2027</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/emulator-iii/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/emulator-iii/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/emulator-iii/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>2 Jan 2027</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/emulator-iii/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/emulator-iii/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/emulator-iii/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/emulator-iii/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>2 Jan 2027</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 2 Jan 2027 from 179630c · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -39,6 +39,21 @@ one of K3–K5 (inferred).
 | U3 | Presets are kept across a chip swap (they are in the EEPROM), but UnO asks for a dump first and then needs K6 | documented (UnO 1.0.4 guide) |
 | U4 | A custom firmware is plainly possible: replacements from two makers and one from-scratch project exist (B4, B5). Each build costs a PROM, unless the MCU is swapped for a flash-based 8051 as [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib) did | reported; inferred (the cost) |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/fcb1010/ghidra-labels.csv) (24 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | stock 2.4.1B, 32,768 bytes ([R1](https://wiki.jamtronix.com/fcb1010/sources/index.md#R1)), plain | code |
+| J2 | Language | Ghidra's built-in `8051:BE:16:default`, raw binary | code |
+| J3 | Memory blocks | the image at CODE `0x0000`; EXTMEM `0x0000`–`0x0001` (panel latches) and `0x8000`–`0x87FF` (the memory image), uninitialised ([memory map](https://wiki.jamtronix.com/fcb1010/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | reset `0x0000`, on to `0x0040`; serial interrupt `0x0CD2`, timer 0 `0x03A1`, timer 2 `0x0649` | code |
+| J5 | Where to start | the SysEx parser `0x0680` and its command branches `0x06E1` and `0x06FC`; byte in `0x0E0E`, byte out `0x0E50`; the power-on key check `0x0115` | code |
+| J6 | Traps | the program ends at `0x313E`, the rest is empty; the panel latches are not at the addresses FCB1010-lib gives ([memory map](https://wiki.jamtronix.com/fcb1010/hardware/index.md#memory-map)) | code |
+
 ## Open questions
 
 | ID | Question |

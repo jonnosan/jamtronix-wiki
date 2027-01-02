@@ -12,7 +12,7 @@
 | I8 | Latest official firmware | assigner µPD8049C-380 (documented: service notes); no date found |
 | I9 | Program storage | Mask ROM in two NEC µPD8049C MCUs, 2 KB each (documented, inferred); assigner IC56, panel IC14; see [V1](https://wiki.jamtronix.com/juno-60/boot-and-firmware/index.md#V1) |
 | I10 | Update path | None but a chip swap: Roland's `-238` to `-380` assigner change (documented); see [U1](https://wiki.jamtronix.com/juno-60/boot-and-firmware/index.md#U1) |
-| I11 | Tools to start with | Ghidra's 8048 language or MAME's MCS-48 disassembler (inferred); [MAME's juno6](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno6.cpp) maps the CPU board, no sound (reported) |
+| I11 | Tools to start with | Ghidra's 8048 language or MAME's MCS-48 disassembler (inferred); [MAME's juno6](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno6.cpp) maps the CPU board, no sound (reported); labels for Ghidra in the [quick start](https://wiki.jamtronix.com/juno-60/boot-and-firmware/index.md#ghidra-quick-start) |
 | I12 | Hazards | The RAM test at power-on erases all 56 patches (documented); a tape LOAD overwrites all of them; see [K3](https://wiki.jamtronix.com/juno-60/boot-and-firmware/index.md#K3) |
 | I13 | How a custom build gets in | A replacement CPU in a socket where IC56 was, as the [Tubbutec Juno-66](https://tubbutec.de/juno-66/) does (reported); undone by refitting the 8049; see [U2](https://wiki.jamtronix.com/juno-60/boot-and-firmware/index.md#U2) |
 | I14 | Presets | 56 user patches in 7 banks of 8, factory-filled (documented) |

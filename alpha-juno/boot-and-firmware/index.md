@@ -51,6 +51,21 @@ not confirmed (inferred).
 | U2 | A third-party build goes on a burnt 27128, or on a 256-kbit EEPROM (W27E257) with the program in its upper half from `0x4000` | reported ([Jeroen Oldenhof](http://wp.visuanetics.nl/oled-display-for-alpha-juno-2/)) |
 | U3 | Back up the memory tones before a swap or K2/K3: by bulk dump to MIDI, or by tape | documented ([HS-10 owner's manual](https://cdn.roland.com/assets/media/pdf/HS-10_OM.pdf)) |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels files, one a model, are
+[ghidra-labels-ju1.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/alpha-juno/ghidra-labels-ju1.csv) (18 addresses) and [ghidra-labels-ju2.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/alpha-juno/ghidra-labels-ju2.csv) (13 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | JU-1 2.6U ([R1](https://wiki.jamtronix.com/alpha-juno/sources/index.md#R1)) or JU-2 2.5U ([R2](https://wiki.jamtronix.com/alpha-juno/sources/index.md#R2)), 16,384 bytes each, one Ghidra program each | code |
+| J2 | Language | Ghidra's built-in `8051:BE:16:default`, raw binary | code |
+| J3 | Memory blocks | the image at CODE `0x0000` | code |
+| J4 | Entry points | reset `0x0000`, on to `0x0215` (JU-1) or `0x0054` (JU-2) | code |
+| J5 | Where to start | the SysEx receiver `0x201D` and the tone parameters' table `0x21EC`, the same in both; the header sender, `0x28EF` and `0x2BF4` | code |
+| J6 | Traps | a raw import sets no entry point: disassemble at `0x0000` and the vectors `0x0003` to `0x0023` by hand. The handlers from `0x2102` are reached by a computed jump, so Ghidra leaves them as bytes: each pair at `0x21EC` gives a RAM address and an offset from `0x2102` | code |
+
 ## Open questions
 
 | ID | Question |

@@ -1,0 +1,34 @@
+address,name,kind,note
+0x0000,reset,function,reset vector: jumps to 0x1A29
+0x1A29,start,function,"stack 0xD7, selects the I/O page, clears RAM, set-up"
+0x04AD,main_loop,function,main loop
+0x19E0,int0_isr,function,external interrupt 0: returns at once
+0x18FC,timer0_isr,function,timer 0 interrupt
+0x1A1A,int1_timer1_isr,function,external interrupt 1 and timer 1: an endless loop
+0x573D,serial_isr,function,serial (MIDI) interrupt: receive state machine
+0x57C2,status_bit_masks,table,"one bit per message type, for the enable mask"
+0x5854,sysex_maker_id,table,"Behringer's ID bytes, stored in reverse"
+0x0D4B,midi_dispatch,data,jump table on the status nibble
+0x0D63,midi_other,function,the other channel messages
+0x0D6A,midi_program_change,function,"program change, 0 to 49"
+0x0D9E,midi_control_change,function,controllers 70 to 87
+0x0DD3,cc_table,table,"18 entries, controllers 70 to 87"
+0x0F1E,sysex_handler,function,"commands 40, 44, 45 and 4F"
+0x1056,reply_identify,function,reply to 40
+0x1202,reply_dump,function,reply to 4F: the whole unit
+0x2220,meters_a,function,level display values for the 44 reply
+0x22C3,meters_b,function,level display values for the 44 reply
+0x2311,meters_c,function,level display values for the 44 reply
+0x2D3D,i2c_start,function,"EEPROM: I2C start, on P3.4 and P3.5"
+0x2D50,i2c_stop,function,EEPROM: I2C stop
+0x2D96,i2c_read_byte,function,EEPROM: reads a byte
+0x2DED,eeprom_read_block,function,EEPROM: reads 7 bytes from the address in DPTR
+0x58A8,midi_send,function,send; expands each F0 to F0 00 20 32
+0x58EA,pack_7bit,function,packs 7 bytes into 8
+0x7C00,level_table,table,256 bytes rising from 0x40 to 0x7F
+EXTMEM::0x8000,peripheral_window,io,"display, TMS57002 and latches; split not decoded"
+INTMEM::0x78,midi_channel,ram,basic channel
+INTMEM::0x79,midi_channel_mask,ram,channel-match mask
+INTMEM::0x80,midi_rx_ring,ram,32-byte receive ring
+INTMEM::0xA0,midi_tx_ring,ram,8-byte send ring
+INTMEM::0xA9,parameter_slots,ram,values set by controllers 70 to 87

@@ -56,13 +56,14 @@ Series 32000 boards. It is reached with E-mu's Debug/Extender board, a card-cage
 | E5 | dbmon's own reference, bound into the manual: print and change registers and memory (`p…`, `c…`), MMU registers, `x` set configuration, move, fill, dump and load (with checksums), a binary image loader, single step and go, checksum, RAM probe and memory tests; numbers in hex | documented |
 | E6 | the [hardware.md](https://wiki.jamtronix.com/emulator-iii/hardware/index.md#memory-map) memory map is E-mu's table for use from this monitor | documented |
 
-From the boot ROM 2.0 image (strings, except the reset row):
+From the boot ROM 2.0 image (each row's tag says how it was read):
 
 | ID | Item | Tag |
 |---|---|---|
 | X1 | reset: sets the module and static-base registers, waits, sets the configuration, puts the stack at `0x1A000`, loads the interrupt base, then boots | code |
 | X2 | the banner "EMULATOR", 1988, firmware v2.00; boots from floppy or SCSI, with floppy error texts | strings |
-| X3 | "EMX Monitor", with one-letter commands (`b q v m t a f d l p c r w x i s g`), NS32000 register and trap names, and a RAM test that reports address, XOR, test and memory values on a failure | strings |
+| X3 | "EMX Monitor", with one-letter commands: `b` boots, `p` and `c` show or change a register or memory, `d` dumps, `f` fills, `m` moves, `v` checksums, `l` and `i` load bytes, `x` reads and writes ports, `t` tests RAM, `a` lists the registers, `s` steps, `g` runs; `q`, `r` and `w` do nothing. It names the NS32000 registers and traps, and its RAM test reports address, XOR, test and memory values on a failure | code |
+| X5 | the monitor is entered by any CPU trap: an NMI, a breakpoint, a single step, an illegal instruction or a fault; no key at power-on was found in this ROM | code |
 | X4 | [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp) maps the debug board's 6850 at `0xEF0001`–`0xEF0007`; the monitor talks over it | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp)); documented (the board: [technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
 
 The "EMX Monitor" name and the one-letter commands are dbmon's (inferred, from the match). The
@@ -98,6 +99,21 @@ D3 to D11: documented ([diagnostics manual](https://archive.org/details/e-mu_Emu
 | U6 | E-mu's steps for 1.21: do not Erase Software; Copy Software from floppy to hard disk, reboot, then copy the software and system back to a floppy, which then holds the unit's trims and becomes its master system disk | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
 | U7 | units made in December 1987 or January 1988 may not take 1.21 ("Drive Not Formatted" or "SCSI Hardware Error" after reboot): reformat, go back to 1.13 and have the hardware updated; on 8 MB units avoid Interactive Backup/Restore with 1.21 | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
 | U8 | EIIIX: Master/Globals 7 (Disk Utilities), 4 (Copy Software) copies a new OS from floppy to one hard disk; samples, presets and sequences are kept; Special 6 shows the version | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
+
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iii/ghidra-labels.csv) (30 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | boot 2.0, the two chips joined, 32,768 bytes ([R3](https://wiki.jamtronix.com/emulator-iii/sources/index.md#R3)) | code |
+| J2 | Language | `NS32016:LE:32:default`, from the Ghidra-Rare module [AV-Ghidra-SLEIGH-NationalSemiconductor-NS32016](https://github.com/aleph-void/AV-Ghidra-SLEIGH-NationalSemiconductor-NS32016/blob/ghidra-rare/GHIDRA-RARE.md) | code |
+| J3 | Memory blocks | the image at `0x000000`; program RAM `0x008000`–`0x027FFF` and the I/O ranges, uninitialised ([memory map](https://wiki.jamtronix.com/emulator-iii/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | reset `0x000000`, on to `0x500`; the trap table `0x0EB8`, which leads through eleven stubs at `0x637`–`0x65F` | code |
+| J5 | Where to start | the boot `0x118`; the monitor `0x725`, its letters `0x6FB` and jump offsets `0x6D3`; the handlers are in the labels file, one a letter | code |
+| J6 | Traps | these addresses were read with MAME's disassembler; the labels file has not been loaded in Ghidra. The trap table holds a module number and an offset to add to that module's base, `0x500`, not addresses. The commands `q`, `r` and `w` do nothing in this build | code |
 
 ## Open questions
 

@@ -27,7 +27,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 | W3 | 0x1CE9, 0x1E07 | loader | Checking SCSI, Boot from SCSI | the hard disk boot ([B3](#B3), [B4](#B4)) |
 | W4 | 0x04A8 | errors | This is not / an EMAX II disk! | a disk that is not an Emax II disk is refused ([X1](#X1)) |
 | W5 | 0x0588 | errors | Disk Error!, Timeout Error!, Read Error!, Disk Not / Formatted!, Seek Error!, Please / Insert Disk! | the floppy errors and the prompt for a disk ([X1](#X1), [B3](#B3)) |
-| W6 | 0x15E1 | debug | GMX Monitor 0.0 | the debug monitor's banner; entry not found ([X2](#X2)) |
+| W6 | 0x15E1 | debug | GMX Monitor 0.0 | the debug monitor's banner; entered by a CPU trap ([X2](#X2), [X6](#X6)) |
 | W7 | 0x0B5A | debug | huzybqvmtafdlpcrwxisg | its one-letter commands, as one string ([X2](#X2)) |
 | W8 | 0x10C4, 0x101A | debug | CNL ADDR INCR VOL START LAST; CNL b-s a-s ltgi rtgi ftgi flg | the headings of its voice-channel dumps ([X3](#X3)) |
 | W9 | 0x1259, 0x133A | test mode | ram begins:, ram ends:, test ends:; parity, addr ->, addr <-, doubles, e. words, e. bytes | its RAM test: the range, then the test kinds, by words or bytes, up or down ([X4](#X4)) |
@@ -67,17 +67,18 @@ No key held at power-on is documented or reported.
 
 ### A monitor in the boot ROM
 
-The 16 KB boot ROM holds a debug monitor besides the loader (strings: no code traced):
+The 16 KB boot ROM holds a debug monitor besides the loader (each row's tag says how it was read):
 
 | ID | Item | Tag |
 |---|---|---|
 | X1 | loader texts: checking the floppy, loading, a refusal of a disk that is not an Emax II disk, disk errors | strings |
-| X2 | "GMX Monitor 0.0", with one-letter commands (`h u z y b q v m t a f d l p c r w x i s g`) | strings |
+| X2 | "GMX Monitor 0.0", with one-letter commands: `b` boots, `p` and `c` show or change a register or memory, `d` dumps, `f` fills, `m` moves, `v` checksums, `l` and `i` load bytes, `x` reads and writes ports, `t` tests RAM, `a` lists the registers, `s` steps, `g` runs; `h` and `y` list the voice channels, `u` loads words into the sound registers at `0x8E8300` and `z` dumps those at `0x8E8400`; `q`, `r` and `w` were not traced to an action | code; inferred (that these are sound registers) |
+| X6 | the monitor is entered by any CPU trap: an NMI, a breakpoint, a single step, an illegal instruction or a fault (the trap table `0x19D0`) | code |
 | X3 | dumps of the voice channels' state (address, increment, volume, start, last; loop and trigger flags) | strings |
 | X4 | a RAM test that reports address, XOR, test and memory values on a failure, by words or bytes, up or down | strings |
 | X5 | NS32000 register and trap names (NMI, abort, FPU, illegal, divide by zero, breakpoint, trace…) | strings |
 
-How the monitor is entered (a key, a trap, a serial byte) was not found. The [Emulator III](https://wiki.jamtronix.com/emulator-iii/boot-and-firmware/index.md)'s
+What raises a trap on a stock unit (a button, a jumper) was not found. The [Emulator III](https://wiki.jamtronix.com/emulator-iii/boot-and-firmware/index.md)'s
 boot ROM 2.0 has the same monitor as "EMX Monitor", without the commands `h u z y`.
 
 ### Hidden modes
@@ -117,10 +118,25 @@ much the same set (documented: [E-mu, Emax Diagnostics and Trims, 1987](https://
 
 Memory upgrades need both the chips and the install disk; memory fitted without it is not used (reported: [Emax II FAQ](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)). The enabled memory size and stereo sampling are kept in the EEPROM, which the hidden Adjust Features test can rewrite (documented: [Diagnostics and Trims](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)).
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emax-ii/ghidra-labels.csv) (30 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the two chips joined, even bytes first, 16,384 bytes ([R3](https://wiki.jamtronix.com/emax-ii/sources/index.md#R3)) | code |
+| J2 | Language | `NS32016:LE:32:default`, from the Ghidra-Rare module [AV-Ghidra-SLEIGH-NationalSemiconductor-NS32016](https://github.com/aleph-void/AV-Ghidra-SLEIGH-NationalSemiconductor-NS32016/blob/ghidra-rare/GHIDRA-RARE.md) (the CPU is an NS32CG16) | code |
+| J3 | Memory blocks | the image at `0x000000`; RAM `0x008000`–`0x01FFFF` and the I/O ranges, uninitialised ([memory map](https://wiki.jamtronix.com/emax-ii/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | reset `0x000000`, on to `0xA0`; the trap table `0x19D0`, which leads through eleven stubs at `0xA8E`–`0xAB6` | code |
+| J5 | Where to start | the monitor's dispatch `0xBB6`, its letters `0xB5A` and jump offsets `0xB2A`; the handlers are in the labels file, one a letter | code |
+| J6 | Traps | these addresses were read with MAME's disassembler; the labels file has not been loaded in Ghidra. The trap table holds a module number and an offset to add to that module's base, `0xA0`, not addresses | code |
+
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q2 | How the boot ROM's monitor is entered, over which port, and what each command does |
+| Q2 | What raises the trap that enters the monitor on a stock unit, and which port it talks over |
 | Q3 | What exactly the install disk writes into the EEPROM, and what else the EEPROM holds |
 | Q4 | The OS versions between the first and 2.14, and their dates |

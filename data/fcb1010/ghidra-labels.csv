@@ -1,0 +1,25 @@
+address,name,kind,note
+0x0000,reset,function,reset vector; leads to the start at 0x0040
+0x0115,poweron_keys,data,the reset path reads the keys and branches on held pairs (to 0x0160)
+0x0680,sysex_parser,function,SysEx receive: checks the header byte by byte
+0x06E1,sysex_dump_check,data,command byte 0F goes to the dump load
+0x06FC,sysex_dispatch,data,"at F7: commands 40, 45 and 4F to their handlers"
+0x0CD2,serial_isr,function,"serial (MIDI) interrupt, from the vector at 0x0023"
+0x03A1,timer0_isr,function,timer 0 interrupt
+0x0649,timer2_isr,function,timer 2 interrupt
+0x0E0E,midi_get_byte,function,receive one byte; carry set when none is waiting
+0x0E50,midi_send_byte,function,send one MIDI byte
+0x11B3,sysex_dump_request,data,"command 4F: copies the channels, then runs on into 0x11DD"
+0x11DD,dump_send,data,sends the 2 KB memory image as a dump
+0x1236,sysex_identity,function,command 40: identity reply
+0x1270,sysex_status,function,command 45: status reply
+0x12AA,sysex_dump_load,function,command 0F: loads a dump into 0x8000-0x87FF
+0x136F,unpack_7bit,function,unpacks 7-bit dump data
+0x2200,self_test,data,switches 1+3 at power-on
+0x2470,pedal_calibration,data,switches 1+5 at power-on
+0x2B07,factory_reset_6,data,switches 1+6 at power-on
+0x2BC3,factory_reset_7,data,switches 1+7 at power-on
+EXTMEM::0x0000,panel_latch_0,io,"panel latch (display, LEDs, key columns, relays)"
+EXTMEM::0x0001,panel_latch_1,io,panel latch
+EXTMEM::0x8000,memory_image,ram,2 KB image of presets and settings; dump address 0x000
+EXTMEM::0x87E0,function_channels,ram,MIDI channel of each of the ten functions

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 2 Jan 2027 | [boot-and-firmware.md](https://wiki.jamtronix.com/emax-ii/boot-and-firmware/index.md#ghidra-quick-start) | Ghidra labels and quick start; monitor's commands and entry |
 | C9 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/emax-ii/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C8 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emax-ii/panel.json), [menu-map.md](https://wiki.jamtronix.com/emax-ii/menu-map/index.md#panel) | Rack front panel drawing from listing photos |
 | C7 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/emax-ii/hardware/index.md) | Tag line on single-source tables |

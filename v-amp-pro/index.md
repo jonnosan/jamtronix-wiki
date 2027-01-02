@@ -12,7 +12,7 @@
 | I8 | Latest official firmware | not found: Behringer's legacy pages offer no file for either model (documented, 1 Jan 2027); the versions here are the dumpers' |
 | I9 | Program storage | One one-time-programmable EPROM beside an 80C32; socketed or not is not known; 27C512 on the V-AMP PRO, HT27C010 on the BASS (reported: the dumpers' notes) |
 | I10 | Update path | None: no SysEx command writes code memory, and the chip is one-time programmable (code; reported: the chip type) |
-| I11 | Tools to start with | Ghidra's 8051 setting on the raw image, which is not scrambled (code); for the BASS, split it into two 64 KB banks; the [xemu dsp56300 disassembler](https://github.com/xemu-project/dsp56300) once a DSP program is found |
+| I11 | Tools to start with | Ghidra's 8051 setting on the raw image, which is not scrambled (code); for the BASS, split it into two 64 KB banks; the [xemu dsp56300 disassembler](https://github.com/xemu-project/dsp56300) once a DSP program is found; labels for Ghidra in the [quick start](https://wiki.jamtronix.com/v-amp-pro/boot-and-firmware/index.md#ghidra-quick-start) |
 | I12 | Hazards | A received SysEx dump overwrites every preset (documented: [S2](https://wiki.jamtronix.com/v-amp-pro/midi-documented/index.md#S2)); D+E at power-on then both arrows restores the factory presets over yours (documented: [K1](https://wiki.jamtronix.com/v-amp-pro/boot-and-firmware/index.md#K1)) |
 | I13 | How a custom build gets in | A new EPROM in place of the one-time-programmable chip: a hardware change, not tried (inferred) |
 

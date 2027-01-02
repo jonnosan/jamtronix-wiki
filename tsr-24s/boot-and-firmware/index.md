@@ -90,6 +90,21 @@ seen to use the descriptor at 0x84BA, and an emulator run did not get far enough
 | U3 | no loader over MIDI is documented or reported; a new program means new EPROMs | inferred |
 | U4 | back up with a bulk dump before any change: the hard reset clears memory | documented (bulk dump); reported (reset) |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tsr-24s/ghidra-labels.csv) (29 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | 2.30, 524,288 bytes ([R1](https://wiki.jamtronix.com/tsr-24s/sources/index.md#R1)) | code |
+| J2 | Language | Ghidra's built-in `z180:LE:16:default`, raw binary | code |
+| J3 | Memory blocks | the first 0x9000 bytes at `0x0000`; 8 KB overlays at `0x9000`, one a bank, from file offset `0x9000` + bank × 0x1000: `BANK08` (`0x11000`) and `BANK2A` (`0x33000`) for these labels; RAM `0xB000`–`0xFFFF` ([memory map](https://wiki.jamtronix.com/tsr-24s/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | reset `0x0000`; the interrupt table `0x8F00`: timer 0 `0x603F`, timer 1 `0x60C9`, serial `0x0FD9`; the boot code `0xAA62` in bank 08 | code |
+| J5 | Where to start | the far calls `0x0845` and `0x0848` and the screen descriptors `0x8482`; MIDI `0x105D` | code |
+| J6 | Traps | code in other banks is reached only through the far calls, so the call graph stops at each until you add the reference from its descriptor by hand; the bank is the descriptor's third byte | code |
+
 ## Open questions
 
 | ID | Question |

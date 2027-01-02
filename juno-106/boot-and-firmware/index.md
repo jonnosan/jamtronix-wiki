@@ -59,6 +59,21 @@ The master sends the slave a test program run command over their link (documente
 | U3 | No MIDI or tape loader for the program is documented; the tape interface carries patches only | documented (owner's manual) |
 | U4 | The commercial [Kiwi-106](https://kiwitechnics.com/kiwi-106.htm) upgrade fits the Juno-106, Juno-106S and HS-60 and replaces the stock behaviour with its own | reported |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/juno-106/ghidra-labels.csv) (7 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the CPU board's v5, the first 4,096 bytes ([R1](https://wiki.jamtronix.com/juno-106/sources/index.md#R1); the second half is blank) | code |
+| J2 | Language | `upd78:LE:16:default`, from the Ghidra-Rare module [AV-Ghidra-SLEIGH-NEC-uPD78xx](https://github.com/aleph-void/AV-Ghidra-SLEIGH-NEC-uPD78xx/blob/ghidra-rare/GHIDRA-RARE.md) | code |
+| J3 | Memory blocks | the image at `0x0000`; on-chip RAM `0xFF00`–`0xFFFF`, uninitialised | code |
+| J4 | Entry points | reset `0x0000`, on to `0x009C`; the serial interrupt `0x0028`, on to `0x0595` | code |
+| J5 | Where to start | the MIDI receive `0x0595`, the SysEx checks `0x0679`, the MIDI send `0x07AF` | code |
+| J6 | Traps | tables sit between the routines, so a straight sweep loses its place: start from the entries above. RAM is reached by a page register and an 8-bit offset; the page is `0xFF` | code |
+
 ## Open questions
 
 | ID | Question |

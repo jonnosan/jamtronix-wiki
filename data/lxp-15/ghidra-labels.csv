@@ -1,0 +1,28 @@
+address,name,kind,note
+0x0000,reset,function,reset: jumps to 0x00C6
+0x0008,rst08_midi_poll,function,RST 08h: polls the MIDI UART
+0x0032,set_irq_vector,function,"sets the interrupt's RAM vector, 0xA372, from HL"
+0x0038,irq_entry,function,mode-1 interrupt: jumps through 0xA372
+0x00C6,boot,function,"stack 0xBC80, interrupt mode 1"
+0x08A9,init,function,"early set-up, from boot"
+0x3687,midi_parser,function,MIDI receive and status dispatch
+0x3718,sysex_id_1,function,SysEx: first ID byte must be 06
+0x3723,sysex_id_2,function,SysEx: second byte must be 06
+0x0020,str_results,data,"""Passed"", ""Failed"""
+0x026A,str_bank_test,data,answers of the bank test
+0x07A7,str_midi_messages,data,SysEx store and dump messages
+0x0EDF,str_diagnostics,data,the diagnostics' opening screen
+0x1165,str_version,data,"power-up message, version 2.00"
+0x12FE,str_test_items,data,the diagnostics items
+0x4313,presets,table,"preset records, 0x43 bytes each"
+0x703B,parameter_names,table,"parameter names, 7 and 12 characters in pairs"
+BANK2::0x15BE,str_store_pages,data,"store, name and SysEx-send format strings"
+BANK2::0x2F15,patch_sources,table,"patch source names, 8 bytes each, in reverse order"
+0xA372,irq_vector,ram,address the interrupt jumps to
+0xA581,midi_dispatch_ptr,ram,jump table pointer for channel messages
+0xA667,midi_data_handler,ram,handler for the next data byte
+0xBC80,stack_top,ram,stack
+io::0x20,port_20,io,cleared at reset; purpose not known
+io::0x28,midi_uart_data,io,MIDI UART data
+io::0x29,midi_uart_status,io,MIDI UART status; bit 1 = byte received
+io::0x80,port_80,io,written before each UART status read

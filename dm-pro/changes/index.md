@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 2 Jan 2027 | All files | Ghidra labels and quick start; discard routine's address |
 | C7 | 31 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/dm-pro/midi-undocumented/index.md) | SysEx receive read: no extra opcodes, note chase `18` |
 | C6 | 31 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/dm-pro/hardware/index.md#memory-map) | Serial port, MIDI buffer and vectors from the code |
 | C5 | 31 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/dm-pro/hardware/index.md) | CPU H8/510, SG2 voice chip, SRAM from the schematic |

@@ -1,0 +1,30 @@
+address,name,kind,note
+0x0000,reset,function,"reset: stack 0xFFFE, sets up the memory map"
+0x0845,far_call_hl,function,far call: HL points to an address-and-bank descriptor
+0x0848,far_call_bc,function,far call: BC points to the descriptor
+0x0FD9,midi_rx_isr,function,ASCI1 interrupt: fills the receive ring at 0xED5C
+0x105D,midi_parser,function,"MIDI status bytes: F7, F0, program and control change"
+0x1103,midi_data,data,data bytes under running status
+0x603F,timer0_isr,function,timer 0 interrupt
+0x60C9,timer1_isr,function,timer 1 interrupt
+0x8F00,interrupt_table,table,the Z180's own vectors (I = 0x8F)
+0x8482,page_table,table,"31 screen descriptors: address, bank, 0"
+0x84B2,page_credits,data,"descriptor of the credits screen's text, bank 0x2A"
+0x84BA,page_test_menu,data,"descriptor of the test menu's item list, bank 0x2A"
+0x84D2,page_boot,data,descriptor of the boot code: 0xAA62 in bank 0x08
+0x7679,str_version,data,expansion check and version texts
+0x81FA,str_dsp_errors,data,DSP resource errors
+0x8301,str_reset,data,hard reset and transfer screens
+0x83E3,str_test_prompts,data,test menu prompts
+BANK08::0xAA62,boot_code,function,"boot code, called from reset through 0x84D2"
+BANK2A::0x98AA,str_credits,data,the credits screen
+BANK2A::0x9946,str_sales_banner,data,sales banner lines
+BANK2A::0x9ADE,str_test_items,table,test menu items
+BANK2A::0x9F4A,str_midi_errors,data,MIDI receive errors
+0xC814,panel_select,io,key matrix: row select (written)
+0xC818,panel_read,io,"key matrix: read, 0xC818-0xC81A"
+0xCAC7,cpu_clock_flag,ram,set when the CPU measures as 20 MHz
+0xD531,current_page,ram,current user-interface page
+0xED5C,midi_rx_ring,ram,MIDI receive ring
+0xF4E9,sysex_state,ram,SysEx receive state
+0xF7DC,midi_channel,ram,MIDI receive channel

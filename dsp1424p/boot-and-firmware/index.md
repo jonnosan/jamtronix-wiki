@@ -43,6 +43,21 @@ strings scan is a table:
 | U2 | a new program goes in as a replacement EPROM, scrambled the same way; no checksum of the program was found | code; inferred (that none is checked) |
 | U3 | back up with a bulk dump first, from the `d` page or by SysEx `4F` ([X4](https://wiki.jamtronix.com/dsp1424p/midi-undocumented/index.md#X4)) | documented; code |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp1424p/ghidra-labels.csv) (33 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | 1.3, 32,768 bytes ([B1](https://wiki.jamtronix.com/dsp1424p/sources/index.md#B1)), with data bits 3 and 4 of every byte swapped first ([V1](#V1)) | code |
+| J2 | Language | Ghidra's built-in `8051:BE:16:default`, raw binary | code |
+| J3 | Memory blocks | the swapped image at CODE `0x0000`; EXTMEM `0x8000`–`0x80FF`, uninitialised ([memory map](https://wiki.jamtronix.com/dsp1424p/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | reset `0x0000`, on to `0x1A29`; serial `0x573D`, timer 0 `0x18FC`, external interrupt 0 `0x19E0` | code |
+| J5 | Where to start | the MIDI receive `0x573D`, the dispatch `0x0D4B`, the controller table `0x0DD3` and the SysEx handler `0x0F1E` | code |
+| J6 | Traps | the raw image disassembles into plausible nonsense: check that reset reads `LJMP 0x1A29` before going on. External interrupt 1 and timer 1 lead to an endless loop at `0x1A1A`, which is not the main loop | code |
+
 ## Open questions
 
 | ID | Question |

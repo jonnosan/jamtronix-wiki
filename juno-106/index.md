@@ -12,7 +12,7 @@
 | I8 | Latest official firmware | not found; [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/juno106.cpp)'s set is labelled v5 (CPU board) and v2 (module board) (reported) |
 | I9 | Program storage | Two NEC CPUs, each a µPD7810 with a 2764 EPROM or a µPD7811 with its program inside (documented); see [V1](https://wiki.jamtronix.com/juno-106/boot-and-firmware/index.md#V1) and [V2](https://wiki.jamtronix.com/juno-106/boot-and-firmware/index.md#V2) |
 | I10 | Update path | None for owners: Roland changed EPROMs or CPUs (documented: the service notes' parts change notes); see [U1](https://wiki.jamtronix.com/juno-106/boot-and-firmware/index.md#U1) |
-| I11 | Tools to start with | Ghidra with the community uPD78xx module, or MAME's unidasm; MAME's juno106 is a skeleton, no sound (reported); see [V3](https://wiki.jamtronix.com/juno-106/boot-and-firmware/index.md#V3) |
+| I11 | Tools to start with | Ghidra with the community uPD78xx module, or MAME's unidasm; MAME's juno106 is a skeleton, no sound (reported); see [V3](https://wiki.jamtronix.com/juno-106/boot-and-firmware/index.md#V3); labels for Ghidra in the [quick start](https://wiki.jamtronix.com/juno-106/boot-and-firmware/index.md#ghidra-quick-start) |
 | I12 | Hazards | Loading from tape overwrites a whole bank group when protect is off (documented); see [K1](https://wiki.jamtronix.com/juno-106/menu-map/index.md#K1) |
 | I13 | How a custom build gets in | On a µPD7810 board, a new 2764 in IC2 or IC37 (inferred from the service notes); undone by refitting the original EPROM; see [U2](https://wiki.jamtronix.com/juno-106/boot-and-firmware/index.md#U2) |
 | I14 | Presets | 128 patches in two bank groups, A and B, of 8 banks × 8 (documented) |

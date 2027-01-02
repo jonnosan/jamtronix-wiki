@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 2 Jan 2027 | [boot-and-firmware.md](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#ghidra-quick-start) | Ghidra labels and quick start |
 | C12 | 31 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/fcb1010/panel.json) | Front panel drawn from the manual |
 | C11 | 31 Dec 2026 | All files | Stock 2.4.1B read: SysEx requests, panel addresses |
 | C10 | 30 Dec 2026 | [sources.md](https://wiki.jamtronix.com/fcb1010/sources/index.md) | Dead links replaced |

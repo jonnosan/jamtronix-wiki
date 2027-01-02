@@ -12,7 +12,7 @@
 | I8 | Latest official firmware | not found |
 | I9 | Program storage | a socketed 32 KB HT27C256 EPROM with data bits 3 and 4 crossed, as on the DSP1000P ([V1](https://wiki.jamtronix.com/dsp1424p/boot-and-firmware/index.md#V1)) (code; reported: the chip and socket); presets in a 1 KB serial EEPROM (code) |
 | I10 | Update path | none: a chip change ([U1](https://wiki.jamtronix.com/dsp1424p/boot-and-firmware/index.md#U1)) (code) |
-| I11 | Tools to start with | swap bits 3 and 4 of every byte, then Ghidra's 8051 processor on the result (code); a TMS57002 core for the DSP side, as in the [DSP1000P folder](https://wiki.jamtronix.com/dsp1000p/index.md#I11) (inferred) |
+| I11 | Tools to start with | swap bits 3 and 4 of every byte, then Ghidra's 8051 processor on the result (code); a TMS57002 core for the DSP side, as in the [DSP1000P folder](https://wiki.jamtronix.com/dsp1000p/index.md#I11) (inferred); labels for Ghidra in the [quick start](https://wiki.jamtronix.com/dsp1424p/boot-and-firmware/index.md#ghidra-quick-start) |
 | I12 | Hazards | Store enable lets CC 86 overwrite presets (documented); a received bulk dump replaces memory ([M8](https://wiki.jamtronix.com/dsp1424p/midi-documented/index.md#M8), [K1](https://wiki.jamtronix.com/dsp1424p/menu-map/index.md#K1)) |
 | I13 | How a custom build gets in | a replacement program EPROM, scrambled the same way; keep the original; see [U2](https://wiki.jamtronix.com/dsp1424p/boot-and-firmware/index.md#U2) (code; inferred: that no checksum is checked) |
 

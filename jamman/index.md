@@ -12,7 +12,7 @@
 | I8 | Latest official firmware | not found: no Lexicon update is recorded; the programmer's own later ROM, "JamMan Special", reached version 0.4 (reported: [Stec's change list](https://web.archive.org/web/20070904163557/http://www.stecrecords.com/gear/jamman/_04Manual/Changes.htm), [a 1999 owner's review](https://loopersdelight.com/LDarchive/199903/msg00018.html)) |
 | I9 | Program storage | One 32 KB program ROM at 0x0000–0x7FFF run by a Z80 (code); a 27C256 by the image's file name (reported); socket not found ([V1](https://wiki.jamtronix.com/jamman/boot-and-firmware/index.md#V1)) |
 | I10 | Update path | None from Lexicon (inferred); a new program ROM is the only route, and no loader is documented ([U1](https://wiki.jamtronix.com/jamman/boot-and-firmware/index.md#U1)) |
-| I11 | Tools to start with | Ghidra's built-in `z80:LE:16:default` at base 0 (code); the Lexichip's microcode has no known tool or emulator ([H2](https://wiki.jamtronix.com/jamman/hardware/index.md#H2)) |
+| I11 | Tools to start with | Ghidra's built-in `z80:LE:16:default` at base 0 (code); the Lexichip's microcode has no known tool or emulator ([H2](https://wiki.jamtronix.com/jamman/hardware/index.md#H2)); labels for Ghidra in the [quick start](https://wiki.jamtronix.com/jamman/boot-and-firmware/index.md#ghidra-quick-start) |
 | I12 | Hazards | No nonvolatile memory, so nothing to brick (reported); the ZIP DRAMs and ROM are static-sensitive ([U3](https://wiki.jamtronix.com/jamman/boot-and-firmware/index.md#U3)) |
 | I13 | How a custom build gets in | A replacement program ROM (inferred); Bob Sellon planned one with a jumper that doubles the ROM space ([U2](https://wiki.jamtronix.com/jamman/boot-and-firmware/index.md#U2), reported) |
 

@@ -28,6 +28,21 @@ No key held at power-on is documented, and none was seen in the start-up code re
 | U1 | replace the two program EPROMs; there is no loader | documented; code |
 | U2 | drum sounds are changed the same way. The maker sold replacement chips | documented |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels files, one a version, are
+[ghidra-labels-21.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/linndrum/ghidra-labels-21.csv) (11 addresses) and [ghidra-labels-31.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/linndrum/ghidra-labels-31.csv) (15 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | chips A and B joined, 8,192 bytes: 2.1 ([R1](https://wiki.jamtronix.com/linndrum/sources/index.md#R1), [R2](https://wiki.jamtronix.com/linndrum/sources/index.md#R2)) or 3.1 ([R3](https://wiki.jamtronix.com/linndrum/sources/index.md#R3), [R4](https://wiki.jamtronix.com/linndrum/sources/index.md#R4)), one Ghidra program each | code |
+| J2 | Language | Ghidra's built-in `z80:LE:16:default`, raw binary | code |
+| J3 | Memory blocks | chip A at `0x0000`, B at `0x1000`; RAM `0x2000`–`0x3FFF`; the program a second time, at `0x4000` for 2.1 and `0x8000` for 3.1 (J6); for 2.1, uninitialised I/O at `0xDF80`–`0xDFFF`; for 3.1, one byte at `0x4000` | code |
+| J4 | Entry points | reset `0x0000`; no interrupt routine has been named | code |
+| J5 | Where to start | the pattern-number code (2.1 `0x059A`; 3.1 `0x04BF`, `0x0984`) and the tape conversion (2.1 `0x19E7`; 3.1 `0x1A9D`) | code |
+| J6 | Traps | the board ignores the top two address lines, and the programs call themselves through the repeats: 2.1 at `0x4000` up, 3.1 at `0x8000` up. Without the second copy Ghidra loses most of the code. The I/O at `0x1F80`–`0x1FFF` hides part of chip B: 3.1's image has bytes there that the CPU never sees as program, and 2.1 reaches the same I/O at `0xDF80` | code |
+
 ## Open questions
 
 | ID | Question |

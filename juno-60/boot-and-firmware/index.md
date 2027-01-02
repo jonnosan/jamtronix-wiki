@@ -43,6 +43,21 @@ All rows: documented (service notes, Adjustment section and RAM memory test), un
 Listed on neither [altstrument](https://altstrument.org/) (no Juno-60 page) nor the
 [awesome list](https://github.com/Lapin/awesome-music-gear-firmware) (no Juno-60 entry), both checked 31 Dec 2026.
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/juno-60/ghidra-labels.csv) (11 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the `-238` assigner, 2,048 bytes ([R1](https://wiki.jamtronix.com/juno-60/sources/index.md#R1)) | code |
+| J2 | Language | Ghidra's built-in `8048:LE:16:default`, raw binary | code |
+| J3 | Memory blocks | the image at CODE `0x0000`; no other block needed for these labels | code |
+| J4 | Entry points | reset `0x0000`, on to `0x00A0`; external interrupt `0x0003`; timer `0x0007` | code |
+| J5 | Where to start | the DCB side: set-up `0x0600`, the 8251 `0x0607`, the receive check `0x0048`, sending `0x071F`, `0x074A`, `0x0756` | code |
+| J6 | Traps | the external bus carries several chips at the same addresses, told apart by port 2, so a bus access alone doesn't say which chip it reaches ([A3](https://wiki.jamtronix.com/juno-60/hardware/index.md#A3)); `0x02DC`–`0x0403` is a table, not code | code |
+
 ## Open questions
 
 | ID | Question |

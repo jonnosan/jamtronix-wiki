@@ -12,7 +12,7 @@
 | I8 | Latest official firmware | not found: Boss's support page lists only the editor and USB drivers for the GT-PRO, no system program (documented, [boss.info](https://www.boss.info/us/support/by_product/gt-pro/)) |
 | I9 | Program storage | One 1 MB NOR flash (an AM29LV800); it holds the H8S/2312's program, the DSP tables and the USB chip's program (reported: the image's board photo; code: the image); see [V1](https://wiki.jamtronix.com/gt-pro/boot-and-firmware/index.md#V1) |
 | I10 | Update path | none published, but the program has a flash updater in its boot block and a USB program update (code, [U3](https://wiki.jamtronix.com/gt-pro/boot-and-firmware/index.md#U3)); how either is started is not known |
-| I11 | Tools to start with | Ghidra's H8 module, H8S advanced mode, the raw image at `0x0`, no byte swap (code); Boss's address map and the [FxFloorBoard](https://sourceforge.net/projects/fxfloorboard/) editor for the data side (reported) |
+| I11 | Tools to start with | Ghidra's H8 module, H8S advanced mode, the raw image at `0x0`, no byte swap (code); Boss's address map and the [FxFloorBoard](https://sourceforge.net/projects/fxfloorboard/) editor for the data side (reported); labels for Ghidra in the [quick start](https://wiki.jamtronix.com/gt-pro/boot-and-firmware/index.md#ghidra-quick-start) |
 | I12 | Hazards | Factory Reset is a power-on key pair that asks for a range first (documented); DT1 messages are taken at any time and write live parameters ([K1](https://wiki.jamtronix.com/gt-pro/boot-and-firmware/index.md#K1)) |
 | I13 | How a custom build gets in | not known: no update route, image or chip is documented |
 

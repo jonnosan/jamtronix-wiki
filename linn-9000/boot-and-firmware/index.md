@@ -52,6 +52,21 @@ All rows: code (the text in the image), unless a row says otherwise.
 
 The disk format has a file type for programs ([list](https://wiki.jamtronix.com/linn-9000/file-formats/index.md#file-types)), but nothing found suggests the operating system can be loaded from disk.
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels files, one a version, are
+[ghidra-labels-517.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/linn-9000/ghidra-labels-517.csv) (5 addresses) and [ghidra-labels-662.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/linn-9000/ghidra-labels-662.csv) (15 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | chips B to F joined in that order, 81,920 bytes: 5.17 ([R1](https://wiki.jamtronix.com/linn-9000/sources/index.md#R1) to [R5](https://wiki.jamtronix.com/linn-9000/sources/index.md#R5)) or 6.62 ([R6](https://wiki.jamtronix.com/linn-9000/sources/index.md#R6) to [R10](https://wiki.jamtronix.com/linn-9000/sources/index.md#R10)), one Ghidra program each | code |
+| J2 | Language | Ghidra's built-in `x86:LE:16:Real Mode`, raw binary (the CPU is an 8088) | code |
+| J3 | Memory blocks | the joined image at `0xEC000`–`0xFFFFF`; RAM and ports not needed for these labels ([memory map](https://wiki.jamtronix.com/linn-9000/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | reset `0xFFFF0`, a far jump to `0xF0000`, which jumps on to the set-up code | code |
+| J5 | Where to start | MIDI receive, 5.17 `0xFAB37` and 6.62 `0xF6A88`; the drum note map, `0xF033C` and `0xF0374` | code |
+| J6 | Traps | give the start address as a segment and offset (`EC00:0000`); code is in the segment `F000`; each text ends on a character with its top bit set, so Ghidra's string search misses the last letter | code |
+
 ## Open questions
 
 | ID | Question |

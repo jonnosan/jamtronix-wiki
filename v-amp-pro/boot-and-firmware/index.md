@@ -52,6 +52,21 @@ No test, diagnostic or service words appear in either image.
 | U1 | Route | none: the program runs from a one-time-programmable chip and no MIDI message writes code memory ([X1](https://wiki.jamtronix.com/v-amp-pro/midi-undocumented/index.md#X1)) | code; reported (the chip type) |
 | U2 | A custom build | would need a new EPROM in its place; whether the chip is socketed is not known | inferred |
 
+## Ghidra quick start
+
+For your own session on your own copy of the image; we publish no image. The labels files, one a model, are
+[ghidra-labels-bass.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/v-amp-pro/ghidra-labels-bass.csv) (11 addresses) and [ghidra-labels-pro.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/v-amp-pro/ghidra-labels-pro.csv) (27 addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | V-AMP PRO 2.2.3, 65,536 bytes ([B1](https://wiki.jamtronix.com/v-amp-pro/sources/index.md#B1)), or BASS 1.09, 131,072 bytes ([B2](https://wiki.jamtronix.com/v-amp-pro/sources/index.md#B2)), plain; one Ghidra program each | code |
+| J2 | Language | Ghidra's built-in `8051:BE:16:default`, raw binary | code |
+| J3 | Memory blocks | V-AMP PRO: the image at CODE `0x0000`. BASS: the first half at CODE `0x0000`, the second as an overlay `BANK1` at `0x0000`. Both: EXTMEM `0x0000`–`0x20FF`, uninitialised ([memory map](https://wiki.jamtronix.com/v-amp-pro/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | reset `0x0000`, on to `0xEF28` (BASS `0xEB21`); serial `0x0023`, on to `0xE230` on the V-AMP PRO | code |
+| J5 | Where to start | V-AMP PRO: the SysEx handler `0xC5AA`, the preset reply `0xF1BA`, the DSP read `0xF13A`. The BASS shares this code at other addresses, which its labels file doesn't give | code |
+| J6 | Traps | `0x2F01`–`0x5001` on the V-AMP PRO is data, not code ([V5](#V5)); an address in the BASS's second bank is its file offset less 0x10000 | code |
+
 ## Open questions
 
 | ID | Question |

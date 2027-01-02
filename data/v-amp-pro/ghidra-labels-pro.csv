@@ -1,0 +1,28 @@
+address,name,kind,note
+0x0000,reset,function,reset vector: jumps to 0xEF28
+0xEF28,start,function,"clears RAM, stack, fills external RAM from 0xFF99"
+0xE230,serial_isr,function,serial (MIDI) interrupt: receive state machine
+0xC5AA,sysex_handler,function,reads the type byte and the data
+0xF1BA,sysex_send_preset,function,answers 60 with one preset
+0xFC8F,sysex_reply_header,function,builds the reply header
+0xFAC8,midi_queue_byte,function,queues a byte to send
+0xF13A,dsp_read,function,"reads the DSP: command, address, three bytes"
+0xF84B,dsp_shift_out,function,shifts bits out to the DSP's serial port
+0xFF23,peripheral_write,function,start-up writes of value and index; chip not settled
+0x2F01,dsp_data_24bit,data,"8.4 KB read as signed 24-bit values, to 0x5001"
+0x5512,factory_presets,table,"125 presets, 48 bytes each"
+0x6C82,str_note_names,table,tuner note names
+0x6C9B,str_config_names,table,configuration labels
+0xEBF5,str_credits,data,version and credits
+0xFEAB,str_id,data,ID string
+0xFF99,ram_init_table,table,run-length table of external RAM defaults
+EXTMEM::0x0002,midi_channel,ram,MIDI channel 0 to 15
+EXTMEM::0x000B,midi_thru,ram,MIDI thru on or off
+EXTMEM::0x0010,sysex_text,ram,16 characters a 25 message writes
+EXTMEM::0x0100,edit_buffer,ram,"edit buffer, 48 bytes"
+EXTMEM::0x0200,stored_presets,ram,"125 presets, 48 bytes each"
+EXTMEM::0x1A76,dump_address,ram,"read address of the 7E command, two bytes"
+EXTMEM::0x1A7F,last_program,ram,last program change received
+EXTMEM::0x1A80,midi_rx_ring,ram,"receive ring, 128 bytes"
+EXTMEM::0x1B80,midi_tx_ring,ram,"send ring, 128 bytes"
+EXTMEM::0x1C80,sysex_state,ram,"SysEx state, index, count, type, 0x1C80-0x1C83"
