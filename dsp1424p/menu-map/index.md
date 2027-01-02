@@ -1,8 +1,8 @@
 # Behringer Ultramizer Pro DSP1424P: menu map
 
 For the software described in the [user's manual](https://www.manualsdir.com/manuals/55236/behringer-dsp1424p.html),
-version 1.0. Complete: the preset page, the parameter keys and the six-page MIDI menu. Every row is from the manual.
-Nothing was watched on a unit.
+version 1.0. Complete: the preset page, the parameter keys and the six-page MIDI menu. The controls' places and printed names
+are from Behringer's [front photo](https://www.behringer.com/en/products/0817-AAN), everything else from the manual. Nothing was watched on a unit.
 
 ## Panel
 
@@ -17,7 +17,8 @@ Nothing was watched on a unit.
 | C7 | PRESET | shows the preset; again to choose one; a third time stores; starts a dump | program change; CC 86 | documented |
 | C8 | Jog wheel | values and presets | none | documented |
 | C9 | POWER | on and off; does not disconnect the mains | none | documented |
-| C10 | MAX. OUT LEVEL | the output ceiling, Max. Out Level | CC 70 | documented (the key's label); its function inferred from the name |
+| C10 | MAX. OUT LEVEL | the output ceiling; held 2 s, switches between peak and RMS mode | CC 70–71 | documented |
+| C11 | 3D SURROUND (STEREO WIDTH) | stereo width; works only with the channels coupled | CC 72 | documented |
 
 ## Overview
 

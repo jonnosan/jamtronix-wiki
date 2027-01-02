@@ -6,6 +6,7 @@
 |---|---|---|---|---|
 | D1 | Behringer, Ultramizer Pro DSP1424P User's Manual | version 1.0, September 2002 | [ManualsDir](https://www.manualsdir.com/manuals/55236/behringer-dsp1424p.html) | panel, MIDI menu, controller table, chart, specifications |
 | D2 | MIDI Association, manufacturer SysEx ID table | current | [midi.org](https://midi.org/sysexidtable) | Behringer's ID `00 20 32` |
+| D3 | Behringer, DSP1424P product page 0817-AAN | read 2 Jan 2027 | [behringer.com](https://www.behringer.com/en/products/0817-AAN) | the official front photo: the controls' places and printed names |
 
 Facts are paraphrased from these documents, not quoted. The manual's section 1.3.3 on restoring factory defaults was
 not legible in the text copy read.
