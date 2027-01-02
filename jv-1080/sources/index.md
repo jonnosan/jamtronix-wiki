@@ -57,3 +57,4 @@ program ROM ([J1](https://wiki.jamtronix.com/jv-1080/boot-and-firmware/index.md#
 | A23 | [Wikipedia: Roland JV-1080](https://en.wikipedia.org/wiki/Roland_JV-1080) | history, expansion boards, the XP-50 and JV-2080 |
 | A24 | [gmcnaught/JV-880-MiSTer](https://github.com/gmcnaught/JV-880-MiSTer) | JV-880 FPGA core running the original firmware on an H8/532 with the PCM chip and LCD, lock-step checked against Nuked-SC55 (jv880-v1.0.0 and v1.0.1 romsets); HDL source is in gmcnaught/synthcores (cores/jv880) |
 | A25 | [Internet Archive: 88emu-roms](https://archive.org/details/88emu-roms) | a third-party set described as complete JV-1080 ROMs, internal ROM included; not read here |
+| A26 | [dtech.lv, Roland wave cards](https://www.dtech.lv/techarticles_roland_exp.html) | every SR-JV80, SO-PCM1 and SRX board: internal name, date, waves and patches; Roland's DPCM compression |

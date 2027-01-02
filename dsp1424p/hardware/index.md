@@ -32,7 +32,7 @@ Solid arrows carry sound, dotted arrows control.
 
 ### Physical: chips and sockets
 
-Analogue to the converters, digital between them. The controller and DSP are named in the dump's notes; the links
+Analogue to the converters, digital between them. The controller and DSP are named in the notes with [Edward d-tech](https://www.dtech.lv)'s dump; the links
 between them are read from the code.
 
 ```mermaid
@@ -89,8 +89,8 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | Controller | Philips 80C32, the ROM-less 8051: all its code is in the external EPROM | reported (the dump's notes); code |
-| P2 | DSP | Texas Instruments TMS57002, the DSP1000P's DSP, run at the same 46.875 kHz | reported (the dump's notes); documented (the rate) |
+| P1 | Controller | Philips 80C32, the ROM-less 8051: all its code is in the external EPROM | reported (notes with [Edward d-tech](https://www.dtech.lv)'s dump); code |
+| P2 | DSP | Texas Instruments TMS57002, the DSP1000P's DSP, run at the same 46.875 kHz | reported (notes with [Edward d-tech](https://www.dtech.lv)'s dump); documented (the rate) |
 | P3 | Memory | 50 user presets, in a 1 KB serial EEPROM | documented (the count); code (the EEPROM) |
 | P4 | Display | 2½-digit LED display with unit LEDs and gain-reduction bars | documented |
 | P5 | Audio | 20 Hz–20 kHz ±3 dB; over 94 dB unweighted noise figure | documented |
@@ -99,10 +99,10 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | Philips 80C32 | panel, MIDI, presets, DSP set-up | — | reported (the dump's notes); code |
-| H2 | TI TMS57002 | the processing | `0x8000`, `0x8010`, `0x8020` ([the DSP port](#the-dsp-port)) | reported (the dump's notes); code (the window) |
-| H3 | HY514400A DRAM, 70 ns | memory for the TMS57002 | — | reported (the dump's notes) |
-| H4 | Holtek HT27C256, labelled DSP1424P Ver1.3, in a socket | the 80C32's program, 32 KB | code `0x0000`–`0x7FFF` | reported (the dump's notes and photo) |
+| H1 | Philips 80C32 | panel, MIDI, presets, DSP set-up | — | reported (notes with [Edward d-tech](https://www.dtech.lv)'s dump); code |
+| H2 | TI TMS57002 | the processing | `0x8000`, `0x8010`, `0x8020` ([the DSP port](#the-dsp-port)) | reported (notes with [Edward d-tech](https://www.dtech.lv)'s dump); code (the window) |
+| H3 | HY514400A DRAM, 70 ns | memory for the TMS57002 | — | reported (notes with [Edward d-tech](https://www.dtech.lv)'s dump) |
+| H4 | Holtek HT27C256, labelled DSP1424P Ver1.3, in a socket | the 80C32's program, 32 KB | code `0x0000`–`0x7FFF` | reported (the notes and photo with [Edward d-tech](https://www.dtech.lv)'s dump) |
 | H5 | serial EEPROM, 1 KB | presets and settings | I²C on P3.4 (data), P3.5 (clock) | code; the part not identified (an 8-pin chip beside the EPROM, IC13, is a candidate: inferred) |
 | H6 | 4580 op-amps | analogue stages | — | documented |
 

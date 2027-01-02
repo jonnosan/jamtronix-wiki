@@ -17,7 +17,7 @@ searches; ManualsLib and ManualMachine refuse automated readers.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| B1 | 1.02, `digitech_studio_vocalist_v1-02.bin` | 131,072 bytes | `0885bda82fe9e0cf8093f167848dcdbd7c169ace0891060a476041b4b6790f45` | zip `digitech_studio_vocalist.zip` in the [Vintage synth & midi firmware collection](https://archive.org/details/vintage-synth-firmware-collection) (zip 412,845 bytes, SHA-1 `dfa307e0e71913962997511f1acdc4ee897d419f`); an owner's dump, with a note giving the chip and its label |
+| B1 | 1.02, `digitech_studio_vocalist_v1-02.bin` | 131,072 bytes | `0885bda82fe9e0cf8093f167848dcdbd7c169ace0891060a476041b4b6790f45` | zip `digitech_studio_vocalist.zip` in the [Vintage synth & midi firmware collection](https://archive.org/details/vintage-synth-firmware-collection) (zip 412,845 bytes, SHA-1 `dfa307e0e71913962997511f1acdc4ee897d419f`); dumped by [Edward d-tech](https://www.dtech.lv), with a note giving the chip and its label |
 | B2 | 1.02, load image for Ghidra: EPROM `0x00000`–`0x07FFF` then `0x10000`–`0x17FFF` | 65,536 bytes | `c9f7f81e27d98f6dcd2f93dc06f0dc1c7f8577ed7602a270952a1f356445f18c` | made from B1 |
 
 ## Tools
@@ -33,3 +33,4 @@ Ghidra (8051 language), with a full disassembly of the fixed half and the `0x100
 | A3 | [Vintage synth & midi firmware collection](https://archive.org/details/vintage-synth-firmware-collection) | the v1.02 EPROM image and its note |
 | A4 | [altstrument](https://altstrument.org/) | the custom-firmware directory: no DigiTech entry (29 Dec 2026) |
 | A5 | [awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | the firmware list: no DigiTech heading (29 Dec 2026) |
+| A6 | [Edward d-tech](https://www.dtech.lv) | the public image, its chip and label |

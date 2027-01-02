@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 3 Jan 2027 | [file-formats.md](https://wiki.jamtronix.com/jv-1080/file-formats/index.md#sr-jv80-expansion-board) | Board-by-board contents of the SR-JV80 series |
 | C11 | 30 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/jv-1080/panel.json) | JV-1080 front panel drawn from the owner's manual |
 | C10 | 30 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/jv-1080/menu-map/index.md#panel) | Edit pages entered by PARAMETER; panel rows added |
 | C9 | 30 Dec 2026 | [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/jv-1080/ghidra-labels.csv) | Labels for the JV-1080 1.02 program |

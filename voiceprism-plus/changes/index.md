@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 3 Jan 2027 | [sources.md](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md) | Dump credited to its author |
 | C7 | 31 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/voiceprism-plus/boot-and-firmware/index.md#interesting-strings) | Interesting strings from the image |
 | C6 | 31 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/voiceprism-plus/menu-map/index.md#C3) | Four soft knobs, not three |
 | C5 | 31 Dec 2026 | [panel.json](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/voiceprism-plus/panel.json) | Front panel drawn from a listing photo |

@@ -17,7 +17,7 @@ from images and by OCR.
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
 | B1 | earlier revision, filed as B; **partial** (upper 64 KB blank) | 131,072 bytes | `7976be87af77bdbd2a3c30ef22a6bad345330cd42a9485e311d8d0d8243a3930` | `Yamaha SPX990.zip` (31,172 bytes, SHA-1 `3e146b0fec11ae3aed297fa3b278cdfc0ef7a9ed`), file `Yamaha SPX990/Yam_spx990_xm249_B.BIN`, in the [collection](https://archive.org/details/vintage-synth-firmware-collection) |
-| B2 | XM249 revision F, 1.4 of 25 Feb 1994; complete, the one read | 131,072 bytes | `4c4438393b8b619a7aa8170f5f8ccf26fcfb0b57444811689f23e0c0db33b678` | `yamaha_spx990.zip` (385,255 bytes, SHA-1 `15bc02e2c6a16e3e9df2c5113a1f1769f2e80006`), file `yamaha_spx990_mx249f.bin` |
+| B2 | XM249 revision F, 1.4 of 25 Feb 1994; complete, the one read | 131,072 bytes | `4c4438393b8b619a7aa8170f5f8ccf26fcfb0b57444811689f23e0c0db33b678` | `yamaha_spx990.zip` (385,255 bytes, SHA-1 `15bc02e2c6a16e3e9df2c5113a1f1769f2e80006`), file `yamaha_spx990_mx249f.bin`, in the same collection; dump and notes by [Edward d-tech](https://www.dtech.lv) |
 
 ## Tools
 
@@ -32,3 +32,4 @@ A stand-alone 6303 disassembler written for this read (not published). For Ghidr
 | A2 | [altstrument](https://altstrument.org/) | the custom-firmware directory: no SPX990 entry (29 Dec 2026) |
 | A3 | [awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | the firmware list: its Yamaha heading has no SPX entry (29 Dec 2026) |
 | A4 | [GhidraMC6800](https://github.com/sigurasg/GhidraMC6800) | a Ghidra extension with an HD6301 language |
+| A5 | [Edward d-tech](https://www.dtech.lv) | the complete revision F image |

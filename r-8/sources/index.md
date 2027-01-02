@@ -51,3 +51,4 @@ The R-8 MkII 1.0.3 image (MAME's `r8mk2`) was not read.
 | A12 | [Sound On Sound, Apr 1990: Roland R8M](https://www.muzines.co.uk/articles/roland-r8m/5789) | review |
 | A13 | [Music Technology, Jul 1993: Roland R-8 MKII](https://www.muzines.co.uk/articles/roland-r-8-mkii/5557) | review |
 | A14 | [hasibm1/r8-studio](https://github.com/hasibm1/r8-studio) | a desktop step sequencer that plays the R-8 with MIDI notes; no SysEx yet |
+| A15 | [dtech.lv, Roland wave cards](https://www.dtech.lv/techarticles_roland_exp.html) | six SN-R8 cards: size of the wave data and demo song titles |

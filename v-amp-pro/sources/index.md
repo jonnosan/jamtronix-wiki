@@ -14,8 +14,8 @@ document both charts refer to was not found.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| B1 | V-AMP PRO 2.2.3 | 65,536 | `13ab73071a13b3a1df9d38bab6ccdc1b6f6b38b01b49a35f5f77657d1d2e31bc` | a public dump of the program chip, in the Internet Archive's [vintage-synth-firmware-collection](https://archive.org/details/vintage-synth-firmware-collection) |
-| B2 | BASS V-AMP PRO 1.09 | 131,072 | `aaaa52976c5ff957821a1baf534ecb916f30c2b5402c7100429098db0b1e2136` | the same collection |
+| B1 | V-AMP PRO 2.2.3 | 65,536 | `13ab73071a13b3a1df9d38bab6ccdc1b6f6b38b01b49a35f5f77657d1d2e31bc` | dumped from the program chip by [Edward d-tech](https://www.dtech.lv), in the Internet Archive's [vintage-synth-firmware-collection](https://archive.org/details/vintage-synth-firmware-collection) |
+| B2 | BASS V-AMP PRO 1.09 | 131,072 | `aaaa52976c5ff957821a1baf534ecb916f30c2b5402c7100429098db0b1e2136` | the same collection, also dumped by [Edward d-tech](https://www.dtech.lv) |
 
 ## Tools
 
@@ -30,3 +30,4 @@ document both charts refer to was not found.
 |---|---|---|
 | PA1 | [linux-audio-user, "Anybody compiled Free V-Amp?" (2006)](https://lists.linuxaudio.org/hyperkitty/list/linux-audio-user@lists.linuxaudio.org/message/MF3WLTMTO2ZJPIB4OSAUFEQSZHYWJHHN/) | a V-AMP PRO owner on the dump: one chunk for all 125 patches, about 58 bytes a patch; a Qt editor design |
 | PA2 | [creepingnet, The Behringer V-AMP 2/PRO Page](https://creepingnet.neocities.org/geartech/geartech/digital/vamp) | an owner's page on the V-AMP PRO and V-AMP 2 |
+| PA3 | [Edward d-tech](https://www.dtech.lv) | both public images and their chip lists |

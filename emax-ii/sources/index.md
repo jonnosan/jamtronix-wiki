@@ -14,11 +14,11 @@ Facts are paraphrased from these documents, not quoted. No Emax II schematic or 
 
 ## Firmware builds read
 
-Owners' EPROM dumps, from a public archive; both chips match the SHA-1 in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp).
+EPROM dumps by [Edward d-tech](https://www.dtech.lv), from a public archive; both chips match the SHA-1 in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp).
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | boot ROM IP43A (even bytes) | 8,192 bytes | `df88a6c718018ba2641ea7d127376f9b6da10913fdf60e0a17859404fd04bde5` | an owner's dump, from a public archive |
+| R1 | boot ROM IP43A (even bytes) | 8,192 bytes | `df88a6c718018ba2641ea7d127376f9b6da10913fdf60e0a17859404fd04bde5` | dumped by [Edward d-tech](https://www.dtech.lv) |
 | R2 | boot ROM IP43B (odd bytes) | 8,192 bytes | `51c65dc58c25574b5e01d2cfb10a0806e2640ec872df92f37e95ddc954bd6f35` | as R1 |
 | R3 | joined | 16,384 bytes | `0645553ae25c7f87523af43441ca7b20322e3ac2fb17129baa68bb04e8ad07a4` | R1 and R2 interleaved |
 
@@ -44,3 +44,4 @@ Owners' EPROM dumps, from a public archive; both chips match the SHA-1 in [MAME]
 | A12 | [futschikato/EMuSer](https://github.com/futschikato/EMuSer) | a USB to RS-422 adapter board for the Emax and Emax II, from [EMXP's EMuSer](https://www.emxp.net/EMuSer.htm) |
 | A13 | [aselstyne/E4B-Repair-Tool](https://github.com/aselstyne/E4B-Repair-Tool) | repairs Emax II banks converted by an Emulator IV, and lists the parameters the conversion gets wrong |
 | A14 | [E-mu Emax II Memory Upgrade Unlocked](https://zine.r-massive.com/?p=5817) | a bootable disk that makes the "Adjust Features" service menu accept any diagnostics code (3629) and any authorization challenge; the second screen then takes upgrade codes (for example 00050 = 8 MB mono |
+| A15 | [Edward d-tech](https://www.dtech.lv) | the public boot ROM images and their labels |

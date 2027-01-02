@@ -12,12 +12,12 @@ The DSP2024P's own user manual was not obtained for this read.
 
 ## Firmware builds read
 
-The program EPROM is not published by any maker; it was dumped from the chip by a third party. Images are never in
+The program EPROM is not published by any maker; it was dumped from the chip by [Edward d-tech](https://www.dtech.lv). Images are never in
 this repo.
 
 | ID | Build | Size (bytes) | SHA-256 | Where from |
 |---|---|---|---|---|
-| B1 | DSP2024P program EPROM, **version 1.01**, as read (Holtek HT27C010) | 131,072 | `17360e7f504b166e0514e442238d5c339f11bb3688197bb75fd6d43b0b49aaf5` | a community EPROM-dump archive, [DBWBP's synth EPROM dumps](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps) |
+| B1 | DSP2024P program EPROM, **version 1.01**, as read (Holtek HT27C010) | 131,072 | `17360e7f504b166e0514e442238d5c339f11bb3688197bb75fd6d43b0b49aaf5` | dumped by [Edward d-tech](https://www.dtech.lv), in [DBWBP's synth EPROM dumps](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps) |
 | B2 | the same image, D3/D4 un-crossed (the one read here) | 131,072 | `d298d3153820e1953ae6b2b42bab5076bada7cd9814622adabce4071f4e43191` | B1 with data bits 3 and 4 swapped back; splits into two 64 KB 8051 banks (`fc766f03…` and `619241915e…`) |
 
 ## Tools
@@ -32,3 +32,4 @@ this repo.
 | ID | Project | What it covers |
 |---|---|---|
 | P1 | none found | no public reverse-engineering of the DSP2024P firmware or its SysEx was located; the [DBWBP synth EPROM dumps](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps) archive is the only public source of the image, and confirmed the shared data-line scramble with the [DSP1000P](https://wiki.jamtronix.com/dsp1000p/index.md) read here |
+| P2 | [Edward d-tech](https://www.dtech.lv) | the public image, its chip list and label |

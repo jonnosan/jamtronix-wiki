@@ -41,3 +41,4 @@ Facts are paraphrased from these documents, not quoted.
 | A12 | [nukeykt/Nuked-SC55](https://github.com/nukeykt/Nuked-SC55) | a working H8/532 emulation, for Roland's SC-55 |
 | A13 | [altstrument](https://altstrument.org/) | the custom-firmware directory: no TG77, SY77 or SY99 page |
 | A14 | [awesome-music-gear-firmware: Yamaha](https://github.com/Lapin/awesome-music-gear-firmware#yamaha) | the list's Yamaha heading; no SY77-family entry |
+| A15 | [dtech.lv, Yamaha chips](https://www.dtech.lv/techarticles_yamaha_chips.html) | Yamaha's own names for the SY77's sound chips, among hundreds of others |

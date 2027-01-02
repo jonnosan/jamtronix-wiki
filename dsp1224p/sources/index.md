@@ -20,7 +20,7 @@ Images are never in this repo.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| B1 | label `DSP12XXP_BS_V12_512`, dated 0801, as on the chip (scrambled; the program twice) | 65,536 bytes | `a562c95d54081956fcaa54bec9e10d52f6202b2836d6536b1c5d25344f171afb` | `behringer_dsp1224p_modulizer_pro.zip` (406,252 bytes, SHA-1 `570fb679e914348b3a53cf33db678c1d24637a18`), file `behringer_dsp1224p_modulizer_pro.bin`, in the [collection](https://archive.org/details/vintage-synth-firmware-collection) |
+| B1 | label `DSP12XXP_BS_V12_512`, dated 0801, as on the chip (scrambled; the program twice) | 65,536 bytes | `a562c95d54081956fcaa54bec9e10d52f6202b2836d6536b1c5d25344f171afb` | `behringer_dsp1224p_modulizer_pro.zip` (406,252 bytes, SHA-1 `570fb679e914348b3a53cf33db678c1d24637a18`), file `behringer_dsp1224p_modulizer_pro.bin`, in the [collection](https://archive.org/details/vintage-synth-firmware-collection); dump, notes and photo by [Edward d-tech](https://www.dtech.lv) |
 | B2 | the same, unscrambled, first 32 KB (the one read here) | 32,768 bytes | `7e9bd8a8fb3696958c043590d880de955ddc3f7aa0dd9fb42d2fbb11180532ae` | B1's first half with data bits 3 and 4 swapped back in every byte |
 
 ## Tools
@@ -41,3 +41,4 @@ Images are never in this repo.
 | A4 | [virtualizer-303](https://github.com/jonnosan/virtualizer-303) | custom firmware for the DSP1000P, on the same 8032 + TMS57002 chips; its DSP programs suit this unit, its 8051 side needs re-basing |
 | A5 | [altstrument](https://altstrument.org/) | the custom-firmware directory: lists the DSP1000P, not the DSP1224P (29 Dec 2026) |
 | A6 | [awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | the firmware list: no DSP1224P entry (29 Dec 2026) |
+| A7 | [Edward d-tech](https://www.dtech.lv) | the public image, its chip list and label |

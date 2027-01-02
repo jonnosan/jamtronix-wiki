@@ -14,7 +14,7 @@ through OCR and the page images.
 
 The two program builds were read on 29 Dec 2026 and the microcode was not. All four images are in one zip, `digitech_vhm-5.zip`, in the
 [Vintage synth & midi firmware collection](https://archive.org/details/vintage-synth-firmware-collection) (zip 648,756
-bytes, SHA-1 `c6b1eaff588393492974fa89b052b4a98fc4bffb`); an owner's dumps, with a note giving the chips and their
+bytes, SHA-1 `c6b1eaff588393492974fa89b052b4a98fc4bffb`); dumped by [Edward d-tech](https://www.dtech.lv), with a note giving the chips and their
 labels and photos of the chips:
 
 | ID | Build | Size | SHA-256 | Where from |
@@ -36,3 +36,4 @@ Tesseract OCR, to read the scanned manual; Ghidra with its 8051 language, and a 
 | A2 | [Vintage synth & midi firmware collection](https://archive.org/details/vintage-synth-firmware-collection) | the two program EPROMs and the microcode PROMs, with a note |
 | A3 | [altstrument](https://altstrument.org/) | the custom-firmware directory: no DigiTech entry (29 Dec 2026) |
 | A4 | [awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | the firmware list: no DigiTech heading (29 Dec 2026) |
+| A5 | [Edward d-tech](https://www.dtech.lv) | the public images of both program versions and the microcode, with chip photos |

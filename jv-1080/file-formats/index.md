@@ -41,6 +41,7 @@ Not decoded. The card is formatted from Utility; its contents are reached throug
 | X2 | Layout | organised in 1 MB blocks; definition tables and headers, then the samples | reported ([PythonBlue/SRJV](https://github.com/PythonBlue/SRJV)) |
 | X3 | Limits | at most 255 multisamples a board, 16 samples each; one sample at most 992 KB compressed | reported ([PythonBlue/SRJV](https://github.com/PythonBlue/SRJV)) |
 | X4 | Patches | usually two patch tables on a board: one for the JV-80 family and one for the JV-2080 (the SR-JV80-04 board carries JD-990 patches instead) | reported ([PythonBlue/SRJV](https://github.com/PythonBlue/SRJV)) |
+| X6 | The 22 boards | 01 to 19 and the three Experience boards: internal names, finishing dates from February 1992 to August 2000, and 123 to 1,604 waves a board, listed board by board at [dtech.lv, Roland wave cards](https://www.dtech.lv/techarticles_roland_exp.html); all use the same DPCM compression | reported ([dtech.lv, Roland wave cards](https://www.dtech.lv/techarticles_roland_exp.html)) |
 | X5 | Other readers | The Usual Suspects' [Jade](https://theusualsuspects.io/downloads/jade) (a JD-990 emulator) loads board images; [PythonBlue/SRJV](https://github.com/PythonBlue/SRJV) extracts the waves to SFZ | reported |
 
 ### Patch files from other software

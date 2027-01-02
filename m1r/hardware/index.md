@@ -109,6 +109,7 @@ None known.
 | H1 | NEC V50 (µPD70216) | CPU, with its own timers, DMA, interrupts and serial unit | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/korg/korgm1.cpp)) |
 | H2 | 27C512 × 2 (IC23 high, IC32 low) | program | `E0000`–`FFFFF` | reported |
 | H3 | MB87402 (TG), two | tone generators | I/O `1000`–`11FF` | reported |
+| H10 | Names and rate | Korg's names for the set are TGI (MB87402), TGII (MB87403A), VDF (MB87404) and MDE, "Multi Digital Effects" (MB87405), run at 31.25 kHz. The MB87403A is not in the MAME list this table follows | — | reported ([dtech.lv, Korg chips](https://www.dtech.lv/techarticles_korg_dsps.html)) |
 | H4 | MB87404 (VDF 1, VDF 2) | filters; each has its own table ROM | I/O `0100`, `0200` | reported |
 | H5 | MB87405 (MDE) | effects | I/O `0500`–`0503` | reported |
 | H6 | M58990P-1 | analogue-to-digital converter for controls | I/O `0900` | reported |

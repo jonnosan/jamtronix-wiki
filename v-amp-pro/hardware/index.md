@@ -1,7 +1,7 @@
 # Behringer V-AMP PRO and BASS V-AMP PRO: hardware
 
 No service manual, schematic or board photo was used. Connections and specifications are from the user's manuals
-([A1, A2](https://wiki.jamtronix.com/v-amp-pro/midi-documented/index.md#sources)); the parts are from the dumpers' notes beside the public images (reported) and
+([A1, A2](https://wiki.jamtronix.com/v-amp-pro/midi-documented/index.md#sources)); the parts are from [Edward d-tech](https://www.dtech.lv)'s notes beside the public images (reported) and
 the code; the memory map is read from the code.
 
 ## I/O
@@ -93,8 +93,8 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | Controller | an 80C32 (8051 family, no on-chip ROM): Intel PLCC on the V-AMP PRO, Philips P80C32SBAA on the BASS; runs from the external chip | reported: the dumpers' notes; code |
-| P2 | DSP | Motorola/Freescale DSP56364 (DSP56300 family): DSP56364FA100 on the V-AMP PRO, DSP56364AF100 on the BASS; "100 MIPS" in the specifications | reported: the dumpers' notes; documented (the MIPS) |
+| P1 | Controller | an 80C32 (8051 family, no on-chip ROM): Intel PLCC on the V-AMP PRO, Philips P80C32SBAA on the BASS; runs from the external chip | reported: notes with [Edward d-tech](https://www.dtech.lv)'s dumps; code |
+| P2 | DSP | Motorola/Freescale DSP56364 (DSP56300 family): DSP56364FA100 on the V-AMP PRO, DSP56364AF100 on the BASS; "100 MIPS" in the specifications | reported: notes with [Edward d-tech](https://www.dtech.lv)'s dumps; documented (the MIPS) |
 | P3 | Program memory | V-AMP PRO: a one-time-programmable 27C512, 64 KB. BASS: a Holtek HT27C010, 128 KB, used as two 64 KB banks | reported; code (the banks) |
 | P4 | Display | two seven-segment digits with format, rate and amp-bank LEDs; LED rings of 9 (level knobs) or 16 (AMPS, EFFECTS) | documented |
 | P5 | Size, weight | 2U: 89 × 482.6 × 135 mm, about 2.6 kg (V-AMP PRO) | documented (A1) |
@@ -132,5 +132,5 @@ PRO's unless they say BASS.
 
 ## Sources
 
-The two user's manuals and the dumpers' notes; the 2.2.3 and 1.09 images for the map. Full list in
+The two user's manuals and [Edward d-tech](https://www.dtech.lv)'s notes; the 2.2.3 and 1.09 images for the map. Full list in
 [sources.md](https://wiki.jamtronix.com/v-amp-pro/sources/index.md).

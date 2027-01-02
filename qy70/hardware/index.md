@@ -106,7 +106,7 @@ None known.
 |---|---|---|---|---|
 | C1 | HD6413002FP16 (H8/3002), 10 MHz | main CPU (this ROM): panel, LCD, MIDI, sequencer | on-chip I/O at `0xFFF000`–`0xFFFFFF` | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)); code |
 | C2 | HD6413002FP16 (H8/3002), 12 MHz | sub CPU: tone-generator controller | reached through the sub-CPU port at `0x400000` | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
-| C3 | Yamaha SWP00 (`TC203C060AF-001`), 33.8688 MHz | AWM2 tone generator + effects, driven by the sub CPU | — | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
+| C3 | Yamaha SWP00 (`TC203C060AF-001`), 33.8688 MHz; by this part number the **SWP00M**, a 3.3 V version of the SWP00 in the CS1x and MU50 (`TC170C120SF-003`) | AWM2 tone generator + effects, driven by the sub CPU | — | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/); the version: [dtech.lv, Yamaha chips](https://www.dtech.lv/techarticles_yamaha_chips.html)) |
 | C4 | main mask ROM `XT34410` (`341MV030`), 2 MB / 16 Mbit | main-CPU program + XG voice/drum-kit name tables + sequencer/arranger data | `0x000000`–`0x1FFFFF` | code |
 | C5 | sub-CPU ROM `XT650A0`, 8 Mbit | sub-CPU firmware (not available to read) | sub-CPU bus | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
 | C6 | wave ROM `XT346A00`, 32 Mbit | the SWP00's PCM samples — **not** in the 2 MB main image | SWP00 bus | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |

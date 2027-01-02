@@ -53,6 +53,9 @@ After unscrambling (reported, same source; [MAME](https://github.com/mamedev/mam
 Contemporary Percussion, 02 Jazz Brush, 03 Sound Effects, 04 Electronic, 05 Jazz, 06 Ethnic Percussion, 07 Mallet,
 08 Dry Drums, 09 Power Drums U.S.A., 10 Dance and 11 Metallic Percussion (reported).
 
+The demo songs on six of them are titled "Walkon" (04), "Summit*A" (06), "Avatar" (07), "Coconut" (09), "Swangin!" (10)
+and "AsianGod" (11), read from the cards (reported: [dtech.lv, Roland wave cards](https://www.dtech.lv/techarticles_roland_exp.html)).
+
 ### Patterns and songs
 
 The byte layout of pattern and song data (addresses `01 00 00 00` and up) is given in the owner's manuals' address

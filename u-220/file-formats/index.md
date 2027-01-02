@@ -27,6 +27,7 @@ All rows: reported (the two projects above), unless a row says otherwise.
 | C4 | Scrambling | address and data lines are permuted on the card's wiring; the firmware holds the tables (U-220 at EPROM `0x1B100` and `0x1B200`) |
 | C5 | Two dump orders | dumps circulate with address lines A8–A15 reversed; put back in order they match MAME's list |
 | C6 | Name rule | the D-70 reads only cards named `SN-U110-…` |
+| C8 | Demo song | the SN-U110-01 card holds one, "Cantata147", the only card of the fifteen that does; the U-110's own four demo songs are still in the U-220's wave ROMs, which doesn't play them: reported ([dtech.lv, Roland wave cards](https://www.dtech.lv/techarticles_roland_exp.html)) |
 | C7 | Samples | 8-bit delta "float" coding; the [R-8](https://wiki.jamtronix.com/r-8/index.md)'s cards use the same data format on the same wiring |
 
 ### Patches

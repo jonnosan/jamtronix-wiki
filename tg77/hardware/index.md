@@ -110,7 +110,7 @@ None known.
 |---|---|---|---|---|
 | H1 | HD6475328F10 (H8/532) | CPU | — | reported ([Yamaha Musicians thread](https://yamahamusicians.com/forum/threads/how-to-fix-a-not-totally-dead-tg77.16042/)) |
 | H2 | M5M27C101K-12 or D27C010-120V10 (IC130–IC133 and others) | program EPROMs | — | reported (service manual parts, as quoted in the same thread) |
-| H3 | YM7102 × 2, YM7103 × 2, YM7107 × 2, YM7119 × 2 | voice, envelope and effect chips; roles not stated | — | reported ([soundprogramming.net](https://soundprogramming.net/synthesizers/yamaha/yamaha-tg-77/)) |
+| H3 | YM7102 × 2, YM7103 × 2, YM7107 × 2, YM7119 × 2 | YM7107 is Yamaha's OPS3, the FM operator chip; YM7103 its EGM2, the envelope generator; YM7119 the AWM sample player with its digital filter; YM7102 is named PAN | — | reported (the chips and counts: [soundprogramming.net](https://soundprogramming.net/synthesizers/yamaha/yamaha-tg-77/); the names, and the YM7119's role: [dtech.lv, Yamaha chips](https://www.dtech.lv/techarticles_yamaha_chips.html), for the SY77); inferred (the YM7107's and YM7103's roles, from the names) |
 | H4 | YM3029 × 3 | four-channel DACs | — | reported ([soundprogramming.net](https://soundprogramming.net/synthesizers/yamaha/yamaha-tg-77/)) |
 | H5 | 74HC245 (IC101, IC102), 74ALS08 (IC140) | data buffers; a gate that reroutes the ROM selects on mask-ROM boards | — | reported ([Yamaha Musicians thread](https://yamahamusicians.com/forum/threads/how-to-fix-a-not-totally-dead-tg77.16042/)) |
 

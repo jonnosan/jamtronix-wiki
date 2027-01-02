@@ -15,7 +15,7 @@ Facts are paraphrased from these documents, not quoted.
 
 | ID | Build | Size (bytes) | SHA-256 | Where from |
 |---|---|---|---|---|
-| B1 | QY70 main-CPU mask-ROM image, **Ver 1.10** (29 May 1997) = `XT34410` / `341MV030`, 16 Mbit | 2,097,152 | `54a21d908c3fdcd7a650f7f7a92bd89082ecfcece57e3454eb236de05c844e2a` (CRC32 `c581164b`) | a community EPROM dump; read off line only. **No image is distributed here or linked** |
+| B1 | QY70 main-CPU mask-ROM image, **Ver 1.10** (29 May 1997) = `XT34410` / `341MV030`, 16 Mbit | 2,097,152 | `54a21d908c3fdcd7a650f7f7a92bd89082ecfcece57e3454eb236de05c844e2a` (CRC32 `c581164b`) | dumped by [Edward d-tech](https://www.dtech.lv); read off line only. **No image is distributed here or linked** |
 
 The sub-CPU ROM (`XT650A0`, 8 Mbit) and the wave ROM (`XT346A00`, 32 Mbit) are **not** part of this image and were
 not read. No firmware image, dump or extracted sample is included in this repository.
@@ -41,3 +41,4 @@ not read. No firmware image, dump or extracted sample is included in this reposi
 | R8 | [MAME's H8/3002 core](https://github.com/mamedev/mame/blob/master/src/devices/cpu/h8/h83002.cpp) | the main and sub CPU |
 | R9 | [orange303-afk/QY70Controller](https://github.com/orange303-afk/QY70Controller) | a plug-in (VST3, AU) that sends XG multi-part and effect parameters to the QY70; early, send only |
 | R10 | [richb93/qy700-dumpscreen](https://github.com/richb93/qy700-dumpscreen) | for the QY700, not the QY70: a hidden screen-dump mode, switched on at power-up, that sends the whole LCD as SysEx on request |
+| R11 | [Edward d-tech](https://www.dtech.lv) | the public main-CPU image, with its label and its test mode version display; [dtech.lv, Yamaha chips](https://www.dtech.lv/techarticles_yamaha_chips.html) also names the sound chip |

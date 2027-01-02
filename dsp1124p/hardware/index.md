@@ -90,7 +90,7 @@ None known.
 | P4 | Preset memory | ten presets and a fixed default, kept without a battery (documented), in a 1 KB I²C EEPROM driven bit by bit from port pins (code) | documented; code |
 | P5 | Display | 2½-digit LED display with Hz, kHz, 1/60 and dB indicators; 24 filter status LEDs; two eight-LED meters | documented |
 | P6 | Audio | 20 Hz–20 kHz −3 dB; noise over 94 dB unweighted; THD 0.0075 %; crosstalk under −76 dB | documented |
-| P8 | Delay memory for the DSP | very probably none: the stock program never uses it, and the controller loads the family's memory test but never reads the answer, where the DSP1000P, DSP1224P and DSP1424P stop if it is wrong (code); the notes with the DSP1424P's public dump call it the one box of the family seen without DRAM for the DSP (reported: [the collection](https://archive.org/details/vintage-synth-firmware-collection)). No board has been seen | code; reported; inferred |
+| P8 | Delay memory for the DSP | very probably none: the stock program never uses it, and the controller loads the family's memory test but never reads the answer, where the DSP1000P, DSP1224P and DSP1424P stop if it is wrong (code); [Edward d-tech](https://www.dtech.lv), who has dumped several of the family, calls it the one box seen without DRAM for the DSP (reported: the notes with the DSP1424P image in [the collection](https://archive.org/details/vintage-synth-firmware-collection)). No board has been seen | code; reported; inferred |
 | P7 | Size, weight | 1U, 190.5 mm deep; about 2 kg | documented |
 
 ## Chips

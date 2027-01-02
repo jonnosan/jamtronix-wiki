@@ -39,3 +39,4 @@ Images are never in this repo.
 | A3 | [altstrument](https://altstrument.org/) | the custom-firmware directory: lists the DSP1000P, not the DSP1124P (29 Dec 2026) |
 | A4 | [awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | the firmware list: no DSP1124P entry (29 Dec 2026) |
 | A5 | [virtualizer-303](https://github.com/jonnosan/virtualizer-303) | custom firmware for the DSP1000P, whose DSP programs and loader suit this platform |
+| A6 | [Edward d-tech](https://www.dtech.lv) | dumps of the sibling units; reports that this one has no DRAM for its DSP, and asks for help to modify it |

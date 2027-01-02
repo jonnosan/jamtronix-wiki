@@ -42,3 +42,4 @@ Facts are paraphrased, not quoted.
 | A15 | [altstrument: U-220](https://altstrument.org/devices/roland-u-220) | the custom-firmware directory's page: the U-220 emulator |
 | A16 | [altstrument: U-110](https://altstrument.org/devices/roland-u-110) | the U-110 page: its emulator and the card builder |
 | A17 | [awesome-music-gear-firmware, Roland](https://github.com/Lapin/awesome-music-gear-firmware#roland) | no entry for these units |
+| A18 | [dtech.lv, Roland wave cards](https://www.dtech.lv/techarticles_roland_exp.html) | the SN-U110 cards: internal names, wave counts, the demo songs |

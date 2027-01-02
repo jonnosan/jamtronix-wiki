@@ -17,7 +17,7 @@ Facts are paraphrased from these documents, not quoted.
 
 | ID | Build | Bytes | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | 1.01, the whole AM29LV800 flash | 1,048,576 | `32c3eb3cc0e58ec0a52a8e93d9280c4efffc3954f84a98a808a753fc54d7a87e` | a public firmware collection, with a photo of the board |
+| R1 | 1.01, the whole AM29LV800 flash | 1,048,576 | `32c3eb3cc0e58ec0a52a8e93d9280c4efffc3954f84a98a808a753fc54d7a87e` | dumped by [Edward d-tech](https://www.dtech.lv), with notes and a photo of the board, in a public firmware collection |
 
 ## Tools
 
@@ -31,5 +31,6 @@ None.
 | A2 | [Sound On Sound, Oct 2006: Boss GT-Pro](https://www.soundonsound.com/reviews/boss-gt-pro) | review: the preamp channel modes, USB audio, the editor and librarian |
 | A3 | [altstrument.org](https://altstrument.org/) | the custom-firmware directory: no GT-Pro entry (28 Dec 2026) |
 | A4 | [Lapin/awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | the custom-firmware list: no GT-Pro entry (28 Dec 2026) |
+| A5 | [Edward d-tech](https://www.dtech.lv) | the public 1.01 image, with its chips, official checksum and byte-order advice |
 
 No custom firmware, emulator, service notes or board photo for the GT-PRO was found.
