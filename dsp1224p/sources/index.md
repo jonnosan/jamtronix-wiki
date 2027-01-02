@@ -29,7 +29,7 @@ Images are never in this repo.
 |---|---|---|
 | T1 | A short Python filter | swapping data bits 3 and 4 back, as for the [DSP1000P](https://wiki.jamtronix.com/dsp1000p/sources/index.md#tools) |
 | T2 | Ghidra with its built-in 8051 processor | decompiling the image |
-| T3 | [MAME's TMS57002 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/tms57002) (its instruction list), with the DSP1000P's Python disassembler built on it | reading the seven DSP programs |
+| T3 | [MAME's TMS57002 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/tms57002) (its instruction list), with the DSP1000P's Python disassembler built on it | reading the DSP programs |
 
 ## Prior art
 

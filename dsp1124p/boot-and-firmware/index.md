@@ -17,7 +17,7 @@ software-upgradeable and says the system software can be updated, but describes 
 | ID | Step | Tag |
 |---|---|---|
 | B1 | the 8051 vector at `0x0000` jumps to `0x1AFF`, which sets the stack to `0xCC` and selects the I/O page (P2 = `0x80`) | code |
-| B2 | from `0x1B1C` the DSP set-up at `0x19F1` loads the TMS57002: first a short test program from `0x7E98` that checks the delay memory, then the 258-word main program from `0x7B92` and its coefficients ([D1](https://wiki.jamtronix.com/dsp1124p/hardware/index.md#D1), [D2](https://wiki.jamtronix.com/dsp1124p/hardware/index.md#D2)) | code |
+| B2 | from `0x1B1C` the DSP set-up at `0x19F1` loads the TMS57002: first the family's short delay-memory test from `0x7E98`, whose answer it never reads, then the 258-word main program from `0x7B92` and its coefficients ([D1](https://wiki.jamtronix.com/dsp1124p/hardware/index.md#D1), [D2](https://wiki.jamtronix.com/dsp1124p/hardware/index.md#D2)) | code |
 | B3 | the display shows the last preset used, and that preset is recalled | documented |
 | B4 | store enable is cleared at every power-on | documented |
 | B5 | a newly chosen preset takes effect about a second later, marked by a dot in the display | documented |

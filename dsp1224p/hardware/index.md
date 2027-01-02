@@ -105,8 +105,10 @@ The controller's spaces, read from the code. Every `MOVX` reaches I/O, never RAM
 |---|---|---|---|---|
 | A1 | CODE | `0x0000`–`0x002B` | the 8051 vectors ([J4](https://wiki.jamtronix.com/dsp1224p/boot-and-firmware/index.md#J4)) | code |
 | A2 | CODE | `0x002C`–about `0x6580` | 8051 code and tables; the preset defaults about `0x0B00`–`0x0D90` | code |
-| A3 | CODE | `0x6589`–`0x7AB2` | the seven TMS57002 programs ([D1](#D1)) | code |
-| A4 | CODE | `0x7C00`–`0x7FFF` | the programs' coefficient and length tables | code |
+| A3 | CODE | `0x244A`–`0x24C1` | the effect table: 24 records of 5 bytes, coefficient image, word count (0 = 256), program | code |
+| A7 | CODE | `0x2512`–`0x32DB` | the programs' coefficient images | code |
+| A8 | CODE | `0x65D4`–`0x7BFF` | the TMS57002 programs: eight for effects, then three short ones ([DSP programs](#dsp-programs)) | code |
+| A4 | CODE | `0x7C00`–`0x7FFF` | tables | code |
 | A5 | EXTMEM | `0x20` | the DSP command port; reset writes `0x7F` | code |
 | A6 | EEPROM | `0x000`–`0x3FF` | presets and globals | code |
 
@@ -116,9 +118,27 @@ Loaded by the controller over the host port with the TMS57002's own commands, by
 DSP1000P (from `0x1CA6`): `0x66` loads a program (three-byte words), `0x62` coefficients (four-byte words), `0x6F`
 ends a load, `0xEA` and `0xFE` set up writes and reads. The rate and the 256-instruction budget are the DSP1000P's.
 
-| ID | Programs | At | What | Tag |
-|---|---|---|---|---|
-| D1 | Seven | `0x6589`–`0x7AB2`, every `0x306` bytes | each the status words ST0 and ST1 and 256 instructions, 258 words, all disassembling with no gap; which effects each serves not traced; the DSP1000P has six | code |
+The effect table at `0x244A`, read by the loader at `0x24C2`, gives each effect its program. Programs are stored at their real
+length after the status words ST0 and ST1, and every word disassembles. What each does is read from the instructions, not heard
+on a unit. The effect names are the DSP1200P manual's (documented there; inferred for this unit, and borne out by D2, D6 and D7,
+whose twins in the [DSP2024P](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#dsp-programs) serve effects of the same names).
+
+| ID | At | Instructions | Coefficients | Effects | What it does | Tag |
+|---|---|---|---|---|---|---|
+| D1 | `0x65D4` | 241 | `0x3191` | 19 Vintager | makes noise and randomly timed clicks, filters them and adds them to the signal | code |
+| D2 | `0x68AD` | 252 | `0x3070` | 15 Comp./Limiter, 16 Expander, 18 Ring Modulator, 24 Resonator | a level detector and a polynomial gain curve; an oscillator; two swept delay taps with feedback | code |
+| D3 | `0x6BA7` | 122 | `0x2D23` | 22 Guitar Speaker | **a 64-tap FIR filter for each side**, then filters in series; the coefficient image holds three sets of 64 taps, for three speaker types | code |
+| D4 | `0x6D1B` | 195 | `0x2A0E` | 21 Guitar Combo | two wave shapers with filters between, then one 64-tap FIR with two sets of taps, whose responses are those of D3's first two | code |
+| D5 | `0x6F6A` | 251 | `0x2879` | 20 Tube Distortion, 23 Super Bass | D4's pair of wave shapers, once for each side, without the FIR | code |
+| D6 | `0x7261` | 256 | `0x274C` | 10 Stereo Imager, 11 3D Space Maker, 12 Denoiser, 13 Ultra Ambience, 14 Voice Canceler, 17 Noise Gate | 15 delay taps a side, crossover filters and a gate with a hold time | code |
+| D7 | `0x7567` | 244 | `0x25A9` | 7 Jetstream Flanger, 8 Spatial Flanger, 9 Ultra Chorus | eight swept voices reading one delay line | code |
+| D8 | `0x7849` | 256 | `0x2512` | 1 Ultra Phaser, 2 Spatial Phaser, 3 Harmonic Exciter, 4–6 auto filters | for each side two second-order filters, then **eight all-pass stages sharing one coefficient**, with a mix tap after each | code |
+| D9 | `0x7B4F` | 8 | — | — | holds an incoming dump | code |
+| D10 | `0x7B70` | 11 | `0x1E26` | — | clears the delay memory | code |
+| D11 | `0x7B97` | 33 | — | — | the power-on test of the delay memory ([B2](https://wiki.jamtronix.com/dsp1224p/boot-and-firmware/index.md#B2)); the loader sends 62 and so runs on into the table behind it, harmlessly | code |
+
+D1, D3, D4, D5 and D8 don't use the delay memory. How much of this unit's firmware the rest of the family shares is in
+[the comparison](https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/index.md).
 
 ## Sources
 

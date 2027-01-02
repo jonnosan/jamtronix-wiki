@@ -5,7 +5,7 @@
 | ID | Medium | Holds | Reached by | Tag |
 |---|---|---|---|---|
 | M1 | 1 KB I²C EEPROM, `0x000`–`0x3FF`, the only writable store | 100 presets, the MIDI and global settings | the panel; bulk dump; the store controller; the SysEx dump request | documented (100 presets); code |
-| M2 | Program EPROM, 64 KB | the 32 KB program twice, with the preset defaults (about `0x0B00`–`0x0D90`) and the seven DSP programs | a chip programmer | code |
+| M2 | Program EPROM, 64 KB | the 32 KB program twice, with the preset defaults (about `0x0B00`–`0x0D90`) and the DSP programs | a chip programmer | code |
 
 ## Formats
 

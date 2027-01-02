@@ -134,6 +134,16 @@ The DSP runs one of **two programs of 24-bit words**, loaded from the EPROM each
 coupled channels at `0x7504`, one for separate channels at `0x780A`. Two small ones, at `0x7B88` and `0x7B10`, serve
 start-up and the dump's receive buffer. Coefficient tables are at `0x2362` (coupled) and `0x2593` (separate) (code).
 
+| ID | Point | Coupled, `0x7504` | Separate, `0x780A` | Tag |
+|---|---|---|---|---|
+| DP4 | Crossover | one shared filter setting for both sides | one for each side | code |
+| DP5 | Gain | the louder side drives one gain per band for both | a detector and a gain for each side and band | code |
+| DP6 | Delay memory | six reads and six writes a sample; at the start-up settings the bands are delayed 561 samples (12.0 ms) and a later stage 288 (6.1 ms) | the same | code |
+| DP7 | Size | 256 instructions, 125 of them the same in both | 256 | code |
+
+No effect program in the other units of the family is related to either, the [DSP2024P](https://wiki.jamtronix.com/dsp2024p/index.md)'s Ultramizer included
+([compared](https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/index.md)) (code).
+
 ### The display and the keys
 
 | ID | Part | What | Tag |

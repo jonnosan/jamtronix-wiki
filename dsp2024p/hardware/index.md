@@ -193,7 +193,8 @@ manual, whose list has the same order [code; inferred (the full names)].
 | X27 | `0xFB70` | 11 | clears the delay memory between effects | code |
 | X28 | `0xFB52` | 8 | holds an incoming dump | code |
 
-What these share with the DSP1000P's programs is in [the comparison with the DSP1000P](https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/index.md).
+X5, X8, X13 and X21 are nearly whole programs of the [DSP1224P Modulizer Pro](https://wiki.jamtronix.com/dsp1224p/index.md) [code]. What the
+programs share with the rest of the family is in [the comparison](https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/index.md).
 
 ## Sources
 

@@ -46,7 +46,7 @@ No test, service or diagnostic menu was found in the code (looked for, not prove
 ## Ghidra quick start
 
 For your own session on your own copy of the image ([B1](https://wiki.jamtronix.com/dsp1224p/sources/index.md#firmware-builds-read)). The labels file is
-[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp1224p/ghidra-labels.csv) (13 labels: routines, the DSP programs and tables, the command port and the
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp1224p/ghidra-labels.csv) (15 labels: routines, the DSP programs and tables, the command port and the
 EEPROM), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). The EEPROM is not in
 the CPU's address space: its one label is written `EEPROM::` and needs a block of that name (J3), or is skipped.
 
@@ -54,16 +54,14 @@ the CPU's address space: its one label is written `EEPROM::` and needs a block o
 |---|---|---|---|
 | J1 | Image | the first 32,768 bytes of the 64 KB image ([B1](https://wiki.jamtronix.com/dsp1224p/sources/index.md#firmware-builds-read)), with data bits 3 and 4 swapped back in every byte ([B2](https://wiki.jamtronix.com/dsp1224p/sources/index.md#firmware-builds-read)); the second half is the same; no header, checksum or compression | code |
 | J2 | Language | Ghidra's built-in `8051:BE:16:default`, raw binary loader (an 8032) | code |
-| J3 | Memory blocks | CODE `0x0000`–`0x7FFF`, the image: 8051 code and tables to about `0x6580`, the TMS57002 programs `0x6589`–`0x7AB2` and the coefficient tables `0x7C00`–`0x7FFF` (data to the 8051). EXTMEM: the DSP command port `0x20`; INTMEM `0x00`–`0xFF`. For the EEPROM label, an uninitialised overlay block named `EEPROM`, `0x000`–`0x3FF` ([memory map](https://wiki.jamtronix.com/dsp1224p/hardware/index.md#memory-map)) | code |
+| J3 | Memory blocks | CODE `0x0000`–`0x7FFF`, the image: 8051 code and tables to about `0x6580`, the TMS57002 programs `0x65D4`–`0x7BFF` and the tables `0x7C00`–`0x7FFF` (data to the 8051). EXTMEM: the DSP command port `0x20`; INTMEM `0x00`–`0xFF`. For the EEPROM label, an uninitialised overlay block named `EEPROM`, `0x000`–`0x3FF` ([memory map](https://wiki.jamtronix.com/dsp1224p/hardware/index.md#memory-map)) | code |
 | J4 | Entry points | the 8051 vectors: reset `0x0000` → `0x170D`; external 0 `0x0003` → `0x1697`; Timer 0 `0x000B` → `0x1607`; the serial interrupt `0x0023` → `0x175F`, MIDI | code |
-| J5 | Where to start | the MIDI interrupt `0x175F`; the controller dispatch `0x13F8` and its table `0x140E`; the SysEx dispatch `0x1501` and send `0x18CA`; the DSP load routines from `0x1CA6`; the DSP programs at `0x6589` ([DSP programs](https://wiki.jamtronix.com/dsp1224p/hardware/index.md#dsp-programs)) | code |
-| J6 | Traps | straight off the chip the bytes are scrambled (D3 and D4 crossed), though the reset jump reads right either way; the image is the program twice; `0x6589` on is DSP microcode in three-byte words, not 8051 code; every `MOVX` is I/O, never RAM | code |
+| J5 | Where to start | the MIDI interrupt `0x175F`; the controller dispatch `0x13F8` and its table `0x140E`; the SysEx dispatch `0x1501` and send `0x18CA`; the DSP load routines from `0x1CA6`; the effect table `0x244A` and its loader `0x24C2`; the DSP programs at `0x65D4` ([DSP programs](https://wiki.jamtronix.com/dsp1224p/hardware/index.md#dsp-programs)) | code |
+| J6 | Traps | straight off the chip the bytes are scrambled (D3 and D4 crossed), though the reset jump reads right either way; the image is the program twice; `0x65D4` on is DSP microcode in three-byte words, not 8051 code; every `MOVX` is I/O, never RAM | code |
 
 ## Open questions
 
 | ID | Question |
 |---|---|
 | Q1 | Whether the EPROM is socketed on every board |
-| Q2 | Which of the 24 effects each of the seven DSP programs serves |
-| Q3 | How much of the 8051 code is shared with the DSP1000P's, routine by routine |
 | Q4 | Whether any key at power-on shows the version |
